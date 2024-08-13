@@ -112,7 +112,9 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
+  { "quit", "Exit NEMU", cmd_q },
 	{	"s", "execution number step", cmd_si},
+	{	"si", "execution number step", cmd_si},
 	{	"info", "display reg or watchpoint info", cmd_info},
 
   /* TODO: Add more commands */
