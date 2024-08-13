@@ -26,6 +26,20 @@ static int is_batch_mode = false;
 void init_regex();
 void init_wp_pool();
 
+void pflen (const char * pstr, int len)
+{
+	int str_len = strlen(pstr);
+	if (str_len > len)
+		printf("%s", pstr);
+	else
+	{
+		printf("%s", pstr);
+		for (int i = 0; i < len - str_len; i++)
+			printf(" ");
+	}
+
+}	
+
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
   static char *line_read = NULL;
@@ -64,6 +78,26 @@ static int cmd_si(char *args) {
   return 0;
 }
 
+static int cmd_info(char* args) {
+	switch (*args)
+	{
+		case 'r':
+			{
+				isa_reg_display();
+				break;
+			}
+
+		//case 'w':
+		//	{
+		//		display_allwatchpoint();	
+		//		break;		
+		//	}
+		default:
+			break;
+	}
+	return 0;
+}
+
 static int cmd_q(char *args) {
   return -1;
 }
@@ -79,6 +113,7 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
 	{	"s", "execution number step", cmd_si},
+	{	"info", "display reg or watchpoint info", cmd_info},
 
   /* TODO: Add more commands */
 
