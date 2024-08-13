@@ -13,6 +13,8 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
+#include <stdlib.h>
+#include <ctype.h>
 #include <isa.h>
 #include <cpu/cpu.h>
 #include <readline/readline.h>
@@ -47,6 +49,20 @@ static int cmd_c(char *args) {
   return 0;
 }
 
+static int cmd_si(char *args) {
+	char* tmp = args;
+	while (*tmp) {
+    if (!isdigit((unsigned char)*tmp))
+		{
+			printf("cmd_si args is error\n");
+			return 0;
+		}
+		tmp++;
+	}	
+	int si = atoi(args);
+	cpu_exec(si);
+  return 0;
+}
 
 static int cmd_q(char *args) {
   return -1;
@@ -62,6 +78,7 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
+	{	"s", "execution number step", cmd_si},
 
   /* TODO: Add more commands */
 
