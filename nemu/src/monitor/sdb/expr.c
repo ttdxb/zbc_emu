@@ -106,7 +106,7 @@ static bool make_token(char *e) {
 				memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
 				memcpy(tokens[nr_token].str, decimalStr, 20);
         nr_token++;
-
+				break;
 			}
 			case TK_MU:
               {
