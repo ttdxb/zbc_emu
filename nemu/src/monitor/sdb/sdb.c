@@ -15,6 +15,7 @@
 
 #include <stdlib.h>
 #include <ctype.h>
+#include <string.h>
 #include <isa.h>
 #include <cpu/cpu.h>
 #include <readline/readline.h>
@@ -39,6 +40,20 @@ void pflen (const char * pstr, int len)
 	}
 
 }	
+
+int getargs_num(char* args)
+{
+	char* delim = " ";
+	int num = 1;
+	char* token;
+	token = strtok(args, delim);
+	while(token != NULL)
+	{
+		printf("%s\n", token);
+		token = strtok(NULL, delim);
+	}
+	return num;
+}
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
@@ -90,11 +105,19 @@ static int cmd_info(char* args) {
 		//case 'w':
 		//	{
 		//		display_allwatchpoint();	
-		//		break;		
+		//		break;	
 		//	}
 		default:
 			break;
 	}
+	return 0;
+}
+
+static int cmd_x(char* args)
+{
+	// cmd_x比较复杂，参数检测和读取需要注意以下几点
+	// 首先解析一共几个参数
+	getargs_num(args);
 	return 0;
 }
 
@@ -116,6 +139,7 @@ static struct {
 	{	"s", "execution number step", cmd_si},
 	{	"si", "execution number step", cmd_si},
 	{	"info", "display reg or watchpoint info", cmd_info},
+	{ "cmd_x", "display memory date", cmd_x},
 
   /* TODO: Add more commands */
 
