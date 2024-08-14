@@ -114,6 +114,13 @@ static int cmd_info(char* args) {
 	return 0;
 }
 
+static int cmd_p(char* args)
+{
+	bool tof;
+	printf("%u\n", expr(args, &tof));
+	return tof;
+}
+
 static int cmd_x(char* args)
 {
 	// cmd_x比较复杂，参数检测和读取需要注意以下几点
@@ -141,6 +148,7 @@ static struct {
 	{	"si", "execution number step", cmd_si},
 	{	"info", "display reg or watchpoint info", cmd_info},
 	{ "x", "display memory date", cmd_x},
+	{ "p", "evaluating expressions", cmd_p},
 
   /* TODO: Add more commands */
 
