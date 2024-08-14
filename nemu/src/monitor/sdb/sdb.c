@@ -41,7 +41,7 @@ void pflen (const char * pstr, int len)
 
 }	
 
-int getargs_num(char* args)
+int getargs_count(char* args)
 {
 	char* delim = " ";
 	int num = 1;
@@ -51,6 +51,7 @@ int getargs_num(char* args)
 	{
 		printf("%s\n", token);
 		token = strtok(NULL, delim);
+		num++;
 	}
 	return num;
 }
@@ -117,7 +118,7 @@ static int cmd_x(char* args)
 {
 	// cmd_x比较复杂，参数检测和读取需要注意以下几点
 	// 首先解析一共几个参数
-	printf("args count = %d\n", getargs_num(args));
+	printf("args count = %d\n", getargs_count(args));
 	//getargs_num(args);
 	return 0;
 }
