@@ -25,7 +25,7 @@
 #include <memory/paddr.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NUM, TK_DEC, TK_MU, TK_SPRIT, TK_LIFTBR, TK_RIGHTBR, TK_EQUAL, TK_NOEQUAL, TK_AND, TK_GETADDR, TK_0X};
+  TK_NOTYPE = 256, TK_EQ, TK_NUM, TK_DEC, TK_MU, TK_SPRIT, TK_LIFTBR, TK_RIGHTBR, TK_EQUAL, TK_NOEQUAL, TK_AND, TK_GETADDR, TK_0X, TK_REG};
 
 
 static struct rule {
@@ -34,6 +34,7 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
+	{"^$[a-zA-Z]+", TK_REG},
 	{"0x[0-9A-Fa-f]+", TK_0X},
   {"^[0-9]+", TK_NUM},  // number
   {"-", TK_DEC},
@@ -48,6 +49,8 @@ static struct rule {
 
 
 #define NR_REGEX ARRLEN(rules)
+
+extern const char* regs[];
 
 static regex_t re[NR_REGEX] = {};
 
@@ -106,6 +109,25 @@ static bool make_token(char *e) {
 				memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
 				memcpy(tokens[nr_token].str, decimalStr, 20);
         nr_token++;
+				break;
+			}
+		// 需要对reg类型做特殊处理，因为通过正则过滤符合reg的字符串太麻烦了，所以在这里用老方法过滤一下
+			case TK_REG:
+			{
+				for (int i = 0; i < 32; i++)
+				{
+					if (strcmp(e + position + 1, regs[i]) == 0)
+					{
+						tokens[nr_token].type = rules[i].token_type;
+						memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
+						memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
+            nr_token++;
+					}else
+					{
+						printf("A register is suspected to have been passed in, but the name is incorrect\n");
+						return false;
+					}
+				}
 				break;
 			}
 			case TK_MU:
