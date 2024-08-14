@@ -19,10 +19,13 @@
  * Type 'man regex' for more information about POSIX regex functions.
  */
 #include <regex.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <stdint.h>
 #include <memory/paddr.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NUM, TK_DEC, TK_MU, TK_SPRIT, TK_LIFTBR, TK_RIGHTBR, TK_EQUAL, TK_NOEQUAL, TK_AND, TK_GETADDR,};
+  TK_NOTYPE = 256, TK_EQ, TK_NUM, TK_DEC, TK_MU, TK_SPRIT, TK_LIFTBR, TK_RIGHTBR, TK_EQUAL, TK_NOEQUAL, TK_AND, TK_GETADDR, TK_0X};
 
 
 static struct rule {
@@ -32,6 +35,7 @@ static struct rule {
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
   {"^[0-9]+", TK_NUM},  // number
+	{"0x[0-9A-Fa-f]+", TK_0X},
   {"-", TK_DEC},
   {"\\*", TK_MU},
   {"/", TK_SPRIT},
@@ -89,13 +93,29 @@ static bool make_token(char *e) {
 
         switch (rules[i].token_type) {
         	case TK_NOTYPE: break;
+			// 如果匹配的数是16进制数，那就先转成10进制
+			case TK_0X:
+			{
+				char tmp_num[20];
+				memcpy(tmp_num, e + position, pmatch.rm_eo - pmatch.rm_so);
+				long int decimalValue = strtol(tmp_num, NULL, 16);
+    		// 将10进制整数转换为10进制字符串
+    		char decimalStr[20];
+    		snprintf(decimalStr, sizeof(decimalStr), "%ld", decimalValue);
+				tokens[nr_token].type = TK_NUM;
+				memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
+				memcpy(tokens[nr_token].str, decimalStr, 20);
+        nr_token++;
+
+			}
 			case TK_MU:
               {
                   if (nr_token == 0 || (tokens[nr_token-1].type != TK_NUM && tokens[nr_token-1].type != TK_RIGHTBR))
                   {
                       tokens[nr_token].type = TK_GETADDR;
-					  memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
-                      memcpy(tokens[nr_token].str, e + position, pmatch.rm_eo - pmatch.rm_so);                                                              nr_token++;
+					  					memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
+                      memcpy(tokens[nr_token].str, e + position, pmatch.rm_eo - pmatch.rm_so);
+											nr_token++;
                       break;
                   }
               }
