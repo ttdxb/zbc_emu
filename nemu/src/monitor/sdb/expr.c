@@ -34,8 +34,8 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
-  {"^[0-9]+", TK_NUM},  // number
 	{"0x[0-9A-Fa-f]+", TK_0X},
+  {"^[0-9]+", TK_NUM},  // number
   {"-", TK_DEC},
   {"\\*", TK_MU},
   {"/", TK_SPRIT},
