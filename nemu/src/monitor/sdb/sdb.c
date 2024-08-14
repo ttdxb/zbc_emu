@@ -117,8 +117,7 @@ static int cmd_info(char* args) {
 static int cmd_x(char* args)
 {
 	// cmd_x比较复杂，参数检测和读取需要注意以下几点
-	// 首先解析一共几个参数
-	printf("args count = %d\n", getargs_count(args));
+	// x是不需要检测参数数量的，因为地址可能由表达式组成
 	//getargs_num(args);
 	return 0;
 }
