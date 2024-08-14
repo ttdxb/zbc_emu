@@ -139,7 +139,7 @@ static struct {
 	{	"s", "execution number step", cmd_si},
 	{	"si", "execution number step", cmd_si},
 	{	"info", "display reg or watchpoint info", cmd_info},
-	{ "cmd_x", "display memory date", cmd_x},
+	{ "x", "display memory date", cmd_x},
 
   /* TODO: Add more commands */
 
