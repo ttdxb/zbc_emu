@@ -44,7 +44,7 @@ void pflen (const char * pstr, int len)
 int getargs_count(char* args)
 {
 	char* delim = " ";
-	int num = 1;
+	int num = 0;
 	char* token;
 	token = strtok(args, delim);
 	while(token != NULL)
