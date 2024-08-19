@@ -287,10 +287,10 @@ int eval(int p, int q) {
               		case TK_NOEQUAL: return val1 != val2;
               		case TK_AND: return val1 && val2;
 					case TK_GETADDR: return paddr_read(val2, 4); 
-        }
+}
 		return -1;
 }
-
+}
 
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
