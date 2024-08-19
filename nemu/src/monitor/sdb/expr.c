@@ -51,6 +51,7 @@ static struct rule {
 #define NR_REGEX ARRLEN(rules)
 
 extern const char* regs[];
+word_t isa_reg_str2val(const char *s, bool *success);
 
 static regex_t re[NR_REGEX] = {};
 
@@ -286,7 +287,6 @@ int eval(int p, int q) {
               		case TK_NOEQUAL: return val1 != val2;
               		case TK_AND: return val1 && val2;
 					case TK_GETADDR: return paddr_read(val2, 4); 
-                }
         }
 		return -1;
 }
