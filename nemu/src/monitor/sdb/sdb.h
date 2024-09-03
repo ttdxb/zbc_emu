@@ -18,6 +18,8 @@
 
 #include <common.h>
 
+typedef enum {WMEM, WREG} watchpoint_type;
+
 word_t expr(char *e, bool *success);
 
 #endif
