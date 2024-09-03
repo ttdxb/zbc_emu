@@ -82,7 +82,10 @@ static int cmd_c(char *args) {
 
 static int cmd_si(char *args) {
   if (args == NULL)
+  {
     cpu_exec(1);
+    return 0;
+  }
 	char* tmp = args;
 	while (*tmp) {
     if (!isdigit((unsigned char)*tmp))
