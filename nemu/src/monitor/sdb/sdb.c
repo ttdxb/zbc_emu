@@ -23,6 +23,7 @@
 #include "sdb.h"
 
 static int is_batch_mode = false;
+extern const char* regs[];
 
 void init_regex();
 void init_wp_pool();
@@ -129,11 +130,28 @@ static int cmd_x(char* args)
 	return 0;
 }
 
+static int cmd_w(char* args)
+{
+  bool add_watchpoint(char* expr_str, watchpoint_type type);
+	watchpoint_type type = WMEM;
+	// 判断类型
+	for (int i = 0; i < 32; i++)
+	{
+		if (strcmp(args, regs[i]) == 0)
+			type = WREG;	
+	}	
+
+	add_watchpoint(args, type);
+	return 1;
+}	
+
 static int cmd_q(char *args) {
 	extern NEMUState nemu_state;
 	nemu_state.state = NEMU_QUIT;
   return -1;
 }
+
+
 
 static int cmd_help(char *args);
 
@@ -151,6 +169,7 @@ static struct {
 	{	"info", "display reg or watchpoint info", cmd_info},
 	{ "x", "display memory date", cmd_x},
 	{ "p", "evaluating expressions", cmd_p},
+  { "w", "watchpoint", cmd_w},
 
   /* TODO: Add more commands */
 
