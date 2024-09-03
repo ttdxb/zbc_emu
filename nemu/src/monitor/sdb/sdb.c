@@ -81,6 +81,8 @@ static int cmd_c(char *args) {
 }
 
 static int cmd_si(char *args) {
+  if (*args == '\0')
+    cpu_exec(1);
 	char* tmp = args;
 	while (*tmp) {
     if (!isdigit((unsigned char)*tmp))
@@ -96,6 +98,11 @@ static int cmd_si(char *args) {
 }
 
 static int cmd_info(char* args) {
+  if (*args == '\0')
+  {
+    printf("this func must has a args, but you don't offer any args");
+    return 0;
+  }
 	switch (*args)
 	{
 		case 'r':
@@ -117,6 +124,11 @@ static int cmd_info(char* args) {
 
 static int cmd_p(char* args)
 {
+  if (*args == '\0')
+  {
+    printf("this func must has a args, but you don't offer any args");
+    return 0;
+  }
 	bool tof;
 	printf("%u\n", expr(args, &tof));
 	return tof;
@@ -132,6 +144,11 @@ static int cmd_x(char* args)
 
 static int cmd_w(char* args)
 {
+  if (*args == '\0')
+  {
+    printf("this func must has a args, but you don't offer any args");
+    return 0;
+  }
 	watchpoint_type type = WMEM;
   void add_watchpoint(char* expr_str, watchpoint_type type);
 	// 判断类型
