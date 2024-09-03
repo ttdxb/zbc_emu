@@ -81,8 +81,7 @@ static int cmd_c(char *args) {
 }
 
 static int cmd_si(char *args) {
-  printf("c=%c\n", *(args-1));
-  if (*args == '\0')
+  if (args == NULL)
     cpu_exec(1);
 	char* tmp = args;
 	while (*tmp) {
@@ -99,7 +98,7 @@ static int cmd_si(char *args) {
 }
 
 static int cmd_info(char* args) {
-  if (*args == '\0')
+  if (args == NULL)
   {
     printf("this func must has a args, but you don't offer any args");
     return 0;
@@ -125,7 +124,7 @@ static int cmd_info(char* args) {
 
 static int cmd_p(char* args)
 {
-  if (*args == '\0')
+  if (args == NULL)
   {
     printf("this func must has a args, but you don't offer any args");
     return 0;
@@ -145,7 +144,7 @@ static int cmd_x(char* args)
 
 static int cmd_w(char* args)
 {
-  if (*args == '\0')
+  if (args == NULL)
   {
     printf("this func must has a args, but you don't offer any args");
     return 0;
