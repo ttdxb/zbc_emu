@@ -132,8 +132,8 @@ static int cmd_x(char* args)
 
 static int cmd_w(char* args)
 {
-  bool add_watchpoint(char* expr_str, watchpoint_type type);
 	watchpoint_type type = WMEM;
+  void add_watchpoint(char* expr_str, watchpoint_type type);
 	// 判断类型
 	for (int i = 0; i < 32; i++)
 	{
