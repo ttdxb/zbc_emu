@@ -128,6 +128,15 @@ static bool make_token(char *e) {
             break;
 				  }
 			  }
+        if (strcmp(e + position + 1, "pc") == 0)
+        {
+						tokens[nr_token].type = rules[i].token_type;
+						memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
+						memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
+            nr_token++;
+            is_reg = true;
+            break;
+				  }
         if (is_reg == false)
         {
 					printf("A register is suspected to have been passed in, but the name is incorrect\n");
