@@ -115,6 +115,7 @@ static bool make_token(char *e) {
 		// 需要对reg类型做特殊处理，因为通过正则过滤符合reg的字符串太麻烦了，所以在这里用老方法过滤一下
 			case TK_REG:
 			{
+        bool is_reg = false;
 				for (int i = 0; i < 32; i++)
 				{
 					if (strcmp(e + position + 1, regs[i]) == 0)
@@ -123,14 +124,17 @@ static bool make_token(char *e) {
 						memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
 						memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
             nr_token++;
-					}else
-					{
-						printf("A register is suspected to have been passed in, but the name is incorrect\n");
-						return false;
-					}
+            is_reg = true;
+            break;
+				  }
+			  }
+        if (is_reg == false)
+        {
+					printf("A register is suspected to have been passed in, but the name is incorrect\n");
+					return false;
 				}
-				break;
-			}
+        break;
+      }
 			case TK_MU:
               {
                   if (nr_token == 0 || (tokens[nr_token-1].type != TK_NUM && tokens[nr_token-1].type != TK_RIGHTBR))
