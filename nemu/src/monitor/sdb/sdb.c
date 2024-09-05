@@ -227,6 +227,13 @@ static int cmd_b(char* args)
 	return 1;
 }
 
+static int cmd_f(char* args)
+{
+	extern void printf_call();
+	printf_call();
+	return 0;
+}
+
 static int cmd_q(char *args) {
 	extern NEMUState nemu_state;
 	nemu_state.state = NEMU_QUIT;
@@ -262,6 +269,7 @@ static struct {
   { "b", "breakpoint", cmd_b},
   { "breakpoint", "breakpoint", cmd_b},
   { "dw", "Delet watchpoint", cmd_dw},
+  { "f", "print ftrace's record", cmd_f},
   {"set", "set option", cmd_set},
   /* TODO: Add more commands */
 
