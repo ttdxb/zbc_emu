@@ -14,6 +14,7 @@
  ***************************************************************************************/
 
 #include <isa.h>
+#include <stdlib.h>
 
 /* We use the POSIX regex functions to process regular expressions.
  * Type 'man regex' for more information about POSIX regex functions.
@@ -145,9 +146,16 @@ static bool make_token(char *e)
           {
             if (memcmp(e + position + 1, regs[i], pmatch.rm_eo - pmatch.rm_so - 1) == 0)
             {
-              tokens[nr_token].type = rules[i].token_type;
+							// reg的处理比较有趣，如果放到后面求值的时候再处理reg，会面临很多麻烦
+							// 所以这里直接把reg的具体数值读出来，然后当做数字存进去
+              tokens[nr_token].type = TK_NUM;
               memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
-              memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
+							// 先将数字转化为字符串
+							char num_str[20];
+							extern CPU_state cpu;
+							sprintf(num_str, "%d", cpu.gpr[i]);
+              //memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
+              memcpy(tokens[nr_token].str + 1, num_str, 20);
               nr_token++;
               is_reg = true;
               break;
