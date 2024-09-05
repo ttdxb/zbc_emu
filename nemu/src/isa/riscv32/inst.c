@@ -88,6 +88,10 @@ static word_t immzeroex(word_t imm, word_t n)
     return imm;
 }
 
+extern uint32_t findfunnamebyaddr(uint32_t addr, char* funname);
+typedef enum {CALL, RET} elf_type;
+void elf_insert(uint32_t addr, uint32_t aff_addr, char* name, elf_type type);
+
 static void jal(int rd, Decode *s, word_t imm)
 {
     #ifdef CONFIG_FTRACE
