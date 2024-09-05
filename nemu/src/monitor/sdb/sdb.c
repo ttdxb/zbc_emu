@@ -148,6 +148,7 @@ static int cmd_si(char *args) {
 }
 
 static int cmd_info(char* args) {
+  void display_allwatchpoint();
   if (args == NULL)
   {
     printf("this func must has a args, but you don't offer any args");
@@ -161,11 +162,11 @@ static int cmd_info(char* args) {
 				break;
 			}
 
-		//case 'w':
-		//	{
-		//		display_allwatchpoint();	
-		//		break;	
-		//	}
+		case 'w':
+			{
+				display_allwatchpoint();	
+				break;	
+			}
 		default:
 			break;
 	}
@@ -212,6 +213,13 @@ static int cmd_w(char* args)
 	return 1;
 }	
 
+bool remove_watchpoint(int NO);
+static int cmd_dw(char* args)
+{
+	remove_watchpoint(atoi(args));
+	return 1;
+}	
+
 bool add_breakpoint(char* caddr);
 static int cmd_b(char* args)
 {
@@ -247,6 +255,7 @@ static struct {
   { "watchpoint", "watchpoint", cmd_w},
   { "b", "breakpoint", cmd_b},
   { "breakpoint", "breakpoint", cmd_b},
+  { "dw", "Delet watchpoint", cmd_dw},
   /* TODO: Add more commands */
 
 };
