@@ -30,6 +30,7 @@ enum {NUM16, NUM10, NUMEXPR, NUMERR};
 
 void init_regex();
 void init_wp_pool();
+void init_bp_pool();
 
 void pflen (const char * pstr, int len)
 {
@@ -323,4 +324,5 @@ void init_sdb() {
 
   /* Initialize the watchpoint pool. */
   init_wp_pool();
+  init_bp_pool();
 }
