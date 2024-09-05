@@ -50,6 +50,56 @@ void init_mem() {
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
 }
 
+extern paddr_t watch_addr;
+extern int mtrace_nomal_info_sw;
+extern FILE *log_fp;
+extern CPU_state cpu;
+static bool is_watch_addr(paddr_t addr, int len)
+{
+    if (log_fp != NULL && ((addr <= watch_addr && addr + len >= watch_addr) || watch_addr != -1))
+        return true;
+    else 
+        return false;
+}
+
+void mtrace_read(paddr_t addr, int len)
+{
+    
+    if (cpu.pc != addr && mtrace_nomal_info_sw == 1)
+    {
+        if (log_fp != NULL)
+            log_write("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+        printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+
+        // When mtrace traces an address equal to mwa, it prints a log
+        if (is_watch_addr(addr, len))
+        {
+            log_write("----------------is watch addr------------------\n");
+            printf("----------------is watch addr------------------\n");
+        }
+    }
+
+    
+}
+
+void mtrace_write(paddr_t addr, int len, word_t data)
+{
+    if (mtrace_nomal_info_sw == 1)
+    {
+        if (log_fp != NULL)
+            log_write("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+        printf("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+
+        // When mtrace traces an address equal to mwa, it prints a log
+        if (is_watch_addr(addr, len))
+        {
+            log_write("----------------is watch addr------------------\n");
+            printf("----------------is watch addr------------------\n");
+        }
+    }
+
+}
+
 word_t paddr_read(paddr_t addr, int len) {
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));

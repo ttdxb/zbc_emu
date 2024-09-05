@@ -21,6 +21,10 @@
 void check_watchpoint(Decode *_this);
 void check_breakpoint(Decode *_this);
 
+// 用以控制是否每进行一步，就打印一下执行的指令，由cmd_set的sipinst控制
+// 为0则不干扰原有设置，为1则表示及时用c，也会每一步都打印出来
+int sipinst = 0;
+
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
  * This is useful when you use the `si' command.

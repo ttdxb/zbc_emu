@@ -233,7 +233,13 @@ static int cmd_q(char *args) {
   return -1;
 }
 
-
+void set_option(char* args);
+static int cmd_set(char* args)
+{
+	
+	set_option(args);
+	return 1;
+}
 
 static int cmd_help(char *args);
 
@@ -256,6 +262,7 @@ static struct {
   { "b", "breakpoint", cmd_b},
   { "breakpoint", "breakpoint", cmd_b},
   { "dw", "Delet watchpoint", cmd_dw},
+  {"set", "set option", cmd_set},
   /* TODO: Add more commands */
 
 };
