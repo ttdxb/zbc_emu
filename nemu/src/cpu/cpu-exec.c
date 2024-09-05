@@ -19,6 +19,7 @@
 #include <locale.h>
 
 void check_watchpoint(Decode *_this);
+void check_breakpoint(Decode *_this);
 
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
