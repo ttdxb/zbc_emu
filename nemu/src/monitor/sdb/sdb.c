@@ -21,9 +21,12 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include "sdb.h"
+#include <regex.h>
 
 static int is_batch_mode = false;
 extern const char* regs[];
+
+enum {NUM16, NUM10, NUMEXPR, NUMERR};
 
 void init_regex();
 void init_wp_pool();
@@ -73,6 +76,49 @@ static char* rl_gets() {
   }
 
   return line_read;
+}
+
+int xargs_check(char* args)
+{
+	// 创建正则匹配规则
+	struct rule{
+		const char* regex;
+		int token_type;
+	} tmprules[] = {
+		{"0x[0-9A-Fa-f]+", NUM16},
+		{"^[0-9]+$", NUM10},
+	//	{"^\\d+([+\\-*/]\\d+)*$", NUMEXPR},
+		{"^[0-9\\(\\)\\+\\-\\*\\/]*$"},
+	};
+
+	// 初始化正则
+	regex_t tmpre[3] = {};
+	char error_msg[128];
+	int ret;
+	for (int i = 0; i < 3; i++)
+	{
+		ret = regcomp(&tmpre[i], tmprules[i].regex, REG_EXTENDED);
+		if (ret != 0)
+		{
+			regerror(ret, &tmpre[i], error_msg, 128);
+			panic("regex compilation failed: %s\n%s", error_msg, tmprules[i].regex);
+		}
+	}	
+
+	// 开始匹配
+	int position = 0;
+	regmatch_t pmatch;
+	while(args[position] != '\0' && args[position] != '\n')
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			if (regexec(&tmpre[i], args + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0)
+				return i;
+		}	
+	}	
+
+	// 如果没被正则表达式匹配到，那就说明是不支持的类型
+	return -1;
 }
 
 static int cmd_c(char *args) {
@@ -165,6 +211,13 @@ static int cmd_w(char* args)
 	return 1;
 }	
 
+bool add_breakpoint(char* caddr);
+static int cmd_b(char* args)
+{
+	add_breakpoint(args);
+	return 1;
+}
+
 static int cmd_q(char *args) {
 	extern NEMUState nemu_state;
 	nemu_state.state = NEMU_QUIT;
@@ -190,7 +243,9 @@ static struct {
 	{ "x", "display memory date", cmd_x},
 	{ "p", "evaluating expressions", cmd_p},
   { "w", "watchpoint", cmd_w},
-
+  { "watchpoint", "watchpoint", cmd_w},
+  { "b", "breakpoint", cmd_b},
+  { "breakpoint", "breakpoint", cmd_b},
   /* TODO: Add more commands */
 
 };
