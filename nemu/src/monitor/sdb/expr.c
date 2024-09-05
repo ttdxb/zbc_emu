@@ -163,9 +163,13 @@ static bool make_token(char *e)
           }
           if (strcmp(e + position + 1, "pc") == 0)
           {
-            tokens[nr_token].type = rules[i].token_type;
+						// 这里的处理同上
+            tokens[nr_token].type = TK_NUM;
             memset(tokens[nr_token].str, 0, sizeof(tokens[nr_token]));
-            memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
+            char num_str[20];
+						extern CPU_state cpu;
+						sprintf(num_str, "%d", cpu.gpr[i]);
+            memcpy(tokens[nr_token].str, num_str+1, 19);
             nr_token++;
             is_reg = true;
             break;
