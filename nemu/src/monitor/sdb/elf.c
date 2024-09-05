@@ -57,7 +57,7 @@ uint32_t _findfunnamebyaddr(Elf32_Ehdr* elf_hdr, uint32_t addr, char* funname)
     for (int i = 0; i < elf_hdr->e_shnum; i++) 
     {
         char *section_name = shstrtab_content + elf_shdr[i].sh_name; // 获得节名称
-        printf("Section %d: %s\n", i, section_name);
+        //printf("Section %d: %s\n", i, section_name);
         if (memcmp(section_name, ".symtab", 7) == 0)
             symtab_shdr = &(elf_shdr[i]);
         if (memcmp(section_name, ".strtab", 7) == 0)
@@ -70,7 +70,7 @@ uint32_t _findfunnamebyaddr(Elf32_Ehdr* elf_hdr, uint32_t addr, char* funname)
 
     for (int i = 0; i < symtab_shdr->sh_size / sizeof(Elf32_Sym); i++)
     {
-        printf("symname %d: %s, addr: %x, type: %d\n", i, &strtab[symtab[i].st_name], symtab[i].st_value, symtab[i].st_info);
+        //printf("symname %d: %s, addr: %x, type: %d\n", i, &strtab[symtab[i].st_name], symtab[i].st_value, symtab[i].st_info);
         uint8_t type = symtab[i].st_info & 0xF;
         if (type == 2 && (symtab[i].st_value <= addr && symtab[i].st_value + symtab[i].st_size >= addr))
         {
