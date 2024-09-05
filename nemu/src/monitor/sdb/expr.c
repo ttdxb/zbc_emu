@@ -155,7 +155,7 @@ static bool make_token(char *e)
 							extern CPU_state cpu;
 							sprintf(num_str, "%d", cpu.gpr[i]);
               //memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
-              memcpy(tokens[nr_token].str + 1, num_str, 20);
+              memcpy(tokens[nr_token].str + 1, num_str+1, 19);
               nr_token++;
               is_reg = true;
               break;
