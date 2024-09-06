@@ -82,7 +82,7 @@ void vga_update_screen() {
   if (raw_addr_innemu < 2)
     return;
   uint32_t raw_inmem[6];
-  for (int asd = 0; asd < 7; asd++)
+  for (int asd = 0; asd < 6; asd++)
   {
     raw_inmem[asd] = paddr_read(raw_addr_innemu+asd*4, 4);
   }
