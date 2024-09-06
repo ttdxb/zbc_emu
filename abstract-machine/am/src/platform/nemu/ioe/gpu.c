@@ -36,7 +36,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   //     outl(SYNC_ADDR + i, *(((uint32_t*)ctl) + i));
   //   }
   // }
-  printf("%d\n", sizeof(AM_GPU_FBDRAW_T));
+  //printf("%d\n", sizeof(AM_GPU_FBDRAW_T));
   if (ctl->sync)
   {
     // printf("//////////////////////////\n");
