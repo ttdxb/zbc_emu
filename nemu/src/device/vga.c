@@ -77,6 +77,8 @@ void vga_update_screen() {
   // 首先解析得到的颜色数据
   typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
   fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
+  if (raw->w == raw->h && raw->w == 0)
+    return;
   // 获得屏幕相关数据
   int32_t cur_screen_height = screen_height();
   int32_t cur_screen_width = screen_width();
