@@ -1,7 +1,10 @@
 #include <am.h>
 #include <nemu.h>
 
+uint64_t last_time = 0;
+
 void __am_timer_init() {
+  last_time = io_read(AM_TIMER_UPTIME).us;
 }
 
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
