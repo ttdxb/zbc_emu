@@ -74,7 +74,31 @@ static inline void update_screen() {
 void vga_update_screen() {
   // TODO: call `update_screen()` when the sync register is non-zero,
   // then zero out the sync register
-  if (vgactl_port_base[1] == 1)
+  // 首先解析得到的颜色数据
+  typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
+  fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
+  // 获得屏幕相关数据
+  int32_t cur_screen_height = screen_height();
+  int32_t cur_screen_width = screen_width();
+  // 显存写入的起点
+  //void* pic_start = raw->y * cur_screen_height + raw->x + 1;
+  int32_t* pic_start = vmem + raw->y * cur_screen_height;
+  for (int line = 0; line < raw->h; line++)
+  {
+    // 先将光标移动到矩形的起点
+    pic_start += raw->x;
+    // 绘制矩形的第一行
+    for(int row = 0; row < raw->w; row++)
+    {
+      *pic_start = *((int*)raw->pixels);
+      pic_start++;
+    }
+    // 矩形的第一行绘制完了，把光标移动到矩形的第二行
+    pic_start += cur_screen_width - raw->w - raw->x + 1;
+  }
+  // if (vgactl_port_base[1] == 1)
+  //   update_screen();
+  if (raw->sync == 1)
     update_screen();
 }
 
