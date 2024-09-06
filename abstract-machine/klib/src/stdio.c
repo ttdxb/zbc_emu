@@ -1,272 +1,231 @@
 #include <am.h>
-#include <klib.h>
 #include <klib-macros.h>
+#include <klib.h>
 #include <stdarg.h>
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
-
-// int vsprintf(char *out, const char *fmt, va_list ap) {
-//     int p = 0;
-//     bool isSubstitute = 0;
-//     char fillChar = '\0';
-//     int  fillWidth = 0;
-//     for (int i = 0; fmt[i]; i ++) {
-//         if (isSubstitute) {
-//             if (fmt[i] == '0' && fillChar == '\0') {
-//                 fillChar = fmt[i];
-//                 continue;
-//             }
-//             if (fmt[i] >= '0' && fmt[i] <= '9' && fillChar != '\0') {
-//                 fillWidth = fmt[i] - '0';
-//                 continue;
-//             }
-
-//             switch (fmt[i]) {
-//                 case 's': {
-//                     char *s = va_arg(ap, char*);
-//                     while(*s) {
-//                         out[p ++] = *s, s ++;
-//                     }
-//                 } break;
-//                 case 'd': {
-//                     int d = va_arg(ap, int);
-//                     if (d < 0) {
-//                         d = -d;
-//                         out[p ++] = '-';
-//                     }
-//                     char s[64];
-//                     int wid = 0;
-
-//                     do {
-//                         s[wid ++] = '0' + d % 10;
-//                         d /= 10;
-//                     } while(d);
-
-//                     while (wid < fillWidth) {
-//                         out[p ++] = fillChar;
-//                         fillWidth --;
-//                     }
-//                     for ( wid --; wid >= 0; wid --) {
-//                         out[p ++] = s[wid];
-//                     }
-//                 } break;
-//                 case 'c': {
-//                     char ch = va_arg(ap, int);
-//                     out[p ++] = ch;
-//                 } break;
-//             }
-//             isSubstitute = 0;
-//             fillChar = '\0';
-//             fillWidth = 0;
-//             continue;
-//         }
-
-//         if (fmt[i] == '%') {
-//             isSubstitute = 1;
-//             continue;
-//         }
-//         else {
-//             out[p ++] = fmt[i];
-//         }
-//     }
-
-//     out[p] = '\0';
-//     return p;
-// }
-
-// int printf(const char *fmt, ...) {
-//     va_list ap;
-//     va_start(ap, fmt); // ap's address start from (&fmt)
-//     char buffer[4096];
-//     int len = vsprintf(buffer, fmt, ap);
-//     for (int i = 0; i < len; i ++) {
-//         putch(buffer[i]);
-//     }
-//     va_end(ap);
-//     return len;
-//     return 0;
-// }
-
-// int sprintf(char *out, const char *fmt, ...) {
-//     va_list ap;
-//     va_start(ap, fmt); // ap's address start from (&fmt)
-//     int len = vsprintf(out, fmt, ap);
-//     va_end(ap);
-//     return len;
-// }
+#define INT_MAX 1024
 
 
-
-// int snprintf(char *out, size_t n, const char *fmt, ...) {
-//   panic("Not implemented");
-// }
-
-// int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
-//   panic("Not implemented");
-// }
-
-int printf(const char *fmt, ...) {
-  va_list ap;
-  va_start(ap, fmt);
-  char out[4096];
-  int length = vsprintf(out, fmt, ap);
-  for (int i = 0; i < length; i++) {
-    putch(out[i]);
+int itoa(int value, char *string, int radix) {
+  if (radix != 10) {
+    // 仅支持十进制转换
+    return -1;
   }
-  va_end(ap);
+
+  // 处理负数
+  int isNegative = value < 0;
+  if (isNegative) {
+    value = -value;
+  }
+
+  char *ptr = string;
+  do {
+    int digit = value % 10;
+    *ptr++ = (digit < 10) ? ('0' + digit) : 'A' + (digit - 10);
+    value /= 10;
+  } while (value != 0);
+
+  if (isNegative) {
+    *ptr++ = '-';
+  }
+  *ptr = '\0';
+
+  // 反转字符串
+  int length = ptr - string;
+  for (int i = 0; i < length / 2; i++) {
+    char temp = string[i];
+    string[i] = string[length - 1 - i];
+    string[length - 1 - i] = temp;
+  }
+
   return length;
 }
 
-int sprintf(char *out, const char *fmt, ...) {
+// void ftoa(double value, char *buffer, int precision) {
+//   // 处理负数
+//   if (value < 0) {
+//     *buffer++ = '-';
+//     value = -value;
+//   }
+
+//   // 处理整数部分
+//   int intPart = (int)value;
+//   value -= intPart;
+
+//   // 将整数部分转换为字符串
+//   char intBuf[20];
+//   itoa(intPart, intBuf, 10);
+//   strcpy(buffer, intBuf);
+//   buffer += strlen(intBuf);
+
+//   // 添加小数点
+//   *buffer++ = '.';
+
+//   // 处理小数部分
+//   for (int i = 0; i < precision; i++) {
+//     value *= 10;
+//     int digit = (int)value;
+//     *buffer++ = '0' + digit;
+//     value -= digit;
+//   }
+
+//   // 结束字符串
+//   *buffer = '\0';
+// }
+
+int printf(const char *fmt, ...) {
+  char buffer[INT_MAX];  // 临时缓冲区
   va_list ap;
   va_start(ap, fmt);
-  int length = vsprintf(out, fmt, ap);
+  int ret = vsprintf(buffer, fmt, ap);
   va_end(ap);
-  return length;
+  // char *p = buffer;
+  // putch(*p);
+  // for (char *p = buffer; *p != '\0'; p++) {
+  //   putch(*p);
+  // }
+  putstr(buffer);
+  // putch('b');
+  return ret;
+}
+
+int vsprintf(char *out, const char *fmt, va_list ap) {
+  const char *p;
+  char *s;
+  char buf[64];
+
+  for (p = fmt; *p != '\0'; p++) {
+    if (*p != '%') {
+      *out++ = *p;
+      continue;
+    }
+
+    switch (*++p) {
+      case 'c': {
+        char val = (char)va_arg(ap, int);
+        *out++ = val;
+        break;
+      }
+      case 'd': {
+        int val = va_arg(ap, int);
+        itoa(val, buf, 10);
+        strcpy(out, buf);
+        out += strlen(buf);
+        break;
+      }
+      case 's': {
+        s = va_arg(ap, char *);
+        strcpy(out, s);
+        out += strlen(s);
+        break;
+      }
+      // case 'f': {
+      //   double val = va_arg(ap, double);
+      //   ftoa(val, buf, 6); // 假设小数部分精度为6
+      //   strcpy(out, buf);
+      //   out += strlen(buf);
+      //   break;
+      // }
+      default: {
+        *out++ = '%';
+        *out++ = *p;
+        break;
+      }
+    }
+  }
+  *out = '\0';
+  return out - (char *)fmt;
+}
+
+int sprintf(char *out, const char *fmt, ...) {
+  // panic("Not implemented");
+  va_list ap;
+  va_start(ap, fmt);
+  int ret = vsprintf(out, fmt, ap);
+  // putstr(out);
+  va_end(ap);
+  return ret;
 }
 
 int snprintf(char *out, size_t n, const char *fmt, ...) {
   va_list ap;
   va_start(ap, fmt);
-  int length = vsnprintf(out, n, fmt, ap);
+  int ret = vsnprintf(out, n, fmt, ap);
+  // putstr(out);
   va_end(ap);
-  return length;
-}
-
-int vsprintf(char *out, const char *fmt, va_list ap) {
-  return vsnprintf(out, -1, fmt, ap);
+  return ret;
 }
 
 int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
-  int pos = 0;
+  const char *p;
+  char *s;
+  size_t total_written = 0;
 
-  for (; *fmt != '\0'; fmt++) {
-    while (*fmt != '%' && *fmt != '\0') {
-      out[pos++] = *fmt++;
-      if (pos > n) {
-        return n;
+  for (p = fmt; *p != '\0'; p++) {
+    if (*p != '%') {
+      if (total_written < n - 1) {
+        *out++ = *p;
+        total_written++;
       }
+      continue;
     }
 
-    if (*fmt == '%') {
-      fmt++;
-    }
-    else if (*fmt == '\0') {
-      break;
-    }
-
-    char padding = ' ';
-    if (*fmt == '0') {
-      padding = '0';
-      fmt++;
-    }
-
-    int width = 0;
-    while (*fmt >= '0' && *fmt <= '9') {
-      width = width * 10 + *fmt++ - '0';
-    }
-
-    switch (*fmt) {
-      case 's': {
-        char *s = va_arg(ap, char *);
-        while (*s != '\0') {
-          out[pos++] = *s++;
-          if (pos > n) {
-            return n;
-          }
+    switch (*++p) {
+      case 'c': {
+        char val = (char)va_arg(ap, int);
+        if (total_written < n - 1) {
+          *out++ = val;
+          total_written++;
         }
         break;
       }
       case 'd': {
-        int d = va_arg(ap, int);
-        if (d < 0) {
-            d = -d;
-            out[pos++] = '-';
-            if (pos > n) {
-              return n;
-            }
-        }
-        char num[20] = {0};
-        int rem = 0;
-        int length = 0;
-
-        do {
-          rem = d % 10;
-          d = d / 10;
-          num[length++] = rem + '0';
-        } while (d > 0);
-
-        while (length < width) {
-          out[pos++] = padding;
-          width--;
-          if (pos > n) {
-            return n;
-          }
-        }
-
-        length--;
-        for (; length >= 0; length--) {
-          out[pos++] = num[length];
-          if (pos > n) {
-              return n;
-          }
+        int val = va_arg(ap, int);
+        char buf[20];
+        int len = itoa(val, buf, 10);
+        if (total_written + len < n) {
+          strcpy(out, buf);
+          out += len;
+          total_written += len;
+        } else {
+          size_t copy_len = n - 1 - total_written;
+          strncpy(out, buf, copy_len);
+          out += copy_len;
+          total_written += copy_len;
         }
         break;
       }
-      case 'p':
-      case 'x': {
-          uint32_t d = va_arg(ap, uint32_t);
-          char num[20] = {0};
-          int rem = 0;
-          int length = 0;
-
-          do {
-            rem = d % 16;
-            d = d / 16;
-            if (rem <= 9) {
-              num[length++] = rem + '0';
-            }
-            else {
-              num[length++] = rem - 10 + 'a';
-            }
-          } while (d > 0);
-
-          while (length < width) {
-            out[pos++] = padding;
-            width--;
-            if (pos > n) {
-              return n;
-            }
-          }
-
-          out[pos++] = '0';
-          if (pos > n) {
-            return n;
-          }
-
-          out[pos++] = 'x';
-          if (pos > n) {
-            return n;
-          }
-
-          length--;
-          for (; length >= 0; length--) {
-            out[pos++] = num[length];
-            if (pos > n) {
-              return n;
-            }
-          }
-          break;
+      case 's': {
+        s = va_arg(ap, char *);
+        size_t len = strlen(s);
+        if (total_written + len < n) {
+          strcpy(out, s);
+          out += len;
+          total_written += len;
+        } else {
+          size_t copy_len = n - 1 - total_written;
+          strncpy(out, s, copy_len);
+          out += copy_len;
+          total_written += copy_len;
         }
+        break;
+      }
+      default: {
+        if (total_written < n - 1) {
+          *out++ = *p;
+          total_written++;
+        }
+        break;
       }
     }
-
-  if (pos > n) {
-    return n;
   }
 
-  out[pos] = '\0';
-  return pos;
+  if (n > 0) {
+    *out = '\0';
+  }
+
+  return total_written;
 }
 
 #endif
