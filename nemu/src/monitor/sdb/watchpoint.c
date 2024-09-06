@@ -163,7 +163,7 @@ void check_watchpoint(Decode *_this)
 		printf("Watchpoint %d: %s\n", trigger_watchpoint[i]->NO, trigger_watchpoint[i]->expr);
 		printf("Old value = %ld\n", trigger_watchpoint[i]->lastvalue);
 		printf("New value = %ld\n", new_value[i]);
-		puts(_this->logbuf);
+		//puts(_this->logbuf);
 		
 	}
 	
