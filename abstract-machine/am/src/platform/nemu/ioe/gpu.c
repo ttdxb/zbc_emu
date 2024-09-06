@@ -54,7 +54,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     //int32_t cur_screen_height = screen_height();
     int32_t cur_screen_width = inl(0xa0000100) >> 16;
     // 显存写入的起点
-    uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR;
+    uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR + ctl->y * cur_screen_width;
     for (int line = 0; line < ctl->h; line++)
     {
       // 先将光标移动到矩形的起点
