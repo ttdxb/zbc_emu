@@ -19,6 +19,8 @@
 #define SCREEN_W (MUXDEF(CONFIG_VGA_SIZE_800x600, 800, 400))
 #define SCREEN_H (MUXDEF(CONFIG_VGA_SIZE_800x600, 600, 300))
 
+word_t paddr_read(uint32_t addr, int len);
+
 static uint32_t screen_width() {
   return MUXDEF(CONFIG_TARGET_AM, io_read(AM_GPU_CONFIG).width, SCREEN_W);
 }
@@ -76,7 +78,14 @@ void vga_update_screen() {
   // then zero out the sync register
   // 首先解析得到的颜色数据
   typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
-  fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
+  uint32_t raw_addr_innemu = *((uint32_t*)(vgactl_port_base + 1));
+  uint32_t raw_inmem[6];
+  for (int i = 0; i < 6; i++)
+  {
+    raw_inmem[i] = paddr_read(raw_addr_innemu, 4);
+  }
+  //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
+  fbdraw* raw = (fbdraw*)raw_inmem;
   if (raw->w == raw->h && raw->w == 0)
     return;
   // 获得屏幕相关数据
