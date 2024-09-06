@@ -39,7 +39,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   if (ctl->sync)
   {
     outl(SYNC_ADDR, (uint32_t)ctl);
-    printf("%d\n",1);
+    printf("%u\n",(uint32_t)ctl);
   }
 }
 
