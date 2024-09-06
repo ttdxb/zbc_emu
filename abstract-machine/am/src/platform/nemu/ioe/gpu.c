@@ -37,26 +37,6 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   //   }
   // }
   //printf("%d\n", sizeof(AM_GPU_FBDRAW_T));
-  
-
-  // 获得屏幕相关数据
-  //int32_t cur_screen_height = screen_height();
-  int32_t cur_screen_width = inl(0xa0000100) >> 16;
-  // 显存写入的起点
-  uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR;
-  for (int line = 0; line < ctl->h; line++)
-  {
-    // 先将光标移动到矩形的起点
-    pic_start += ctl->x;
-    // 绘制矩形的第一行
-    for(int row = 0; row < ctl->w; row++)
-    {
-      *pic_start = *((int*)ctl->pixels);
-      pic_start++;
-    }
-    // 矩形的第一行绘制完了，把光标移动到矩形的第二行
-    pic_start += cur_screen_width - ctl->w - ctl->x + 1;
-  }
 
   if (ctl->sync)
   {
@@ -68,6 +48,26 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     // printf("sync = %d\n", ctl->sync);
     outl(SYNC_ADDR, 1);
     //printf("%u\n",(uint32_t)ctl);
+  }else
+  {
+    // 获得屏幕相关数据
+    //int32_t cur_screen_height = screen_height();
+    int32_t cur_screen_width = inl(0xa0000100) >> 16;
+    // 显存写入的起点
+    uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR;
+    for (int line = 0; line < ctl->h; line++)
+    {
+      // 先将光标移动到矩形的起点
+      pic_start += ctl->x;
+      // 绘制矩形的第一行
+      for(int row = 0; row < ctl->w; row++)
+      {
+        *pic_start = *((int*)ctl->pixels);
+        pic_start++;
+      }
+      // 矩形的第一行绘制完了，把光标移动到矩形的第二行
+      pic_start += cur_screen_width - ctl->w - ctl->x + 1;
+    }
   }
 }
 
