@@ -66,7 +66,7 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
         pic_start++;
       }
       // 矩形的第一行绘制完了，把光标移动到矩形的第二行
-      pic_start += cur_screen_width - ctl->w - ctl->x + 1;
+      pic_start += cur_screen_width - ctl->w - ctl->x;
     }
   }
 }
