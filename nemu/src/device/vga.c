@@ -79,7 +79,7 @@ void vga_update_screen() {
   // 首先解析得到的颜色数据
   typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
   uint32_t raw_addr_innemu = *((uint32_t*)(vgactl_port_base + 1));
-  if (raw_addr_innemu == 0)
+  if (raw_addr_innemu < 2)
     return;
   uint32_t raw_inmem[6];
   for (int i = 0; i < 6; i++)
