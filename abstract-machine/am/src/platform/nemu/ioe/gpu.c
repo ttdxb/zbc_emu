@@ -24,8 +24,16 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
 }
 
 void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
-  if (ctl->sync) {
-    outl(SYNC_ADDR, 1);
+  // if (ctl->sync) {
+  //   outl(SYNC_ADDR, 1);
+  // }
+  if (ctl->sync)
+  {
+    // am_gpu_fbdraw_t这个结构体一共占21个字节，所以需要5次outl
+    for (int i = 0; i < 5; i++)
+    {
+      outl(SYNC_ADDR + i, *(((uint32_t*)ctl) + i));
+    }
   }
 }
 
