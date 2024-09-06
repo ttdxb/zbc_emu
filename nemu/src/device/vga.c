@@ -77,40 +77,40 @@ void vga_update_screen() {
   // TODO: call `update_screen()` when the sync register is non-zero,
   // then zero out the sync register
   // 首先解析得到的颜色数据
-  typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
-  uint32_t raw_addr_innemu = *((uint32_t*)(vgactl_port_base + 1));
-  if (raw_addr_innemu < 2)
-    return;
-  uint32_t raw_inmem[6];
-  for (int i = 0; i < 6; i++)
-  {
-    raw_inmem[i] = paddr_read(raw_addr_innemu+i*4, 4);
-  }
+  // typedef struct { int x, y; void *pixels; int w, h; _Bool sync;} fbdraw;
+  // uint32_t raw_addr_innemu = *((uint32_t*)(vgactl_port_base + 1));
+  // if (raw_addr_innemu < 2)
+  //   return;
+  // uint32_t raw_inmem[6];
+  // for (int i = 0; i < 6; i++)
+  // {
+  //   raw_inmem[i] = paddr_read(raw_addr_innemu+i*4, 4);
+  // }
   
-  //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
-  fbdraw* raw = (fbdraw*)raw_inmem;
-  // 获得屏幕相关数据
-  //int32_t cur_screen_height = screen_height();
-  int32_t cur_screen_width = screen_width();
-  // 显存写入的起点
-  //void* pic_start = raw->y * cur_screen_height + raw->x + 1;
-  int32_t* pic_start = vmem + raw->y * cur_screen_width;
-  for (int line = 0; line < raw->h; line++)
-  {
-    // 先将光标移动到矩形的起点
-    pic_start += raw->x;
-    // 绘制矩形的第一行
-    for(int row = 0; row < raw->w; row++)
-    {
-      *pic_start = *((int*)raw->pixels);
-      pic_start++;
-    }
-    // 矩形的第一行绘制完了，把光标移动到矩形的第二行
-    pic_start += cur_screen_width - raw->w - raw->x + 1;
-  }
-  // if (vgactl_port_base[1] == 1)
-  //   update_screen();
-  if (raw->sync == 1)
+  // //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
+  // fbdraw* raw = (fbdraw*)raw_inmem;
+  // // 获得屏幕相关数据
+  // //int32_t cur_screen_height = screen_height();
+  // int32_t cur_screen_width = screen_width();
+  // // 显存写入的起点
+  // //void* pic_start = raw->y * cur_screen_height + raw->x + 1;
+  // int32_t* pic_start = vmem + raw->y * cur_screen_width;
+  // for (int line = 0; line < raw->h; line++)
+  // {
+  //   // 先将光标移动到矩形的起点
+  //   pic_start += raw->x;
+  //   // 绘制矩形的第一行
+  //   for(int row = 0; row < raw->w; row++)
+  //   {
+  //     *pic_start = *((int*)raw->pixels);
+  //     pic_start++;
+  //   }
+  //   // 矩形的第一行绘制完了，把光标移动到矩形的第二行
+  //   pic_start += cur_screen_width - raw->w - raw->x + 1;
+  // }
+  // // if (vgactl_port_base[1] == 1)
+  // //   update_screen();
+  if (vgactl_port_base[1] == 1)
     update_screen();
 }
 
