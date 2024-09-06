@@ -3,8 +3,8 @@
 #include <klib-macros.h>
 
 extern Area heap;
-static void *curr_addr;
-static uint8_t malloc_first = 1;
+void *curr_addr;
+uint8_t malloc_first = 1;
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 static unsigned long int next = 1;
