@@ -96,10 +96,10 @@ void vga_update_screen() {
     // 矩形的第一行绘制完了，把光标移动到矩形的第二行
     pic_start += cur_screen_width - raw->w - raw->x + 1;
   }
-  // if (vgactl_port_base[1] == 1)
-  //   update_screen();
-  if (raw->sync == 1)
+  if (vgactl_port_base[1] == 1)
     update_screen();
+  // if (raw->sync == 1)
+  //   update_screen();
 }
 
 void init_vga() {
