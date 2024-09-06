@@ -2,6 +2,10 @@
 #include <klib.h>
 #include <klib-macros.h>
 
+extern Area heap;
+static void *curr_addr;
+static uint8_t malloc_first = 1;
+
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 static unsigned long int next = 1;
 
@@ -34,7 +38,18 @@ void *malloc(size_t size) {
   // Therefore do not call panic() here, else it will yield a dead recursion:
   //   panic() -> putchar() -> (glibc) -> malloc() -> panic()
 #if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
-  panic("Not implemented");
+void* return_addr;
+  if (malloc_first == 1)
+  {
+      malloc_first = 0;
+      return_addr = heap.start;
+      curr_addr = return_addr + size;
+  }else
+  {
+      return_addr = curr_addr;
+      curr_addr += size;
+  }
+  return return_addr;
 #endif
   return NULL;
 }
