@@ -5,300 +5,268 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-// mode 0代表sprintf调用，mode 1代表printf调用，printf调用时out直接传null即可
-int generalprintf(int mode, char *out, const char *fmt, va_list args)
-{
-    enum sta
-    {
-        STA_INIT,
-        STA_BAIFEN,
-        STA_STR,
-        STA_FOR
-    };
-    //va_list args;
-    //va_start(args, fmt);
-    int i;
-    int status = STA_INIT;
-    for (i = 0; fmt[i] != '\0'; i++)
-    {
-        switch (status)
-        {
-        case STA_INIT:
-            if (fmt[i] != '%')
-                status = 2;
-            else
-                status = 1;
-            break;
-        case STA_BAIFEN:
-            status = STA_FOR;
-            break;
-        case STA_STR:
-            if (fmt[i] == '%')
-                status = STA_BAIFEN;
-            break;
-        case STA_FOR:
-            if (fmt[i] != '%')
-                status = 2;
-            else
-                status = 1;
-            break;
-        default:
-            break;
-        }
+// int vsprintf(char *out, const char *fmt, va_list ap) {
+//     int p = 0;
+//     bool isSubstitute = 0;
+//     char fillChar = '\0';
+//     int  fillWidth = 0;
+//     for (int i = 0; fmt[i]; i ++) {
+//         if (isSubstitute) {
+//             if (fmt[i] == '0' && fillChar == '\0') {
+//                 fillChar = fmt[i];
+//                 continue;
+//             }
+//             if (fmt[i] >= '0' && fmt[i] <= '9' && fillChar != '\0') {
+//                 fillWidth = fmt[i] - '0';
+//                 continue;
+//             }
 
-        switch (status)
-        {
-        case STA_STR:
-        if (mode == 0)
-        {
-            *out = fmt[i];
-            out++;
-        }else
-        {
-            putch(fmt[i]);
-        }
-            break;
-        case STA_FOR:
-            if (fmt[i] == 'd')
-            {
-                int num = va_arg(args, int);
-                // 负数
-                if (num < 0)
-                {
-                    num = -num;
-                    if (mode == 0)
-                    {
-                        *out = '-';
-                        out++;
-                    }else 
-                    {
-                        putch('-');
-                    }
-                }
-                // 把数字先转成反过来的字符串
-                int tmp = 0;
-                char str[10];
-                if (num == 0)
-                {
-                    str[tmp++] = '0';
-                }
-                else
-                {
-                    while (num != 0)
-                    {
-                        int rem = num % 10;
-                        str[tmp++] = rem + '0';
-                        num = num / 10;
-                    }
-                }
-                // 再把它一个字节一个字节的往外拷贝
-                for (int b = 0; b < tmp; b++)
-                {
-                    if (mode == 0)
-                    {
-                        out[b] = str[tmp - b - 1];
-                    } else
-                    {
-                        putch(str[tmp - b - 1]);
-                    }
-                }
-                if (mode == 0) 
-                    out += tmp;
-            }
-            if (fmt[i] == 'u')
-            {
-                uint32_t num = va_arg(args, uint32_t);
-                // 把数字先转成反过来的字符串
-                uint32_t tmp = 0;
-                char str[10];
-                if (num == 0)
-                {
-                    str[tmp++] = '0';
-                }
-                else
-                {
-                    while (num != 0)
-                    {
-                        uint32_t rem = num % 10;
-                        str[tmp++] = rem + '0';
-                        num = num / 10;
-                    }
-                }
-                // 再把它一个字节一个字节的往外拷贝
-                for (int b = 0; b < tmp; b++)
-                {
-                    if (mode == 0)
-                    {
-                        out[b] = str[tmp - b - 1];
-                    } else
-                    {
-                        putch(str[tmp - b - 1]);
-                    }
-                }
-                if (mode == 0) 
-                    out += tmp;
-            }
-            else if (fmt[i] == 's')
-            {
-                char *str = va_arg(args, char *);
-                for (int d = 0; str[d] != '\0'; d++)
-                {
-                    if (mode == 0)
-                    {
-                        *out = str[d];
-                        out++;
-                    }else 
-                    {
-                        putch(str[d]); 
-                    }
-                }
-            }
-            else if (fmt[i] == 'c')
-            {
-                char str = va_arg(args, int);
-                if (mode == 0)
-                    {
-                        *out = str;
-                        out++;
-                    }else 
-                    {
-                        putch(str); 
-                    } 
-            }
-            break;
-        default:
-            break;
-        }
+//             switch (fmt[i]) {
+//                 case 's': {
+//                     char *s = va_arg(ap, char*);
+//                     while(*s) {
+//                         out[p ++] = *s, s ++;
+//                     }
+//                 } break;
+//                 case 'd': {
+//                     int d = va_arg(ap, int);
+//                     if (d < 0) {
+//                         d = -d;
+//                         out[p ++] = '-';
+//                     }
+//                     char s[64];
+//                     int wid = 0;
+
+//                     do {
+//                         s[wid ++] = '0' + d % 10;
+//                         d /= 10;
+//                     } while(d);
+
+//                     while (wid < fillWidth) {
+//                         out[p ++] = fillChar;
+//                         fillWidth --;
+//                     }
+//                     for ( wid --; wid >= 0; wid --) {
+//                         out[p ++] = s[wid];
+//                     }
+//                 } break;
+//                 case 'c': {
+//                     char ch = va_arg(ap, int);
+//                     out[p ++] = ch;
+//                 } break;
+//             }
+//             isSubstitute = 0;
+//             fillChar = '\0';
+//             fillWidth = 0;
+//             continue;
+//         }
+
+//         if (fmt[i] == '%') {
+//             isSubstitute = 1;
+//             continue;
+//         }
+//         else {
+//             out[p ++] = fmt[i];
+//         }
+//     }
+
+//     out[p] = '\0';
+//     return p;
+// }
+
+// int printf(const char *fmt, ...) {
+//     va_list ap;
+//     va_start(ap, fmt); // ap's address start from (&fmt)
+//     char buffer[4096];
+//     int len = vsprintf(buffer, fmt, ap);
+//     for (int i = 0; i < len; i ++) {
+//         putch(buffer[i]);
+//     }
+//     va_end(ap);
+//     return len;
+//     return 0;
+// }
+
+// int sprintf(char *out, const char *fmt, ...) {
+//     va_list ap;
+//     va_start(ap, fmt); // ap's address start from (&fmt)
+//     int len = vsprintf(out, fmt, ap);
+//     va_end(ap);
+//     return len;
+// }
+
+
+
+// int snprintf(char *out, size_t n, const char *fmt, ...) {
+//   panic("Not implemented");
+// }
+
+// int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
+//   panic("Not implemented");
+// }
+
+int printf(const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  char out[4096];
+  int length = vsprintf(out, fmt, ap);
+  for (int i = 0; i < length; i++) {
+    putch(out[i]);
+  }
+  va_end(ap);
+  return length;
+}
+
+int sprintf(char *out, const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  int length = vsprintf(out, fmt, ap);
+  va_end(ap);
+  return length;
+}
+
+int snprintf(char *out, size_t n, const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  int length = vsnprintf(out, n, fmt, ap);
+  va_end(ap);
+  return length;
+}
+
+int vsprintf(char *out, const char *fmt, va_list ap) {
+  return vsnprintf(out, -1, fmt, ap);
+}
+
+int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
+  int pos = 0;
+
+  for (; *fmt != '\0'; fmt++) {
+    while (*fmt != '%' && *fmt != '\0') {
+      out[pos++] = *fmt++;
+      if (pos > n) {
+        return n;
+      }
     }
-    if (mode == 0)
-        *out = '\0';
-    return 1;
-}
 
-int printf(const char *fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    void* out = NULL;
-    generalprintf(1, out, fmt, args);
-    return 1; 
-    //panic("Not implemented");
+    if (*fmt == '%') {
+      fmt++;
+    }
+    else if (*fmt == '\0') {
+      break;
+    }
 
-}
+    char padding = ' ';
+    if (*fmt == '0') {
+      padding = '0';
+      fmt++;
+    }
 
-int vsprintf(char *out, const char *fmt, va_list ap)
-{
-    panic("Not implemented");
-}
+    int width = 0;
+    while (*fmt >= '0' && *fmt <= '9') {
+      width = width * 10 + *fmt++ - '0';
+    }
 
-int sprintf(char *out, const char *fmt, ...)
-{
-    va_list args;
-    va_start(args, fmt);
-    generalprintf(0, out, fmt, args);
-    return 1;
-    // enum sta
-    // {
-    //     STA_INIT,
-    //     STA_BAIFEN,
-    //     STA_STR,
-    //     STA_FOR
-    // };
-    // va_list args;
-    // va_start(args, fmt);
-    // int i;
-    // int status = STA_INIT;
-    // for (i = 0; fmt[i] != '\0'; i++)
-    // {
-    //     switch (status)
-    //     {
-    //     case STA_INIT:
-    //         if (fmt[i] != '%')
-    //             status = 2;
-    //         else
-    //             status = 1;
-    //         break;
-    //     case STA_BAIFEN:
-    //         status = STA_FOR;
-    //         break;
-    //     case STA_STR:
-    //         if (fmt[i] == '%')
-    //             status = STA_BAIFEN;
-    //         break;
-    //     case STA_FOR:
-    //         if (fmt[i] != '%')
-    //             status = 2;
-    //         else
-    //             status = 1;
-    //         break;
-    //     default:
-    //         break;
-    //     }
+    switch (*fmt) {
+      case 's': {
+        char *s = va_arg(ap, char *);
+        while (*s != '\0') {
+          out[pos++] = *s++;
+          if (pos > n) {
+            return n;
+          }
+        }
+        break;
+      }
+      case 'd': {
+        int d = va_arg(ap, int);
+        if (d < 0) {
+            d = -d;
+            out[pos++] = '-';
+            if (pos > n) {
+              return n;
+            }
+        }
+        char num[20] = {0};
+        int rem = 0;
+        int length = 0;
 
-    //     switch (status)
-    //     {
-    //     case STA_STR:
-    //         *out = fmt[i];
-    //         out++;
-    //         break;
-    //     case STA_FOR:
-    //         if (fmt[i] == 'd')
-    //         {
-    //             int num = va_arg(args, int);
-    //             // 负数
-    //             if (num < 0)
-    //             {
-    //                 num = -num;
-    //                 *out = '-';
-    //                 out++;
-    //             }
-    //             // 把数字先转成反过来的字符串
-    //             int tmp = 0;
-    //             char str[10];
-    //             if (num == 0)
-    //             {
-    //                 str[tmp++] = '0';
-    //             }
-    //             else
-    //             {
-    //                 while (num != 0)
-    //                 {
-    //                     int rem = num % 10;
-    //                     str[tmp++] = rem + '0';
-    //                     num = num / 10;
-    //                 }
-    //             }
-    //             // 再把它一个字节一个字节的往外拷贝
-    //             for (int b = 0; b < tmp; b++)
-    //                 out[b] = str[tmp - b - 1];
-    //             out += tmp;
-    //         }
-    //         else if (fmt[i] == 's')
-    //         {
-    //             char *str = va_arg(args, char *);
-    //             for (int d = 0; str[d] != '\0'; d++)
-    //             {
-    //                 *out = str[d];
-    //                 out++;
-    //             }
-    //         }
-    //         break;
-    //     default:
-    //         break;
-    //     }
-    // }
-    // *out = '\0';
-    // return 1;
-}
+        do {
+          rem = d % 10;
+          d = d / 10;
+          num[length++] = rem + '0';
+        } while (d > 0);
 
-int snprintf(char *out, size_t n, const char *fmt, ...)
-{
-    panic("Not implemented");
-}
+        while (length < width) {
+          out[pos++] = padding;
+          width--;
+          if (pos > n) {
+            return n;
+          }
+        }
 
-int vsnprintf(char *out, size_t n, const char *fmt, va_list ap)
-{
-    panic("Not implemented");
+        length--;
+        for (; length >= 0; length--) {
+          out[pos++] = num[length];
+          if (pos > n) {
+              return n;
+          }
+        }
+        break;
+      }
+      case 'p':
+      case 'x': {
+          uint32_t d = va_arg(ap, uint32_t);
+          char num[20] = {0};
+          int rem = 0;
+          int length = 0;
+
+          do {
+            rem = d % 16;
+            d = d / 16;
+            if (rem <= 9) {
+              num[length++] = rem + '0';
+            }
+            else {
+              num[length++] = rem - 10 + 'a';
+            }
+          } while (d > 0);
+
+          while (length < width) {
+            out[pos++] = padding;
+            width--;
+            if (pos > n) {
+              return n;
+            }
+          }
+
+          out[pos++] = '0';
+          if (pos > n) {
+            return n;
+          }
+
+          out[pos++] = 'x';
+          if (pos > n) {
+            return n;
+          }
+
+          length--;
+          for (; length >= 0; length--) {
+            out[pos++] = num[length];
+            if (pos > n) {
+              return n;
+            }
+          }
+          break;
+        }
+      }
+    }
+
+  if (pos > n) {
+    return n;
+  }
+
+  out[pos] = '\0';
+  return pos;
 }
 
 #endif
