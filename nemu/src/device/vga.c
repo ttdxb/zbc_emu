@@ -84,7 +84,6 @@ void vga_update_screen() {
   uint32_t raw_inmem[6];
   for (int i = 0; i < 6; i++)
   {
-    printf("%d\n",i);
     raw_inmem[i] = paddr_read(raw_addr_innemu+i*4, 4);
   }
   
