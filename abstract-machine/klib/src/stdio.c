@@ -105,6 +105,39 @@ int generalprintf(int mode, char *out, const char *fmt, va_list args)
                 if (mode == 0) 
                     out += tmp;
             }
+            if (fmt[i] == 'u')
+            {
+                uint32_t num = va_arg(args, uint32_t);
+                // 把数字先转成反过来的字符串
+                uint32_t tmp = 0;
+                char str[10];
+                if (num == 0)
+                {
+                    str[tmp++] = '0';
+                }
+                else
+                {
+                    while (num != 0)
+                    {
+                        uint32_t rem = num % 10;
+                        str[tmp++] = rem + '0';
+                        num = num / 10;
+                    }
+                }
+                // 再把它一个字节一个字节的往外拷贝
+                for (int b = 0; b < tmp; b++)
+                {
+                    if (mode == 0)
+                    {
+                        out[b] = str[tmp - b - 1];
+                    } else
+                    {
+                        putch(str[tmp - b - 1]);
+                    }
+                }
+                if (mode == 0) 
+                    out += tmp;
+            }
             else if (fmt[i] == 's')
             {
                 char *str = va_arg(args, char *);
