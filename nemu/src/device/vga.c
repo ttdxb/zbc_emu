@@ -82,9 +82,9 @@ void vga_update_screen() {
   if (raw_addr_innemu < 2)
     return;
   uint32_t raw_inmem[6];
-  for (int i = 0; i < 7; i++)
+  for (int asd = 0; asd < 7; asd++)
   {
-    raw_inmem[i] = paddr_read(raw_addr_innemu+i*4, 4);
+    raw_inmem[asd] = paddr_read(raw_addr_innemu+asd*4, 4);
   }
   //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
   fbdraw* raw = (fbdraw*)raw_inmem;
