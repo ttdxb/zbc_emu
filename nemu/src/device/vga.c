@@ -83,7 +83,11 @@ void vga_update_screen() {
     return;
   uint32_t raw_inmem[6];
   for (int i = 0; i < 6; i++)
+  {
+    printf("%d\n",i);
     raw_inmem[i] = paddr_read(raw_addr_innemu+i*4, 4);
+  }
+  
   //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
   fbdraw* raw = (fbdraw*)raw_inmem;
   // 获得屏幕相关数据
