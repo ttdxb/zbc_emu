@@ -89,11 +89,11 @@ void vga_update_screen() {
   //fbdraw* raw = (fbdraw*)vgactl_port_base + 1;
   fbdraw* raw = (fbdraw*)raw_inmem;
   // 获得屏幕相关数据
-  int32_t cur_screen_height = screen_height();
+  //int32_t cur_screen_height = screen_height();
   int32_t cur_screen_width = screen_width();
   // 显存写入的起点
   //void* pic_start = raw->y * cur_screen_height + raw->x + 1;
-  int32_t* pic_start = vmem + raw->y * cur_screen_height;
+  int32_t* pic_start = vmem + raw->y * cur_screen_width;
   for (int line = 0; line < raw->h; line++)
   {
     // 先将光标移动到矩形的起点
