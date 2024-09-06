@@ -17,6 +17,7 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
   uint32_t gpu_config_info = inl(0xa0000100);
   uint32_t screen_width = gpu_config_info >> 16;
   uint32_t screen_height = gpu_config_info & 0xFF;
+  printf("%d\n", gpu_config_info & 0xFF);
   *cfg = (AM_GPU_CONFIG_T) {
     .present = true, .has_accel = false,
     .width = screen_width, .height = screen_height,
