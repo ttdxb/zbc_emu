@@ -39,38 +39,27 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   //printf("%d\n", sizeof(AM_GPU_FBDRAW_T));
   //获得屏幕相关数据
   //int32_t cur_screen_height = screen_height();
-  // int32_t cur_screen_width = inl(0xa0000100) >> 16;
-  // // 显存写入的起点
-  // uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR + ctl->y * cur_screen_width;
-  // for (int line = 0; line < ctl->h; line++)
-  // {
-  //   int pixels_offset = 0;
-  //   // 先将光标移动到矩形的起点
-  //   pic_start += ctl->x;
-  //   // 绘制矩形的第一行
-  //   for(int row = 0; row < ctl->w; row++)
-  //   {
-  //     //*pic_start = *((int*)ctl->pixels);
-  //     *pic_start = *(((uint32_t*)ctl->pixels) + pixels_offset);
-  //     pixels_offset++;
-  //     pic_start++;
-  //   }
-  //   // 矩形的第一行绘制完了，把光标移动到矩形的第二行
-  //   pic_start += cur_screen_width - ctl->w - ctl->x;
-  // }
-  // if (ctl->sync)
-  // {
-  //   outl(SYNC_ADDR, 1);
-  // }
-    int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
-  uint32_t *pixels = ctl->pixels;
-  uint32_t *fb = (uint32_t *)FB_ADDR;
-  uint32_t screen_width = inl(VGACTL_ADDR) >> 16;
- 
-  for (int i = y; i < y + h; i++)
-    for (int j = x; j < x + w; j++)
-      fb[j + i * screen_width] = pixels[(j - x) + (i - y) * w]; 
-  if (ctl->sync) {
+  int32_t cur_screen_width = inl(0xa0000100) >> 16;
+  // 显存写入的起点
+  uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR + ctl->y * cur_screen_width;
+  for (int line = 0; line < ctl->h; line++)
+  {
+    int pixels_offset = 0;
+    // 先将光标移动到矩形的起点
+    pic_start += ctl->x;
+    // 绘制矩形的第一行
+    for(int row = 0; row < ctl->w; row++)
+    {
+      //*pic_start = *((int*)ctl->pixels);
+      *pic_start = *(((uint32_t*)ctl->pixels) + pixels_offset);
+      pixels_offset++;
+      pic_start++;
+    }
+    // 矩形的第一行绘制完了，把光标移动到矩形的第二行
+    pic_start += cur_screen_width - ctl->w - ctl->x;
+  }
+  if (ctl->sync)
+  {
     outl(SYNC_ADDR, 1);
   }
 }
