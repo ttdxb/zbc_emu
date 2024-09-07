@@ -44,13 +44,15 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   uint32_t* pic_start = (uint32_t *)(uintptr_t)FB_ADDR + ctl->y * cur_screen_width;
   for (int line = 0; line < ctl->h; line++)
   {
+    int pixels_offset = 0;
     // 先将光标移动到矩形的起点
     pic_start += ctl->x;
     // 绘制矩形的第一行
     for(int row = 0; row < ctl->w; row++)
     {
       //*pic_start = *((int*)ctl->pixels);
-      *pic_start = *(((uint32_t*)ctl->pixels) + 1);
+      *pic_start = *(((uint32_t*)ctl->pixels) + pixels_offset);
+      pixels_offset++;
       pic_start++;
     }
     // 矩形的第一行绘制完了，把光标移动到矩形的第二行
