@@ -78,10 +78,16 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
             vlSelf->top__DOT__wen = 1U;
             vlSelf->top__DOT__wdataddr = (0x1fU & (vlSelf->inst 
                                                    >> 7U));
+        } else {
+            vlSelf->top__DOT__wdataddr = 0U;
         }
     } else if ((0x73U == (IData)(vlSelf->top__DOT__opcode))) {
         if ((0U == (7U & (vlSelf->inst >> 0xcU)))) {
             Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit();
+        } else {
+            vlSelf->top__DOT__wdataddr = 0U;
         }
+    } else {
+        vlSelf->top__DOT__wdataddr = 0U;
     }
 }
