@@ -13,8 +13,8 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 	output [REG_ADDR_WIDTH-1:0] rdataddr1,
 	output [REG_ADDR_WIDTH-1:0] rdataddr2,
 	output [REG_ADDR_WIDTH-1:0] wdataddr,
-	output [32-1:0] wdata,
-	output wen
+	output reg [32-1:0] wdata,
+	output reg wen
 );
 
 assign rdataddr1 = rs1;
