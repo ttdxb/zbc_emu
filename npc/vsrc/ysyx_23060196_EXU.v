@@ -34,6 +34,7 @@ always @(opcode) begin
 					wen <= 1;
 					wdataddr <= rd;					
 				end
+			default: wdataddr <= 0;
 			endcase
 		end
 		
@@ -42,8 +43,10 @@ always @(opcode) begin
 				3'b000: begin
 					breakend();
 				end	
+				default: wdataddr <= 0;
 			endcase
 		end
+		default: wdataddr <= 0;
 	endcase
 end
 

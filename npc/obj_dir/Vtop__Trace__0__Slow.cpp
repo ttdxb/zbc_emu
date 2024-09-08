@@ -38,8 +38,6 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     tracep->declBus(c+48,"core_pc", false,-1, 31,0);
     tracep->pushNamePrefix("exu ");
     tracep->declBus(c+50,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+36,"clk", false,-1);
-    tracep->declBit(c+37,"rst", false,-1);
     tracep->declBus(c+40,"opcode", false,-1, 6,0);
     tracep->declBus(c+41,"funct3", false,-1, 2,0);
     tracep->declBus(c+42,"rd", false,-1, 4,0);
