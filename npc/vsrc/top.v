@@ -20,7 +20,6 @@ reg [REG_ADDR_WIDTH-1:0] wdataddr;
 reg [DATA_WIDTH-1:0] wdata;
 
 reg wen;
-reg updatepc;
 reg [DATA_WIDTH-1:0] core_pc;
 
 always @(posedge clk) begin
@@ -51,8 +50,7 @@ ysyx_23060196_EXU exu(
 	.rdataddr2(rdataddr2),
 	.wdataddr(wdataddr),
 	.wdata(wdata),
-	.wen(wen),
-	.updatepc(updatepc)	
+	.wen(wen)
 );
 
 ysyx_23060196_RegisterFile register(

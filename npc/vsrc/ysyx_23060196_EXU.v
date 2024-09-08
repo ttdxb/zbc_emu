@@ -13,7 +13,6 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 	output [REG_ADDR_WIDTH-1:0] wdataddr,
 	output [32-1:0] wdata,
 	output wen,
-	output updatepc
 );
 
 assign rdataddr1 = rs1;
@@ -26,7 +25,6 @@ always @* begin
 				3'b000: begin
 					wdata <= rdata1 + imm + rdata2 - rdata2;
 					wdataddr <= rd;					
-					updatepc <= 1;
 				end
 			endcase
 		end
@@ -35,7 +33,6 @@ always @* begin
 			case (funct3)
 				3'b000: begin
 					breakend();
-					updatepc <= 1;
 				end	
 			endcase
 		end
