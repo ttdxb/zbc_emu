@@ -1,5 +1,7 @@
 import "DPI-C" function void breakend();
 module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
+	input clk;
+	input rst;
 	input [6:0] opcode,
 	input [2:0] funct3,
 	input [REG_ADDR_WIDTH-1:0] rd,
@@ -18,12 +20,18 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 assign rdataddr1 = rs1;
 assign rdataddr2 = rs2;
 
+always (posedge clk) begin
+	if (rst)
+		wen <= 0;
+end
+
 always @* begin
 	case (opcode)
 		7'b0010011: begin
 			case (funct3)
 				3'b000: begin
 					wdata <= rdata1 + imm + rdata2 - rdata2;
+					wen <= 1;
 					wdataddr <= rd;					
 				end
 			endcase

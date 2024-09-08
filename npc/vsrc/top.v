@@ -38,6 +38,8 @@ ysyx_23060196_IDU idu(
 );
 
 ysyx_23060196_EXU exu(
+	.clk(clk),
+	.rst(rst),
 	.opcode(opcode),
 	.funct3(funct3),
 	.rd(rd),
@@ -51,7 +53,7 @@ ysyx_23060196_EXU exu(
 	.wdataddr(wdataddr),
 	.wdata(wdata),
 	.wen(wen)
-);
+)
 
 ysyx_23060196_RegisterFile register(
 	.clk(clk),
