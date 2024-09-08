@@ -1,16 +1,16 @@
 import "DPI-C" function void breakend();
-module ysyx_23060196_EXU (
+module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 	input [6:0] opcode,
 	input [2:0] funct3,
-	input [3:0] rd,
-	input [3:0] rs1,
-	input [3:0] rs2,
+	input [REG_ADDR_WIDTH-1:0] rd,
+	input [REG_ADDR_WIDTH-1:0] rs1,
+	input [REG_ADDR_WIDTH-1:0] rs2,
 	input [32-1:0] imm,
 	input [32-1:0] rdata1,
 	input [32-1:0] rdata2,
-	output [4-1:0] rdataddr1,
-	output [4-1:0] rdataddr2,
-	output [4-1:0] wdataddr,
+	output [REG_ADDR_WIDTH-1:0] rdataddr1,
+	output [REG_ADDR_WIDTH-1:0] rdataddr2,
+	output [REG_ADDR_WIDTH-1:0] wdataddr,
 	output [32-1:0] wdata,
 	output wen,
 	output updatepc

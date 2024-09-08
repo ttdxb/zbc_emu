@@ -1,4 +1,4 @@
-module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=4) (
+module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5) (
 	input clk,
 	input rst,
 	input [DATA_WIDTH-1:0] inst,
