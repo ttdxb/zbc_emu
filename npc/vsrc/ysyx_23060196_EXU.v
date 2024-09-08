@@ -12,7 +12,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 	input [32-1:0] rdata2,
 	output [REG_ADDR_WIDTH-1:0] rdataddr1,
 	output [REG_ADDR_WIDTH-1:0] rdataddr2,
-	output [REG_ADDR_WIDTH-1:0] wdataddr,
+	output reg [REG_ADDR_WIDTH-1:0] wdataddr,
 	output reg [32-1:0] wdata,
 	output reg wen
 );
