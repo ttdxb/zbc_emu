@@ -9,4 +9,9 @@ sim:
 
 run:sim
 	./obj_dir/Vtop
+
+.PHONY: clean
+clean:
+	rm -rf obj_dir
+
 include ../Makefile
