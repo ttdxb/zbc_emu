@@ -2,9 +2,9 @@ module ysyx_23060196_IDU (
 	input [32-1:0] inst,
 	output [6:0] opcode,
 	output [2:0] funct3,
-	output [4:0] rd,
-	output [4:0] rs1,
-	output [4:0] rs2,
+	output [4-1:0] rd,
+	output [4-1:0] rs1,
+	output [4-1:0] rs2,
 	output [32-1:0] imm
 );
 
