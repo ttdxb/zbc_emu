@@ -25,7 +25,7 @@ always @(posedge clk) begin
 		wen <= 0;
 end
 
-always @* begin
+always @(opcode) begin
 	case (opcode)
 		7'b0010011: begin
 			case (funct3)
