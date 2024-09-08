@@ -1,5 +1,6 @@
 module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=4) (
 	input clk,
+	input rst,
 	input [DATA_WIDTH-1:0] inst,
 	output [DATA_WIDTH-1:0] pc
 );
@@ -23,7 +24,7 @@ reg updatepc;
 reg [DATA_WIDTH-1:0] core_pc;
 
 always @(posedge clk) begin
-  if (reset)
+  if (rst)
     core_pc <= 0;  // 在复位时初始化为 0
 end
 

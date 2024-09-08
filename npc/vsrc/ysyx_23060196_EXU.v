@@ -24,7 +24,7 @@ always @* begin
 		7'b0010011: begin
 			case (funct3)
 				3'b000: begin
-					rwdata <= rdata1 + imm + rdata2 - rdata2;
+					wdata <= rdata1 + imm + rdata2 - rdata2;
 					wdataddr <= rd;					
 					updatepc <= 1;
 				end
