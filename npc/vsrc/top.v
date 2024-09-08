@@ -53,7 +53,7 @@ ysyx_23060196_EXU exu(
 	.wdataddr(wdataddr),
 	.wdata(wdata),
 	.wen(wen)
-)
+);
 
 ysyx_23060196_RegisterFile register(
 	.clk(clk),
