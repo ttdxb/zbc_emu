@@ -7,8 +7,8 @@ module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=4) (
 reg [6:0] opcode;
 reg [2:0] funct3;
 reg [REG_ADDR_WIDTH:0] rd;
-reg [REG_ADDR_WIDTH:0]:0] rs1;
-reg [REG_ADDR_WIDTH:0]:0] rs2;
+reg [REG_ADDR_WIDTH:0] rs1;
+reg [REG_ADDR_WIDTH:0] rs2;
 reg [DATA_WIDTH-1:0] imm;
 
 reg [DATA_WIDTH-1:0] rdata1;
