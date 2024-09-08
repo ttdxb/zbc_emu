@@ -62,7 +62,7 @@ ysyx_23060196_RegisterFile register(
 	.raddr2(rdataddr2),
 	.wen(wen),
 	.rdata1(rdata1),
-	.rdata2(rdata2),
+	.rdata2(rdata2)
 );
 
 ysyx_23060196_PC pc(
