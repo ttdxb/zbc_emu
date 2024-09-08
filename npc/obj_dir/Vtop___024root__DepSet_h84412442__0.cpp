@@ -38,16 +38,11 @@ void Vtop___024root___eval_triggers__act(Vtop___024root* vlSelf) {
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk)));
     vlSelf->__VactTriggered.at(1U) = ((IData)(vlSelf->top__DOT__opcode) 
                                       != (IData)(vlSelf->__Vtrigrprev__TOP__top__DOT__opcode));
-    vlSelf->__VactTriggered.at(2U) = (((IData)(vlSelf->clk) 
-                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk))) 
-                                      | ((IData)(vlSelf->top__DOT__opcode) 
-                                         != (IData)(vlSelf->__Vtrigrprev__TOP__top__DOT__opcode)));
     vlSelf->__Vtrigrprev__TOP__clk = vlSelf->clk;
     vlSelf->__Vtrigrprev__TOP__top__DOT__opcode = vlSelf->top__DOT__opcode;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->__VactDidInit))))) {
         vlSelf->__VactDidInit = 1U;
         vlSelf->__VactTriggered.at(1U) = 1U;
-        vlSelf->__VactTriggered.at(2U) = 1U;
     }
 #ifdef VL_DEBUG
     if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
@@ -58,10 +53,10 @@ void Vtop___024root___eval_triggers__act(Vtop___024root* vlSelf) {
 
 void Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit();
 
-VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__4(Vtop___024root* vlSelf) {
+VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__4\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__1\n"); );
     // Body
     if ((0x13U == (IData)(vlSelf->top__DOT__opcode))) {
         if ((0U == (7U & (vlSelf->inst >> 0xcU)))) {

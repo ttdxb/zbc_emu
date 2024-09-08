@@ -1,7 +1,7 @@
 import "DPI-C" function void breakend();
 module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
-	input clk,
-	input rst,
+//	input clk,
+//	input rst,
 	input [6:0] opcode,
 	input [2:0] funct3,
 	input [REG_ADDR_WIDTH-1:0] rd,

@@ -38,8 +38,8 @@ ysyx_23060196_IDU idu(
 );
 
 ysyx_23060196_EXU exu(
-	.clk(clk),
-	.rst(rst),
+//	.clk(clk),
+//	.rst(rst),
 	.opcode(opcode),
 	.funct3(funct3),
 	.rd(rd),
