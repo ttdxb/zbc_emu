@@ -13,5 +13,5 @@ module ysyx_23060196_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
 	assign rdata = (raddr == 0) ? 0 : rf[raddr];
   always @(posedge clk) begin
     if (wen) rf[waddr] <= wdata;
-  enkjkd
+  end
 endmodule
