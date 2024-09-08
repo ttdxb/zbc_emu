@@ -65,7 +65,7 @@ ysyx_23060196_RegisterFile register(
 	.rdata2(rdata2)
 );
 
-ysyx_23060196_PC pc(
+ysyx_23060196_PC mpc(
 	.clk(clk),
 	.curr_pc(core_pc),
 	.new_pc(pc)
