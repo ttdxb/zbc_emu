@@ -8,15 +8,41 @@
 #include "verilated.h"
 
 class Vtop__Syms;
+class Vtop___024unit;
+
 
 class Vtop___024root final : public VerilatedModule {
   public:
+    // CELLS
+    Vtop___024unit* __PVT____024unit;
 
     // DESIGN SPECIFIC STATE
+    VL_IN8(clk,0,0);
+    VL_IN8(rst,0,0);
+    CData/*6:0*/ top__DOT__opcode;
+    CData/*4:0*/ top__DOT__wdataddr;
+    CData/*0:0*/ top__DOT__wen;
+    CData/*4:0*/ __Vdlyvdim0__top__DOT__register__DOT__rf__v0;
+    CData/*0:0*/ __Vdlyvset__top__DOT__register__DOT__rf__v0;
+    CData/*0:0*/ __Vtrigrprev__TOP__clk;
+    CData/*6:0*/ __Vtrigrprev__TOP__top__DOT__opcode;
+    CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
+    VL_IN(inst,31,0);
+    VL_OUT(pc,31,0);
+    IData/*31:0*/ top__DOT__rdata2;
+    IData/*31:0*/ top__DOT__wdata;
+    IData/*31:0*/ top__DOT__core_pc;
+    IData/*31:0*/ __Vdlyvval__top__DOT__register__DOT__rf__v0;
+    IData/*31:0*/ __VstlIterCount;
+    IData/*31:0*/ __VicoIterCount;
     IData/*31:0*/ __VactIterCount;
-    VlTriggerVec<0> __VactTriggered;
-    VlTriggerVec<0> __VnbaTriggered;
+    VlUnpacked<IData/*31:0*/, 32> top__DOT__register__DOT__rf;
+    VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
+    VlTriggerVec<1> __VstlTriggered;
+    VlTriggerVec<1> __VicoTriggered;
+    VlTriggerVec<3> __VactTriggered;
+    VlTriggerVec<3> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

@@ -20,10 +20,10 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 assign rdataddr1 = rs1;
 assign rdataddr2 = rs2;
 
-always @(posedge clk) begin
-	if (rst)
-		wen <= 0;
-end
+//always @(posedge clk) begin
+//	if (rst)
+//		wen <= 0;
+//end
 
 always @(opcode) begin
 	case (opcode)

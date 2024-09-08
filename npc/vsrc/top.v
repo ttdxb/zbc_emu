@@ -19,7 +19,7 @@ reg [REG_ADDR_WIDTH-1:0] rdataddr2;
 reg [REG_ADDR_WIDTH-1:0] wdataddr;
 reg [DATA_WIDTH-1:0] wdata;
 
-reg wen;
+reg wen = 0;
 reg [DATA_WIDTH-1:0] core_pc;
 
 always @(posedge clk) begin
