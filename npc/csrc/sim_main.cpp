@@ -76,7 +76,9 @@ int main(int argc, char** argv) {
 	rst(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
-	printf("top->pc:%x\n", top->pc);
+		clkupdate(top);
+	evaldump(top, tfp);
+printf("top->pc:%x\n", top->pc);
 	for (int i = 0; i < 32; i++)
 	{
 		top->inst = pmem_read(top->pc - 0x80000000L);

@@ -51,7 +51,7 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) 
     }
     vlSelf->pc = ((IData)(4U) + vlSelf->top__DOT__core_pc);
     if (vlSelf->rst) {
-        vlSelf->top__DOT__core_pc = 0U;
+        vlSelf->top__DOT__core_pc = 0x80000000U;
     }
 }
 
