@@ -20,6 +20,7 @@ void breakend(void)
 uint32_t count = 0;
 
 uint8_t pmem[0x8000];
+#define paddr_t uint32_t
 
 static inline uint32_t pmem_read(uint32_t addr)
 {
