@@ -24,15 +24,15 @@ class Vtop___024root final : public VerilatedModule {
     CData/*0:0*/ top__DOT__wen;
     CData/*4:0*/ __Vdlyvdim0__top__DOT__register__DOT__rf__v0;
     CData/*0:0*/ __Vdlyvset__top__DOT__register__DOT__rf__v0;
-    CData/*0:0*/ __Vtrigrprev__TOP__clk;
     CData/*6:0*/ __Vtrigrprev__TOP__top__DOT__opcode;
+    CData/*0:0*/ __Vtrigrprev__TOP__clk;
     CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
     VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
     IData/*31:0*/ top__DOT__rdata2;
     IData/*31:0*/ top__DOT__wdata;
-    IData/*31:0*/ top__DOT__core_pc;
+    IData/*31:0*/ top__DOT__mpc__DOT__curr_pc;
     IData/*31:0*/ __Vdlyvval__top__DOT__register__DOT__rf__v0;
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VicoIterCount;

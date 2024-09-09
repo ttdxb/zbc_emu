@@ -84,7 +84,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                              [(0x1fU & (vlSelf->inst 
                                         >> 0xfU))])),32);
     bufp->chgIData(oldp+46,(vlSelf->top__DOT__rdata2),32);
-    bufp->chgIData(oldp+47,(vlSelf->top__DOT__core_pc),32);
+    bufp->chgIData(oldp+47,(vlSelf->top__DOT__mpc__DOT__curr_pc),32);
 }
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
