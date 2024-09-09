@@ -12,7 +12,10 @@ always @(posedge clk) begin
 end
 
 always @(posedge clk) begin
-		curr_pc = curr_pc + 4;
+	curr_pc <= curr_pc + 4;
+end
+
+always @(posedge clk) begin
 		new_pc <= curr_pc;
 end
 endmodule
