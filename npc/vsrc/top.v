@@ -20,12 +20,6 @@ reg [REG_ADDR_WIDTH-1:0] wdataddr;
 reg [DATA_WIDTH-1:0] wdata;
 
 reg wen = 0;
-reg [DATA_WIDTH-1:0] core_pc;
-
-always @(posedge clk) begin
-  if (rst)
-    core_pc <= 32'h80000000;  // 在复位时初始化为 0x80000000
-end
 
 ysyx_23060196_IDU idu(
 	.inst(inst),
@@ -68,7 +62,7 @@ ysyx_23060196_RegisterFile register(
 
 ysyx_23060196_PC mpc(
 	.clk(clk),
-	.curr_pc(core_pc),
+	.rst(rst),
 	.new_pc(pc)
 );
 
