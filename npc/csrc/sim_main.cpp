@@ -23,7 +23,7 @@ uint8_t memory[0x8000];
 
 static inline uint32_t pmem_read(uint32_t addr)
 {
-	printf("%d\n", *((uint32_t*)(memory+addr)));
+	//printf("%d\n", *((uint32_t*)(memory+addr)));
 	return *((uint32_t*)(memory+addr));
 }
 
