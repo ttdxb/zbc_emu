@@ -20,9 +20,9 @@ void init_rand();
 void init_log(const char *log_file);
 void init_mem();
 void init_difftest(char *ref_so_file, long img_size, int port);
-void init_device();
+//void init_device();
 void init_sdb();
-void init_disasm(const char *triple);
+//void init_disasm(const char *triple);
 void init_elf(void);
 
 static void welcome() {
@@ -111,7 +111,7 @@ void init_monitor(int argc, char *argv[]) {
   init_elf();
 
   /* Set random seed. */
-  init_rand();
+  //init_rand();
 
   /* Open the log file. */
   init_log(log_file);
@@ -120,7 +120,7 @@ void init_monitor(int argc, char *argv[]) {
   init_mem();
 
   /* Initialize devices. */
-  IFDEF(CONFIG_DEVICE, init_device());
+  //IFDEF(CONFIG_DEVICE, init_device());
 
   /* Perform ISA dependent initialization. */
   init_isa();
@@ -134,16 +134,16 @@ void init_monitor(int argc, char *argv[]) {
   /* Initialize the simple debugger. */
   init_sdb();
 
-#ifndef CONFIG_ISA_loongarch32r
-  IFDEF(CONFIG_ITRACE, init_disasm(
-    MUXDEF(CONFIG_ISA_x86,     "i686",
-    MUXDEF(CONFIG_ISA_mips32,  "mipsel",
-    MUXDEF(CONFIG_ISA_riscv,
-      MUXDEF(CONFIG_RV64,      "riscv64",
-                               "riscv32"),
-                               "bad"))) "-pc-linux-gnu"
-  ));
-#endif
+// #ifndef CONFIG_ISA_loongarch32r
+//   IFDEF(CONFIG_ITRACE, init_disasm(
+//     MUXDEF(CONFIG_ISA_x86,     "i686",
+//     MUXDEF(CONFIG_ISA_mips32,  "mipsel",
+//     MUXDEF(CONFIG_ISA_riscv,
+//       MUXDEF(CONFIG_RV64,      "riscv64",
+//                                "riscv32"),
+//                                "bad"))) "-pc-linux-gnu"
+//   ));
+// #endif
 
   /* Display welcome message. */
   welcome();
