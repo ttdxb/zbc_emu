@@ -46,11 +46,10 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) 
     // Body
     __Vdly__top__DOT__mpc__DOT__curr_pc = vlSelf->top__DOT__mpc__DOT__curr_pc;
     vlSelf->__Vdlyvset__top__DOT__register__DOT__rf__v0 = 0U;
-    if (vlSelf->rst) {
-        __Vdly__top__DOT__mpc__DOT__curr_pc = 0x80000000U;
-    }
-    __Vdly__top__DOT__mpc__DOT__curr_pc = ((IData)(4U) 
-                                           + vlSelf->top__DOT__mpc__DOT__curr_pc);
+    __Vdly__top__DOT__mpc__DOT__curr_pc = ((IData)(vlSelf->rst)
+                                            ? 0x80000000U
+                                            : ((IData)(4U) 
+                                               + vlSelf->top__DOT__mpc__DOT__curr_pc));
     if (vlSelf->top__DOT__wen) {
         vlSelf->__Vdlyvval__top__DOT__register__DOT__rf__v0 
             = vlSelf->top__DOT__wdata;
