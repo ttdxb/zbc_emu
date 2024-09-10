@@ -54,28 +54,31 @@ void init_sim(char** argv)
 	clkupdate(top);
 	evaldump(top, tfp);
 }
+extern "C" {
+	void sim_once()
+	{
+		top->inst = pmem_read(guest_to_host(top->pc));
+		evaldump(top, tfp);
+		clkupdate(top);
+		evaldump(top, tfp);
+	}
 
-void sim_once()
-{
-	top->inst = pmem_read(guest_to_host(top->pc));
-	evaldump(top, tfp);
-	clkupdate(top);
-	evaldump(top, tfp);
-}
+	void sim_close()
+	{
+		tfp->close();
+		delete top;
+		delete contextp;
+	}
 
-void sim_run()
-{
-	top->inst = pmem_read(guest_to_host(top->pc));
-	evaldump(top, tfp);
-	clkupdate(top);
-	evaldump(top, tfp);
-}
+	void get_npcreg_data(uint32_t reg)
+	{
 
-void sim_close()
-{
-	tfp->close();
-	delete top;
-	delete contextp;
+	}
+
+	int get_npcpc_data()
+	{
+		return top->pc;
+	}
 }
 
 // int main(int argc, char** argv) {
