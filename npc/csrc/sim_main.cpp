@@ -20,9 +20,6 @@ void breakend(void)
 uint32_t count = 0;
 
 uint8_t pmem[0x8000];
-#define paddr_t uint32_t
-#define Log printf
-#define Assert assert
 
 static inline uint32_t pmem_read(uint32_t addr)
 {
@@ -43,30 +40,6 @@ void pmem_init()
 	*((uint32_t*)(pmem + 8)) = 1213075;
 	*((uint32_t*)(pmem + 12)) = 1213075;
 	*((uint32_t*)(pmem + 16)) = 1048691;
-}
-
-uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - 0x80000000; }
-
-static long load_img() {
-  if (img_file == NULL) {
-    Log("No image is given. Use the default build-in image.");
-    return 4096; // built-in image size
-  }
-
-  FILE *fp = fopen(img_file, "rb");
-  Assert(fp, "Can not open '%s'", img_file);
-
-  fseek(fp, 0, SEEK_END);
-  long size = ftell(fp);
-
-  Log("The image is %s, size = %ld", img_file, size);
-
-  fseek(fp, 0, SEEK_SET);
-  int ret = fread(guest_to_host(0x80000000), size, 1, fp);
-  assert(ret == 1);
-
-  fclose(fp);
-  return size;
 }
 
 void evaldump(Vtop* top, VerilatedVcdC* tfp)
@@ -109,7 +82,7 @@ int main(int argc, char** argv) {
 printf("top->pc:%x\n", top->pc);
 	for (int i = 0; i < 32; i++)
 	{
-		top->inst = pmem_read(guest_to_host(top->pc));
+		top->inst = pmem_read(top->pc - 0x80000000);
 		evaldump(top, tfp);
 		clkupdate(top);
 		evaldump(top, tfp);
