@@ -11,7 +11,7 @@ INCLUDES = $(addprefix -I, $(hsrc))
 
 sim:
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
-	verilator  --cc --exe --trace $(addprefix --CXXFLAGS , $(CFLAGS)) $(addprefix --CXXFLAGS , $(INCLUDES)) -LDFLAGS $(LDFLAGS) --build -j 0 -Wall $(csrc) $(vsrc)
+	verilator  --cc --exe --trace $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -CFLAGS , $(INCLUDES)) -LDFLAGS $(LDFLAGS) --build -j 0 -Wall $(csrc) $(vsrc)
 
 run:sim
 	./obj_dir/Vtop
