@@ -37,10 +37,6 @@ VM_MODPREFIX = Vtop
 VM_USER_CFLAGS = \
 	-Wall \
 	-g \
-	-Icsrc/include \
-	-Icsrc/include/cpu \
-	-Icsrc/include/memory \
-	-Icsrc/include/monitor \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
