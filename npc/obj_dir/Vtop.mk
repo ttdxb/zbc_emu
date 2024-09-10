@@ -35,7 +35,7 @@ VM_PREFIX = Vtop
 VM_MODPREFIX = Vtop
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
-	-CFLAGS \
+	-Wall \
 	-g \
 	-Icsrc/include \
 	-Icsrc/include/cpu \
