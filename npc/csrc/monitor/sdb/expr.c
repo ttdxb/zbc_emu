@@ -127,6 +127,7 @@ static bool make_token(char *e)
         case TK_0X:
         {
           char tmp_num[20];
+          memset(tmp_num, 0, 20);
           memcpy(tmp_num, e + position, pmatch.rm_eo - pmatch.rm_so);
           long int decimalValue = strtol(tmp_num, NULL, 16);
           // 将10进制整数转换为10进制字符串
