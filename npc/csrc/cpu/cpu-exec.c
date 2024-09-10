@@ -13,10 +13,16 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
-#include <cpu/cpu.h>
-#include <cpu/decode.h>
-#include <cpu/difftest.h>
-#include <cpu/sim.h>
+// #include <cpu/cpu.h>
+// #include <cpu/decode.h>
+// #include <cpu/difftest.h>
+// #include <cpu/sim.h>
+// #include <locale.h>
+
+#include <cpu.h>
+#include <decode.h>
+#include <difftest.h>
+#include <sim.h>
 #include <locale.h>
 
 void check_watchpoint(Decode *_this);
