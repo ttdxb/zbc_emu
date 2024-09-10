@@ -16,6 +16,7 @@
 #include <cpu/cpu.h>
 #include <cpu/decode.h>
 #include <cpu/difftest.h>
+#include <cpu/sim.h>
 #include <locale.h>
 
 void check_watchpoint(Decode *_this);
@@ -53,6 +54,8 @@ int isa_exec_once(Decode *s)
 {
   // s->isa.inst.val = inst_fetch(&s->snpc, 4);
   // return decode_exec(s);
+  sim_once();
+  return get_npcpc_data();
 }
 
 static void exec_once(Decode *s, vaddr_t pc) {

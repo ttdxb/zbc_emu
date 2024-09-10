@@ -6,6 +6,7 @@
 #include "string.h"
 #include "stdio.h"
 #include "stdlib.h"
+#include "common.h"
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
@@ -13,11 +14,24 @@ Vtop* top = new Vtop{contextp};
 
 void breakend(void);
 
+extern "C" {
+	typedef struct {
+		int state;
+		vaddr_t halt_pc;
+		uint32_t halt_ret;
+	} NEMUState;
+	extern NEMUState nemu_state;
+	enum { NEMU_RUNNING, NEMU_STOP, NEMU_END, NEMU_ABORT, NEMU_QUIT };
+	uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
+	paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+	static word_t pmem_read(paddr_t addr, int len)；
+}
+
 void breakend(void)
 {
 	printf("111\n");
 	tfp->close();
-	exit(0);
+	nemu_state.state = NEMU_END;
 }
 
 uint32_t count = 0;
