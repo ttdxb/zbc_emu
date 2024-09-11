@@ -2,14 +2,14 @@
 CC = gcc
 CXX = g++
 CFLAGS = -Wall -g
-LDFLAGS = -lreadline 
+LDFLAGS = -lreadline
 
 # 源文件目录
 # SRC_DIRS = csrc/cpu csrc/memory csrc/monitor csrc/utils csrc
 # SRC_DIRS = $(shell find csrc -name "*.c")
 
 # 头文件目录
-INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor
+INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor obj_dir/
 # INCLUDE_DIRS = $(shell find csrc -name "*.h")
 
 # 目标文件目录
@@ -19,10 +19,11 @@ BUILD_DIR = build
 #SRCS = $(wildcard *.c $(addsuffix /*.c, $(SRC_DIRS)))
 #SRCS_CPP = $(wildcard *.cc $(addsuffix /*.cc, $(SRC_DIRS)))
 SRCS = $(shell find csrc -name "*.c")
+SRCS_CPP = $(shell find csrc -name "*.cpp")
 
 # 对应的目标文件
 #OBJS = $(SRCS:.c=.o) $(SRCS_CPP:.cc=.o)
-OBJS = $(patsubst %.c, $(BUILD_DIR)/%.o, $(SRCS)) $(patsubst %.cc, $(BUILD_DIR)/%.o, $(SRCS_CPP))
+OBJS = $(patsubst %.c, $(BUILD_DIR)/%.o, $(SRCS)) $(patsubst %.cpp, $(BUILD_DIR)/%.o, $(SRCS_CPP))
 
 # 包含目录
 INCLUDES = $(addprefix -I, $(INCLUDE_DIRS))
@@ -35,7 +36,7 @@ all: $(TARGET)
 
 # 生成可执行文件
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(TARGET) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(OBJS) Vtop__ALL.a -o $(TARGET) $(LDFLAGS)
 
 # 编译.c文件
 $(BUILD_DIR)/%.o: %.c
@@ -43,7 +44,7 @@ $(BUILD_DIR)/%.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 # 编译.cpp文件
-$(BUILD_DIR)/%.o: %.cc
+$(BUILD_DIR)/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
