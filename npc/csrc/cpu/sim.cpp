@@ -7,6 +7,7 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "common.h"
+#include "utils.h"
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
@@ -14,18 +15,12 @@ Vtop* top = new Vtop{contextp};
 
 void breakend(void);
 
-extern "C" {
-	typedef struct {
-		int state;
-		vaddr_t halt_pc;
-		uint32_t halt_ret;
-	} NEMUState;
+//extern "C" {
 	extern NEMUState nemu_state;
-	enum { NEMU_RUNNING, NEMU_STOP, NEMU_END, NEMU_ABORT, NEMU_QUIT };
-	uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-	paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
-	static word_t pmem_read(paddr_t addr, int len)；
-}
+	uint8_t* guest_to_host(paddr_t paddr);
+	paddr_t host_to_guest(uint8_t *haddr);
+	word_t pmem_read(paddr_t addr, int len);
+//}
 
 void breakend(void)
 {
@@ -58,21 +53,25 @@ void init_sim(char** argv)
 	evaldump(top, tfp);
 
 	top->rst = 1;
-	evaldump(top, tfp);
+	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
 	top->rst = 0;
-	evaldump(top, tfp);
+	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
 }
-extern "C" {
+//extern "C" {
 	void sim_once()
 	{
-		top->inst = pmem_read(guest_to_host(top->pc));
+		printf("currpc:%x\n", top->pc);
+		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
+		top->inst = pmem_read(top->pc, 4);
+		clkupdate(top);
 		evaldump(top, tfp);
+
 		clkupdate(top);
 		evaldump(top, tfp);
 	}
@@ -93,7 +92,7 @@ extern "C" {
 	{
 		return top->pc;
 	}
-}
+//}
 
 // int main(int argc, char** argv) {
 	

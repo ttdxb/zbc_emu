@@ -91,7 +91,7 @@ extern char* elf_file;
 
 void init_elf(void)
 {
-    elf_hdr = read_file(elf_file, &elf_size); 
+    elf_hdr = (Elf32_Ehdr*)read_file(elf_file, &elf_size); 
     list = (call_list*)malloc(sizeof(call_list));
     list->count = 0;
     list->first = NULL;

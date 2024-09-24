@@ -1,4 +1,4 @@
-module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5) (
+module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
 	input clk,
 	input rst,
 	input [DATA_WIDTH-1:0] inst,
@@ -18,8 +18,14 @@ reg [REG_ADDR_WIDTH-1:0] rdataddr1;
 reg [REG_ADDR_WIDTH-1:0] rdataddr2;
 reg [REG_ADDR_WIDTH-1:0] wdataddr;
 reg [DATA_WIDTH-1:0] wdata;
+reg [INSTTYPE_WIDTH-1:0] immsel
 
 reg wen = 0;
+
+ysyx_23060196_Controller con(
+	.inst(inst),
+	.immsel(immsel)
+);
 
 ysyx_23060196_IDU idu(
 	.inst(inst),
@@ -28,7 +34,8 @@ ysyx_23060196_IDU idu(
 	.rd(rd),
 	.rs1(rs1),
 	.rs2(rs2),
-	.imm(imm)
+	.imm(imm),
+	.immsel(immsel)
 );
 
 ysyx_23060196_EXU exu(
@@ -40,6 +47,7 @@ ysyx_23060196_EXU exu(
 	.rs1(rs1),
 	.rs2(rs2),
 	.imm(imm),
+	.pc(pc),
 	.rdata1(rdata1),
 	.rdata2(rdata2),
 	.rdataddr1(rdataddr1),

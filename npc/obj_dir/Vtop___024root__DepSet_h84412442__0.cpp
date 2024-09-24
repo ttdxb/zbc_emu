@@ -34,11 +34,10 @@ void Vtop___024root___eval_triggers__act(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_triggers__act\n"); );
     // Body
-    vlSelf->__VactTriggered.at(0U) = ((IData)(vlSelf->top__DOT__opcode) 
-                                      != (IData)(vlSelf->__Vtrigrprev__TOP__top__DOT__opcode));
+    vlSelf->__VactTriggered.at(0U) = (vlSelf->pc != vlSelf->__Vtrigrprev__TOP__pc);
     vlSelf->__VactTriggered.at(1U) = ((IData)(vlSelf->clk) 
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk)));
-    vlSelf->__Vtrigrprev__TOP__top__DOT__opcode = vlSelf->top__DOT__opcode;
+    vlSelf->__Vtrigrprev__TOP__pc = vlSelf->pc;
     vlSelf->__Vtrigrprev__TOP__clk = vlSelf->clk;
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->__VactDidInit))))) {
         vlSelf->__VactDidInit = 1U;
@@ -58,7 +57,7 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__1\n"); );
     // Body
-    if ((0x13U == (IData)(vlSelf->top__DOT__opcode))) {
+    if ((0x13U == (0x7fU & vlSelf->inst))) {
         if ((0U == (7U & (vlSelf->inst >> 0xcU)))) {
             vlSelf->top__DOT__wdata = (((((0U == (0x1fU 
                                                   & (vlSelf->inst 
@@ -81,7 +80,7 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
         } else {
             vlSelf->top__DOT__wdataddr = 0U;
         }
-    } else if ((0x73U == (IData)(vlSelf->top__DOT__opcode))) {
+    } else if ((0x73U == (0x7fU & vlSelf->inst))) {
         if ((0U == (7U & (vlSelf->inst >> 0xcU)))) {
             Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit();
         } else {

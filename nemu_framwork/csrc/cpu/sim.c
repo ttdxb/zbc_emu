@@ -13,6 +13,10 @@ VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
 void breakend(void);
+void sim_once();
+void sim_close();
+void get_npcreg_data(uint32_t reg);
+int get_npcpc_data();
 
 extern "C" {
 	typedef struct {
