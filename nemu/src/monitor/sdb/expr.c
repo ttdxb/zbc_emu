@@ -163,7 +163,7 @@ static bool make_token(char *e)
               break;
             }
           }
-          if (strcmp(e + position + 1, "pc") == 0)
+          if (memcmp(e + position + 1, "pc", 2) == 0)
           {
 						// 这里的处理同上
             tokens[nr_token].type = TK_NUM;
