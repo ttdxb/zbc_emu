@@ -132,6 +132,11 @@ wire srl      = op & func3_101 & func7_0000000;
 wire sra      = op & func3_101 & func7_0100000;
 wire or       = op & func3_110 & func7_0000000;
 wire and      = op & func3_111 & func7_0000000;
+wire mul      = op & func3_000 & func7_0000001;
+wire mulh     = op & func3_001 & func7_0000001;
+wire mulhu    = op & func3_011 & func7_0000001;
+wire div      = op & func3_100 & func7_0000001;
+wire divu     = op & func3_101 & func7_0000001;
 
 // 立即数的符号拓展在此处完成
 assign imm = (sxxi_shamt_ilgl) ? {27'b0, inst[24:20]} : 
@@ -161,6 +166,25 @@ assign WBSel = inst_type_r | inst_type_u | inst_type_b ? 0 :
 
 // PCSel信号生成，J为0，I型中除jalr都为0，B型都为0，其余为1
 assign PCSel = inst_type_r | inst_type_u | inst_type_s | (inst_type_i & ~jalr);
+
+// ALUSel信号生成，这一块很复杂，总感觉不对
+assign ALUSel = (add | addi | load | store) ? 5'b0 :
+	(sub) ? 5'b1 :
+	(mul) ? 5'b11 :
+	(mulhu) ? 5'b100 :
+	(mulh) ? 5'b101 :
+	(divu) ? 5'b110 :
+	(div) ? 5'b111 :
+	(and | andi) ? 5'b1000 :
+	(or | ori) ? 5'b1001 :
+	(xor | xori) ? 5'b1010 :
+	(sll | slli) ? 5'b1011 :
+	(srl | srli) ? 5'b1100 :
+	(sra | srai) ? 5'b1101 :
+	(slt | slti) ? 5'b1111 :
+	(sltu | sltiu) ? 5'b10000 :
+	
+
 
 // assign imm = immsel == 3'000 : 0 ? (
 //     (immsel == 3'001 : {{20{inst[31]}}, inst[31:20]} ? (
