@@ -52,7 +52,7 @@ static struct rule
     {"\\+", '+'},      // plus
     {"==", TK_EQ},     // equal
     {"^\\$[a-zA-Z0-9]+", TK_REG},
-    {"^\\$pc$", TK_REG},
+    {"^\\$pc", TK_REG},
     {"0x[0-9A-Fa-f]+", TK_0X},
     {"^[0-9]+", TK_NUM}, // number
     {"-", TK_DEC},
