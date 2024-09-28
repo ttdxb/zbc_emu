@@ -55,7 +55,7 @@ generate
         ALUSEL_WIDTH'10001: result = num1 % num2;
         ALUSEL_WIDTH'10010: result = $signed(num1) % $signed(num2);
         ALUSEL_WIDTH'10011: result = num2 >> 12;
-        ALUSEL_WIDTH'10011: result = (num2 >> 12) + num1;
+        ALUSEL_WIDTH'10100: result = (num2 >> 12) + num1;
         
         default: result = 0;
     endcase

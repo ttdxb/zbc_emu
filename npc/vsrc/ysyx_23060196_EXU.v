@@ -1,5 +1,5 @@
 import "DPI-C" function void breakend();
-module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
+module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 //	input clk,
 //	input rst,
 	input [6:0] opcode,
@@ -7,14 +7,14 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5) (
 	input [REG_ADDR_WIDTH-1:0] rd,
 	input [REG_ADDR_WIDTH-1:0] rs1,
 	input [REG_ADDR_WIDTH-1:0] rs2,
-	input [32-1:0] imm,
-	input [32-1:0] rdata1,
-	input [32-1:0] rdata2,
-	input [32-1:0] pc,
+	input [DATA_WIDTH-1:0] imm,
+	input [DATA_WIDTH-1:0] rdata1,
+	input [DATA_WIDTH-1:0] rdata2,
+	input [DATA_WIDTH-1:0] pc,
 	output [REG_ADDR_WIDTH-1:0] rdataddr1,
 	output [REG_ADDR_WIDTH-1:0] rdataddr2,
 	output reg [REG_ADDR_WIDTH-1:0] wdataddr,
-	output reg [32-1:0] wdata,
+	output reg [DATA_WIDTH-1:0] wdata,
 	output reg wen
 );
 
