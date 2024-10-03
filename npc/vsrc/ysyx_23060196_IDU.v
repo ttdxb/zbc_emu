@@ -1,10 +1,20 @@
-module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3) (
+module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 32) (
 	input [32-1:0] inst,
-	input [INSTTYPE_WIDTH-1:0] immsel,
 	output [REG_ADDR_WIDTH-1:0] rd,
 	output [REG_ADDR_WIDTH-1:0] rs1,
 	output [REG_ADDR_WIDTH-1:0] rs2,
-	output [32-1:0] imm
+	output [DATA_WIDTH-1:0] imm,
+	output Asel,
+	output Bsel,
+	output [1:0] MemRW,
+	output [1:0] WBSel,
+	output PCSel,
+	output [4:0] ALUSel,
+	output [1:0] Memload_Extend,
+	output [DATA_WIDTH-1:0] MemMask,
+	output [2:0] CMPSel,
+	output regwen
+	//output wreg_zero
 );
 
 wire [6:0] opcode = inst[6:0];
@@ -12,6 +22,9 @@ wire [2:0] funct3 = inst[14:12];
 wire [REG_ADDR_WIDTH-1:0] raw_rd = inst[11:7];	// rd可能会改变，所以这里的是raw_rd
 assign rs1 = inst[19:15];
 assign rs2 = inst[24:20];
+
+wire [6:0] func7  = inst[31:25];
+
 wire opcode_1_0_00  = (opcode[1:0] == 2'b00);
 wire opcode_1_0_01  = (opcode[1:0] == 2'b01);
 wire opcode_1_0_10  = (opcode[1:0] == 2'b10);
@@ -65,14 +78,6 @@ wire func7_1110001 = (func7 == 7'b1110001);
 wire func7_1100001 = (func7 == 7'b1100001);  
 wire func7_1101001 = (func7 == 7'b1101001);
 
-// wire [INSTTYPE_WIDTH-1:0] immsel = (inst[6:0] == 7'b0110011) ? 3'b000 : // R-type
-//                 (inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011) ? 3'b001 : // I-type
-//                 (inst[6:0] == 7'b0100011) ? 3'b010 : // S-type
-//                 (inst[6:0] == 7'b1100011) ? 3'b011 : // B-type
-//                 (inst[6:0] == 7'b0110111 || inst[6:0] == 7'b0010111) ? 3'b100 : // U-type
-//                 (inst[6:0] == 7'b1101111) ? 3'b101 : // J-type
-//                 3'b000;
-
 wire inst_type_r = inst[6:0] == 7'b0110011;								 // R-type
 wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011;	 // I-type
 wire inst_type_s = inst[6:0] == 7'b0100011;								 // S-type
@@ -119,7 +124,7 @@ wire andi     = op_imm & func3_111;
 wire slli     = op_imm & func3_001 & (inst[31:26] == 6'b000000);
 wire srli     = op_imm & func3_101 & (inst[31:26] == 6'b000000);
 wire srai     = op_imm & func3_101 & (inst[31:26] == 6'b010000);
-wire sxxi_shamt_legl = (instr[25] == 1'b0); //shamt[5] must be zero for RV32I
+wire sxxi_shamt_legl = (inst[25] == 1'b0); //shamt[5] must be zero for RV32I
 wire sxxi_shamt_ilgl =  (slli | srli | srai) & (~sxxi_shamt_legl);
 
 wire add      = op & func3_000 & func7_0000000;
@@ -127,25 +132,32 @@ wire sub      = op & func3_000 & func7_0100000;
 wire sll      = op & func3_001 & func7_0000000;
 wire slt      = op & func3_010 & func7_0000000;
 wire sltu     = op & func3_011 & func7_0000000;
-wire xor      = op & func3_100 & func7_0000000;
+wire xorr      = op & func3_100 & func7_0000000;
 wire srl      = op & func3_101 & func7_0000000;
 wire sra      = op & func3_101 & func7_0100000;
-wire or       = op & func3_110 & func7_0000000;
-wire and      = op & func3_111 & func7_0000000;
+wire orr       = op & func3_110 & func7_0000000;
+wire andd      = op & func3_111 & func7_0000000;
 wire mul      = op & func3_000 & func7_0000001;
 wire mulh     = op & func3_001 & func7_0000001;
 wire mulhu    = op & func3_011 & func7_0000001;
 wire div      = op & func3_100 & func7_0000001;
 wire divu     = op & func3_101 & func7_0000001;
 
+wire beq	= inst_type_b & func3_000;
+wire bne	= inst_type_b & func3_001;
+wire blt	= inst_type_b & func3_100;
+wire bge	= inst_type_b & func3_101;
+wire bltu	= inst_type_b & func3_110;
+wire bgeu	= inst_type_b & func3_111;
+
 // 立即数的符号拓展在此处完成
 assign imm = (sxxi_shamt_ilgl) ? {27'b0, inst[24:20]} : 
 	inst_type_r ? 32'b0 : 
     inst_type_i ? {{20{inst[31]}}, inst[31:20]} : 
     inst_type_s ? {{20{inst[31]}}, inst[31:25], inst[11:7]} : 
-    inst_type_b ? {{20{inst[31]}}, inst[31], inst[7], inst[30:25], inst[11:8], 1'b0} : 
+    inst_type_b ? {{19{inst[31]}}, inst[31], inst[7], inst[30:25], inst[11:8], 1'b0} : 
     inst_type_u ? {inst[31:12], 12'b0} : 
-    inst_type_j ? {{12{inst[31]}}, inst[31], inst[19:12], inst[20], inst[30:21], 1'b0} : 32'b0;
+    inst_type_j ? {{11{inst[31]}}, inst[31], inst[19:12], inst[20], inst[30:21], 1'b0} : 32'b0;
 
 // regwen信号生成，只有s和b时0，其他全为1
 assign regwen = inst_type_r | inst_type_i | inst_type_u | inst_type_j;
@@ -170,33 +182,36 @@ assign PCSel = inst_type_r | inst_type_u | inst_type_s | (inst_type_i & ~jalr);
 // ALUSel信号生成，这一块很复杂，总感觉不对
 assign ALUSel = (add | addi | load | store) ? 5'b0 :
 	(sub) ? 5'b1 :
-	(mul) ? 5'b11 :
-	(mulhu) ? 5'b100 :
-	(mulh) ? 5'b101 :
-	(divu) ? 5'b110 :
-	(div) ? 5'b111 :
-	(and | andi) ? 5'b1000 :
-	(or | ori) ? 5'b1001 :
-	(xor | xori) ? 5'b1010 :
+	(andd | andi) ? 5'b1000 :
+	(orr | ori) ? 5'b1001 :
+	(xorr | xori) ? 5'b1010 :
 	(sll | slli) ? 5'b1011 :
 	(srl | srli) ? 5'b1100 :
 	(sra | srai) ? 5'b1101 :
 	(slt | slti) ? 5'b1111 :
 	(sltu | sltiu) ? 5'b10000 :
-	
+	(lui) ? 5'b10011 :
+	(auipc) ? 5'b10100 : 5'b0;	
 
+// MemMask信号生成，RUBJ全为FFFFFFFF，
+// 上面的方法太蠢了，只要不是load和store，都是FFFFFFFF，load和store再另行判断
+// assign MemMask = (~load | ~store | func3_010) : 32'hFFFFFFFF ?
+// 	(func3_000 | func3_100) : 32'hFF ?
+// 	(func3_001 | func3_101) : 32'hFFFF ? 32'hFFFFFFFF;
+assign MemMask = (func3_000 | func3_100) ? 32'hFF :
+	(func3_001 | func3_101) ? 32'hFFFF : 32'hFFFFFFFF;
 
-// assign imm = immsel == 3'000 : 0 ? (
-//     (immsel == 3'001 : {{20{inst[31]}}, inst[31:20]} ? (
-//         (immsel == 3'010 : {{20{inst[31]}}, inst[31:25], inst[11:7]} ? (
-//             (immsel == 3'011 : {{20{inst[31]}}, inst[31], inst[7], inst[30:25], inst[11:8], 1'b0} ? (
-//                 immsel == 3'100 : {inst[31:12], 12'b0} ? (
-//                     immsel == 3'101 : {{12{inst[31]}}, inst[31], inst[19:12], inst[20], inst[30:21], 1'b0} ? 000
-//                 )
-//             ))
-//         ))
-//     ))
-// )
-//assign imm = {{(20){{inst[31:20]}[11]}},inst[31:20]};
+// Memload_Extend信号生成，只有lb和lh需要单独设置
+assign Memload_Extend = (load | func3_000) ? 2'b1 : (load | func3_001) ? 2'b10 : 0;
+
+// CMPSel信号生成，框图上没画，B型全是1，其他为0
+assign CMPSel = beq ? 3'b000 :
+	bne ? 3'b001 :
+	blt ? 3'b010 :
+	bge ? 3'b011 :
+	bltu ? 3'b100 :
+	bgeu ? 3'b101 : 3'b000;
+
+assign rd = (inst_type_b | inst_type_s) ? 5'b0 : raw_rd;
 
 endmodule
