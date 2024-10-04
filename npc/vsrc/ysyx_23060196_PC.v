@@ -12,7 +12,7 @@ always @(posedge clk) begin
   if (rst)
     curr_pc <= 32'h80000000;  // 在复位时初始化为 0x80000000
 	else 
-		curr_pc <= pc_jmp ? curr_pc + 4 : alu_result;
+		curr_pc <= pc_jmp ? alu_result : curr_pc + 4;
 end
 
 

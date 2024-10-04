@@ -31,6 +31,9 @@ wire [DATA_WIDTH-1:0] wb;
 wire pc_jmp;
 wire [DATA_WIDTH-1:0] alu_result;
 
+wire ebreak;
+wire inst_b;
+
 ysyx_23060196_IDU idu(
 	.inst(inst),
 	.rd(rd),
@@ -46,7 +49,9 @@ ysyx_23060196_IDU idu(
 	.MemMask(mem_mask),
 	.CMPSel(CMPSel),
 	.regwen(regwen),
-	.Memload_Extend(Memload_Extend)
+	.Memload_Extend(Memload_Extend),
+	.ebreak(ebreak),
+	.inst_b(inst_b)
 );
 
 ysyx_23060196_EXU exu(
@@ -65,6 +70,8 @@ ysyx_23060196_EXU exu(
 	.MemMask(mem_mask),
 	.WBSel(WBSel),
 	.PCSel(PCSel),
+	.ebreak(ebreak),
+	.inst_b(inst_b),
 	.wb(wb),
 	.pc_jmp(pc_jmp),
 	.alu_result(alu_result)

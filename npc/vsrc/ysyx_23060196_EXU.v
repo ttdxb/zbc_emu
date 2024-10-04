@@ -1,4 +1,4 @@
-
+import "DPI-C" function void breakend();
 module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 //	input clk,
 //	input rst,
@@ -25,7 +25,8 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 	input [1:0] Memload_Extend,
 	input [1:0] WBSel,
 	input PCSel,
-
+	input ebreak,
+	input inst_b,
 	output [DATA_WIDTH-1:0] wb,
 	output pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result
@@ -39,7 +40,7 @@ wire [DATA_WIDTH-1:0] alu_input2;
 //wire [DATA_WIDTH-1:0] alu_result;
 
 wire cmp_result;
-wire memrdata;
+wire [DATA_WIDTH-1:0] memrdata;
 
 ysyx_23060196_CMP cmp(
 	.num1(rdata1),
@@ -73,7 +74,10 @@ assign wb = (WBSel == 0) ? alu_result :
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的
 // 所以必须得exu输出一个信号来控制pc具体的变化方式
-assign pc_jmp = PCSel | cmp_result;
+assign pc_jmp = PCSel | (inst_b  & cmp_result);
 
+always @(posedge ebreak) begin
+	breakend();
+end
 
 endmodule

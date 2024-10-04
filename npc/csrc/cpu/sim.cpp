@@ -13,8 +13,36 @@ VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
+void vaddr_write(vaddr_t addr, int len, word_t data);
+word_t vaddr_read(vaddr_t addr, int len);
+
 void breakend(void);
 
+extern "C" {
+void memwrite(int addr, int data, int mask)
+{
+	switch (uint32_t(mask))
+	{
+	case 0xFF:
+		vaddr_write(addr, 1, data);
+		break;
+	case 0xFFFF:
+		vaddr_write(addr, 2, data);
+		break;
+	case 0xFFFFFFFF:
+		vaddr_write(addr, 4, data);
+		break;
+	default:
+		break;
+	}
+}
+}
+extern "C" {
+int memread(int addr)
+{
+	return vaddr_read(addr, 4);
+}
+}
 //extern "C" {
 	extern NEMUState nemu_state;
 	uint8_t* guest_to_host(paddr_t paddr);
@@ -34,7 +62,7 @@ uint32_t count = 0;
 void evaldump(Vtop* top, VerilatedVcdC* tfp)
 {
 	top->eval();
-	tfp->dump(count);	
+	tfp->dump(count);
 	count++;
 }
 

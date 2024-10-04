@@ -13,6 +13,8 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output [1:0] Memload_Extend,
 	output [DATA_WIDTH-1:0] MemMask,
 	output [2:0] CMPSel,
+	output ebreak,
+	output inst_b,
 	output regwen
 	//output wreg_zero
 );
@@ -84,6 +86,8 @@ wire inst_type_s = inst[6:0] == 7'b0100011;								 // S-type
 wire inst_type_b = inst[6:0] == 7'b1100011;								 // B-type
 wire inst_type_u = inst[6:0] == 7'b0110111 || inst[6:0] == 7'b0010111;	 // U-type
 wire inst_type_j = inst[6:0] == 7'b1101111;								 // J-type
+
+assign inst_b = inst_type_b;
 
 wire load     = opcode_6_5_00 & opcode_4_2_000 & opcode_1_0_11; 
 wire store    = opcode_6_5_01 & opcode_4_2_000 & opcode_1_0_11; 
@@ -177,7 +181,9 @@ assign WBSel = inst_type_r | inst_type_u | inst_type_b ? 0 :
 	inst_type_s | load ? 2 :0;
 
 // PCSel信号生成，J为0，I型中除jalr都为0，B型都为0，其余为1
-assign PCSel = inst_type_r | inst_type_u | inst_type_s | (inst_type_i & ~jalr);
+// 不要相信上面那条注释，PCSel为无条件跳转指令，只有jal和jalr
+// assign PCSel = inst_type_r | inst_type_u | inst_type_s | (inst_type_i & ~jalr);
+assign PCSel = jalr | jal;
 
 // ALUSel信号生成，这一块很复杂，总感觉不对
 assign ALUSel = (add | addi | load | store) ? 5'b0 :
@@ -213,5 +219,7 @@ assign CMPSel = beq ? 3'b000 :
 	bgeu ? 3'b101 : 3'b000;
 
 assign rd = (inst_type_b | inst_type_s) ? 5'b0 : raw_rd;
+
+assign ebreak = system;
 
 endmodule
