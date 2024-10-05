@@ -16,7 +16,7 @@ always @(posedge clk) begin
 end
 
 
-always @(posedge clk) begin
-		new_pc <= curr_pc;
+always @(*) begin
+		new_pc = curr_pc;
 end
 endmodule

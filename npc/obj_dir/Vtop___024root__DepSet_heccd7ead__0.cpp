@@ -31,17 +31,17 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__1\n"); );
     // Init
-    CData/*4:0*/ __Vdlyvdim0__top__DOT__register__DOT__rf__v0;
-    __Vdlyvdim0__top__DOT__register__DOT__rf__v0 = 0;
-    IData/*31:0*/ __Vdlyvval__top__DOT__register__DOT__rf__v0;
-    __Vdlyvval__top__DOT__register__DOT__rf__v0 = 0;
-    CData/*0:0*/ __Vdlyvset__top__DOT__register__DOT__rf__v0;
-    __Vdlyvset__top__DOT__register__DOT__rf__v0 = 0;
+    CData/*4:0*/ __Vdlyvdim0__top__DOT____Vcellout__register__rf__v0;
+    __Vdlyvdim0__top__DOT____Vcellout__register__rf__v0 = 0;
+    IData/*31:0*/ __Vdlyvval__top__DOT____Vcellout__register__rf__v0;
+    __Vdlyvval__top__DOT____Vcellout__register__rf__v0 = 0;
+    CData/*0:0*/ __Vdlyvset__top__DOT____Vcellout__register__rf__v0;
+    __Vdlyvset__top__DOT____Vcellout__register__rf__v0 = 0;
     IData/*31:0*/ __Vdly__top__DOT__mpc__DOT__curr_pc;
     __Vdly__top__DOT__mpc__DOT__curr_pc = 0;
     // Body
     __Vdly__top__DOT__mpc__DOT__curr_pc = vlSelf->top__DOT__mpc__DOT__curr_pc;
-    __Vdlyvset__top__DOT__register__DOT__rf__v0 = 0U;
+    __Vdlyvset__top__DOT____Vcellout__register__rf__v0 = 0U;
     __Vdly__top__DOT__mpc__DOT__curr_pc = ((IData)(vlSelf->rst)
                                             ? 0x80000000U
                                             : ((((IData)(vlSelf->top__DOT__idu__DOT__jalr) 
@@ -98,36 +98,100 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
                                                     == 
                                                     (0x7fU 
                                                      & vlSelf->inst)))))) {
-        __Vdlyvval__top__DOT__register__DOT__rf__v0 
+        __Vdlyvval__top__DOT____Vcellout__register__rf__v0 
             = ((0U == (IData)(vlSelf->top__DOT__WBSel))
                 ? vlSelf->top__DOT__alu_result : ((1U 
                                                    == (IData)(vlSelf->top__DOT__WBSel))
                                                    ? 
                                                   ((IData)(4U) 
-                                                   + vlSelf->pc)
+                                                   + vlSelf->top__DOT__mpc__DOT__curr_pc)
                                                    : vlSelf->top__DOT__exu__DOT__mem__DOT__rdata_reg));
-        __Vdlyvset__top__DOT__register__DOT__rf__v0 = 1U;
-        __Vdlyvdim0__top__DOT__register__DOT__rf__v0 
+        __Vdlyvset__top__DOT____Vcellout__register__rf__v0 = 1U;
+        __Vdlyvdim0__top__DOT____Vcellout__register__rf__v0 
             = (((0x63U == (0x7fU & vlSelf->inst)) | 
                 (0x23U == (0x7fU & vlSelf->inst))) ? 0U
                 : (0x1fU & (vlSelf->inst >> 7U)));
     }
-    if (__Vdlyvset__top__DOT__register__DOT__rf__v0) {
-        vlSelf->top__DOT__register__DOT__rf[__Vdlyvdim0__top__DOT__register__DOT__rf__v0] 
-            = __Vdlyvval__top__DOT__register__DOT__rf__v0;
+    vlSelf->top__DOT__mpc__DOT__curr_pc = __Vdly__top__DOT__mpc__DOT__curr_pc;
+    if (__Vdlyvset__top__DOT____Vcellout__register__rf__v0) {
+        vlSelf->top__DOT____Vcellout__register__rf[__Vdlyvdim0__top__DOT____Vcellout__register__rf__v0] 
+            = __Vdlyvval__top__DOT____Vcellout__register__rf__v0;
     }
     vlSelf->pc = vlSelf->top__DOT__mpc__DOT__curr_pc;
+    vlSelf->rf[0x1fU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1fU];
+    vlSelf->rf[0x1eU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1eU];
+    vlSelf->rf[0x1dU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1dU];
+    vlSelf->rf[0x1cU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1cU];
+    vlSelf->rf[0x1bU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1bU];
+    vlSelf->rf[0x1aU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x1aU];
+    vlSelf->rf[0x19U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x19U];
+    vlSelf->rf[0x18U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x18U];
+    vlSelf->rf[0x17U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x17U];
+    vlSelf->rf[0x16U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x16U];
+    vlSelf->rf[0x15U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x15U];
+    vlSelf->rf[0x14U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x14U];
+    vlSelf->rf[0x13U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x13U];
+    vlSelf->rf[0x12U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x12U];
+    vlSelf->rf[0x11U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x11U];
+    vlSelf->rf[0x10U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0x10U];
+    vlSelf->rf[0xfU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xfU];
+    vlSelf->rf[0xeU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xeU];
+    vlSelf->rf[0xdU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xdU];
+    vlSelf->rf[0xcU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xcU];
+    vlSelf->rf[0xbU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xbU];
+    vlSelf->rf[0xaU] = vlSelf->top__DOT____Vcellout__register__rf
+        [0xaU];
+    vlSelf->rf[9U] = vlSelf->top__DOT____Vcellout__register__rf
+        [9U];
+    vlSelf->rf[8U] = vlSelf->top__DOT____Vcellout__register__rf
+        [8U];
+    vlSelf->rf[7U] = vlSelf->top__DOT____Vcellout__register__rf
+        [7U];
+    vlSelf->rf[6U] = vlSelf->top__DOT____Vcellout__register__rf
+        [6U];
+    vlSelf->rf[5U] = vlSelf->top__DOT____Vcellout__register__rf
+        [5U];
+    vlSelf->rf[4U] = vlSelf->top__DOT____Vcellout__register__rf
+        [4U];
+    vlSelf->rf[3U] = vlSelf->top__DOT____Vcellout__register__rf
+        [3U];
+    vlSelf->rf[2U] = vlSelf->top__DOT____Vcellout__register__rf
+        [2U];
+    vlSelf->rf[1U] = vlSelf->top__DOT____Vcellout__register__rf
+        [1U];
+    vlSelf->rf[0U] = vlSelf->top__DOT____Vcellout__register__rf
+        [0U];
     vlSelf->top__DOT__rdata1 = ((0U == (0x1fU & (vlSelf->inst 
                                                  >> 0xfU)))
-                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                 ? 0U : vlSelf->top__DOT____Vcellout__register__rf
                                 [(0x1fU & (vlSelf->inst 
                                            >> 0xfU))]);
     vlSelf->top__DOT__rdata2 = ((0U == (0x1fU & (vlSelf->inst 
                                                  >> 0x14U)))
-                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                 ? 0U : vlSelf->top__DOT____Vcellout__register__rf
                                 [(0x1fU & (vlSelf->inst 
                                            >> 0x14U))]);
-    vlSelf->top__DOT__mpc__DOT__curr_pc = __Vdly__top__DOT__mpc__DOT__curr_pc;
 }
 
 void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf);

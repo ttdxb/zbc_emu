@@ -61,6 +61,9 @@ int isa_exec_once(Decode *s)
   // s->isa.inst.val = inst_fetch(&s->snpc, 4);
   // return decode_exec(s);
   sim_once();
+  // sim_once内时钟会翻转两次，视为执行了一次完整的指令，此时pc的值应该也是正常变化了
+  // pc和各个寄存器的值在这里更新
+  update_npcreg_data();
   return get_npcpc_data();
 }
 
@@ -68,7 +71,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->pc = pc;
   s->snpc = pc;
   isa_exec_once(s);
-  cpu.pc = s->dnpc;
+  //cpu.pc = s->dnpc;
 #ifdef CONFIG_ITRACE
   char *p = s->logbuf;
   p += snprintf(p, sizeof(s->logbuf), FMT_WORD ":", s->pc);

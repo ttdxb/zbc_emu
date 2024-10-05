@@ -7,6 +7,7 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "common.h"
+#include "isa.h"
 #include "utils.h"
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
@@ -84,12 +85,13 @@ void init_sim(char** argv)
 	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
+	top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
 	//evaldump(top, tfp);
-	clkupdate(top);
-	evaldump(top, tfp);
-	clkupdate(top);
-	evaldump(top, tfp);
+	// clkupdate(top);
+	// evaldump(top, tfp);
+	// clkupdate(top);
+	// evaldump(top, tfp);
 }
 //extern "C" {
 	void sim_once()
@@ -106,14 +108,19 @@ void init_sim(char** argv)
 
 	void sim_close()
 	{
+		tfp->dump(count);
 		tfp->close();
 		delete top;
 		delete contextp;
 	}
-
-	void get_npcreg_data(uint32_t reg)
+extern CPU_state cpu;
+	void update_npcreg_data()
 	{
-
+		cpu.pc = top->pc;
+		for (int i = 0; i < 32; i++)
+		{
+			cpu.gpr[i] = top->rf[i];
+		}
 	}
 
 	int get_npcpc_data()

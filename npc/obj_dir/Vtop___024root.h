@@ -67,7 +67,8 @@ class Vtop___024root final : public VerilatedModule {
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VicoIterCount;
     IData/*31:0*/ __VactIterCount;
-    VlUnpacked<IData/*31:0*/, 32> top__DOT__register__DOT__rf;
+    VL_OUT(rf[32],31,0);
+    VlUnpacked<IData/*31:0*/, 32> top__DOT____Vcellout__register__rf;
     VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<1> __VicoTriggered;

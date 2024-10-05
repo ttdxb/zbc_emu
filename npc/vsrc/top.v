@@ -2,7 +2,8 @@ module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
 	input clk,
 	input rst,
 	input [DATA_WIDTH-1:0] inst,
-	output [DATA_WIDTH-1:0] pc
+	output [DATA_WIDTH-1:0] pc,
+	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0]
 );
 
 wire [REG_ADDR_WIDTH-1:0] rd;
@@ -33,6 +34,8 @@ wire [DATA_WIDTH-1:0] alu_result;
 
 wire ebreak;
 wire inst_b;
+
+
 
 ysyx_23060196_IDU idu(
 	.inst(inst),
@@ -85,7 +88,8 @@ ysyx_23060196_RegisterFile register(
 	.raddr2(rs2),
 	.wen(regwen),
 	.rdata1(rdata1),
-	.rdata2(rdata2)
+	.rdata2(rdata2),
+	.rf(rf)
 );
 
 ysyx_23060196_PC mpc(

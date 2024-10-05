@@ -83,12 +83,12 @@ VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) 
         = (IData)((0x17U == (0x1fU & vlSelf->inst)));
     vlSelf->top__DOT__rdata1 = ((0U == (0x1fU & (vlSelf->inst 
                                                  >> 0xfU)))
-                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                 ? 0U : vlSelf->top__DOT____Vcellout__register__rf
                                 [(0x1fU & (vlSelf->inst 
                                            >> 0xfU))]);
     vlSelf->top__DOT__rdata2 = ((0U == (0x1fU & (vlSelf->inst 
                                                  >> 0x14U)))
-                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                 ? 0U : vlSelf->top__DOT____Vcellout__register__rf
                                 [(0x1fU & (vlSelf->inst 
                                            >> 0x14U))]);
     vlSelf->top__DOT__idu__DOT____VdfgTmp_hdcc769da__0 
@@ -130,7 +130,7 @@ VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) 
                                                      == 
                                                      (0x7fU 
                                                       & vlSelf->inst))))
-                                               ? vlSelf->pc
+                                               ? vlSelf->top__DOT__mpc__DOT__curr_pc
                                                : vlSelf->top__DOT__rdata1);
     vlSelf->top__DOT__ebreak = (IData)(((0x60U == (0x60U 
                                                    & vlSelf->inst)) 
@@ -574,7 +574,7 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__2(Vtop___024root* vlSelf) 
                                                      == 
                                                      (0x7fU 
                                                       & vlSelf->inst))))
-                                               ? vlSelf->pc
+                                               ? vlSelf->top__DOT__mpc__DOT__curr_pc
                                                : vlSelf->top__DOT__rdata1);
     vlSelf->top__DOT__exu__DOT__alu_input2 = (((0x63U 
                                                 == 
