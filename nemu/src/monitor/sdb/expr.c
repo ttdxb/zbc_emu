@@ -155,9 +155,9 @@ static bool make_token(char *e)
 							// 先将数字转化为字符串
 							char num_str[20];
 							extern CPU_state cpu;
-							sprintf(num_str, "%d", cpu.gpr[i]);
+							sprintf(num_str, "%ld", (int64_t)cpu.gpr[i]);
               //memcpy(tokens[nr_token].str + 1, e + position, pmatch.rm_eo - pmatch.rm_so - 1);
-              memcpy(tokens[nr_token].str, num_str+1, 19);
+              memcpy(tokens[nr_token].str, num_str, 19);
               nr_token++;
               is_reg = true;
               break;
@@ -171,7 +171,7 @@ static bool make_token(char *e)
             char num_str[20];
 						extern CPU_state cpu;
 						sprintf(num_str, "%ld", (int64_t)cpu.pc);
-            memcpy(tokens[nr_token].str, num_str+1, 19);
+            memcpy(tokens[nr_token].str, num_str, 19);
             nr_token++;
             is_reg = true;
             break;
