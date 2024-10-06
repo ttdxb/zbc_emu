@@ -71,6 +71,8 @@ VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) 
         = (IData)((0xbU == (0x1fU & vlSelf->inst)));
     vlSelf->top__DOT__idu__DOT____VdfgTmp_h9260baa9__0 
         = (IData)((0xfU == (0x1fU & vlSelf->inst)));
+    vlSelf->top__DOT__idu__DOT____VdfgTmp_h70e47a00__0 
+        = (IData)((0x17U == (0x1fU & vlSelf->inst)));
     vlSelf->top__DOT__idu__DOT____VdfgTmp_hd73657e7__0 
         = (IData)((0x1bU == (0x1fU & vlSelf->inst)));
     vlSelf->top__DOT__MemRW = ((0x23U == (0x7fU & vlSelf->inst))
@@ -79,8 +81,6 @@ VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) 
                                          ? 0U : 2U));
     vlSelf->top__DOT__idu__DOT____VdfgTmp_h66321acc__0 
         = (IData)((7U == (0x1fU & vlSelf->inst)));
-    vlSelf->top__DOT__idu__DOT____VdfgTmp_h70e47a00__0 
-        = (IData)((0x17U == (0x1fU & vlSelf->inst)));
     vlSelf->top__DOT__rdata1 = ((0U == (0x1fU & (vlSelf->inst 
                                                  >> 0xfU)))
                                  ? 0U : vlSelf->top__DOT____Vcellout__register__rf
@@ -303,23 +303,7 @@ VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) 
                                                                 (0x7000U 
                                                                  & vlSelf->inst))))
                                                           ? 0x10U
-                                                          : 
-                                                         ((IData)(
-                                                                  ((0x20U 
-                                                                    == 
-                                                                    (0x60U 
-                                                                     & vlSelf->inst)) 
-                                                                   & (IData)(vlSelf->top__DOT__idu__DOT____VdfgTmp_h70e47a00__0)))
-                                                           ? 0x13U
-                                                           : 
-                                                          ((IData)(
-                                                                   ((0U 
-                                                                     == 
-                                                                     (0x60U 
-                                                                      & vlSelf->inst)) 
-                                                                    & (IData)(vlSelf->top__DOT__idu__DOT____VdfgTmp_h70e47a00__0)))
-                                                            ? 0x14U
-                                                            : 0U))))))))))));
+                                                          : 0U))))))))));
     vlSelf->top__DOT__imm = (((vlSelf->inst >> 0x19U) 
                               & ((IData)(vlSelf->top__DOT__idu__DOT__slli) 
                                  | ((IData)(vlSelf->top__DOT__idu__DOT__srli) 

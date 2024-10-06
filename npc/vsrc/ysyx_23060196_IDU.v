@@ -195,9 +195,9 @@ assign ALUSel = (add | addi | load | store) ? 5'b0 :
 	(srl | srli) ? 5'b1100 :
 	(sra | srai) ? 5'b1101 :
 	(slt | slti) ? 5'b1111 :
-	(sltu | sltiu) ? 5'b10000 :
-	(lui) ? 5'b10011 :
-	(auipc) ? 5'b10100 : 5'b0;	
+	(sltu | sltiu) ? 5'b10000 : 5'b0;
+	// (lui) ? 5'b10011 :
+	// (auipc) ? 5'b10100 : 5'b0;	
 
 // MemMask信号生成，RUBJ全为FFFFFFFF，
 // 上面的方法太蠢了，只要不是load和store，都是FFFFFFFF，load和store再另行判断
