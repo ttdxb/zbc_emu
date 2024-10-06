@@ -24,6 +24,7 @@
 #include <difftest.h>
 #include <sim.h>
 #include <locale.h>
+#include <def.h>
 
 void check_watchpoint(Decode *_this);
 void check_breakpoint(Decode *_this);
@@ -46,7 +47,7 @@ static bool g_print_step = false;
 
 void device_update();
 
-static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
+void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 #ifdef CONFIG_ITRACE_COND
   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
@@ -103,6 +104,7 @@ static void execute(uint64_t n) {
   for (;n > 0; n --) {
     exec_once(&s, cpu.pc);
     g_nr_guest_inst ++;
+    difftest_step((&s)->pc, cpu.pc);
     trace_and_difftest(&s, cpu.pc);
     if (nemu_state.state != NEMU_RUNNING) break;
 //    IFDEF(CONFIG_DEVICE, device_update());
