@@ -19,15 +19,37 @@
 #include <memory/paddr.h>
 
 __EXPORT void difftest_memcpy(paddr_t addr, void *buf, size_t n, bool direction) {
-  assert(0);
+  // assert(0);
+  uint8_t *ref_addr = guest_to_host(addr);
+  uint8_t *dut_addr = (uint8_t *)buf;
+  if(direction) {
+    for (uint64_t i = 0; i < n; i++)
+      ref_addr[i] = dut_addr[i];
+  } else {
+    for (uint64_t i = 0; i < n; i++)
+      dut_addr[i] = ref_addr[i];
+  }  
+
 }
 
 __EXPORT void difftest_regcpy(void *dut, bool direction) {
-  assert(0);
+  // assert(0);
+    if (direction)
+    {
+      for (int i = 0; i < RISCV_GPR_NUM; i++)
+        cpu.gpr[i] = ((RISCV_GPR_TYPE*)dut)[i];
+      cpu.pc = ((RISCV_GPR_TYPE *)dut)[RISCV_GPR_NUM];
+    } else
+    {
+      for (int i = 0; i < RISCV_GPR_NUM; i++)
+        ((RISCV_GPR_TYPE *)dut)[i] = cpu.gpr[i];
+      ((RISCV_GPR_TYPE *)dut)[RISCV_GPR_NUM] = cpu.pc;
+    }
 }
 
 __EXPORT void difftest_exec(uint64_t n) {
-  assert(0);
+  // assert(0);
+  cpu_exec(n);
 }
 
 __EXPORT void difftest_raise_intr(word_t NO) {
