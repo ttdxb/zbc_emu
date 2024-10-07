@@ -87,10 +87,15 @@ void init_sim(char** argv)
 
 	top->rst = 1;
 	//evaldump(top, tfp);
+
 	clkupdate(top);
-	evaldump(top, tfp);
+
+	top->eval();
+	//evaldump(top, tfp);
+
 	top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
+	
 	//evaldump(top, tfp);
 	// clkupdate(top);
 	// evaldump(top, tfp);
@@ -100,11 +105,13 @@ void init_sim(char** argv)
 //extern "C" {
 	void sim_once()
 	{
+		
+		clkupdate(top);
+		evaldump(top, tfp);
+
 		printf("currpc:%x\n", top->pc);
 		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
 		top->inst = pmem_read(top->pc, 4);
-		clkupdate(top);
-		evaldump(top, tfp);
 
 		clkupdate(top);
 		evaldump(top, tfp);

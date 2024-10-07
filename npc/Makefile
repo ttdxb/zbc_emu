@@ -24,8 +24,12 @@ all: veri
 veri:
 	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
 
+# npc启动参数
+IMG = 
+ARGS =
+
 run: veri
-	./obj_dir/Vtop
+	./obj_dir/Vtop $(ARGS) $(IMG)
 
 gdb: veri
 	udb ./obj_dir/Vtop	
