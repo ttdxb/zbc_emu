@@ -14,7 +14,6 @@ VL_ATTR_COLD void Vtop_top___ctor_var_reset(Vtop_top* vlSelf) {
     // Body
     vlSelf->clk = VL_RAND_RESET_I(1);
     vlSelf->rst = VL_RAND_RESET_I(1);
-    vlSelf->inst = VL_RAND_RESET_I(32);
     vlSelf->pc = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->rf[__Vi0] = VL_RAND_RESET_I(32);
@@ -42,7 +41,11 @@ VL_ATTR_COLD void Vtop_top___ctor_var_reset(Vtop_top* vlSelf) {
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
     vlSelf->__PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__PVT__inst_b = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__load_signextern = VL_RAND_RESET_I(2);
+    vlSelf->__PVT__inst_reg = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__inst = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->__Vcellout__register__rf[__Vi0] = VL_RAND_RESET_I(32);
     }
+    vlSelf->__Vfunc_get_inst__0__Vfuncout = 0;
 }

@@ -27,6 +27,7 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___ctor_var_reset(Vtop_ysyx_23060196_EXU
     vlSelf->__PVT__PCSel = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__PVT__inst_b = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__load_signextern = VL_RAND_RESET_I(2);
     vlSelf->__PVT__wb = VL_RAND_RESET_I(32);
     vlSelf->__PVT__pc_jmp = VL_RAND_RESET_I(1);
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);

@@ -31,6 +31,7 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     VL_IN8(__PVT__WBSel,1,0);
     VL_IN8(__PVT__PCSel,0,0);
     VL_IN8(__PVT__inst_b,0,0);
+    VL_IN8(__PVT__load_signextern,1,0);
     VL_OUT8(__PVT__pc_jmp,0,0);
     CData/*0:0*/ __PVT__cmp_result;
     VL_IN(__PVT__imm,31,0);

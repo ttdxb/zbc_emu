@@ -41,7 +41,7 @@ class Vtop_top final : public VerilatedModule {
     CData/*0:0*/ __PVT__pc_jmp;
     CData/*0:0*/ __PVT__ebreak;
     CData/*0:0*/ __PVT__inst_b;
-    VL_IN(inst,31,0);
+    CData/*1:0*/ __PVT__load_signextern;
     VL_OUT(pc,31,0);
     IData/*31:0*/ __PVT__imm;
     IData/*31:0*/ __PVT__rdata1;
@@ -50,6 +50,9 @@ class Vtop_top final : public VerilatedModule {
     IData/*31:0*/ __PVT__mem_mask;
     IData/*31:0*/ __PVT__wb;
     IData/*31:0*/ __PVT__alu_result;
+    IData/*31:0*/ __PVT__inst_reg;
+    IData/*31:0*/ __PVT__inst;
+    IData/*31:0*/ __Vfunc_get_inst__0__Vfuncout;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

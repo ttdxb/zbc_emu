@@ -18,6 +18,8 @@ extern "C" {
     // DPI IMPORTS
     // DPI import at vsrc/ysyx_23060196_EXU.v:1:30
     extern void breakend();
+    // DPI import at vsrc/top.v:1:29
+    extern int get_inst(int pc);
     // DPI import at vsrc/ysyx_23060196_MEM.v:2:29
     extern int memread(int addr);
     // DPI import at vsrc/ysyx_23060196_MEM.v:1:30

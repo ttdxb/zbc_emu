@@ -7,17 +7,17 @@
 
 #include "Vtop_ysyx_23060196_IDU.h"
 
-VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_ysyx_23060196_IDU* vlSelf) {
+VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0(Vtop_ysyx_23060196_IDU* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0\n"); );
     // Body
-    vlSelf->__PVT__raw_rd = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 7U, 5U));
     vlSelf->__PVT__sxxi_shamt_legl = (1U & (~ VL_BITSEL_IIII(32, vlSelf->__PVT__inst, 0x19U)));
+    vlSelf->__PVT__raw_rd = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 7U, 5U));
     vlSelf->__PVT__rs1 = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0xfU, 5U));
+    vlSelf->__PVT__rs2 = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0x14U, 5U));
     vlSelf->__PVT__inst_type_r = (0x33U == (0x7fU & 
                                             VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U)));
-    vlSelf->__PVT__rs2 = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0x14U, 5U));
     vlSelf->__PVT__inst_type_i = ((0x13U == (0x7fU 
                                              & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U))) 
                                   | (3U == (0x7fU & 
@@ -89,15 +89,15 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
     vlSelf->__PVT__opcode_1_0_01 = (1U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 0U, 2U)));
     vlSelf->__PVT__opcode_1_0_10 = (2U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 0U, 2U)));
     vlSelf->__PVT__opcode_4_2_111 = (7U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
-    vlSelf->__PVT__opcode_4_2_010 = (2U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
-    vlSelf->__PVT__opcode_4_2_101 = (5U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
-    vlSelf->__PVT__opcode_4_2_110 = (6U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
-    vlSelf->__PVT__opcode_6_5_10 = (2U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 5U, 2U)));
-    vlSelf->__PVT__opcode_4_2_011 = (3U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
     vlSelf->__PVT__MemRW = ((IData)(vlSelf->__PVT__inst_type_s)
                              ? 1U : ((3U == (IData)(vlSelf->__PVT__opcode))
                                       ? 0U : 2U));
+    vlSelf->__PVT__opcode_4_2_010 = (2U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
+    vlSelf->__PVT__opcode_4_2_110 = (6U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
+    vlSelf->__PVT__opcode_6_5_10 = (2U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 5U, 2U)));
+    vlSelf->__PVT__opcode_4_2_011 = (3U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
     vlSelf->__PVT__opcode_4_2_001 = (1U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
+    vlSelf->__PVT__opcode_4_2_101 = (5U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
     vlSelf->__PVT__opcode_6_5_11 = (3U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 5U, 2U)));
     vlSelf->__PVT__opcode_4_2_000 = (0U == (7U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 2U, 3U)));
     vlSelf->__PVT__opcode_6_5_01 = (1U == (3U & VL_SEL_IIII(7, (IData)(vlSelf->__PVT__opcode), 5U, 2U)));
@@ -114,14 +114,14 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
                           & (IData)(vlSelf->__PVT__func3_000));
     vlSelf->__PVT__bne = ((IData)(vlSelf->__PVT__inst_type_b) 
                           & (IData)(vlSelf->__PVT__func3_001));
-    vlSelf->__PVT__bge = ((IData)(vlSelf->__PVT__inst_type_b) 
-                          & (IData)(vlSelf->__PVT__func3_101));
     vlSelf->__PVT__MemMask = (((IData)(vlSelf->__PVT__func3_000) 
                                | (IData)(vlSelf->__PVT__func3_100))
                                ? 0xffU : (((IData)(vlSelf->__PVT__func3_001) 
                                            | (IData)(vlSelf->__PVT__func3_101))
                                            ? 0xffffU
                                            : 0xffffffffU));
+    vlSelf->__PVT__bge = ((IData)(vlSelf->__PVT__inst_type_b) 
+                          & (IData)(vlSelf->__PVT__func3_101));
     vlSelf->__PVT__madd = (((IData)(vlSelf->__PVT__opcode_6_5_10) 
                             & (IData)(vlSelf->__PVT__opcode_4_2_000)) 
                            & (IData)(vlSelf->__PVT__opcode_1_0_11));
@@ -161,9 +161,6 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
     vlSelf->__PVT__auipc = (((IData)(vlSelf->__PVT__opcode_6_5_00) 
                              & (IData)(vlSelf->__PVT__opcode_4_2_101)) 
                             & (IData)(vlSelf->__PVT__opcode_1_0_11));
-    vlSelf->__PVT__lui = (((IData)(vlSelf->__PVT__opcode_6_5_01) 
-                           & (IData)(vlSelf->__PVT__opcode_4_2_101)) 
-                          & (IData)(vlSelf->__PVT__opcode_1_0_11));
     vlSelf->__PVT__resved1 = (((IData)(vlSelf->__PVT__opcode_6_5_10) 
                                & (IData)(vlSelf->__PVT__opcode_4_2_101)) 
                               & (IData)(vlSelf->__PVT__opcode_1_0_11));
@@ -194,6 +191,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
     vlSelf->__PVT__store = (((IData)(vlSelf->__PVT__opcode_6_5_01) 
                              & (IData)(vlSelf->__PVT__opcode_4_2_000)) 
                             & (IData)(vlSelf->__PVT__opcode_1_0_11));
+    vlSelf->__PVT__lui = (((IData)(vlSelf->__PVT__opcode_6_5_01) 
+                           & (IData)(vlSelf->__PVT__opcode_4_2_101)) 
+                          & (IData)(vlSelf->__PVT__opcode_1_0_11));
     vlSelf->__PVT__load = (((IData)(vlSelf->__PVT__opcode_6_5_00) 
                             & (IData)(vlSelf->__PVT__opcode_4_2_000)) 
                            & (IData)(vlSelf->__PVT__opcode_1_0_11));
@@ -233,10 +233,18 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
                                                      | (IData)(vlSelf->__PVT__load))
                                                      ? 2U
                                                      : 0U))), 0U, 2U));
+    vlSelf->__PVT__load_signextern = (((IData)(vlSelf->__PVT__load) 
+                                       & (IData)(vlSelf->__PVT__func3_000))
+                                       ? 0U : (((IData)(vlSelf->__PVT__load) 
+                                                & (IData)(vlSelf->__PVT__func3_001))
+                                                ? 1U
+                                                : 2U));
     vlSelf->__PVT__Memload_Extend = (((IData)(vlSelf->__PVT__load) 
-                                      & (IData)(vlSelf->__PVT__func3_000))
+                                      & ((IData)(vlSelf->__PVT__func3_000) 
+                                         | (IData)(vlSelf->__PVT__func3_100)))
                                       ? 1U : (((IData)(vlSelf->__PVT__load) 
-                                               & (IData)(vlSelf->__PVT__func3_001))
+                                               & ((IData)(vlSelf->__PVT__func3_001) 
+                                                  | (IData)(vlSelf->__PVT__func3_101)))
                                                ? 2U
                                                : 0U));
     vlSelf->__PVT__mul = (((IData)(vlSelf->__PVT__op) 
@@ -305,6 +313,10 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
     vlSelf->__PVT__srai = (((IData)(vlSelf->__PVT__op_imm) 
                             & (IData)(vlSelf->__PVT__func3_101)) 
                            & (0x10U == (0x3fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0x1aU, 6U))));
+    vlSelf->__PVT__sxxi_shamt_ilgl = ((((IData)(vlSelf->__PVT__slli) 
+                                        | (IData)(vlSelf->__PVT__srli)) 
+                                       | (IData)(vlSelf->__PVT__srai)) 
+                                      & (~ (IData)(vlSelf->__PVT__sxxi_shamt_legl)));
     vlSelf->__PVT__ALUSel = (((((IData)(vlSelf->__PVT__add) 
                                 | (IData)(vlSelf->__PVT__addi)) 
                                | (IData)(vlSelf->__PVT__load)) 
@@ -341,12 +353,13 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___ico_sequent__TOP__top__idu__0(Vtop_y
                                                         (((IData)(vlSelf->__PVT__sltu) 
                                                           | (IData)(vlSelf->__PVT__sltiu))
                                                           ? 0x10U
-                                                          : 0U))))))))));
-    vlSelf->__PVT__sxxi_shamt_ilgl = ((((IData)(vlSelf->__PVT__slli) 
-                                        | (IData)(vlSelf->__PVT__srli)) 
-                                       | (IData)(vlSelf->__PVT__srai)) 
-                                      & (~ (IData)(vlSelf->__PVT__sxxi_shamt_legl)));
-    vlSelf->__PVT__imm = ((IData)(vlSelf->__PVT__sxxi_shamt_ilgl)
+                                                          : 
+                                                         ((IData)(vlSelf->__PVT__lui)
+                                                           ? 0x15U
+                                                           : 0U)))))))))));
+    vlSelf->__PVT__imm = ((((IData)(vlSelf->__PVT__slli) 
+                            | (IData)(vlSelf->__PVT__srli)) 
+                           | (IData)(vlSelf->__PVT__srai))
                            ? VL_EXTEND_II(32,5, (0x1fU 
                                                  & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0x14U, 5U)))
                            : ((IData)(vlSelf->__PVT__inst_type_r)

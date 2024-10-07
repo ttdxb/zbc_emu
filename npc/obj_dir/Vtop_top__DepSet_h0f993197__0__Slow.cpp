@@ -13,6 +13,7 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+      Vtop_top___stl_sequent__TOP__top__0\n"); );
     // Body
+    vlSelf->__PVT__inst = vlSelf->__PVT__inst_reg;
     vlSelf->__Vcellout__register__rf[0x1fU] = vlSymsp->TOP__top__register.__PVT__rf
         [0x1fU];
     vlSelf->__Vcellout__register__rf[0x1eU] = vlSymsp->TOP__top__register.__PVT__rf
@@ -80,8 +81,8 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf) {
     vlSymsp->TOP__top__mpc.__PVT__rst = vlSelf->rst;
     vlSymsp->TOP__top__register.__PVT__clk = vlSelf->clk;
     vlSymsp->TOP__top__mpc.__PVT__clk = vlSelf->clk;
-    vlSymsp->TOP__top__idu.__PVT__inst = vlSelf->inst;
     vlSelf->pc = vlSymsp->TOP__top__mpc.__PVT__new_pc;
+    vlSymsp->TOP__top__idu.__PVT__inst = vlSelf->__PVT__inst;
     vlSelf->rf[0x1fU] = vlSelf->__Vcellout__register__rf
         [0x1fU];
     vlSelf->rf[0x1eU] = vlSelf->__Vcellout__register__rf
@@ -167,6 +168,7 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__1(Vtop_top* vlSelf) {
     vlSelf->__PVT__ebreak = vlSymsp->TOP__top__idu.__PVT__ebreak;
     vlSelf->__PVT__PCSel = vlSymsp->TOP__top__idu.__PVT__PCSel;
     vlSelf->__PVT__WBSel = vlSymsp->TOP__top__idu.__PVT__WBSel;
+    vlSelf->__PVT__load_signextern = vlSymsp->TOP__top__idu.__PVT__load_signextern;
     vlSelf->__PVT__Memload_Extend = vlSymsp->TOP__top__idu.__PVT__Memload_Extend;
     vlSelf->__PVT__ALUSel = vlSymsp->TOP__top__idu.__PVT__ALUSel;
     vlSelf->__PVT__imm = vlSymsp->TOP__top__idu.__PVT__imm;
@@ -183,6 +185,7 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__1(Vtop_top* vlSelf) {
     vlSymsp->TOP__top__exu.__PVT__ebreak = vlSelf->__PVT__ebreak;
     vlSymsp->TOP__top__exu.__PVT__PCSel = vlSelf->__PVT__PCSel;
     vlSymsp->TOP__top__exu.__PVT__WBSel = vlSelf->__PVT__WBSel;
+    vlSymsp->TOP__top__exu.__PVT__load_signextern = vlSelf->__PVT__load_signextern;
     vlSymsp->TOP__top__exu.__PVT__Memload_Extend = vlSelf->__PVT__Memload_Extend;
     vlSymsp->TOP__top__exu.__PVT__ALUSel = vlSelf->__PVT__ALUSel;
     vlSymsp->TOP__top__exu.__PVT__imm = vlSelf->__PVT__imm;
@@ -206,15 +209,8 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__3(Vtop_top* vlSelf) {
     // Body
     vlSelf->__PVT__alu_result = vlSymsp->TOP__top__exu.__PVT__alu_result;
     vlSelf->__PVT__pc_jmp = vlSymsp->TOP__top__exu.__PVT__pc_jmp;
+    vlSelf->__PVT__wb = vlSymsp->TOP__top__exu.__PVT__wb;
     vlSymsp->TOP__top__mpc.__PVT__alu_result = vlSelf->__PVT__alu_result;
     vlSymsp->TOP__top__mpc.__PVT__pc_jmp = vlSelf->__PVT__pc_jmp;
-}
-
-VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__4(Vtop_top* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+      Vtop_top___stl_sequent__TOP__top__4\n"); );
-    // Body
-    vlSelf->__PVT__wb = vlSymsp->TOP__top__exu.__PVT__wb;
     vlSymsp->TOP__top__register.__PVT__wdata = vlSelf->__PVT__wb;
 }

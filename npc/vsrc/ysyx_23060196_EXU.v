@@ -27,6 +27,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 	input PCSel,
 	input ebreak,
 	input inst_b,
+	input [1:0] load_signextern,
 	output [DATA_WIDTH-1:0] wb,
 	output pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result
@@ -65,7 +66,8 @@ ysyx_23060196_MEM mem(
 	.mask(MemMask),
 	.addr(alu_result),
 	.data(rdata2),
-	.rdata(memrdata)
+	.rdata(memrdata),
+	.load_signextern(load_signextern)
 );
 
 assign wb = (WBSel == 0) ? alu_result : 

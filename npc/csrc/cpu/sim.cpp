@@ -19,6 +19,11 @@ word_t vaddr_read(vaddr_t addr, int len);
 
 void breakend(void);
 
+extern NEMUState nemu_state;
+uint8_t* guest_to_host(paddr_t paddr);
+paddr_t host_to_guest(uint8_t *haddr);
+word_t pmem_read(paddr_t addr, int len);
+
 extern "C" {
 void memwrite(int addr, int data, int mask)
 {
@@ -48,12 +53,16 @@ int __attribute__((optimize("O0"))) memread(int addr)
 	return result;
 }
 }
-//extern "C" {
-	extern NEMUState nemu_state;
-	uint8_t* guest_to_host(paddr_t paddr);
-	paddr_t host_to_guest(uint8_t *haddr);
-	word_t pmem_read(paddr_t addr, int len);
-//}
+
+extern "C" {
+	int get_inst(int pc)
+	{
+		if (top->pc == 0)
+			return 0;
+		else
+			return (int)pmem_read(top->pc, 4);
+	}
+}
 
 void breakend(void)
 {
@@ -87,15 +96,10 @@ void init_sim(char** argv)
 
 	top->rst = 1;
 	//evaldump(top, tfp);
-
 	clkupdate(top);
-
-	top->eval();
-	//evaldump(top, tfp);
-
-	top->inst = pmem_read(top->pc, 4);
+	evaldump(top, tfp);
+	//top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
-	
 	//evaldump(top, tfp);
 	// clkupdate(top);
 	// evaldump(top, tfp);
@@ -105,13 +109,14 @@ void init_sim(char** argv)
 //extern "C" {
 	void sim_once()
 	{
-		
+		//printf("currpc:%x\n", top->pc);
+		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
+		// top->inst = pmem_read(top->pc, 4);
+
+		// evaldump(top, tfp);
+
 		clkupdate(top);
 		evaldump(top, tfp);
-
-		printf("currpc:%x\n", top->pc);
-		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
-		top->inst = pmem_read(top->pc, 4);
 
 		clkupdate(top);
 		evaldump(top, tfp);

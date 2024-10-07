@@ -17,6 +17,11 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___stl_sequent__TOP__top__exu__alu__0(Vt
     vlSelf->__PVT__mul_high_result_signed = VL_MULS_QQQ(64, 
                                                         VL_EXTENDS_QI(64,32, vlSelf->__PVT__num1), 
                                                         VL_EXTENDS_QI(64,32, vlSelf->__PVT__num2));
+    vlSelf->__PVT__sra = ((0x1fU >= vlSelf->__PVT__num2)
+                           ? VL_SHIFTRS_III(32,32,32, vlSelf->__PVT__num1, vlSelf->__PVT__num2)
+                           : (- ((0x1fU >= 0x1fU) ? 
+                                 (vlSelf->__PVT__num1 
+                                  >> 0x1fU) : 0U)));
     vlSelf->__PVT__result = ((0U == (IData)(vlSelf->__PVT__alu_sel))
                               ? (vlSelf->__PVT__num1 
                                  + vlSelf->__PVT__num2)
@@ -55,13 +60,7 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___stl_sequent__TOP__top__exu__alu__0(Vt
                                                    : 
                                                   ((0xdU 
                                                     == (IData)(vlSelf->__PVT__alu_sel))
-                                                    ? 
-                                                   ((0x1fU 
-                                                     >= vlSelf->__PVT__num2)
-                                                     ? 
-                                                    (vlSelf->__PVT__num1 
-                                                     >> vlSelf->__PVT__num2)
-                                                     : 0U)
+                                                    ? vlSelf->__PVT__sra
                                                     : 
                                                    ((0xeU 
                                                      == (IData)(vlSelf->__PVT__alu_sel))
@@ -95,7 +94,7 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___stl_sequent__TOP__top__exu__alu__0(Vt
                                                           >= 0xcU)
                                                           ? 
                                                          (vlSelf->__PVT__num2 
-                                                          >> 0xcU)
+                                                          << 0xcU)
                                                           : 0U)
                                                          : 
                                                         ((0x14U 
@@ -105,10 +104,14 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___stl_sequent__TOP__top__exu__alu__0(Vt
                                                             >= 0xcU)
                                                             ? 
                                                            (vlSelf->__PVT__num2 
-                                                            >> 0xcU)
+                                                            << 0xcU)
                                                             : 0U) 
                                                           + vlSelf->__PVT__num1)
-                                                          : 0U))))))))))))));
+                                                          : 
+                                                         ((0x15U 
+                                                           == (IData)(vlSelf->__PVT__alu_sel))
+                                                           ? vlSelf->__PVT__num2
+                                                           : 0U)))))))))))))));
 }
 
 VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___ctor_var_reset(Vtop_ysyx_23060196_Alu* vlSelf) {
@@ -122,4 +125,5 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_Alu___ctor_var_reset(Vtop_ysyx_23060196_Alu
     vlSelf->__PVT__result = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mul_high_result_unsigned = VL_RAND_RESET_Q(64);
     vlSelf->__PVT__mul_high_result_signed = VL_RAND_RESET_Q(64);
+    vlSelf->__PVT__sra = VL_RAND_RESET_I(32);
 }

@@ -29,6 +29,7 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
         VL_OUT8(__PVT__ebreak,0,0);
         VL_OUT8(__PVT__inst_b,0,0);
         VL_OUT8(__PVT__regwen,0,0);
+        VL_OUT8(__PVT__load_signextern,1,0);
         CData/*6:0*/ __PVT__opcode;
         CData/*2:0*/ __PVT__funct3;
         CData/*4:0*/ __PVT__raw_rd;
@@ -78,9 +79,9 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
         CData/*0:0*/ __PVT__func7_1110000;
         CData/*0:0*/ __PVT__func7_1010000;
         CData/*0:0*/ __PVT__func7_1101000;
-        CData/*0:0*/ __PVT__func7_1111000;
     };
     struct {
+        CData/*0:0*/ __PVT__func7_1111000;
         CData/*0:0*/ __PVT__func7_1010001;
         CData/*0:0*/ __PVT__func7_1110001;
         CData/*0:0*/ __PVT__func7_1100001;
@@ -144,9 +145,9 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
         CData/*0:0*/ __PVT__mulhu;
         CData/*0:0*/ __PVT__div;
         CData/*0:0*/ __PVT__divu;
-        CData/*0:0*/ __PVT__beq;
     };
     struct {
+        CData/*0:0*/ __PVT__beq;
         CData/*0:0*/ __PVT__bne;
         CData/*0:0*/ __PVT__blt;
         CData/*0:0*/ __PVT__bge;

@@ -26,21 +26,27 @@ class Vtop___024root final : public VerilatedModule {
     CData/*0:0*/ __Vtrigrprev__TOP__top__exu____PVT__ebreak;
     CData/*0:0*/ __Vtrigrprev__TOP__top__mpc____PVT__clk;
     CData/*0:0*/ __Vtrigrprev__TOP__top__register____PVT__clk;
+    CData/*1:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__MemRW;
+    CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
     CData/*0:0*/ __VnbaContinue;
-    VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VicoIterCount;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__pc;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__addr;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__data;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__load_mask;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__mask;
     IData/*31:0*/ __VactIterCount;
     IData/*31:0*/ __VnbaIterCount;
     VL_OUT(rf[32],31,0);
-    VlUnpacked<CData/*0:0*/, 5> __Vm_traceActivity;
+    VlUnpacked<CData/*0:0*/, 7> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<1> __VicoTriggered;
-    VlTriggerVec<3> __VactTriggered;
-    VlTriggerVec<3> __VpreTriggered;
-    VlTriggerVec<3> __VnbaTriggered;
+    VlTriggerVec<5> __VactTriggered;
+    VlTriggerVec<5> __VpreTriggered;
+    VlTriggerVec<5> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;
