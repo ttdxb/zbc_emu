@@ -22,6 +22,7 @@ void breakend(void);
 extern "C" {
 void memwrite(int addr, int data, int mask)
 {
+	
 	switch (uint32_t(mask))
 	{
 	case 0xFF:
