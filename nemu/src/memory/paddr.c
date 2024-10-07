@@ -87,8 +87,8 @@ void mtrace_write(paddr_t addr, int len, word_t data)
     if (mtrace_nomal_info_sw == 1)
     {
         if (log_fp != NULL)
-            log_write("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
-        printf("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+            log_write("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
+        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
 
         // When mtrace traces an address equal to mwa, it prints a log
         if (is_watch_addr(addr, len))
