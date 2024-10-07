@@ -173,7 +173,7 @@ assign Bsel = inst_type_b | inst_type_i | inst_type_u | inst_type_j | inst_type_
 assign Asel = inst_type_u | inst_type_b | inst_type_j;
 
 // MemRW信号生成，S全为1，opcode=0000011全为0，其余全为2
-assign MemRW = inst_type_s ? 2'b01 : (opcode == 0000011 ? 2'b0 : 2'b10);
+assign MemRW = inst_type_s ? 2'b01 : (opcode == 7'b0000011 ? 2'b0 : 2'b10);
 
 // WBSel信号生成，RUB为0，J为1，S为2，I型中jalr是1，几个读存储器的是2，剩下的都是0
 assign WBSel = inst_type_r | inst_type_u | inst_type_b ? 0 : 
@@ -208,7 +208,7 @@ assign MemMask = (func3_000 | func3_100) ? 32'hFF :
 	(func3_001 | func3_101) ? 32'hFFFF : 32'hFFFFFFFF;
 
 // Memload_Extend信号生成，只有lb和lh需要单独设置
-assign Memload_Extend = (load | func3_000) ? 2'b1 : (load | func3_001) ? 2'b10 : 0;
+assign Memload_Extend = (load & func3_000) ? 2'b01 : (load & func3_001) ? 2'b10 : 2'b0;
 
 // CMPSel信号生成，框图上没画，B型全是1，其他为0
 assign CMPSel = beq ? 3'b000 :

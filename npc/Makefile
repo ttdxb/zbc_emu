@@ -1,5 +1,5 @@
 # 编译选项
-VFLAGS = --cc --exe --trace --build
+VFLAGS = -O0 -fno-inline --cc --exe --trace --build
 CFLAGS = -Wall -g
 LDFLAGS = -lreadline
 

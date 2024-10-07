@@ -39,9 +39,12 @@ void memwrite(int addr, int data, int mask)
 }
 }
 extern "C" {
-int memread(int addr)
+
+int __attribute__((optimize("O0"))) memread(int addr)
 {
-	return vaddr_read(addr, 4);
+	
+	uint32_t result = vaddr_read(addr, 4);
+	return result;
 }
 }
 //extern "C" {
