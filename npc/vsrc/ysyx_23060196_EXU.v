@@ -71,7 +71,7 @@ ysyx_23060196_MEM mem(
 );
 
 assign wb = (WBSel == 0) ? alu_result : 
-	(WBSel == 1) ? pc + 4 : memrdata;
+	(WBSel == 1) ? pc + 32'b100 : memrdata;
 
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的

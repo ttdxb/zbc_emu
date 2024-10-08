@@ -9,6 +9,7 @@
 #include "common.h"
 #include "isa.h"
 #include "utils.h"
+#include <device_addr.h>
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
@@ -25,9 +26,10 @@ paddr_t host_to_guest(uint8_t *haddr);
 word_t pmem_read(paddr_t addr, int len);
 
 extern "C" {
-void memwrite(int addr, int data, int mask)
+void __attribute__((optimize("O0"))) memwrite(int addr, int data, int mask)
 {
-	
+	if (device_step(addr, device_write_host, NULL, (uint32_t)data))
+		return;
 	switch (uint32_t(mask))
 	{
 	case 0xFF:

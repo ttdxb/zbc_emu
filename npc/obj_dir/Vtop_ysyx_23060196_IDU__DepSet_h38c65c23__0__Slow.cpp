@@ -18,10 +18,12 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
     vlSelf->__PVT__rs2 = (0x1fU & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0x14U, 5U));
     vlSelf->__PVT__inst_type_r = (0x33U == (0x7fU & 
                                             VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U)));
-    vlSelf->__PVT__inst_type_i = ((0x13U == (0x7fU 
-                                             & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U))) 
-                                  | (3U == (0x7fU & 
-                                            VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U))));
+    vlSelf->__PVT__inst_type_i = (((0x13U == (0x7fU 
+                                              & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U))) 
+                                   | (3U == (0x7fU 
+                                             & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U)))) 
+                                  | (0x67U == (0x7fU 
+                                               & VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U))));
     vlSelf->__PVT__inst_type_s = (0x23U == (0x7fU & 
                                             VL_SEL_IIII(32, vlSelf->__PVT__inst, 0U, 7U)));
     vlSelf->__PVT__inst_type_u = ((0x37U == (0x7fU 

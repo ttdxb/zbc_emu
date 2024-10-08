@@ -4,7 +4,7 @@ CFLAGS = -Wall -g
 LDFLAGS = -lreadline
 
 # 头文件目录
-INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor obj_dir/
+INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor csrc/include/device obj_dir/
 VERIINCLUDE_DIRS = /usr/local/share/verilator/include /usr/local/share/verilator/include/vltstd
 # INCLUDE_DIRS = $(shell find csrc -name "*.h")
 

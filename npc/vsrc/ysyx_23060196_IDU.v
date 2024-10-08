@@ -82,7 +82,7 @@ wire func7_1100001 = (func7 == 7'b1100001);
 wire func7_1101001 = (func7 == 7'b1101001);
 
 wire inst_type_r = inst[6:0] == 7'b0110011;								 // R-type
-wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011;	 // I-type
+wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011 || inst[6:0] == 7'b1100111;	 // I-type
 wire inst_type_s = inst[6:0] == 7'b0100011;								 // S-type
 wire inst_type_b = inst[6:0] == 7'b1100011;								 // B-type
 wire inst_type_u = inst[6:0] == 7'b0110111 || inst[6:0] == 7'b0010111;	 // U-type
