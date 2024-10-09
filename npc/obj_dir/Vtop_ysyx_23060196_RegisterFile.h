@@ -18,12 +18,9 @@ class Vtop_ysyx_23060196_RegisterFile final : public VerilatedModule {
     VL_IN8(__PVT__wen,0,0);
     VL_IN8(__PVT__raddr1,4,0);
     VL_IN8(__PVT__raddr2,4,0);
-    CData/*4:0*/ __Vdlyvdim0__rf__v0;
-    CData/*0:0*/ __Vdlyvset__rf__v0;
     VL_IN(__PVT__wdata,31,0);
     VL_OUT(__PVT__rdata1,31,0);
     VL_OUT(__PVT__rdata2,31,0);
-    IData/*31:0*/ __Vdlyvval__rf__v0;
     VL_OUT(__PVT__rf[32],31,0);
 
     // INTERNAL VARIABLES

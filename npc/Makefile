@@ -1,7 +1,8 @@
 # 编译选项
-VFLAGS = -O0 -fno-inline --cc --exe --trace --build
+VFLAGS = -O3 -fno-inline --cc --exe --trace --build
 CFLAGS = -Wall -g
-LDFLAGS = -lreadline
+CXXFLAGS = -Wall -g -O0
+LDFLAGS = -lreadline -O0
 
 # 头文件目录
 INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor csrc/include/device obj_dir/

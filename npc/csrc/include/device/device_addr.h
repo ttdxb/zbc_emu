@@ -25,6 +25,6 @@ extern char _pmem_start;
 #define PGSIZE    4096
 
 typedef enum{device_read_host, device_write_host, host_read_device, host_write_device} DEVICE_DIR;
-bool device_step(uint32_t addr, int direction, uint32_t* read_data, uint32_t write_data);
+bool __attribute__((optimize("O0"))) device_step(uint32_t addr, int direction, uint32_t* read_data, uint32_t write_data);
 
 #endif // !

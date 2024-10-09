@@ -23,7 +23,6 @@ class Vtop_ysyx_23060196_MEM final : public VerilatedModule {
     IData/*31:0*/ __PVT__load_mask;
     IData/*31:0*/ __PVT__rdata_reg;
     IData/*31:0*/ __PVT__read_loaded;
-    IData/*31:0*/ __Vfunc_memread__0__Vfuncout;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

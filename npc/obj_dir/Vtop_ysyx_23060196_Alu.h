@@ -17,9 +17,6 @@ class Vtop_ysyx_23060196_Alu final : public VerilatedModule {
     VL_IN(__PVT__num1,31,0);
     VL_IN(__PVT__num2,31,0);
     VL_OUT(__PVT__result,31,0);
-    IData/*31:0*/ __PVT__sra;
-    QData/*63:0*/ __PVT__mul_high_result_unsigned;
-    QData/*63:0*/ __PVT__mul_high_result_signed;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

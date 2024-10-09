@@ -15,6 +15,7 @@
 
 #include <device/map.h>
 #include <memory/paddr.h>
+#include "isa.h"
 
 #define NR_MAP 16
 
@@ -53,11 +54,31 @@ void add_mmio_map(const char *name, paddr_t addr, void *space, uint32_t len, io_
   nr_map ++;
 }
 
+extern FILE *log_fp;
+extern CPU_state cpu;
+
+void dtrace_read(paddr_t addr, int len)
+{
+    if (log_fp != NULL)
+        log_write("read device, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+    printf("read device, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+}
+
+void dtrace_write(paddr_t addr, int len, word_t data)
+{
+
+    if (log_fp != NULL)
+        log_write("write device, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+    printf("write device, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+}
+
 /* bus interface */
 word_t mmio_read(paddr_t addr, int len) {
+  IFDEF(CONFIG_DTRACE, dtrace_read(addr, len));
   return map_read(addr, len, fetch_mmio_map(addr));
 }
 
 void mmio_write(paddr_t addr, int len, word_t data) {
+  IFDEF(CONFIG_DTRACE, dtrace_write(addr, len, data));
   map_write(addr, len, data, fetch_mmio_map(addr));
 }

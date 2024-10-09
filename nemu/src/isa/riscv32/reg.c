@@ -27,19 +27,19 @@ void pflen (const char * pstr, int len);
 
 void isa_reg_display() {
 	for (int i = 0; i < 32; i++)
-				{
-				//	printf("%s    %x    %ld\n", regs[i], cpu.gpr[i], (long int)cpu.gpr[i]);	
-					pflen(regs[i], 10);
-					char tensix[15];
-					char ten[15];
-					sprintf(tensix, "%x", cpu.gpr[i]);
-					sprintf(ten, "%ld", (long int)cpu.gpr[i]);
-					pflen(tensix, 15);
-					pflen(ten, 15);
-					printf("\n");
-				}
+		{
+		//	printf("%s    %x    %ld\n", regs[i], cpu.gpr[i], (long int)cpu.gpr[i]);	
+			pflen(regs[i], 10);
+			char tensix[15];
+			char ten[15];
+			sprintf(tensix, "%x", cpu.gpr[i]);
+			sprintf(ten, "%ld", (long int)cpu.gpr[i]);
+			pflen(tensix, 15);
+			pflen(ten, 15);
+			printf("\n");
+		}
 	char tensix[15];
-	char ten[15];	
+	char ten[15];
 	pflen("pc", 10);
 	sprintf(tensix, "%x", cpu.pc);
 	sprintf(ten, "%ld", (long int)cpu.pc);

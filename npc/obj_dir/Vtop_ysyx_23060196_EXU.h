@@ -33,7 +33,6 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     VL_IN8(__PVT__inst_b,0,0);
     VL_IN8(__PVT__load_signextern,1,0);
     VL_OUT8(__PVT__pc_jmp,0,0);
-    CData/*0:0*/ __PVT__cmp_result;
     VL_IN(__PVT__imm,31,0);
     VL_IN(__PVT__rdata1,31,0);
     VL_IN(__PVT__rdata2,31,0);
@@ -43,7 +42,6 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     VL_OUT(__PVT__alu_result,31,0);
     IData/*31:0*/ __PVT__alu_input1;
     IData/*31:0*/ __PVT__alu_input2;
-    IData/*31:0*/ __PVT__memrdata;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

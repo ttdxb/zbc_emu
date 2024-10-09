@@ -33,6 +33,4 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___ctor_var_reset(Vtop_ysyx_23060196_EXU
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
     vlSelf->__PVT__alu_input1 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__alu_input2 = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__cmp_result = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__memrdata = VL_RAND_RESET_I(32);
 }
