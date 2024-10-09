@@ -50,7 +50,9 @@ extern "C" {
 
 int __attribute__((optimize("O0"))) memread(int addr)
 {
-	
+	uint32_t ioe_read = 0;
+	if (device_step(addr, device_read_host, &ioe_read, 0))
+		return ioe_read;
 	uint32_t result = vaddr_read(addr, 4);
 	return result;
 }
