@@ -14,7 +14,7 @@ LDFLAGS   += -T $(AM_HOME)/scripts/linker.ld \
 LDFLAGS   += --gc-sections -e _start
 CFLAGS += -DMAINARGS=\"$(mainargs)\"
 CFLAGS += -I$(AM_HOME)/am/src/platform/npc/include
-NPCFLAGS += -b -l $(shell dirname $(IMAGE).elf)/nemu-log.txt -d $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
+NPCFLAGS += -b -l $(shell dirname $(IMAGE).elf)/nemu-log.txt -d $(NEMU_HOME)/build/riscv32-nemu-interpreter-so -e $(IMAGE).elf
 .PHONY: $(AM_HOME)/am/src/riscv/npc/trm.c
 
 image: $(IMAGE).elf
