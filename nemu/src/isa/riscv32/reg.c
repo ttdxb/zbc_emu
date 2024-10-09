@@ -24,7 +24,7 @@ const char *regs[] = {
 };
 
 const char *csrs[] = {
-	"mstatus", "mcause", "mepc"
+	"mstatus", "mcause", "mepc", "mtvec"
 };
 
 void pflen (const char * pstr, int len);
@@ -45,7 +45,7 @@ void isa_reg_display() {
 	}
 	
 	// 打印csr寄存器
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 4; i++)
 	{
 		pflen(csrs[i], 10);
 		char tensix[15];
