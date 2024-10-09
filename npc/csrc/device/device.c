@@ -5,9 +5,9 @@
 
 void __attribute__((optimize("O0"))) serial_device_write_host(uint32_t data)
 {
-    putchar((int)data);
-    fflush(stdout);
-    // putc((int)data, stderr);
+    // putchar((int)data);
+    // fflush(stdout);
+    putc((int)data, stderr);
 }
 
 uint32_t __attribute__((optimize("O0"))) rtc_device_read_host(uint32_t addr)
