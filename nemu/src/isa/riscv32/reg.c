@@ -23,21 +23,39 @@ const char *regs[] = {
   "s8", "s9", "s10", "s11", "t3", "t4", "t5", "t6"
 };
 
+const char *csrs[] = {
+	"mstatus", "mcause", "mepc"
+};
+
 void pflen (const char * pstr, int len);
 
 void isa_reg_display() {
+	// 打印通用寄存器
 	for (int i = 0; i < 32; i++)
-		{
-		//	printf("%s    %x    %ld\n", regs[i], cpu.gpr[i], (long int)cpu.gpr[i]);	
-			pflen(regs[i], 10);
-			char tensix[15];
-			char ten[15];
-			sprintf(tensix, "%x", cpu.gpr[i]);
-			sprintf(ten, "%ld", (long int)cpu.gpr[i]);
-			pflen(tensix, 15);
-			pflen(ten, 15);
-			printf("\n");
-		}
+	{
+	//	printf("%s    %x    %ld\n", regs[i], cpu.gpr[i], (long int)cpu.gpr[i]);	
+		pflen(regs[i], 10);
+		char tensix[15];
+		char ten[15];
+		sprintf(tensix, "%x", cpu.gpr[i]);
+		sprintf(ten, "%ld", (long int)cpu.gpr[i]);
+		pflen(tensix, 15);
+		pflen(ten, 15);
+		printf("\n");
+	}
+	
+	// 打印csr寄存器
+	for (int i = 0; i < 3; i++)
+	{
+		pflen(csrs[i], 10);
+		char tensix[15];
+		char ten[15];
+		sprintf(tensix, "%x", cpu.csr[i]);
+		sprintf(ten, "%ld", (long int)cpu.csr[i]);
+		pflen(tensix, 15);
+		pflen(ten, 15);
+		printf("\n");
+	}
 	char tensix[15];
 	char ten[15];
 	pflen("pc", 10);
