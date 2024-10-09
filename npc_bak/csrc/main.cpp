@@ -14,7 +14,6 @@
 ***************************************************************************************/
 
 #include <common.h>
-#include <sim.h>
 
 void init_monitor(int, char *[]);
 void sdb_mainloop();
@@ -32,7 +31,5 @@ int main(int argc, char *argv[]) {
   /* Start engine. */
   engine_start();
 
-  // 如果走到这里，就说明执行cmd_q了，需要保存波形
-  sim_close();
   return is_exit_status_bad();
 }

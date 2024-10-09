@@ -8,39 +8,40 @@
 #include "verilated.h"
 
 class Vtop__Syms;
-class Vtop_top;
 class Vtop___024unit;
 
 
 class Vtop___024root final : public VerilatedModule {
   public:
     // CELLS
-    Vtop_top* __PVT__top;
     Vtop___024unit* __PVT____024unit;
 
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(rst,0,0);
-    CData/*0:0*/ __VstlContinue;
-    CData/*0:0*/ __VicoContinue;
-    CData/*0:0*/ __Vtrigrprev__TOP__top__exu____PVT__ebreak;
-    CData/*0:0*/ __Vtrigrprev__TOP__top__mpc____PVT__clk;
-    CData/*0:0*/ __Vtrigrprev__TOP__top__register____PVT__clk;
+    CData/*4:0*/ top__DOT__wdataddr;
+    CData/*0:0*/ top__DOT__wen;
+    CData/*4:0*/ __Vdlyvdim0__top__DOT__register__DOT__rf__v0;
+    CData/*0:0*/ __Vdlyvset__top__DOT__register__DOT__rf__v0;
+    CData/*0:0*/ __Vtrigrprev__TOP__clk;
+    CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
-    CData/*0:0*/ __VnbaContinue;
     VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
+    IData/*31:0*/ top__DOT__rdata2;
+    IData/*31:0*/ top__DOT__wdata;
+    IData/*31:0*/ top__DOT__mpc__DOT__curr_pc;
+    IData/*31:0*/ __Vdlyvval__top__DOT__register__DOT__rf__v0;
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VicoIterCount;
+    IData/*31:0*/ __Vtrigrprev__TOP__pc;
     IData/*31:0*/ __VactIterCount;
-    IData/*31:0*/ __VnbaIterCount;
-    VL_OUT(rf[32],31,0);
-    VlUnpacked<CData/*0:0*/, 5> __Vm_traceActivity;
+    VlUnpacked<IData/*31:0*/, 32> top__DOT__register__DOT__rf;
+    VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<1> __VicoTriggered;
-    VlTriggerVec<3> __VactTriggered;
-    VlTriggerVec<3> __VpreTriggered;
-    VlTriggerVec<3> __VnbaTriggered;
+    VlTriggerVec<2> __VactTriggered;
+    VlTriggerVec<2> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

@@ -86,9 +86,6 @@ assign mul_high_result_signed = $signed(num1) * $signed(num2);
 //         default: result = 0;
 //     endcase
 // endgenerate
-
-wire signed[DATA_WIDTH-1:0] sra = $signed(num1) >>> $signed(num2);
-
 assign result = (alu_sel == 5'b00000) ? (num1 + num2) :
                 (alu_sel == 5'b00001) ? (num1 - num2) :
                 (alu_sel == 5'b01000) ? (num1 & num2) :
@@ -96,15 +93,13 @@ assign result = (alu_sel == 5'b00000) ? (num1 + num2) :
                 (alu_sel == 5'b01010) ? (num1 ^ num2) :
                 (alu_sel == 5'b01011) ? (num1 << num2) :
                 (alu_sel == 5'b01100) ? (num1 >> num2) :
-                /*(alu_sel == 5'b01101) ? ($signed(num1) >>> $signed(num2)) :*/
-                (alu_sel == 5'b01101) ? sra :
+                (alu_sel == 5'b01101) ? (num1 >>> num2) :
                 (alu_sel == 5'b01110) ? {31'b0, (num1 == num2)} :
                 (alu_sel == 5'b01111) ? {31'b0, ($signed(num1) < $signed(num2))} :
                 (alu_sel == 5'b10000) ? {31'b0, (num1 < num2)} :
                 (alu_sel == 5'b10010) ? ($signed(num1) % $signed(num2)) :
-                (alu_sel == 5'b10011) ? (num2 << 12) :
-                (alu_sel == 5'b10100) ? ((num2 << 12) + num1) :
-                (alu_sel == 5'b10101) ? num2 :
+                (alu_sel == 5'b10011) ? (num2 >> 12) :
+                (alu_sel == 5'b10100) ? ((num2 >> 12) + num1) :
                 0; // 默认值
 
 endmodule

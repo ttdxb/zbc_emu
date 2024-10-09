@@ -9,7 +9,6 @@
 #include "common.h"
 #include "isa.h"
 #include "utils.h"
-#include <device_addr.h>
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
@@ -20,16 +19,10 @@ word_t vaddr_read(vaddr_t addr, int len);
 
 void breakend(void);
 
-extern NEMUState nemu_state;
-uint8_t* guest_to_host(paddr_t paddr);
-paddr_t host_to_guest(uint8_t *haddr);
-word_t pmem_read(paddr_t addr, int len);
-
 extern "C" {
-void __attribute__((optimize("O0"))) memwrite(int addr, int data, int mask)
+void memwrite(int addr, int data, int mask)
 {
-	if (device_step(addr, device_write_host, NULL, (uint32_t)data))
-		return;
+	
 	switch (uint32_t(mask))
 	{
 	case 0xFF:
@@ -50,23 +43,17 @@ extern "C" {
 
 int __attribute__((optimize("O0"))) memread(int addr)
 {
-	uint32_t ioe_read = 0;
-	if (device_step(addr, device_read_host, &ioe_read, 0))
-		return ioe_read;
+	
 	uint32_t result = vaddr_read(addr, 4);
 	return result;
 }
 }
-
-extern "C" {
-	int get_inst(int pc)
-	{
-		if (top->pc == 0)
-			return 0;
-		else
-			return (int)pmem_read(top->pc, 4);
-	}
-}
+//extern "C" {
+	extern NEMUState nemu_state;
+	uint8_t* guest_to_host(paddr_t paddr);
+	paddr_t host_to_guest(uint8_t *haddr);
+	word_t pmem_read(paddr_t addr, int len);
+//}
 
 void breakend(void)
 {
@@ -80,8 +67,8 @@ uint32_t count = 0;
 void evaldump(Vtop* top, VerilatedVcdC* tfp)
 {
 	top->eval();
-	// tfp->dump(count);
-	// count++;
+	tfp->dump(count);
+	count++;
 }
 
 void clkupdate(Vtop* top)
@@ -102,7 +89,7 @@ void init_sim(char** argv)
 	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
-	//top->inst = pmem_read(top->pc, 4);
+	top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
 	//evaldump(top, tfp);
 	// clkupdate(top);
@@ -113,12 +100,9 @@ void init_sim(char** argv)
 //extern "C" {
 	void sim_once()
 	{
-		//printf("currpc:%x\n", top->pc);
+		printf("currpc:%x\n", top->pc);
 		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
-		// top->inst = pmem_read(top->pc, 4);
-
-		// evaldump(top, tfp);
-
+		top->inst = pmem_read(top->pc, 4);
 		clkupdate(top);
 		evaldump(top, tfp);
 

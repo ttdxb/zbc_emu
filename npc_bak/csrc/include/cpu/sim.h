@@ -5,7 +5,7 @@
 //extern "C" {
     void sim_once();
     void sim_close();
-    void update_npcreg_data();
+    void get_npcreg_data(uint32_t reg);
     int get_npcpc_data();
 //}
 #endif

@@ -1,5 +1,5 @@
 # 编译选项
-VFLAGS = -O0 -fno-inline --cc --exe --trace --build
+VFLAGS = --cc --exe --trace --build
 CFLAGS = -Wall -g
 LDFLAGS = -lreadline
 
@@ -24,12 +24,8 @@ all: veri
 veri:
 	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
 
-# npc启动参数
-IMG = 
-ARGS =
-
 run: veri
-	./obj_dir/Vtop $(ARGS) $(IMG)
+	./obj_dir/Vtop
 
 gdb: veri
 	udb ./obj_dir/Vtop	

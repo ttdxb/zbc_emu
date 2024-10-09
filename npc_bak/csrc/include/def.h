@@ -1,2 +1,0 @@
-#define CONFIG_DIFFTEST
-#define CONFIG_MTRACE

@@ -109,9 +109,9 @@ word_t paddr_read(paddr_t addr, int len) {
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
   //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   
-  sim_close();
-  out_of_bound(addr);
-  //printf("mem read error!!!\n");
+  //sim_close();
+  //out_of_bound(addr);
+  printf("mem read error!!!\n");
   return 0;
 }
 
@@ -121,7 +121,7 @@ void __attribute__((optimize("O0"))) paddr_write(paddr_t addr, int len, word_t d
 
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
   //IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
-  sim_close();
-  //printf("mem wirte error!!!\n");
-  out_of_bound(addr);
+  //sim_close();
+  printf("mem wirte error!!!\n");
+  //out_of_bound(addr);
 }

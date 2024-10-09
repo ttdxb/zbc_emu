@@ -7,17 +7,99 @@
 
 #include "Vtop___024root.h"
 
+VL_INLINE_OPT void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___ico_sequent__TOP__0\n"); );
+    // Body
+    vlSelf->top__DOT__rdata2 = ((0U == (0x1fU & (vlSelf->inst 
+                                                 >> 0x14U)))
+                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                [(0x1fU & (vlSelf->inst 
+                                           >> 0x14U))]);
+}
+
+void Vtop___024root___eval_ico(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_ico\n"); );
+    // Body
+    if (vlSelf->__VicoTriggered.at(0U)) {
+        Vtop___024root___ico_sequent__TOP__0(vlSelf);
+    }
+}
+
 void Vtop___024root___eval_act(Vtop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_act\n"); );
 }
 
+VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__0\n"); );
+    // Init
+    IData/*31:0*/ __Vdly__top__DOT__mpc__DOT__curr_pc;
+    __Vdly__top__DOT__mpc__DOT__curr_pc = 0;
+    // Body
+    __Vdly__top__DOT__mpc__DOT__curr_pc = vlSelf->top__DOT__mpc__DOT__curr_pc;
+    vlSelf->__Vdlyvset__top__DOT__register__DOT__rf__v0 = 0U;
+    __Vdly__top__DOT__mpc__DOT__curr_pc = ((IData)(vlSelf->rst)
+                                            ? 0x80000000U
+                                            : ((IData)(4U) 
+                                               + vlSelf->top__DOT__mpc__DOT__curr_pc));
+    if (vlSelf->top__DOT__wen) {
+        vlSelf->__Vdlyvval__top__DOT__register__DOT__rf__v0 
+            = vlSelf->top__DOT__wdata;
+        vlSelf->__Vdlyvset__top__DOT__register__DOT__rf__v0 = 1U;
+        vlSelf->__Vdlyvdim0__top__DOT__register__DOT__rf__v0 
+            = vlSelf->top__DOT__wdataddr;
+    }
+    vlSelf->pc = vlSelf->top__DOT__mpc__DOT__curr_pc;
+    vlSelf->top__DOT__mpc__DOT__curr_pc = __Vdly__top__DOT__mpc__DOT__curr_pc;
+}
+
+VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__2(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__2\n"); );
+    // Body
+    if (vlSelf->__Vdlyvset__top__DOT__register__DOT__rf__v0) {
+        vlSelf->top__DOT__register__DOT__rf[vlSelf->__Vdlyvdim0__top__DOT__register__DOT__rf__v0] 
+            = vlSelf->__Vdlyvval__top__DOT__register__DOT__rf__v0;
+    }
+    vlSelf->top__DOT__rdata2 = ((0U == (0x1fU & (vlSelf->inst 
+                                                 >> 0x14U)))
+                                 ? 0U : vlSelf->top__DOT__register__DOT__rf
+                                [(0x1fU & (vlSelf->inst 
+                                           >> 0x14U))]);
+}
+
+void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf);
+
+void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_nba\n"); );
+    // Body
+    if (vlSelf->__VnbaTriggered.at(1U)) {
+        Vtop___024root___nba_sequent__TOP__0(vlSelf);
+    }
+    if (vlSelf->__VnbaTriggered.at(0U)) {
+        Vtop___024root___nba_sequent__TOP__1(vlSelf);
+        vlSelf->__Vm_traceActivity[1U] = 1U;
+    }
+    if (vlSelf->__VnbaTriggered.at(1U)) {
+        Vtop___024root___nba_sequent__TOP__2(vlSelf);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+    }
+}
+
 void Vtop___024root___eval_triggers__ico(Vtop___024root* vlSelf);
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtop___024root___dump_triggers__ico(Vtop___024root* vlSelf);
 #endif  // VL_DEBUG
-void Vtop___024root___eval_ico(Vtop___024root* vlSelf);
 void Vtop___024root___eval_triggers__act(Vtop___024root* vlSelf);
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtop___024root___dump_triggers__act(Vtop___024root* vlSelf);
@@ -25,39 +107,39 @@ VL_ATTR_COLD void Vtop___024root___dump_triggers__act(Vtop___024root* vlSelf);
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtop___024root___dump_triggers__nba(Vtop___024root* vlSelf);
 #endif  // VL_DEBUG
-void Vtop___024root___eval_nba(Vtop___024root* vlSelf);
 
 void Vtop___024root___eval(Vtop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval\n"); );
     // Init
-    IData/*31:0*/ __Vtemp_h96e6bc8f__0;
-    IData/*31:0*/ __Vtemp_hc5ad9b08__0;
-    IData/*31:0*/ __Vtemp_h764bbb3f__0;
+    CData/*0:0*/ __VicoContinue;
+    VlTriggerVec<2> __VpreTriggered;
+    IData/*31:0*/ __VnbaIterCount;
+    CData/*0:0*/ __VnbaContinue;
     // Body
     vlSelf->__VicoIterCount = 0U;
-    vlSelf->__VicoContinue = 1U;
-    while (vlSelf->__VicoContinue) {
-        vlSelf->__VicoContinue = 0U;
+    __VicoContinue = 1U;
+    while (__VicoContinue) {
+        __VicoContinue = 0U;
         Vtop___024root___eval_triggers__ico(vlSelf);
         if (vlSelf->__VicoTriggered.any()) {
-            vlSelf->__VicoContinue = 1U;
+            __VicoContinue = 1U;
             if (VL_UNLIKELY((0x64U < vlSelf->__VicoIterCount))) {
 #ifdef VL_DEBUG
                 Vtop___024root___dump_triggers__ico(vlSelf);
 #endif
                 VL_FATAL_MT("vsrc/top.v", 1, "", "Input combinational region did not converge.");
             }
-            __Vtemp_h96e6bc8f__0 = ((IData)(1U) + vlSelf->__VicoIterCount);
-            vlSelf->__VicoIterCount = __Vtemp_h96e6bc8f__0;
+            vlSelf->__VicoIterCount = ((IData)(1U) 
+                                       + vlSelf->__VicoIterCount);
             Vtop___024root___eval_ico(vlSelf);
         }
     }
-    vlSelf->__VnbaIterCount = 0U;
-    vlSelf->__VnbaContinue = 1U;
-    while (vlSelf->__VnbaContinue) {
-        vlSelf->__VnbaContinue = 0U;
+    __VnbaIterCount = 0U;
+    __VnbaContinue = 1U;
+    while (__VnbaContinue) {
+        __VnbaContinue = 0U;
         vlSelf->__VnbaTriggered.clear();
         vlSelf->__VactIterCount = 0U;
         vlSelf->__VactContinue = 1U;
@@ -72,24 +154,22 @@ void Vtop___024root___eval(Vtop___024root* vlSelf) {
 #endif
                     VL_FATAL_MT("vsrc/top.v", 1, "", "Active region did not converge.");
                 }
-                __Vtemp_hc5ad9b08__0 = ((IData)(1U) 
-                                        + vlSelf->__VactIterCount);
-                vlSelf->__VactIterCount = __Vtemp_hc5ad9b08__0;
-                vlSelf->__VpreTriggered.andNot(vlSelf->__VactTriggered, vlSelf->__VnbaTriggered);
+                vlSelf->__VactIterCount = ((IData)(1U) 
+                                           + vlSelf->__VactIterCount);
+                __VpreTriggered.andNot(vlSelf->__VactTriggered, vlSelf->__VnbaTriggered);
                 vlSelf->__VnbaTriggered.set(vlSelf->__VactTriggered);
                 Vtop___024root___eval_act(vlSelf);
             }
         }
         if (vlSelf->__VnbaTriggered.any()) {
-            vlSelf->__VnbaContinue = 1U;
-            if (VL_UNLIKELY((0x64U < vlSelf->__VnbaIterCount))) {
+            __VnbaContinue = 1U;
+            if (VL_UNLIKELY((0x64U < __VnbaIterCount))) {
 #ifdef VL_DEBUG
                 Vtop___024root___dump_triggers__nba(vlSelf);
 #endif
                 VL_FATAL_MT("vsrc/top.v", 1, "", "NBA region did not converge.");
             }
-            __Vtemp_h764bbb3f__0 = ((IData)(1U) + vlSelf->__VnbaIterCount);
-            vlSelf->__VnbaIterCount = __Vtemp_h764bbb3f__0;
+            __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             Vtop___024root___eval_nba(vlSelf);
         }
     }

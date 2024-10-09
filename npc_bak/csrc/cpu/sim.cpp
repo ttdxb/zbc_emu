@@ -7,47 +7,14 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include "common.h"
-#include "isa.h"
 #include "utils.h"
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
-void vaddr_write(vaddr_t addr, int len, word_t data);
-word_t vaddr_read(vaddr_t addr, int len);
-
 void breakend(void);
 
-extern "C" {
-void memwrite(int addr, int data, int mask)
-{
-	
-	switch (uint32_t(mask))
-	{
-	case 0xFF:
-		vaddr_write(addr, 1, data);
-		break;
-	case 0xFFFF:
-		vaddr_write(addr, 2, data);
-		break;
-	case 0xFFFFFFFF:
-		vaddr_write(addr, 4, data);
-		break;
-	default:
-		break;
-	}
-}
-}
-extern "C" {
-
-int __attribute__((optimize("O0"))) memread(int addr)
-{
-	
-	uint32_t result = vaddr_read(addr, 4);
-	return result;
-}
-}
 //extern "C" {
 	extern NEMUState nemu_state;
 	uint8_t* guest_to_host(paddr_t paddr);
@@ -67,7 +34,7 @@ uint32_t count = 0;
 void evaldump(Vtop* top, VerilatedVcdC* tfp)
 {
 	top->eval();
-	tfp->dump(count);
+	tfp->dump(count);	
 	count++;
 }
 
@@ -89,13 +56,12 @@ void init_sim(char** argv)
 	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump(top, tfp);
-	//top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
 	//evaldump(top, tfp);
-	// clkupdate(top);
-	// evaldump(top, tfp);
-	// clkupdate(top);
-	// evaldump(top, tfp);
+	clkupdate(top);
+	evaldump(top, tfp);
+	clkupdate(top);
+	evaldump(top, tfp);
 }
 //extern "C" {
 	void sim_once()
@@ -103,9 +69,6 @@ void init_sim(char** argv)
 		printf("currpc:%x\n", top->pc);
 		//top->inst = pmem_read(host_to_guest((uint8_t*)top->pc), 4);
 		top->inst = pmem_read(top->pc, 4);
-
-		evaldump(top, tfp);
-
 		clkupdate(top);
 		evaldump(top, tfp);
 
@@ -115,19 +78,14 @@ void init_sim(char** argv)
 
 	void sim_close()
 	{
-		tfp->dump(count);
 		tfp->close();
 		delete top;
 		delete contextp;
 	}
-extern CPU_state cpu;
-	void update_npcreg_data()
+
+	void get_npcreg_data(uint32_t reg)
 	{
-		cpu.pc = top->pc;
-		for (int i = 0; i < 32; i++)
-		{
-			cpu.gpr[i] = top->rf[i];
-		}
+
 	}
 
 	int get_npcpc_data()

@@ -24,7 +24,6 @@
 #include <difftest.h>
 #include <sim.h>
 #include <locale.h>
-#include <def.h>
 
 void check_watchpoint(Decode *_this);
 void check_breakpoint(Decode *_this);
@@ -47,7 +46,7 @@ static bool g_print_step = false;
 
 void device_update();
 
-void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
+static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 #ifdef CONFIG_ITRACE_COND
   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
@@ -62,9 +61,6 @@ int isa_exec_once(Decode *s)
   // s->isa.inst.val = inst_fetch(&s->snpc, 4);
   // return decode_exec(s);
   sim_once();
-  // sim_once内时钟会翻转两次，视为执行了一次完整的指令，此时pc的值应该也是正常变化了
-  // pc和各个寄存器的值在这里更新
-  update_npcreg_data();
   return get_npcpc_data();
 }
 
@@ -72,7 +68,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->pc = pc;
   s->snpc = pc;
   isa_exec_once(s);
-  //cpu.pc = s->dnpc;
+  cpu.pc = s->dnpc;
 #ifdef CONFIG_ITRACE
   char *p = s->logbuf;
   p += snprintf(p, sizeof(s->logbuf), FMT_WORD ":", s->pc);
@@ -104,8 +100,6 @@ static void execute(uint64_t n) {
   for (;n > 0; n --) {
     exec_once(&s, cpu.pc);
     g_nr_guest_inst ++;
-    difftest_step((&s)->pc, cpu.pc);
-    check_breakpoint(&s);
     trace_and_difftest(&s, cpu.pc);
     if (nemu_state.state != NEMU_RUNNING) break;
 //    IFDEF(CONFIG_DEVICE, device_update());

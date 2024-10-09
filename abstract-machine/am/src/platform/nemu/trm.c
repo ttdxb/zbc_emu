@@ -23,6 +23,5 @@ void halt(int code) {
 
 void _trm_init() {
   int ret = main(mainargs);
-  //int ret = main();
   halt(ret);
 }

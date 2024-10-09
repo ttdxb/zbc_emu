@@ -20,8 +20,6 @@
 #include <memory/paddr.h>
 #include <utils.h>
 #include <difftest-def.h>
-#include <def.h>
-#include <sim.h>
 
 void (*ref_difftest_memcpy)(paddr_t addr, void *buf, size_t n, bool direction) = NULL;
 void (*ref_difftest_regcpy)(void *dut, bool direction) = NULL;
@@ -68,19 +66,19 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   handle = dlopen(ref_so_file, RTLD_LAZY);
   assert(handle);
 
-  ref_difftest_memcpy = (void (*)(paddr_t, void *, size_t, bool))dlsym(handle, "difftest_memcpy");
+  ref_difftest_memcpy = dlsym(handle, "difftest_memcpy");
   assert(ref_difftest_memcpy);
 
-  ref_difftest_regcpy = (void (*)(void*, bool))dlsym(handle, "difftest_regcpy");
+  ref_difftest_regcpy = dlsym(handle, "difftest_regcpy");
   assert(ref_difftest_regcpy);
 
-  ref_difftest_exec = (void (*)(uint64_t))dlsym(handle, "difftest_exec");
+  ref_difftest_exec = dlsym(handle, "difftest_exec");
   assert(ref_difftest_exec);
 
-  ref_difftest_raise_intr = (void (*)(uint64_t))dlsym(handle, "difftest_raise_intr");
+  ref_difftest_raise_intr = dlsym(handle, "difftest_raise_intr");
   assert(ref_difftest_raise_intr);
 
-  void (*ref_difftest_init)(int) = (void (*)(int))dlsym(handle, "difftest_init");
+  void (*ref_difftest_init)(int) = dlsym(handle, "difftest_init");
   assert(ref_difftest_init);
 
   Log("Differential testing: %s", ANSI_FMT("ON", ANSI_FG_GREEN));
@@ -93,43 +91,6 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
 }
 
-bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-  extern const char *regs[];
-  for (int i = 0; i < 32; i++)
-  {
-    if (cpu.gpr[i] != (ref_r->gpr)[i])
-    {
-      printf("difftest reg error\n");
-      printf("error reg is %s\n", regs[i]);
-      printf("ref_reg = %x\n", ref_r->gpr[i]);
-      // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
-      sim_once();
-      return false;
-    }
-  }
-  if (cpu.pc != ref_r->pc)
-    return false;
-  return true;
-}
-
-bool isa_difftest_checkmem(uint8_t* ref_mem, int len)
-{
-  uint8_t* dut_addr = guest_to_host(0x80000000);
-  for (int i = 0; i < len; i++)
-  {
-    if (dut_addr[i] != ref_mem[i])
-    {
-      printf("difftest mem error\n");
-      printf("error mem is %x\n", 0x80000000 + i);
-      //printf("ref_reg = %x\n", ref_r->gpr[i]);
-      // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
-      sim_once();
-      return false;
-    }
-  }
-  return true;
-}
-
 static void checkregs(CPU_state *ref, vaddr_t pc) {
   if (!isa_difftest_checkregs(ref, pc)) {
     nemu_state.state = NEMU_ABORT;
@@ -138,17 +99,9 @@ static void checkregs(CPU_state *ref, vaddr_t pc) {
   }
 }
 
-static void checkmem(uint8_t* ref_mem, int len, vaddr_t pc) {
-  if (!isa_difftest_checkmem(ref_mem, len)) {
-    nemu_state.state = NEMU_ABORT;
-    nemu_state.halt_pc = pc;
-    isa_reg_display();
-  }
-}
-
-void __attribute__((optimize("O0"))) difftest_step(vaddr_t pc, vaddr_t npc) {
+void difftest_step(vaddr_t pc, vaddr_t npc) {
   CPU_state ref_r;
-  uint8_t ref_mem[0x80000];
+
   if (skip_dut_nr_inst > 0) {
     ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
     if (ref_r.pc == npc) {
@@ -171,8 +124,7 @@ void __attribute__((optimize("O0"))) difftest_step(vaddr_t pc, vaddr_t npc) {
 
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
-  ref_difftest_memcpy(0x80000000, ref_mem, 0x80000, DIFFTEST_TO_DUT);
-  checkmem(ref_mem, 0x80000, pc);
+
   checkregs(&ref_r, pc);
 }
 #else

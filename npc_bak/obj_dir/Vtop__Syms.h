@@ -15,15 +15,7 @@
 
 // INCLUDE MODULE CLASSES
 #include "Vtop___024root.h"
-#include "Vtop_top.h"
 #include "Vtop___024unit.h"
-#include "Vtop_ysyx_23060196_EXU.h"
-#include "Vtop_ysyx_23060196_PC.h"
-#include "Vtop_ysyx_23060196_IDU.h"
-#include "Vtop_ysyx_23060196_RegisterFile.h"
-#include "Vtop_ysyx_23060196_MEM.h"
-#include "Vtop_ysyx_23060196_Alu.h"
-#include "Vtop_ysyx_23060196_CMP.h"
 
 // DPI TYPES for DPI Export callbacks (Internal use)
 
@@ -40,14 +32,6 @@ class Vtop__Syms final : public VerilatedSyms {
     // MODULE INSTANCE STATE
     Vtop___024root                 TOP;
     Vtop___024unit                 TOP____024unit;
-    Vtop_top                       TOP__top;
-    Vtop_ysyx_23060196_EXU         TOP__top__exu;
-    Vtop_ysyx_23060196_Alu         TOP__top__exu__alu;
-    Vtop_ysyx_23060196_CMP         TOP__top__exu__cmp;
-    Vtop_ysyx_23060196_MEM         TOP__top__exu__mem;
-    Vtop_ysyx_23060196_IDU         TOP__top__idu;
-    Vtop_ysyx_23060196_PC          TOP__top__mpc;
-    Vtop_ysyx_23060196_RegisterFile TOP__top__register;
 
     // CONSTRUCTORS
     Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* modelp);

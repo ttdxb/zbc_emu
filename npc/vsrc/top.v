@@ -1,8 +1,7 @@
-import "DPI-C" function int get_inst(input int pc);
 module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
 	input clk,
 	input rst,
-	//input [DATA_WIDTH-1:0] inst,
+	input [DATA_WIDTH-1:0] inst,
 	output [DATA_WIDTH-1:0] pc,
 	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0]
 );
@@ -36,14 +35,6 @@ wire [DATA_WIDTH-1:0] alu_result;
 wire ebreak;
 wire inst_b;
 
-wire [1:0] load_signextern;
-
-reg [DATA_WIDTH-1:0] inst_reg;
-wire [DATA_WIDTH-1:0] inst = inst_reg;
-
-always@(pc) begin
-	inst_reg = get_inst(pc); 
-end
 
 
 ysyx_23060196_IDU idu(
@@ -63,8 +54,7 @@ ysyx_23060196_IDU idu(
 	.regwen(regwen),
 	.Memload_Extend(Memload_Extend),
 	.ebreak(ebreak),
-	.inst_b(inst_b),
-	.load_signextern(load_signextern)
+	.inst_b(inst_b)
 );
 
 ysyx_23060196_EXU exu(
@@ -87,8 +77,7 @@ ysyx_23060196_EXU exu(
 	.inst_b(inst_b),
 	.wb(wb),
 	.pc_jmp(pc_jmp),
-	.alu_result(alu_result),
-	.load_signextern(load_signextern)
+	.alu_result(alu_result)
 );
 
 ysyx_23060196_RegisterFile register(

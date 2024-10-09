@@ -18,8 +18,6 @@
 #include <debug.h>
 //#include <device/mmio.h>
 #include <isa.h>
-#include <sim.h>
-#include <def.h>
 
 #if   defined(CONFIG_PMEM_MALLOC)
 static uint8_t *pmem = NULL;
@@ -90,8 +88,8 @@ void mtrace_write(paddr_t addr, int len, word_t data)
     if (mtrace_nomal_info_sw == 1)
     {
         if (log_fp != NULL)
-            log_write("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
-        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
+            log_write("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
+        printf("write memory, pc:%x, write addr:%x, data:%u, len:%d\n", cpu.pc, addr, data, len);
 
         // When mtrace traces an address equal to mwa, it prints a log
         if (is_watch_addr(addr, len))
@@ -100,28 +98,18 @@ void mtrace_write(paddr_t addr, int len, word_t data)
             printf("----------------is watch addr------------------\n");
         }
     }
+
 }
 
 word_t paddr_read(paddr_t addr, int len) {
-  mtrace_read(addr, len);
-  IFDEF(CONFIG_MTRACE, mtrace_read(addr, len));
-
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
   //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
-  
-  //sim_close();
-  //out_of_bound(addr);
-  printf("mem read error!!!\n");
+  out_of_bound(addr);
   return 0;
 }
 
-void __attribute__((optimize("O0"))) paddr_write(paddr_t addr, int len, word_t data) {
-  mtrace_write(addr, len, data);
-  IFDEF(CONFIG_MTRACE, mtrace_write(addr, len, data));
-
+void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
   //IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
-  //sim_close();
-  printf("mem wirte error!!!\n");
-  //out_of_bound(addr);
+  out_of_bound(addr);
 }

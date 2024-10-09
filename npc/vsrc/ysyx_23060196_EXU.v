@@ -27,7 +27,6 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 	input PCSel,
 	input ebreak,
 	input inst_b,
-	input [1:0] load_signextern,
 	output [DATA_WIDTH-1:0] wb,
 	output pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result
@@ -66,12 +65,11 @@ ysyx_23060196_MEM mem(
 	.mask(MemMask),
 	.addr(alu_result),
 	.data(rdata2),
-	.rdata(memrdata),
-	.load_signextern(load_signextern)
+	.rdata(memrdata)
 );
 
 assign wb = (WBSel == 0) ? alu_result : 
-	(WBSel == 1) ? pc + 32'b100 : memrdata;
+	(WBSel == 1) ? pc + 4 : memrdata;
 
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的

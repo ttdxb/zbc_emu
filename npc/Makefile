@@ -1,11 +1,10 @@
 # 编译选项
-VFLAGS = -O3 -fno-inline --cc --exe --trace --build
+VFLAGS = -O0 -fno-inline --cc --exe --trace --build
 CFLAGS = -Wall -g
-CXXFLAGS = -Wall -g -O0
-LDFLAGS = -lreadline -O0
+LDFLAGS = -lreadline
 
 # 头文件目录
-INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor csrc/include/device obj_dir/
+INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor obj_dir/
 VERIINCLUDE_DIRS = /usr/local/share/verilator/include /usr/local/share/verilator/include/vltstd
 # INCLUDE_DIRS = $(shell find csrc -name "*.h")
 
@@ -25,12 +24,8 @@ all: veri
 veri:
 	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
 
-# npc启动参数
-IMG = 
-ARGS =
-
 run: veri
-	./obj_dir/Vtop $(ARGS) $(IMG)
+	./obj_dir/Vtop
 
 gdb: veri
 	udb ./obj_dir/Vtop	

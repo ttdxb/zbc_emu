@@ -17,7 +17,6 @@
 #include <cpu/cpu.h>
 #include <difftest-def.h>
 #include <memory/paddr.h>
-#include "macro.h"
 
 __EXPORT void difftest_memcpy(paddr_t addr, void *buf, size_t n, bool direction) {
   // assert(0);
@@ -62,7 +61,4 @@ __EXPORT void difftest_init(int port) {
   init_mem();
   /* Perform ISA dependent initialization. */
   init_isa();
-  void init_device();
-  IFDEF(CONFIG_DEVICE, init_device());
-  
 }

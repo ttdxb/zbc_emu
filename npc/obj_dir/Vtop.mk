@@ -41,7 +41,6 @@ VM_USER_CFLAGS = \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/cpu \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/memory \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/monitor \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/device \
 	-I/home/zbc/new/ysyx-workbench/npc/obj_dir/ \
 	-I/usr/local/share/verilator/include \
 	-I/usr/local/share/verilator/include/vltstd \
@@ -49,9 +48,7 @@ VM_USER_CFLAGS = \
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
 	-lreadline \
-	-O0 \
 	-lreadline \
-	-O0 \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
@@ -59,8 +56,6 @@ VM_USER_CLASSES = \
 	dut \
 	ref \
 	sim \
-	device \
-	timer \
 	init \
 	main \
 	paddr \
@@ -82,7 +77,6 @@ VM_USER_DIR = \
 	csrc \
 	csrc/cpu \
 	csrc/cpu/difftest \
-	csrc/device \
 	csrc/memory \
 	csrc/monitor \
 	csrc/monitor/sdb \
@@ -105,10 +99,6 @@ dut.o: csrc/cpu/difftest/dut.c
 ref.o: csrc/cpu/difftest/ref.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 sim.o: csrc/cpu/sim.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-device.o: csrc/device/device.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-timer.o: csrc/device/timer.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 init.o: csrc/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
