@@ -17,6 +17,7 @@ static const char mainargs[] = MAINARGS;
 //static const char mainargs[] = {'t'};
 
 void putch(char ch) {
+  outb(SERIAL_PORT, ch);
 }
 
 void halt(int code) {
