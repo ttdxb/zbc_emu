@@ -16,6 +16,7 @@
 #ifndef __CPU_DIFFTEST_H__
 #define __CPU_DIFFTEST_H__
 
+#include <def.h>
 #include <common.h>
 #include <difftest-def.h>
 

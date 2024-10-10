@@ -135,6 +135,68 @@ static void jalr(int rd, Decode* s, word_t src1, word_t imm)
     s->dnpc = src1 + imm;
 }
 
+void etrace()
+{
+  extern FILE *log_fp;
+  if (log_fp != NULL)
+    log_write("ecall!, pc:%x \n", cpu.pc);
+  printf("ecall!, pc:%x \n", cpu.pc);
+}
+
+static int get_csrrw_index_for_inst(uint32_t csr)
+{
+  int i = 0;
+  switch (csr)
+  {
+    case 0x300: i = 0; break;   // mststus
+    case 0x342: i = 1; break;   // mcause
+    case 0x341: i = 2; break;   // mepc
+    case 0x305: i = 3; break;   // mtvec
+    default:  break;
+  }
+  return i;
+}
+
+static void csrrw(uint32_t csr, int rd, int src1)
+{
+  int i = get_csrrw_index_for_inst(csr);
+  R(rd) = cpu.csr[i];
+  cpu.csr[i] = src1;
+}
+
+static void csrrr(uint32_t csr, int rd, int src1)
+{
+  int i = get_csrrw_index_for_inst(csr);
+  R(rd) = cpu.csr[i];
+  cpu.csr[i] = cpu.csr[i] & src1;
+}
+
+static void ecall(Decode *s)
+{
+  IFDEF(CONFIG_ETRACE, etrace());
+  // 暂时不考虑mstatus，ecall将pc设为mtvec的地址，保存mepc，写mcause
+  // 先保存当前pc
+  int mepc_index = get_csrrw_index_for_inst(0x341);
+  cpu.csr[mepc_index] = cpu.pc;
+
+  // 再设置pc为mtvec
+  int mtvec_index = get_csrrw_index_for_inst(0x305);
+  uint32_t mtvec = cpu.csr[mtvec_index];
+  int mcause_index = get_csrrw_index_for_inst(0x342);
+  uint32_t mcause = cpu.csr[mcause_index];
+  uint32_t jmp_addr = 0;
+  // 根据mtvec中mode位的不同，中断处理程序地址计算方式也不同
+  if ((mtvec & 3) == 0)
+    jmp_addr = mtvec;
+  else
+    jmp_addr = (mtvec & 0xFFFFFFFC) + (mtvec & 3) * (mcause & 0x7FFFFFFF);
+  s->dnpc = jmp_addr;
+  
+  // 设置mcause
+  // ecall属于环境调用异常，异常号为11h
+  cpu.csr[mcause_index] = 11;
+}
+
 enum
 {
   TYPE_I,
@@ -182,7 +244,7 @@ enum
     *imm = (SEXT(BITS(i, 31, 31), 1) << 12) | (BITS(i, 30, 25) << 5) | (BITS(i, 11, 8) << 1) | (BITS(i, 7, 7) << 11); \
   } while (0)
 
-static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type)
+static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, word_t *csr, int type)
 {
   uint32_t i = s->isa.inst.val;
   int rs1 = BITS(i, 19, 15);
@@ -215,18 +277,19 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_
     src2R();
     break;
   }
+  *csr = i >> 20;
 }
 
 static int decode_exec(Decode *s)
 {
   int rd = 0;
-  word_t src1 = 0, src2 = 0, imm = 0;
+  word_t src1 = 0, src2 = 0, imm = 0, csr = 0;
   s->dnpc = s->snpc;
 
 #define INSTPAT_INST(s) ((s)->isa.inst.val)
 #define INSTPAT_MATCH(s, name, type, ... /* execute body */)         \
   {                                                                  \
-    decode_operand(s, &rd, &src1, &src2, &imm, concat(TYPE_, type)); \
+    decode_operand(s, &rd, &src1, &src2, &imm, &csr, concat(TYPE_, type)); \
     __VA_ARGS__;                                                     \
   }
 
@@ -237,8 +300,9 @@ static int decode_exec(Decode *s)
   // INSTPAT("??????? ????? ????? 000 ????? 01000 11", sb     , S, Mw(src1 + imm, 1, src2));
 
   // INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
-  // INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc));
+  
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak, N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
+  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, R, s->dnpc = cpu.csr[get_csrrw_index_for_inst(0x341)]);
   INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add, R, R(rd) = src1 + src2);
   INSTPAT("0100000 ????? ????? 000 ????? 01100 11", sub, R, R(rd) = src1 - src2);
   INSTPAT("0000001 ????? ????? 110 ????? 01100 11", rem, R, R(rd) = (int)src1 % (int)src2);
@@ -287,6 +351,12 @@ static int decode_exec(Decode *s)
   INSTPAT("??????? ????? ????? 100 ????? 11000 11", blt, B, ((int)src1 < (int)src2) ? (s->dnpc = s->pc + imm) : src1);
   INSTPAT("??????? ????? ????? 110 ????? 11000 11", bltu, B, (src1 < src2) ? (s->dnpc = s->pc + imm) : src1);
   INSTPAT("??????? ????? ????? 111 ????? 11000 11", bgeu, B, (src1 >= src2) ? (s->dnpc = s->pc + imm) : src1);
+
+  INSTPAT("0000000 00000 ????? 000 ????? 11100 11", ecall, I, ecall(s));
+  INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw, I, csrrw(csr, rd, src1));
+  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrw, I, csrrr(csr, rd, src1));
+  
+  INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc));
   INSTPAT_END();
   // __instpat_end_: ; }
 

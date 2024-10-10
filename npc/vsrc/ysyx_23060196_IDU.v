@@ -15,7 +15,8 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output [2:0] CMPSel,
 	output ebreak,
 	output inst_b,
-	output regwen
+	output regwen,
+	output [1:0] load_signextern
 	//output wreg_zero
 );
 
@@ -81,7 +82,7 @@ wire func7_1100001 = (func7 == 7'b1100001);
 wire func7_1101001 = (func7 == 7'b1101001);
 
 wire inst_type_r = inst[6:0] == 7'b0110011;								 // R-type
-wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011;	 // I-type
+wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011 || inst[6:0] == 7'b1100111;	 // I-type
 wire inst_type_s = inst[6:0] == 7'b0100011;								 // S-type
 wire inst_type_b = inst[6:0] == 7'b1100011;								 // B-type
 wire inst_type_u = inst[6:0] == 7'b0110111 || inst[6:0] == 7'b0010111;	 // U-type
@@ -155,7 +156,7 @@ wire bltu	= inst_type_b & func3_110;
 wire bgeu	= inst_type_b & func3_111;
 
 // 立即数的符号拓展在此处完成
-assign imm = (sxxi_shamt_ilgl) ? {27'b0, inst[24:20]} : 
+assign imm = (slli | srli | srai) ? {27'b0, inst[24:20]} : 
 	inst_type_r ? 32'b0 : 
     inst_type_i ? {{20{inst[31]}}, inst[31:20]} : 
     inst_type_s ? {{20{inst[31]}}, inst[31:25], inst[11:7]} : 
@@ -195,7 +196,9 @@ assign ALUSel = (add | addi | load | store) ? 5'b0 :
 	(srl | srli) ? 5'b1100 :
 	(sra | srai) ? 5'b1101 :
 	(slt | slti) ? 5'b1111 :
-	(sltu | sltiu) ? 5'b10000 : 5'b0;
+	(sltu | sltiu) ? 5'b10000 :
+	(lui) ? 5'b10101 : 5'b0;
+	// 下面被注释的原因是u型指令的左移12位在立即数的生成阶段已经完成，不需要再用alu来做了
 	// (lui) ? 5'b10011 :
 	// (auipc) ? 5'b10100 : 5'b0;	
 
@@ -208,7 +211,11 @@ assign MemMask = (func3_000 | func3_100) ? 32'hFF :
 	(func3_001 | func3_101) ? 32'hFFFF : 32'hFFFFFFFF;
 
 // Memload_Extend信号生成，只有lb和lh需要单独设置
-assign Memload_Extend = (load & func3_000) ? 2'b01 : (load & func3_001) ? 2'b10 : 2'b0;
+assign Memload_Extend = (load & (func3_000 | func3_100)) ? 2'b01 : (load & (func3_001 | func3_101)) ? 2'b10 : 2'b0;
+
+// load_signextern信号生成，用以控制lb、lh进行符号拓展
+// 0:lb 01:lh 10:零扩展
+assign load_signextern = (load & func3_000) ? 2'b0 : (load & func3_001) ? 2'b01 : 2'b10;
 
 // CMPSel信号生成，框图上没画，B型全是1，其他为0
 assign CMPSel = beq ? 3'b000 :

@@ -14,7 +14,6 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , vlSymsp{new Vtop__Syms(contextp(), _vcname__, this)}
     , clk{vlSymsp->TOP.clk}
     , rst{vlSymsp->TOP.rst}
-    , inst{vlSymsp->TOP.inst}
     , pc{vlSymsp->TOP.pc}
     , rf{vlSymsp->TOP.rf}
     , __PVT__top{vlSymsp->TOP.__PVT__top}

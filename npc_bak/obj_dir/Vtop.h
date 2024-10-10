@@ -14,6 +14,7 @@
 class Vtop__Syms;
 class Vtop___024root;
 class VerilatedVcdC;
+class Vtop_top;
 class Vtop___024unit;
 
 
@@ -32,10 +33,12 @@ class Vtop VL_NOT_FINAL : public VerilatedModel {
     VL_IN8(&rst,0,0);
     VL_IN(&inst,31,0);
     VL_OUT(&pc,31,0);
+    VL_OUT((&rf)[32],31,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.
     // Otherwise the application code can consider these internals.
+    Vtop_top* const __PVT__top;
     Vtop___024unit* const __PVT____024unit;
 
     // Root instance pointer to allow access to model internals,

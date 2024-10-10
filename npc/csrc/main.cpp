@@ -15,6 +15,7 @@
 
 #include <common.h>
 #include <sim.h>
+#include <device_addr.h>
 
 void init_monitor(int, char *[]);
 void sdb_mainloop();

@@ -7,10 +7,11 @@ static Context* (*user_handler)(Event, Context*) = NULL;
 Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
-    switch (c->mcause) {
+    switch ((c->mcause) & 0x7FFFFFFF) {
+      case 11: ev.event = EVENT_YIELD; break;
       default: ev.event = EVENT_ERROR; break;
     }
-
+    // ev.event = get_event_for_mcause(c->mcause);
     c = user_handler(ev, c);
     assert(c != NULL);
   }

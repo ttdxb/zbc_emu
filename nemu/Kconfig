@@ -146,6 +146,12 @@ config MTRACE
   bool "Enable MTRACE"
   default y
 
+config ETRACE
+  depends on TRACE
+  bool "Enable ETRACE"
+  default y
+
+
 config DTRACE
   depends on TRACE
   bool "Enable DTRACE"

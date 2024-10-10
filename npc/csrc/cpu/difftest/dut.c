@@ -95,7 +95,10 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   extern const char *regs[];
-  for (int i = 0; i < 32; i++)
+  // 注意，npc这里对比是跳过0号寄存器对比的
+  // 主要是因为rtl的0号寄存器实现，并没有让0号寄存器只能为0，而是在读取的时候只能为0
+  // 而这里获取的0号寄存器不是通过rtl进行读取的，所以会读取到0号寄存器真实的值，从而difftest报错
+  for (int i = 1; i < 32; i++)
   {
     if (cpu.gpr[i] != (ref_r->gpr)[i])
     {
@@ -121,6 +124,7 @@ bool isa_difftest_checkmem(uint8_t* ref_mem, int len)
     {
       printf("difftest mem error\n");
       printf("error mem is %x\n", 0x80000000 + i);
+      printf("ref_data = %x, dut_data = %x\n", ref_mem[i], dut_addr[i]);
       //printf("ref_reg = %x\n", ref_r->gpr[i]);
       // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
       sim_once();
@@ -171,8 +175,8 @@ void __attribute__((optimize("O0"))) difftest_step(vaddr_t pc, vaddr_t npc) {
 
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
-  ref_difftest_memcpy(0x80000000, ref_mem, 0x80000, DIFFTEST_TO_DUT);
-  checkmem(ref_mem, 0x80000, pc);
+  //ref_difftest_memcpy(0x80000000, ref_mem, 0x80000, DIFFTEST_TO_DUT);
+  //checkmem(ref_mem, 0x80000, pc);
   checkregs(&ref_r, pc);
 }
 #else

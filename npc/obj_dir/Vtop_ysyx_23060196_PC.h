@@ -19,7 +19,6 @@ class Vtop_ysyx_23060196_PC final : public VerilatedModule {
     VL_IN(__PVT__alu_result,31,0);
     VL_OUT(__PVT__new_pc,31,0);
     IData/*31:0*/ __PVT__curr_pc;
-    IData/*31:0*/ __Vdly__curr_pc;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;
