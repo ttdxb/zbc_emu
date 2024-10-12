@@ -165,13 +165,55 @@ int generalprintf(int mode, char *out, const char *fmt, va_list args)
                         putch(str); 
                     } 
             }
-            break;
-        default:
-            break;
-        }
-    }
-    if (mode == 0)
-        *out = '\0';
+            if (fmt[i] == 'x' || fmt[i] == 'X')
+            {
+                uint32_t num = va_arg(args, uint32_t);
+                // 把数字先转成反过来的字符串
+                int tmp = 0;
+                char str[10];
+                
+                // 判断是小写还是大写的十六进制
+                char base_char = (fmt[i] == 'x') ? 'a' : 'A';
+
+                if (num == 0)
+                {
+                    str[tmp++] = '0';
+                }
+                else
+                {
+                    while (num != 0)
+                    {
+                        int rem = num % 16;
+                        if (rem < 10)
+                            str[tmp++] = rem + '0';
+                        else
+                            str[tmp++] = rem - 10 + base_char;
+                        num = num / 16;
+                    }
+                }
+
+                // 再把它一个字节一个字节的往外拷贝
+                for (int b = 0; b < tmp; b++)
+                {
+                    if (mode == 0)
+                    {
+                        out[b] = str[tmp - b - 1];
+                    }
+                    else
+                    {
+                        putch(str[tmp - b - 1]);
+                    }
+                }
+                if (mode == 0) 
+                    out += tmp;
+            }
+                    break;
+                    default:
+                        break;
+                    }
+                }
+                if (mode == 0)
+                    *out = '\0';
     return 1;
 }
 

@@ -135,14 +135,6 @@ static void jalr(int rd, Decode* s, word_t src1, word_t imm)
     s->dnpc = src1 + imm;
 }
 
-void etrace()
-{
-  extern FILE *log_fp;
-  if (log_fp != NULL)
-    log_write("ecall!, pc:%x \n", cpu.pc);
-  printf("ecall!, pc:%x \n", cpu.pc);
-}
-
 static int get_csrrw_index_for_inst(uint32_t csr)
 {
   int i = 0;
@@ -155,6 +147,22 @@ static int get_csrrw_index_for_inst(uint32_t csr)
     default:  break;
   }
   return i;
+}
+
+void etrace_ecall()
+{
+  extern FILE *log_fp;
+  if (log_fp != NULL)
+    log_write("ecall!, pc:%x \n", cpu.pc);
+  printf("ecall!, pc:%x \n", cpu.pc);
+}
+
+void etrace_mret()
+{
+  extern FILE *log_fp;
+  if (log_fp != NULL)
+    log_write("mret!, pc:%x, ret_pc:%x \n", cpu.pc, cpu.csr[get_csrrw_index_for_inst(0x341)]);
+  printf("mret!, pc:%x, ret_pc:%x \n", cpu.pc, cpu.csr[get_csrrw_index_for_inst(0x341)]);
 }
 
 static void csrrw(uint32_t csr, int rd, int src1)
@@ -173,7 +181,7 @@ static void csrrr(uint32_t csr, int rd, int src1)
 
 static void ecall(Decode *s)
 {
-  IFDEF(CONFIG_ETRACE, etrace());
+  IFDEF(CONFIG_ETRACE, etrace_ecall());
   // 暂时不考虑mstatus，ecall将pc设为mtvec的地址，保存mepc，写mcause
   // 先保存当前pc
   int mepc_index = get_csrrw_index_for_inst(0x341);
@@ -302,7 +310,7 @@ static int decode_exec(Decode *s)
   // INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
   
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak, N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
-  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, R, s->dnpc = cpu.csr[get_csrrw_index_for_inst(0x341)]);
+  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, R, IFDEF(CONFIG_ETRACE, etrace_mret());; s->dnpc = cpu.csr[get_csrrw_index_for_inst(0x341)]);
   INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add, R, R(rd) = src1 + src2);
   INSTPAT("0100000 ????? ????? 000 ????? 01100 11", sub, R, R(rd) = src1 - src2);
   INSTPAT("0000001 ????? ????? 110 ????? 01100 11", rem, R, R(rd) = (int)src1 % (int)src2);
