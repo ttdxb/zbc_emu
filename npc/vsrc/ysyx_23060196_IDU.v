@@ -4,11 +4,11 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output [REG_ADDR_WIDTH-1:0] rs1,
 	output [REG_ADDR_WIDTH-1:0] rs2,
 	output [DATA_WIDTH-1:0] imm,
-	output Asel,
-	output Bsel,
+	output [1:0] Asel,
+	output [2:0] Bsel,
 	output [1:0] MemRW,
 	output [1:0] WBSel,
-	output PCSel,
+	output [1:0] PCSel,
 	output [4:0] ALUSel,
 	output [1:0] Memload_Extend,
 	output [DATA_WIDTH-1:0] MemMask,
@@ -16,7 +16,15 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output ebreak,
 	output inst_b,
 	output regwen,
-	output [1:0] load_signextern
+	output [1:0] load_signextern,
+	output mstatus_wen,
+	output mcause_wen,
+	output mepc_wen,
+	output mtvec_wen,
+	output [1:0] mstatus_data_sel,
+	output [1:0] mcause_data_sel,
+	output [1:0] mepc_data_sel,
+	output [1:0] mtvec_data_sel
 	//output wreg_zero
 );
 
@@ -80,9 +88,11 @@ wire func7_1010001 = (func7 == 7'b1010001);
 wire func7_1110001 = (func7 == 7'b1110001);  
 wire func7_1100001 = (func7 == 7'b1100001);  
 wire func7_1101001 = (func7 == 7'b1101001);
+wire func7_1110011 = (func7 == 7'b1110011);
 
 wire inst_type_r = inst[6:0] == 7'b0110011;								 // R-type
-wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011 || inst[6:0] == 7'b1100111;	 // I-type
+wire inst_type_i = inst[6:0] == 7'b0010011 || inst[6:0] == 7'b0000011 
+	|| inst[6:0] == 7'b1100111 || inst[6:0] == 7'b1110011;	 // I-type
 wire inst_type_s = inst[6:0] == 7'b0100011;								 // S-type
 wire inst_type_b = inst[6:0] == 7'b1100011;								 // B-type
 wire inst_type_u = inst[6:0] == 7'b0110111 || inst[6:0] == 7'b0010111;	 // U-type
@@ -155,6 +165,12 @@ wire bge	= inst_type_b & func3_101;
 wire bltu	= inst_type_b & func3_110;
 wire bgeu	= inst_type_b & func3_111;
 
+
+wire csr 	= system;
+wire csrw	= csr & (func3_001 | func3_010 | func3_011);
+wire ecall	= csr & func3_000 & inst[31:20] == 12'b0;
+wire mret   = csr & func3_000 & inst[31:20] == 12'b001100000010;
+
 // 立即数的符号拓展在此处完成
 assign imm = (slli | srli | srai) ? {27'b0, inst[24:20]} : 
 	inst_type_r ? 32'b0 : 
@@ -164,14 +180,48 @@ assign imm = (slli | srli | srai) ? {27'b0, inst[24:20]} :
     inst_type_u ? {inst[31:12], 12'b0} : 
     inst_type_j ? {{11{inst[31]}}, inst[31], inst[19:12], inst[20], inst[30:21], 1'b0} : 32'b0;
 
+// 这里用于生成具体需要读取哪个csr寄存器的数值
+// 由于目前只实现了四个寄存器，按顺序是mstatus、mcause、mepc、mtvec
+wire mstatus =	inst[31:20] == 12'h300;
+wire mcause = 	inst[31:20] == 12'h342;
+wire mepc =		inst[31:20] == 12'h341;
+wire mtvec = 	inst[31:20] == 12'h305;
+
+// 各个csr寄存器写使能信号生成
+assign mstatus_wen =	csrw & mstatus;
+assign mcause_wen = 	(csrw & mcause) | ecall;
+assign mepc_wen = 		(csrw & mepc) | ecall;
+assign mtvec_wen = 		csrw & mtvec;
+
+// 每个csr寄存器的data_sel信号生成
+// 0:t和rs1相或
+// 1:单纯的rs1
+// 10:11h（暂时只有ecall会产生异常，所以异常号直接固定在11h即可）
+// 11:当前pc
+assign mstatus_data_sel = (csrw & func3_010) ? 2'b0 : 2'b1;
+assign mcause_data_sel = (csrw & func3_010) ? 2'b0 :
+	(csrw & func3_001) ? 2'b1 : 2'b10;
+assign mepc_data_sel = (csrw & func3_010) ? 2'b0 :
+	(csrw & func3_001) ? 2'b1 : 2'b11;
+assign mtvec_data_sel = (csrw & func3_010) ? 2'b0 : 2'b1;
+
 // regwen信号生成，只有s和b时0，其他全为1
-assign regwen = inst_type_r | inst_type_i | inst_type_u | inst_type_j;
+//assign regwen = inst_type_r | (inst_type_i & ~csrw) | inst_type_u | inst_type_j;
+assign regwen = inst_type_r | (inst_type_i & ~(csr & ~csrw)) | inst_type_u | inst_type_j;
 
 // Bsel信号生成，ujisb为1，r为0
-assign Bsel = inst_type_b | inst_type_i | inst_type_u | inst_type_j | inst_type_s;
+// rs2:0
+// imm:1
+// mstatus:10
+// mcause:11
+// mepc:100
+// mtvec:101
+//assign Bsel = inst_type_b | inst_type_i | inst_type_u | inst_type_j | inst_type_s;
+assign Bsel = (inst_type_b | (inst_type_i & ~csr) | inst_type_u | inst_type_j | inst_type_s) ? 3'b1 :
+	mstatus ? 3'b10 : mcause ? 3'b11 : mepc ? 3'b100: mtvec ? 3'b101 : 3'b0;
 
-// Asel信号生成，ujb为1，其他为0
-assign Asel = inst_type_u | inst_type_b | inst_type_j;
+// Asel信号生成，ujb为1，其他为0，需要alu第一个数恒为0的时候，asel为10
+assign Asel = (inst_type_u | inst_type_b | inst_type_j) ? 2'b1 : csrw ? 2'b10 : 2'b0;
 
 // MemRW信号生成，S全为1，opcode=0000011全为0，其余全为2
 assign MemRW = inst_type_s ? 2'b01 : (opcode == 7'b0000011 ? 2'b0 : 2'b10);
@@ -184,7 +234,8 @@ assign WBSel = inst_type_r | inst_type_u | inst_type_b ? 0 :
 // PCSel信号生成，J为0，I型中除jalr都为0，B型都为0，其余为1
 // 不要相信上面那条注释，PCSel为无条件跳转指令，只有jal和jalr
 // assign PCSel = inst_type_r | inst_type_u | inst_type_s | (inst_type_i & ~jalr);
-assign PCSel = jalr | jal;
+// PCSel迎来更新，现在PCSel有四个选项了，10表示mepc，11表示mtvec
+assign PCSel = (jalr | jal) ? 2'b1 : ecall ? 2'b11 : mret ? 2'b10 : 2'b0;
 
 // ALUSel信号生成，这一块很复杂，总感觉不对
 assign ALUSel = (add | addi | load | store) ? 5'b0 :
@@ -198,6 +249,7 @@ assign ALUSel = (add | addi | load | store) ? 5'b0 :
 	(slt | slti) ? 5'b1111 :
 	(sltu | sltiu) ? 5'b10000 :
 	(lui) ? 5'b10101 : 5'b0;
+	// 当需要读写csr寄存器时，alusel应该是0，但是这段逻辑应该不用写了，因为默认是0
 	// 下面被注释的原因是u型指令的左移12位在立即数的生成阶段已经完成，不需要再用alu来做了
 	// (lui) ? 5'b10011 :
 	// (auipc) ? 5'b10100 : 5'b0;	
@@ -227,6 +279,6 @@ assign CMPSel = beq ? 3'b000 :
 
 assign rd = (inst_type_b | inst_type_s) ? 5'b0 : raw_rd;
 
-assign ebreak = system;
+assign ebreak = system & func3_000 & inst[31:20] == 12'b1;
 
 endmodule

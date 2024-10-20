@@ -16,20 +16,26 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32) (
 	// output reg [REG_ADDR_WIDTH-1:0] wdataddr,
 	// output reg [DATA_WIDTH-1:0] wdata,
 	// output reg wen
+
+	input [DATA_WIDTH-1:0] mstatus_rdata,
+    input [DATA_WIDTH-1:0] mcause_rdata,
+    input [DATA_WIDTH-1:0] mepc_rdata,
+    input [DATA_WIDTH-1:0] mtvec_rdata,
+
 	input [2:0] CMPSel,
-	input Asel,
-	input Bsel,
+	input [1:0] Asel,
+	input [2:0] Bsel,
 	input [4:0] ALUSel,
 	input [1:0] MemRW,
 	input [DATA_WIDTH-1:0] MemMask,
 	input [1:0] Memload_Extend,
 	input [1:0] WBSel,
-	input PCSel,
+	input [1:0] PCSel,
 	input ebreak,
 	input inst_b,
 	input [1:0] load_signextern,
 	output [DATA_WIDTH-1:0] wb,
-	output pc_jmp,
+	output [1:0] pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result
 );
 
@@ -50,8 +56,15 @@ ysyx_23060196_CMP cmp(
 	.result(cmp_result)
 );
 
-assign alu_input1 = Asel ? pc : rdata1;
-assign alu_input2 = Bsel ? imm : rdata2;
+assign alu_input1 = (Asel == 2'b1) ? pc : 
+	(Asel == 2'b0) ? rdata1 : 32'b0;
+assign alu_input2 = (Bsel == 3'b0) ? rdata2 :
+	(Bsel == 3'b1) ? imm :
+	(Bsel == 3'b10) ? mstatus_rdata :
+	(Bsel == 3'b11) ? mcause_rdata : 
+	(Bsel == 3'b100) ? mepc_rdata : mtvec_rdata;
+// assign alu_input2 = Bsel ? imm : rdata2;
+
 
 ysyx_23060196_Alu alu(	
 	.num1(alu_input1),
@@ -76,7 +89,11 @@ assign wb = (WBSel == 0) ? alu_result :
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的
 // 所以必须得exu输出一个信号来控制pc具体的变化方式
-assign pc_jmp = PCSel | (inst_b  & cmp_result);
+// 随着pcsel的更新，pc_jmp也迎来更新
+//assign pc_jmp = PCSel | (inst_b  & cmp_result);
+assign pc_jmp = (PCSel == 2'b0) ? {1'b0, inst_b & cmp_result} :
+	(PCSel == 2'b1) ? 2'b1 :
+	(PCSel == 2'b10) ? 2'b10 : 2'b11;
 
 always @(posedge ebreak) begin
 	breakend();

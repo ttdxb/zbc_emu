@@ -7,5 +7,6 @@
     void sim_close();
     void update_npcreg_data();
     int get_npcpc_data();
+    void evaldump();
 //}
 #endif

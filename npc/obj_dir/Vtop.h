@@ -32,6 +32,10 @@ class Vtop VL_NOT_FINAL : public VerilatedModel {
     VL_IN8(&clk,0,0);
     VL_IN8(&rst,0,0);
     VL_OUT(&pc,31,0);
+    VL_OUT(&mstatus,31,0);
+    VL_OUT(&mcause,31,0);
+    VL_OUT(&mepc,31,0);
+    VL_OUT(&mtvec,31,0);
     VL_OUT((&rf)[32],31,0);
 
     // CELLS

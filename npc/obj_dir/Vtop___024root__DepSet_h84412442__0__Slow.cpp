@@ -47,13 +47,25 @@ VL_ATTR_COLD void Vtop___024root___eval_triggers__stl(Vtop___024root* vlSelf) {
 #endif
 }
 
-void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf);
+VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___stl_sequent__TOP__0\n"); );
+    // Body
+    vlSelf->mtvec = vlSymsp->TOP__top__modcsr.__PVT__mtvec;
+    vlSelf->mepc = vlSymsp->TOP__top__modcsr.__PVT__mepc;
+    vlSelf->mcause = vlSymsp->TOP__top__modcsr.__PVT__mcause;
+    vlSelf->mstatus = vlSymsp->TOP__top__modcsr.__PVT__mstatus;
+    vlSelf->pc = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
+}
+
 void Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0(Vtop_ysyx_23060196_IDU* vlSelf);
 void Vtop_ysyx_23060196_RegisterFile___act_sequent__TOP__top__register__0(Vtop_ysyx_23060196_RegisterFile* vlSelf);
 void Vtop_top___nba_sequent__TOP__top__0(Vtop_top* vlSelf);
 void Vtop_ysyx_23060196_MEM___act_sequent__TOP__top__exu__mem__0(Vtop_ysyx_23060196_MEM* vlSelf);
 void Vtop_ysyx_23060196_EXU___act_sequent__TOP__top__exu__0(Vtop_ysyx_23060196_EXU* vlSelf);
 void Vtop_ysyx_23060196_CMP___act_sequent__TOP__top__exu__cmp__0(Vtop_ysyx_23060196_CMP* vlSelf);
+void Vtop_ysyx_23060196_CSR___act_sequent__TOP__top__modcsr__0(Vtop_ysyx_23060196_CSR* vlSelf);
 void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf);
 void Vtop_ysyx_23060196_Alu___act_sequent__TOP__top__exu__alu__0(Vtop_ysyx_23060196_Alu* vlSelf);
 void Vtop_ysyx_23060196_EXU___act_sequent__TOP__top__exu__1(Vtop_ysyx_23060196_EXU* vlSelf);
@@ -64,7 +76,7 @@ VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_stl\n"); );
     // Body
     if (vlSelf->__VstlTriggered.at(0U)) {
-        Vtop___024root___nba_sequent__TOP__0(vlSelf);
+        Vtop___024root___stl_sequent__TOP__0(vlSelf);
         vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->__Vm_traceActivity[2U] = 1U;
         vlSelf->__Vm_traceActivity[1U] = 1U;
@@ -75,6 +87,7 @@ VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
         Vtop_ysyx_23060196_MEM___act_sequent__TOP__top__exu__mem__0((&vlSymsp->TOP__top__exu__mem));
         Vtop_ysyx_23060196_EXU___act_sequent__TOP__top__exu__0((&vlSymsp->TOP__top__exu));
         Vtop_ysyx_23060196_CMP___act_sequent__TOP__top__exu__cmp__0((&vlSymsp->TOP__top__exu__cmp));
+        Vtop_ysyx_23060196_CSR___act_sequent__TOP__top__modcsr__0((&vlSymsp->TOP__top__modcsr));
         Vtop___024root___nba_sequent__TOP__1(vlSelf);
         Vtop_ysyx_23060196_Alu___act_sequent__TOP__top__exu__alu__0((&vlSymsp->TOP__top__exu__alu));
         Vtop_ysyx_23060196_EXU___act_sequent__TOP__top__exu__1((&vlSymsp->TOP__top__exu));

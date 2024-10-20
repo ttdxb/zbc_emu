@@ -105,13 +105,40 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
       printf("difftest reg error\n");
       printf("error reg is %s\n", regs[i]);
       printf("ref_reg = %x\n", ref_r->gpr[i]);
+      printf("dut_reg = %x\n", cpu.gpr[i]);
+      printf("curr_pc = %x\n", cpu.pc);
       // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
-      sim_once();
+      //sim_once();
+      evaldump();
       return false;
     }
   }
   if (cpu.pc != ref_r->pc)
-    return false;
+  {
+      printf("difftest pc error\n");
+      printf("ref_pc = %x\n", ref_r->pc);
+      printf("dut_pc = %x\n", cpu.pc);
+      // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
+      //sim_once();
+      evaldump();
+      return false;
+  }
+  for (int i = 1; i < 4; i++)
+  {
+    if (cpu.csr[i] != (ref_r->csr[i]))
+    {
+      extern const char *csrs[];
+      printf("difftest csrreg error\n");
+      printf("error csrreg is %s\n", csrs[i]);
+      printf("ref_reg = %x\n", ref_r->csr[i]);
+      printf("dut_reg = %x\n", cpu.csr[i]);
+      printf("curr_pc = %x\n", cpu.pc);
+      // 这里difftest已经捕获到错误了，要让仿真再走一步才能关，这样就能捕获到波形
+      //sim_once();
+      evaldump();
+      return false;
+    }
+  }
   return true;
 }
 

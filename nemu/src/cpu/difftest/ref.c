@@ -37,14 +37,32 @@ __EXPORT void difftest_regcpy(void *dut, bool direction) {
   // assert(0);
     if (direction)
     {
+      // 拷贝普通寄存器
       for (int i = 0; i < RISCV_GPR_NUM; i++)
         cpu.gpr[i] = ((RISCV_GPR_TYPE*)dut)[i];
+      // 拷贝pc
       cpu.pc = ((RISCV_GPR_TYPE *)dut)[RISCV_GPR_NUM];
+      // 拷贝csr寄存器
+      for (int i = 0; i < 4; i++)
+        (cpu.csr)[i] = (((CPU_state*)dut)->csr)[i];
+      // 这里有个问题，nemu是用来做npc的ref的，这里会在npc的init_difftest被调用
+      // npc的mstatus寄存器是在开始复位之后才被设为1800h的，但是这个函数会在复位动作进行之前被调用
+      // 故而mstatus的初值就没有被正常的拷贝，所以这里需要手动赋值
+      (cpu.csr)[0] = 0x1800;
     } else
     {
+      // 拷贝普通寄存器
       for (int i = 0; i < RISCV_GPR_NUM; i++)
-        ((RISCV_GPR_TYPE *)dut)[i] = cpu.gpr[i];
-      ((RISCV_GPR_TYPE *)dut)[RISCV_GPR_NUM] = cpu.pc;
+      {
+        //printf("i = %d, reg = %x\n", i, cpu.gpr[i]);
+        (((CPU_state*)dut)->gpr)[i] = cpu.gpr[i];
+      }
+        
+      // 拷贝pc
+      ((CPU_state*)dut)->pc = cpu.pc;
+      // 拷贝csr寄存器
+      for (int i = 0; i < 4; i++)
+        (((CPU_state*)dut)->csr)[i] = (cpu.csr)[i];
     }
 }
 
@@ -64,5 +82,5 @@ __EXPORT void difftest_init(int port) {
   init_isa();
   void init_device();
   IFDEF(CONFIG_DEVICE, init_device());
-  
+  printf("difftest ref cpu addr = %lx\n", (uint64_t)(&cpu));
 }

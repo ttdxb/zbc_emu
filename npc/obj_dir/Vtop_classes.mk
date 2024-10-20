@@ -29,6 +29,7 @@ VM_CLASSES_FAST += \
 	Vtop_top__DepSet_h0f993197__0 \
 	Vtop___024unit__DepSet_hab9af801__0 \
 	Vtop_ysyx_23060196_EXU__DepSet_h5b105d85__0 \
+	Vtop_ysyx_23060196_CSR__DepSet_h92d95010__0 \
 	Vtop_ysyx_23060196_PC__DepSet_hff1541ca__0 \
 	Vtop_ysyx_23060196_IDU__DepSet_hf04806f8__0 \
 	Vtop_ysyx_23060196_RegisterFile__DepSet_h4a76d263__0 \
@@ -47,6 +48,8 @@ VM_CLASSES_SLOW += \
 	Vtop___024unit__DepSet_hff17caec__0__Slow \
 	Vtop_ysyx_23060196_EXU__Slow \
 	Vtop_ysyx_23060196_EXU__DepSet_h8f9e2568__0__Slow \
+	Vtop_ysyx_23060196_CSR__Slow \
+	Vtop_ysyx_23060196_CSR__DepSet_hd65532fb__0__Slow \
 	Vtop_ysyx_23060196_PC__Slow \
 	Vtop_ysyx_23060196_PC__DepSet_h33992135__0__Slow \
 	Vtop_ysyx_23060196_IDU__Slow \

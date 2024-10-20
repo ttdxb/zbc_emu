@@ -149,9 +149,9 @@ static int get_csrrw_index_for_inst(uint32_t csr)
   return i;
 }
 
+extern FILE *log_fp;
 void etrace_ecall()
 {
-  extern FILE *log_fp;
   if (log_fp != NULL)
     log_write("ecall!, pc:%x \n", cpu.pc);
   printf("ecall!, pc:%x \n", cpu.pc);
@@ -165,9 +165,17 @@ void etrace_mret()
   printf("mret!, pc:%x, ret_pc:%x \n", cpu.pc, cpu.csr[get_csrrw_index_for_inst(0x341)]);
 }
 
+void etrace_csrw(int i, int src1)
+{
+  if (log_fp != NULL)
+    log_write("csrw, curr_csr:%x, curr_data:%x, pc:%x\n", i, src1, cpu.pc);
+  printf("csrw, curr_csr:%x, curr_data:%x, pc:%x\n", i, src1, cpu.pc);
+}
+
 static void csrrw(uint32_t csr, int rd, int src1)
 {
   int i = get_csrrw_index_for_inst(csr);
+  IFDEF(CONFIG_ETRACE, etrace_csrw(i, src1));
   R(rd) = cpu.csr[i];
   cpu.csr[i] = src1;
 }
@@ -175,8 +183,9 @@ static void csrrw(uint32_t csr, int rd, int src1)
 static void csrrr(uint32_t csr, int rd, int src1)
 {
   int i = get_csrrw_index_for_inst(csr);
+  IFDEF(CONFIG_ETRACE, etrace_csrw(i, src1));
   R(rd) = cpu.csr[i];
-  cpu.csr[i] = cpu.csr[i] & src1;
+  cpu.csr[i] = cpu.csr[i] | src1;
 }
 
 static void ecall(Decode *s)
@@ -202,7 +211,7 @@ static void ecall(Decode *s)
   
   // 设置mcause
   // ecall属于环境调用异常，异常号为11h
-  cpu.csr[mcause_index] = 11;
+  cpu.csr[mcause_index] = 0x11;
 }
 
 enum

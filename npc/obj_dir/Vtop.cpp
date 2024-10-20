@@ -15,6 +15,10 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , clk{vlSymsp->TOP.clk}
     , rst{vlSymsp->TOP.rst}
     , pc{vlSymsp->TOP.pc}
+    , mstatus{vlSymsp->TOP.mstatus}
+    , mcause{vlSymsp->TOP.mcause}
+    , mepc{vlSymsp->TOP.mepc}
+    , mtvec{vlSymsp->TOP.mtvec}
     , rf{vlSymsp->TOP.rf}
     , __PVT__top{vlSymsp->TOP.__PVT__top}
     , __PVT____024unit{vlSymsp->TOP.__PVT____024unit}

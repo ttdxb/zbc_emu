@@ -23,20 +23,24 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__ebreak,0,0);
     VL_IN8(__PVT__CMPSel,2,0);
-    VL_IN8(__PVT__Asel,0,0);
-    VL_IN8(__PVT__Bsel,0,0);
+    VL_IN8(__PVT__Asel,1,0);
+    VL_IN8(__PVT__Bsel,2,0);
     VL_IN8(__PVT__ALUSel,4,0);
     VL_IN8(__PVT__MemRW,1,0);
     VL_IN8(__PVT__Memload_Extend,1,0);
     VL_IN8(__PVT__WBSel,1,0);
-    VL_IN8(__PVT__PCSel,0,0);
+    VL_IN8(__PVT__PCSel,1,0);
     VL_IN8(__PVT__inst_b,0,0);
     VL_IN8(__PVT__load_signextern,1,0);
-    VL_OUT8(__PVT__pc_jmp,0,0);
+    VL_OUT8(__PVT__pc_jmp,1,0);
     VL_IN(__PVT__imm,31,0);
     VL_IN(__PVT__rdata1,31,0);
     VL_IN(__PVT__rdata2,31,0);
     VL_IN(__PVT__pc,31,0);
+    VL_IN(__PVT__mstatus_rdata,31,0);
+    VL_IN(__PVT__mcause_rdata,31,0);
+    VL_IN(__PVT__mepc_rdata,31,0);
+    VL_IN(__PVT__mtvec_rdata,31,0);
     VL_IN(__PVT__MemMask,31,0);
     VL_OUT(__PVT__wb,31,0);
     VL_OUT(__PVT__alu_result,31,0);

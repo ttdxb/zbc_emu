@@ -18,6 +18,7 @@
 #include "Vtop_top.h"
 #include "Vtop___024unit.h"
 #include "Vtop_ysyx_23060196_EXU.h"
+#include "Vtop_ysyx_23060196_CSR.h"
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
@@ -46,6 +47,7 @@ class Vtop__Syms final : public VerilatedSyms {
     Vtop_ysyx_23060196_CMP         TOP__top__exu__cmp;
     Vtop_ysyx_23060196_MEM         TOP__top__exu__mem;
     Vtop_ysyx_23060196_IDU         TOP__top__idu;
+    Vtop_ysyx_23060196_CSR         TOP__top__modcsr;
     Vtop_ysyx_23060196_PC          TOP__top__mpc;
     Vtop_ysyx_23060196_RegisterFile TOP__top__register;
 

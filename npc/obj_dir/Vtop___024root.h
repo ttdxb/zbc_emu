@@ -27,6 +27,10 @@ class Vtop___024root final : public VerilatedModule {
     CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
     VL_OUT(pc,31,0);
+    VL_OUT(mstatus,31,0);
+    VL_OUT(mcause,31,0);
+    VL_OUT(mepc,31,0);
+    VL_OUT(mtvec,31,0);
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __Vtrigrprev__TOP__top__mpc____PVT__curr_pc;
     IData/*31:0*/ __Vtrigrprev__TOP__top__idu____PVT__MemMask;

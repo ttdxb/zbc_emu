@@ -4,7 +4,11 @@ module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
 	input rst,
 	//input [DATA_WIDTH-1:0] inst,
 	output [DATA_WIDTH-1:0] pc,
-	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0]
+	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0],
+	output [DATA_WIDTH-1:0] mstatus,
+	output [DATA_WIDTH-1:0] mcause,
+	output [DATA_WIDTH-1:0] mepc,
+	output [DATA_WIDTH-1:0] mtvec
 );
 
 wire [REG_ADDR_WIDTH-1:0] rd;
@@ -19,24 +23,38 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire Asel;
-wire Bsel;
+wire [1:0] Asel;
+wire [2:0] Bsel;
 wire [1:0] MemRW;
 wire [1:0] WBSel;
-wire PCSel;
+wire [1:0] PCSel;
 wire [4:0] ALUSel;
 wire [DATA_WIDTH-1:0] mem_mask;
 wire [1:0] Memload_Extend;
 wire [2:0] CMPSel;
 
 wire [DATA_WIDTH-1:0] wb;
-wire pc_jmp;
+wire [1:0] pc_jmp;
 wire [DATA_WIDTH-1:0] alu_result;
 
 wire ebreak;
 wire inst_b;
 
 wire [1:0] load_signextern;
+
+wire mstatus_wen;
+wire mcause_wen;
+wire mepc_wen;
+wire mtvec_wen;
+wire [1:0] mstatus_data_sel;
+wire [1:0] mcause_data_sel;
+wire [1:0] mepc_data_sel;
+wire [1:0] mtvec_data_sel;
+wire [DATA_WIDTH-1:0] mstatus_rdata;
+wire [DATA_WIDTH-1:0] mcause_rdata;
+wire [DATA_WIDTH-1:0] mepc_rdata;
+wire [DATA_WIDTH-1:0] mtvec_rdata;
+
 
 reg [DATA_WIDTH-1:0] inst_reg;
 wire [DATA_WIDTH-1:0] inst = inst_reg;
@@ -64,7 +82,15 @@ ysyx_23060196_IDU idu(
 	.Memload_Extend(Memload_Extend),
 	.ebreak(ebreak),
 	.inst_b(inst_b),
-	.load_signextern(load_signextern)
+	.load_signextern(load_signextern),
+	.mstatus_wen(mstatus_wen),
+	.mcause_wen(mcause_wen),
+	.mepc_wen(mepc_wen),
+	.mtvec_wen(mtvec_wen),
+	.mstatus_data_sel(mstatus_data_sel),
+	.mcause_data_sel(mcause_data_sel),
+	.mepc_data_sel(mepc_data_sel),
+	.mtvec_data_sel(mtvec_data_sel)
 );
 
 ysyx_23060196_EXU exu(
@@ -88,7 +114,11 @@ ysyx_23060196_EXU exu(
 	.wb(wb),
 	.pc_jmp(pc_jmp),
 	.alu_result(alu_result),
-	.load_signextern(load_signextern)
+	.load_signextern(load_signextern),
+	.mstatus_rdata(mstatus_rdata),
+    .mcause_rdata(mcause_rdata),
+    .mepc_rdata(mepc_rdata),
+    .mtvec_rdata(mtvec_rdata)
 );
 
 ysyx_23060196_RegisterFile register(
@@ -108,7 +138,32 @@ ysyx_23060196_PC mpc(
 	.rst(rst),
 	.pc_jmp(pc_jmp),
 	.new_pc(pc),
-	.alu_result(alu_result)
+	.alu_result(alu_result),
+	.mepc(mepc_rdata),
+	.mtvec(mtvec)
+);
+
+ysyx_23060196_CSR modcsr(
+	.clk(clk),
+	.rst(rst),
+	.regdata1(rdata1),
+	.pc(pc),
+	.mstatus_wen(mstatus_wen),
+    .mcause_wen(mcause_wen),
+    .mepc_wen(mepc_wen),
+    .mtvec_wen(mtvec_wen),
+	.mstatus_data_sel(mstatus_data_sel),
+	.mcause_data_sel(mcause_data_sel),
+	.mepc_data_sel(mepc_data_sel),
+	.mtvec_data_sel(mtvec_data_sel),
+    .mstatus_rdata(mstatus_rdata),
+    .mcause_rdata(mcause_rdata),
+    .mepc_rdata(mepc_rdata),
+    .mtvec_rdata(mtvec_rdata),
+    .mstatus(mstatus),
+    .mcause(mcause),
+    .mepc(mepc),
+    .mtvec(mtvec)
 );
 
 

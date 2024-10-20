@@ -77,11 +77,11 @@ void breakend(void)
 
 uint32_t count = 0;
 
-void evaldump(Vtop* top, VerilatedVcdC* tfp)
+void evaldump()
 {
 	top->eval();
-	// tfp->dump(count);
-	// count++;
+	tfp->dump(count);
+	count++;
 }
 
 void clkupdate(Vtop* top)
@@ -96,12 +96,12 @@ void init_sim(char** argv)
 	top->trace(tfp, 99);
 	tfp->open("simx.vcd");
 	top->clk = 0;
-	evaldump(top, tfp);
+	evaldump();
 
 	top->rst = 1;
 	//evaldump(top, tfp);
 	clkupdate(top);
-	evaldump(top, tfp);
+	evaldump();
 	//top->inst = pmem_read(top->pc, 4);
 	top->rst = 0;
 	//evaldump(top, tfp);
@@ -120,10 +120,10 @@ void init_sim(char** argv)
 		// evaldump(top, tfp);
 
 		clkupdate(top);
-		evaldump(top, tfp);
+		evaldump();
 
 		clkupdate(top);
-		evaldump(top, tfp);
+		evaldump();
 	}
 
 	void sim_close()
@@ -141,6 +141,11 @@ extern CPU_state cpu;
 		{
 			cpu.gpr[i] = top->rf[i];
 		}
+		// 更新csr寄存器，必须一个一个更新
+		cpu.csr[0] = top->mstatus;
+		cpu.csr[1] = top->mcause;
+		cpu.csr[2] = top->mepc;
+		cpu.csr[3] = top->mtvec;
 	}
 
 	int get_npcpc_data()

@@ -78,9 +78,7 @@ void mtrace_read(paddr_t addr, int len)
             log_write("----------------is watch addr------------------\n");
             printf("----------------is watch addr------------------\n");
         }
-    }
-
-    
+    } 
 }
 
 void mtrace_write(paddr_t addr, int len, word_t data)
