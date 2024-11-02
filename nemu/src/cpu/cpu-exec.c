@@ -17,9 +17,12 @@
 #include <cpu/decode.h>
 #include <cpu/difftest.h>
 #include <locale.h>
+#include <utils.h>
 
 void check_watchpoint(Decode *_this);
 void check_breakpoint(Decode *_this);
+void itrace_write_string(itrace_circular *cb, const char *data);
+extern itrace_circular cirbuf;
 
 // 用以控制是否每进行一步，就打印一下执行的指令，由cmd_set的sipinst控制
 // 为0则不干扰原有设置，为1则表示及时用c，也会每一步都打印出来
@@ -31,7 +34,6 @@ int sipinst = 0;
  * You can modify this value as you want.
  */
 #define MAX_INST_TO_PRINT 10
-
 CPU_state cpu = {};
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
@@ -45,11 +47,16 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 #endif
   if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
   IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+  IFDEF(CONFIG_ITRACE, itrace_write_string(&cirbuf, _this->logbuf));
   IFDEF(CONFIG_TRACE_WATCHPOINT, check_watchpoint(_this));
   IFDEF(CONFIG_TRACE_BREAKPOINT, check_breakpoint(_this));
 }
 
+uint64_t exec_count = 0;
+
 static void exec_once(Decode *s, vaddr_t pc) {
+  // exec_count++;
+  // printf("exec_count: %ld\n", exec_count);
   s->pc = pc;
   s->snpc = pc;
   isa_exec_once(s);
@@ -69,6 +76,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   space_len = space_len * 3 + 1;
   memset(p, ' ', space_len);
   p += space_len;
+  //printf("%d\n", space_len);
 
 #ifndef CONFIG_ISA_loongarch32r
   void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);

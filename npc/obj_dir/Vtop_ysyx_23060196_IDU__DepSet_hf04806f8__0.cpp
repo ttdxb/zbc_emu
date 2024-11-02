@@ -13,6 +13,8 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0(Vtop_y
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0\n"); );
     // Init
+    CData/*0:0*/ __VdfgTmp_h7bbdb29a__0;
+    __VdfgTmp_h7bbdb29a__0 = 0;
     CData/*0:0*/ __VdfgTmp_h840ba0c3__0;
     __VdfgTmp_h840ba0c3__0 = 0;
     // Body
@@ -49,9 +51,8 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0(Vtop_y
                                              & vlSymsp->TOP__top.__PVT__inst_reg)) 
                                   | (0x17U == (0x7fU 
                                                & vlSymsp->TOP__top.__PVT__inst_reg)));
-    vlSelf->__VdfgTmp_h7bbdb29a__0 = (IData)((0x13U 
-                                              == (0x1fU 
-                                                  & vlSymsp->TOP__top.__PVT__inst_reg)));
+    __VdfgTmp_h7bbdb29a__0 = (IData)((0x13U == (0x1fU 
+                                                & vlSymsp->TOP__top.__PVT__inst_reg)));
     vlSelf->__PVT__MemMask = ((IData)(vlSelf->__VdfgTmp_h298a5130__0)
                                ? 0xffU : ((IData)(vlSelf->__VdfgTmp_hdce3a0c4__0)
                                            ? 0xffffU
@@ -59,13 +60,13 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___act_sequent__TOP__top__idu__0(Vtop_y
     vlSelf->__PVT__load = (IData)(((0U == (0x60U & vlSymsp->TOP__top.__PVT__inst_reg)) 
                                    & (IData)(vlSelf->__VdfgTmp_hdcc769da__0)));
     vlSelf->__PVT__op = (IData)(((0x20U == (0x60U & vlSymsp->TOP__top.__PVT__inst_reg)) 
-                                 & (IData)(vlSelf->__VdfgTmp_h7bbdb29a__0)));
+                                 & (IData)(__VdfgTmp_h7bbdb29a__0)));
     vlSelf->__PVT__system = (IData)(((0x60U == (0x60U 
                                                 & vlSymsp->TOP__top.__PVT__inst_reg)) 
-                                     & (IData)(vlSelf->__VdfgTmp_h7bbdb29a__0)));
+                                     & (IData)(__VdfgTmp_h7bbdb29a__0)));
     vlSelf->__PVT__op_imm = (IData)(((0U == (0x60U 
                                              & vlSymsp->TOP__top.__PVT__inst_reg)) 
-                                     & (IData)(vlSelf->__VdfgTmp_h7bbdb29a__0)));
+                                     & (IData)(__VdfgTmp_h7bbdb29a__0)));
     vlSelf->__VdfgTmp_h93711e12__0 = ((IData)(vlSelf->__PVT__op) 
                                       & (0U == (0x7000U 
                                                 & vlSymsp->TOP__top.__PVT__inst_reg)));

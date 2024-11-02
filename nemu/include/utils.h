@@ -73,5 +73,15 @@ uint64_t get_time();
     log_write(__VA_ARGS__); \
   } while (0)
 
+#define ITRACE_BUFFER_SIZE 30
+#define ITRACE_DATA_SIZE 100
+typedef struct {
+    char buffer[ITRACE_BUFFER_SIZE][ITRACE_DATA_SIZE];
+    int head;
+    int tail;
+    int count;
+} itrace_circular;
 
 #endif
+
+

@@ -43,27 +43,22 @@ __am_asm_trap:
   addi sp, sp, -CONTEXT_SIZE
 
   MAP(REGS, PUSH)
-
   csrr t0, mcause
   csrr t1, mstatus
   csrr t2, mepc
   addi t2, t2, 4
-
-
   STORE t0, OFFSET_CAUSE(sp)
   STORE t1, OFFSET_STATUS(sp)
   STORE t2, OFFSET_EPC(sp)
-
 
   # set mstatus.MPRV to pass difftest
   li a0, (1 << 17)
   or t1, t1, a0
   csrw mstatus, t1
 
-
-addi sp, sp, CONTEXT_SIZE
-   STORE sp, 8-CONTEXT_SIZE(sp)
-addi sp, sp, -CONTEXT_SIZE
+  addi sp, sp, CONTEXT_SIZE
+  STORE sp, 8-CONTEXT_SIZE(sp)
+  addi sp, sp, -CONTEXT_SIZE
 
   mv a0, sp
   jal __am_irq_handle

@@ -250,6 +250,14 @@ static int cmd_set(char* args)
 
 static int cmd_help(char *args);
 
+extern itrace_circular cirbuf;
+void print_itrace_data(itrace_circular *cb);
+static int cmd_it(char* args)
+{
+	print_itrace_data(&cirbuf);
+	return 1;
+}
+
 static struct {
   const char *name;
   const char *description;
@@ -271,6 +279,7 @@ static struct {
   { "dw", "Delet watchpoint", cmd_dw},
   { "f", "print ftrace's record", cmd_f},
   {"set", "set option", cmd_set},
+  {"it", "display itrace info", cmd_it},
   /* TODO: Add more commands */
 
 };

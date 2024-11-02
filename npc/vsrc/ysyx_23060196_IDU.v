@@ -102,32 +102,14 @@ assign inst_b = inst_type_b;
 
 wire load     = opcode_6_5_00 & opcode_4_2_000 & opcode_1_0_11; 
 wire store    = opcode_6_5_01 & opcode_4_2_000 & opcode_1_0_11; 
-wire madd     = opcode_6_5_10 & opcode_4_2_000 & opcode_1_0_11; 
-wire branch   = opcode_6_5_11 & opcode_4_2_000 & opcode_1_0_11; 
-wire load_fp  = opcode_6_5_00 & opcode_4_2_001 & opcode_1_0_11; 
-wire store_fp = opcode_6_5_01 & opcode_4_2_001 & opcode_1_0_11; 
-wire msub     = opcode_6_5_10 & opcode_4_2_001 & opcode_1_0_11; 
 wire jalr     = opcode_6_5_11 & opcode_4_2_001 & opcode_1_0_11; 
-wire custom0  = opcode_6_5_00 & opcode_4_2_010 & opcode_1_0_11; 
-wire custom1  = opcode_6_5_01 & opcode_4_2_010 & opcode_1_0_11; 
-wire nmsub    = opcode_6_5_10 & opcode_4_2_010 & opcode_1_0_11; 
-wire resved0  = opcode_6_5_11 & opcode_4_2_010 & opcode_1_0_11; 
-wire miscmem  = opcode_6_5_00 & opcode_4_2_011 & opcode_1_0_11; 
 
-wire nmadd    = opcode_6_5_10 & opcode_4_2_011 & opcode_1_0_11; 
 wire jal      = opcode_6_5_11 & opcode_4_2_011 & opcode_1_0_11; 
 wire op_imm   = opcode_6_5_00 & opcode_4_2_100 & opcode_1_0_11; 
 wire op       = opcode_6_5_01 & opcode_4_2_100 & opcode_1_0_11; 
-wire op_fp    = opcode_6_5_10 & opcode_4_2_100 & opcode_1_0_11; 
 wire system   = opcode_6_5_11 & opcode_4_2_100 & opcode_1_0_11; 
 wire auipc    = opcode_6_5_00 & opcode_4_2_101 & opcode_1_0_11; 
 wire lui      = opcode_6_5_01 & opcode_4_2_101 & opcode_1_0_11; 
-wire resved1  = opcode_6_5_10 & opcode_4_2_101 & opcode_1_0_11; 
-wire resved2  = opcode_6_5_11 & opcode_4_2_101 & opcode_1_0_11; 
-wire op_imm_32= opcode_6_5_00 & opcode_4_2_110 & opcode_1_0_11; 
-wire op_32    = opcode_6_5_01 & opcode_4_2_110 & opcode_1_0_11; 
-wire custom2  = opcode_6_5_10 & opcode_4_2_110 & opcode_1_0_11; 
-wire custom3  = opcode_6_5_11 & opcode_4_2_110 & opcode_1_0_11; 
 
 wire addi     = op_imm & func3_000;
 wire slti     = op_imm & func3_010;
@@ -139,8 +121,6 @@ wire andi     = op_imm & func3_111;
 wire slli     = op_imm & func3_001 & (inst[31:26] == 6'b000000);
 wire srli     = op_imm & func3_101 & (inst[31:26] == 6'b000000);
 wire srai     = op_imm & func3_101 & (inst[31:26] == 6'b010000);
-wire sxxi_shamt_legl = (inst[25] == 1'b0); //shamt[5] must be zero for RV32I
-wire sxxi_shamt_ilgl =  (slli | srli | srai) & (~sxxi_shamt_legl);
 
 wire add      = op & func3_000 & func7_0000000;
 wire sub      = op & func3_000 & func7_0100000;
@@ -164,7 +144,6 @@ wire blt	= inst_type_b & func3_100;
 wire bge	= inst_type_b & func3_101;
 wire bltu	= inst_type_b & func3_110;
 wire bgeu	= inst_type_b & func3_111;
-
 
 wire csr 	= system;
 wire csrw	= csr & (func3_001 | func3_010 | func3_011);

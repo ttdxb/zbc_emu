@@ -54,7 +54,6 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
     CData/*0:0*/ __VdfgTmp_he5e1c2b7__0;
     CData/*0:0*/ __VdfgTmp_hfa1de16c__0;
     CData/*0:0*/ __VdfgTmp_hdcc769da__0;
-    CData/*0:0*/ __VdfgTmp_h7bbdb29a__0;
     CData/*0:0*/ __VdfgTmp_h93711e12__0;
     CData/*0:0*/ __VdfgTmp_h6e3e364e__0;
     VL_IN(__PVT__inst,31,0);
