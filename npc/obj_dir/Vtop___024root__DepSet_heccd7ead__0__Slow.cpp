@@ -77,16 +77,16 @@ VL_ATTR_COLD void Vtop___024root___dump_triggers__act(Vtop___024root* vlSelf) {
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VactTriggered.at(0U)) {
-        VL_DBG_MSGF("         'act' region trigger index 0 is active: @([changed] top.mpc.curr_pc)\n");
+        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(posedge clk or posedge rst)\n");
     }
     if (vlSelf->__VactTriggered.at(1U)) {
-        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge top.idu.ebreak)\n");
+        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge clk)\n");
     }
     if (vlSelf->__VactTriggered.at(2U)) {
-        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(posedge clk)\n");
+        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(posedge top.exu.ebreak)\n");
     }
     if (vlSelf->__VactTriggered.at(3U)) {
-        VL_DBG_MSGF("         'act' region trigger index 3 is active: @([changed] top.idu.MemMask or [changed] top.idu.MemRW or [changed] top.exu.mem.load_mask or [changed] top.register.rdata2 or [changed] top.exu.alu.result)\n");
+        VL_DBG_MSGF("         'act' region trigger index 3 is active: @([changed] top.register.rdata2 or [changed] top.exu.alu.result or [changed] top.exu.mem.sram.wmask)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -101,16 +101,16 @@ VL_ATTR_COLD void Vtop___024root___dump_triggers__nba(Vtop___024root* vlSelf) {
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @([changed] top.mpc.curr_pc)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(posedge clk or posedge rst)\n");
     }
     if (vlSelf->__VnbaTriggered.at(1U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge top.idu.ebreak)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge clk)\n");
     }
     if (vlSelf->__VnbaTriggered.at(2U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(posedge clk)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(posedge top.exu.ebreak)\n");
     }
     if (vlSelf->__VnbaTriggered.at(3U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @([changed] top.idu.MemMask or [changed] top.idu.MemRW or [changed] top.exu.mem.load_mask or [changed] top.register.rdata2 or [changed] top.exu.alu.result)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @([changed] top.register.rdata2 or [changed] top.exu.alu.result or [changed] top.exu.mem.sram.wmask)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -130,16 +130,16 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->mcause = VL_RAND_RESET_I(32);
     vlSelf->mepc = VL_RAND_RESET_I(32);
     vlSelf->mtvec = VL_RAND_RESET_I(32);
-    vlSelf->__Vtrigrprev__TOP__top__mpc____PVT__curr_pc = VL_RAND_RESET_I(32);
-    vlSelf->__Vtrigrprev__TOP__top__idu____PVT__ebreak = VL_RAND_RESET_I(1);
+    vlSelf->pc_to_exu_ready = VL_RAND_RESET_I(1);
+    vlSelf->pc_current_state = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__clk = VL_RAND_RESET_I(1);
-    vlSelf->__Vtrigrprev__TOP__top__idu____PVT__MemMask = VL_RAND_RESET_I(32);
-    vlSelf->__Vtrigrprev__TOP__top__idu____PVT__MemRW = VL_RAND_RESET_I(2);
-    vlSelf->__Vtrigrprev__TOP__top__exu__mem____PVT__load_mask = VL_RAND_RESET_I(32);
+    vlSelf->__Vtrigrprev__TOP__rst = VL_RAND_RESET_I(1);
+    vlSelf->__Vtrigrprev__TOP__top__exu____PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__top__register____PVT__rdata2 = VL_RAND_RESET_I(32);
     vlSelf->__Vtrigrprev__TOP__top__exu__alu____PVT__result = VL_RAND_RESET_I(32);
+    vlSelf->__Vtrigrprev__TOP__top__exu__mem__sram____PVT__wmask = VL_RAND_RESET_I(32);
     vlSelf->__VactDidInit = 0;
-    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
+    for (int __Vi0 = 0; __Vi0 < 3; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }
 }

@@ -53,3 +53,15 @@ VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_memread_TOP____024unit(IData/*31
     memread__Vfuncrtn__Vcvt = memread(addr__Vcvt);
     memread__Vfuncrtn = memread__Vfuncrtn__Vcvt;
 }
+
+extern "C" int memread2(int addr);
+
+VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_memread2_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ &memread2__Vfuncrtn) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop___024unit____Vdpiimwrap_memread2_TOP____024unit\n"); );
+    // Body
+    int addr__Vcvt;
+    for (size_t addr__Vidx = 0; addr__Vidx < 1; ++addr__Vidx) addr__Vcvt = addr;
+    int memread2__Vfuncrtn__Vcvt;
+    memread2__Vfuncrtn__Vcvt = memread2(addr__Vcvt);
+    memread2__Vfuncrtn = memread2__Vfuncrtn__Vcvt;
+}

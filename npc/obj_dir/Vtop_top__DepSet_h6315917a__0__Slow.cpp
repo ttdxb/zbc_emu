@@ -22,9 +22,10 @@ VL_ATTR_COLD void Vtop_top___ctor_var_reset(Vtop_top* vlSelf) {
     vlSelf->mcause = VL_RAND_RESET_I(32);
     vlSelf->mepc = VL_RAND_RESET_I(32);
     vlSelf->mtvec = VL_RAND_RESET_I(32);
+    vlSelf->pc_to_exu_ready = VL_RAND_RESET_I(1);
+    vlSelf->pc_current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__wdataddr = VL_RAND_RESET_I(5);
     vlSelf->__PVT__wdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__inst_reg = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->__Vcellout__register__rf[__Vi0] = VL_RAND_RESET_I(32);
     }

@@ -19,5 +19,10 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_PC___ctor_var_reset(Vtop_ysyx_23060196_PC* 
     vlSelf->__PVT__mepc = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mtvec = VL_RAND_RESET_I(32);
     vlSelf->__PVT__new_pc = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__exu_to_pc_valid = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__pc_to_exu_ready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__pc_current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__curr_pc = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__pc_next_state = VL_RAND_RESET_I(1);
+    vlSelf->__Vdly__curr_pc = VL_RAND_RESET_I(32);
 }

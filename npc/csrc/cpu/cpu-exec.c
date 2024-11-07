@@ -24,7 +24,7 @@
 #include <difftest.h>
 #include <sim.h>
 #include <locale.h>
-#include <def.h>
+
 
 void check_watchpoint(Decode *_this);
 void check_breakpoint(Decode *_this);
@@ -47,12 +47,27 @@ static bool g_print_step = false;
 
 void device_update();
 
+// 由于目前npc为多周期，所以difftest并不是每周期都会执行一次，而是在每个指令执行完毕后执行一次
+// 最合适的时机就是在pc要更新前，但是还没更新的时候
+void is_difftest_time(Decode *_this, vaddr_t dnpc)
+{
+  uint32_t pc_to_exu_ready = get_pc_to_exu_ready_data();
+  uint32_t pc_current_state = get_pc_current_state_data();
+  if ((pc_to_exu_ready == 0) && (pc_current_state == 0))
+  { 
+    //sim_once();
+    printf("difftest run\n"); 
+    difftest_step(_this->pc, dnpc);
+  }
+}
+
 void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 #ifdef CONFIG_ITRACE_COND
   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
   if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
-  IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+  //IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+  IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
   IFDEF(CONFIG_TRACE_WATCHPOINT, check_watchpoint(_this));
   IFDEF(CONFIG_TRACE_BREAKPOINT, check_breakpoint(_this));
 }
@@ -104,7 +119,7 @@ static void execute(uint64_t n) {
   for (;n > 0; n --) {
     exec_once(&s, cpu.pc);
     g_nr_guest_inst ++;
-//    difftest_step((&s)->pc, cpu.pc);
+    // difftest_step((&s)->pc, cpu.pc);
     check_breakpoint(&s);
     trace_and_difftest(&s, cpu.pc);
     if (nemu_state.state != NEMU_RUNNING) break;

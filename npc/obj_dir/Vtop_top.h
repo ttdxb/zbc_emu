@@ -8,6 +8,8 @@
 #include "verilated.h"
 
 class Vtop__Syms;
+class Vtop_ysyx_23060196_LSU_SRAM;
+class Vtop_ysyx_23060196_IFU;
 class Vtop_ysyx_23060196_IDU;
 class Vtop_ysyx_23060196_EXU;
 class Vtop_ysyx_23060196_RegisterFile;
@@ -18,6 +20,8 @@ class Vtop_ysyx_23060196_CSR;
 class Vtop_top final : public VerilatedModule {
   public:
     // CELLS
+    Vtop_ysyx_23060196_LSU_SRAM* __PVT__lsu_sram;
+    Vtop_ysyx_23060196_IFU* __PVT__ifu;
     Vtop_ysyx_23060196_IDU* __PVT__idu;
     Vtop_ysyx_23060196_EXU* __PVT__exu;
     Vtop_ysyx_23060196_RegisterFile* __PVT__register;
@@ -27,6 +31,8 @@ class Vtop_top final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(rst,0,0);
+    VL_OUT8(pc_to_exu_ready,0,0);
+    VL_OUT8(pc_current_state,0,0);
     CData/*4:0*/ __PVT__wdataddr;
     VL_OUT(pc,31,0);
     VL_OUT(mstatus,31,0);
@@ -34,7 +40,6 @@ class Vtop_top final : public VerilatedModule {
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __PVT__wdata;
-    IData/*31:0*/ __PVT__inst_reg;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

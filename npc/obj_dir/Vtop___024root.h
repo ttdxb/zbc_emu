@@ -21,9 +21,11 @@ class Vtop___024root final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(rst,0,0);
-    CData/*0:0*/ __Vtrigrprev__TOP__top__idu____PVT__ebreak;
+    VL_OUT8(pc_to_exu_ready,0,0);
+    VL_OUT8(pc_current_state,0,0);
     CData/*0:0*/ __Vtrigrprev__TOP__clk;
-    CData/*1:0*/ __Vtrigrprev__TOP__top__idu____PVT__MemRW;
+    CData/*0:0*/ __Vtrigrprev__TOP__rst;
+    CData/*0:0*/ __Vtrigrprev__TOP__top__exu____PVT__ebreak;
     CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
     VL_OUT(pc,31,0);
@@ -32,14 +34,12 @@ class Vtop___024root final : public VerilatedModule {
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __VstlIterCount;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__mpc____PVT__curr_pc;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__idu____PVT__MemMask;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem____PVT__load_mask;
     IData/*31:0*/ __Vtrigrprev__TOP__top__register____PVT__rdata2;
     IData/*31:0*/ __Vtrigrprev__TOP__top__exu__alu____PVT__result;
+    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem__sram____PVT__wmask;
     IData/*31:0*/ __VactIterCount;
     VL_OUT(rf[32],31,0);
-    VlUnpacked<CData/*0:0*/, 4> __Vm_traceActivity;
+    VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<4> __VactTriggered;
     VlTriggerVec<4> __VnbaTriggered;

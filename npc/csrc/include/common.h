@@ -29,6 +29,7 @@
 #else
 #include <assert.h>
 #include <stdlib.h>
+#include <def.h>
 #endif
 
 #if CONFIG_MBASE + CONFIG_MSIZE > 0x100000000ul

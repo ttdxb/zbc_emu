@@ -8,20 +8,6 @@
 #include "Vtop__Syms.h"
 #include "Vtop_top.h"
 
-void Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit(IData/*31:0*/ pc, IData/*31:0*/ &get_inst__Vfuncrtn);
-
-VL_INLINE_OPT void Vtop_top___act_sequent__TOP__top__0(Vtop_top* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+      Vtop_top___act_sequent__TOP__top__0\n"); );
-    // Init
-    IData/*31:0*/ __Vfunc_get_inst__0__Vfuncout;
-    __Vfunc_get_inst__0__Vfuncout = 0;
-    // Body
-    Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit(vlSymsp->TOP__top__mpc.__PVT__curr_pc, __Vfunc_get_inst__0__Vfuncout);
-    vlSelf->__PVT__inst_reg = __Vfunc_get_inst__0__Vfuncout;
-}
-
 VL_INLINE_OPT void Vtop_top___nba_sequent__TOP__top__0(Vtop_top* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;

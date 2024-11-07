@@ -1,8 +1,8 @@
 # 编译选项
 VFLAGS = -O3 -fno-inline --cc --exe --trace --build
-CFLAGS = -Wall -g
-CXXFLAGS = -Wall -g -O0
-LDFLAGS = -lreadline -O0
+CFLAGS = -Wall -g $(shell llvm-config --cxxflags) -fPIE
+CXXFLAGS = -Wall -g
+LDFLAGS = -lreadline $(shell llvm-config --libs)
 
 # 头文件目录
 INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor csrc/include/device obj_dir/
@@ -13,6 +13,7 @@ VERIINCLUDE_DIRS = /usr/local/share/verilator/include /usr/local/share/verilator
 #SRCS = $(wildcard *.c $(addsuffix /*.c, $(SRC_DIRS)))
 #SRCS_CPP = $(wildcard *.cc $(addsuffix /*.cc, $(SRC_DIRS)))
 SRCS = $(shell find csrc -name "*.c")
+SRCS_CC = $(shell find csrc -name "*.cc")
 SRCS_CPP = $(shell find csrc -name "*.cpp")
 VSRC = $(shell find vsrc -name "*.v")
 
@@ -23,7 +24,7 @@ INCLUDES = $(addprefix -I, $(INCLUDE_DIRS))
 all: veri
 
 veri:
-	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
+	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(SRCS_CC) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
 
 # npc启动参数
 IMG = 

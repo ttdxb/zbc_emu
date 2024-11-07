@@ -6,9 +6,10 @@
 #include "string.h"
 #include "stdio.h"
 #include "stdlib.h"
-#include "common.h"
+#include "paddr.h"
 #include "isa.h"
 #include "utils.h"
+#include <cstdint>
 #include <device_addr.h>
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
@@ -28,6 +29,8 @@ word_t pmem_read(paddr_t addr, int len);
 extern "C" {
 void __attribute__((optimize("O0"))) memwrite(int addr, int data, int mask)
 {
+	if (!(likely(in_pmem(addr))))
+        printf("write mem err: addr is: %x\n", addr);
 	if (device_step(addr, device_write_host, NULL, (uint32_t)data))
 		return;
 	switch (uint32_t(mask))
@@ -50,6 +53,22 @@ extern "C" {
 
 int __attribute__((optimize("O0"))) memread(int addr)
 {
+	if (!(likely(in_pmem(addr))))
+        printf("read mem err: addr is: %x\n", addr);
+	uint32_t ioe_read = 0;
+	if (device_step(addr, device_read_host, &ioe_read, 0))
+		return ioe_read;
+	uint32_t result = vaddr_read(addr, 4);
+	return result;
+}
+}
+
+extern "C" {
+
+int __attribute__((optimize("O0"))) memread2(int addr)
+{
+	if (!(likely(in_pmem(addr))))
+        printf("pc err: addr is: %x\n", addr);
 	uint32_t ioe_read = 0;
 	if (device_step(addr, device_read_host, &ioe_read, 0))
 		return ioe_read;
@@ -80,8 +99,8 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	// tfp->dump(count);
-	// count++;
+	tfp->dump(count);
+	count++;
 }
 
 void clkupdate(Vtop* top)
@@ -96,9 +115,9 @@ void init_sim(char** argv)
 	top->trace(tfp, 99);
 	tfp->open("simx.vcd");
 	top->clk = 0;
-	evaldump();
 
 	top->rst = 1;
+	evaldump();
 	//evaldump(top, tfp);
 	clkupdate(top);
 	evaldump();
@@ -110,7 +129,7 @@ void init_sim(char** argv)
 	// clkupdate(top);
 	// evaldump(top, tfp);
 }
-//extern "C" {
+// extern "C" {
 	void sim_once()
 	{
 		//printf("currpc:%x\n", top->pc);
@@ -124,6 +143,7 @@ void init_sim(char** argv)
 
 		clkupdate(top);
 		evaldump();
+
 	}
 
 	void sim_close()
@@ -151,6 +171,16 @@ extern CPU_state cpu;
 	int get_npcpc_data()
 	{
 		return top->pc;
+	}
+
+	int get_pc_to_exu_ready_data()
+	{
+		return top->pc_to_exu_ready;
+	}
+
+	int get_pc_current_state_data()
+	{
+		return top->pc_current_state;
 	}
 //}
 

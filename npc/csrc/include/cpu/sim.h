@@ -7,6 +7,8 @@
     void sim_close();
     void update_npcreg_data();
     int get_npcpc_data();
+    int get_pc_to_exu_ready_data();
+    int get_pc_current_state_data();
     void evaldump();
 //}
 #endif

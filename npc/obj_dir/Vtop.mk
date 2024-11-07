@@ -37,6 +37,14 @@ VM_MODPREFIX = Vtop
 VM_USER_CFLAGS = \
 	-Wall \
 	-g \
+	-I/usr/lib/llvm-14/include \
+	-std=c++14 \
+	-fno-exceptions \
+	-D_GNU_SOURCE \
+	-D__STDC_CONSTANT_MACROS \
+	-D__STDC_FORMAT_MACROS \
+	-D__STDC_LIMIT_MACROS \
+	-fPIE \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/cpu \
 	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/memory \
@@ -49,9 +57,9 @@ VM_USER_CFLAGS = \
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
 	-lreadline \
-	-O0 \
+	-lLLVM-14 \
 	-lreadline \
-	-O0 \
+	-lLLVM-14 \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
@@ -73,6 +81,7 @@ VM_USER_CLASSES = \
 	set \
 	watchpoint \
 	reg \
+	disasm \
 	log \
 	state \
 	timer \
@@ -133,6 +142,8 @@ set.o: csrc/monitor/sdb/set.c
 watchpoint.o: csrc/monitor/sdb/watchpoint.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 reg.o: csrc/reg.c
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+disasm.o: csrc/utils/disasm.cc
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 log.o: csrc/utils/log.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
