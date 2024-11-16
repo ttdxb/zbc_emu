@@ -25,7 +25,7 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [88:0] idu_to_exu_ctrl;
+wire [88+REG_ADDR_WIDTH:0] idu_to_exu_ctrl;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
@@ -94,7 +94,7 @@ ysyx_23060196_IDU idu(
 	.clk(clk),
 	.rst(rst),
 	.inst(inst),
-	.rd(rd),
+	//.rd(rd),
 	.rs1(rs1),
 	.rs2(rs2),
 	.regwen(regwen),
@@ -153,6 +153,7 @@ ysyx_23060196_EXU exu(
     .mcause_rdata(mcause_rdata),
     .mepc_rdata(mepc_rdata),
     .mtvec_rdata(mtvec_rdata),
+	.rd_output(rd),
 	.idu_to_exu_valid(idu_to_exu_valid),
 	.exu_to_idu_ready(exu_to_idu_ready),
 	.exu_to_pc_valid(exu_to_pc_valid),

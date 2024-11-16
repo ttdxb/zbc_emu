@@ -24,9 +24,8 @@ class Vtop___024root final : public VerilatedModule {
     VL_OUT8(pc_to_exu_ready,0,0);
     VL_OUT8(pc_current_state,0,0);
     CData/*0:0*/ __Vtrigrprev__TOP__clk;
-    CData/*0:0*/ __Vtrigrprev__TOP__rst;
     CData/*0:0*/ __Vtrigrprev__TOP__top__exu____PVT__ebreak;
-    CData/*0:0*/ __VactDidInit;
+    CData/*0:0*/ __Vtrigrprev__TOP__rst;
     CData/*0:0*/ __VactContinue;
     VL_OUT(pc,31,0);
     VL_OUT(mstatus,31,0);
@@ -34,15 +33,12 @@ class Vtop___024root final : public VerilatedModule {
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __VstlIterCount;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__register____PVT__rdata2;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__alu____PVT__result;
-    IData/*31:0*/ __Vtrigrprev__TOP__top__exu__mem__sram____PVT__wmask;
     IData/*31:0*/ __VactIterCount;
     VL_OUT(rf[32],31,0);
     VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
-    VlTriggerVec<4> __VactTriggered;
-    VlTriggerVec<4> __VnbaTriggered;
+    VlTriggerVec<3> __VactTriggered;
+    VlTriggerVec<3> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

@@ -18,7 +18,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 
 	// 下面的信号都是控制信号，已经打包成一个总的信号了
 	// 需要在exu里解包，解包顺序参照idu里的打包顺序
-	input reg [88:0] ctrl,
+	input reg [88 + REG_ADDR_WIDTH:0] ctrl,
 	// input [DATA_WIDTH-1:0] imm,
 	// input [2:0] CMPSel,
 	// input [1:0] Asel,
@@ -36,12 +36,16 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	output [DATA_WIDTH-1:0] wb,
 	output [1:0] pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result,
+	output [REG_ADDR_WIDTH - 1:0]rd_output,
 
 	input reg idu_to_exu_valid,
 	output reg exu_to_idu_ready,
 	input reg pc_to_exu_ready,
 	output reg exu_to_pc_valid
 );
+
+reg exu_to_wb_valid;
+reg wb_to_exu_ready;
 
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;
@@ -67,7 +71,7 @@ always @(*) begin
                 next_state = IDLE;
         end
         WAITING: begin
-			if (pc_to_exu_ready)
+			if (pc_to_exu_ready & wb_to_exu_ready)
                 next_state = IDLE;
             else
                 next_state = WAITING;
@@ -83,16 +87,19 @@ always @(posedge clk) begin
     if (rst) begin
     	exu_to_idu_ready <= 0;
 		exu_to_pc_valid <= 0;
+		exu_to_wb_valid <= 0;
 		
     end else begin
         case (current_state)
             IDLE: begin
 				exu_to_idu_ready <= 1'b1;
 				exu_to_pc_valid <= 1'b0;
+				exu_to_wb_valid <= 1'b0;
             end
             WAITING: begin
 				exu_to_idu_ready <= 1'b0;
 				exu_to_pc_valid <= 1'b1;
+				exu_to_wb_valid <= 1'b1;
             end
             default: begin
 				exu_to_idu_ready <= 1'b1;
@@ -102,33 +109,34 @@ always @(posedge clk) begin
 end
 
 // 把总的控制信号解包
-// wire [DATA_WIDTH-1:0] imm;
-// wire [2:0] CMPSel;
-// wire [1:0] Asel;
-// wire [2:0] Bsel;
-// wire [4:0] ALUSel;
-// wire [1:0] MemRW;
-// wire [DATA_WIDTH-1:0] MemMask;
-// wire [1:0] Memload_Extend;
-// wire [1:0] WBSel;
-// wire [1:0] PCSel;
-// wire ebreak;
-// wire inst_b;
-// wire [1:0] load_signextern;
-// assign {imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern} = ctrl;
-wire [DATA_WIDTH-1:0] imm = ctrl[88:57];
-wire [1:0] Asel = ctrl[56:55];
-wire [2:0] Bsel = ctrl[54:52];
-wire [1:0] MemRW = ctrl[51:50];
-wire [1:0] WBSel = ctrl[49:48];
-wire [1:0] PCSel = ctrl[47:46];
-wire [4:0] ALUSel = ctrl[45:41];
-wire [1:0] Memload_Extend = ctrl[40:39];
-wire [DATA_WIDTH-1:0] MemMask = ctrl[38:7];
-wire [2:0] CMPSel = ctrl[6:4];
-wire ebreak = ctrl[3];
-wire inst_b = ctrl[2];
-wire [1:0] load_signextern = ctrl[1:0];
+wire [DATA_WIDTH-1:0] imm;
+wire [2:0] CMPSel;
+wire [1:0] Asel;
+wire [2:0] Bsel;
+wire [4:0] ALUSel;
+wire [1:0] MemRW;
+wire [DATA_WIDTH-1:0] MemMask;
+wire [1:0] Memload_Extend;
+wire [1:0] WBSel;
+wire [1:0] PCSel;
+wire ebreak;
+wire inst_b;
+wire [1:0] load_signextern;
+wire [REG_ADDR_WIDTH-1:0] rd;
+assign {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern} = ctrl;
+// wire [DATA_WIDTH-1:0] imm = ctrl[88:57];
+// wire [1:0] Asel = ctrl[56:55];
+// wire [2:0] Bsel = ctrl[54:52];
+// wire [1:0] MemRW = ctrl[51:50];
+// wire [1:0] WBSel = ctrl[49:48];
+// wire [1:0] PCSel = ctrl[47:46];
+// wire [4:0] ALUSel = ctrl[45:41];
+// wire [1:0] Memload_Extend = ctrl[40:39];
+// wire [DATA_WIDTH-1:0] MemMask = ctrl[38:7];
+// wire [2:0] CMPSel = ctrl[6:4];
+// wire ebreak = ctrl[3];
+// wire inst_b = ctrl[2];
+// wire [1:0] load_signextern = ctrl[1:0];
 
 // assign rdataddr1 = rs1;
 // assign rdataddr2 = rs2;
@@ -177,8 +185,22 @@ ysyx_23060196_MEM mem(
 	.load_signextern(load_signextern)
 );
 
-assign wb = (WBSel == 0) ? alu_result : 
-	(WBSel == 1) ? pc + 32'b100 : memrdata;
+// assign wb = (WBSel == 0) ? alu_result : 
+// 	(WBSel == 1) ? pc + 32'b100 : memrdata;
+
+ysyx_23060196_WB wb_module(
+	.clk(clk),
+	.rst(rst),
+	.WBSel(WBSel),
+	.alu_result(alu_result),
+	.pc(pc),
+	.memrdata(memrdata),
+	.wb_data(wb),
+	.rd_input(rd),
+	.rd_output(rd_output),
+	.exu_to_wb_valid(exu_to_wb_valid),
+	.wb_to_exu_ready(wb_to_exu_ready)
+);
 
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的

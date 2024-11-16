@@ -49,15 +49,29 @@ void device_update();
 
 // 由于目前npc为多周期，所以difftest并不是每周期都会执行一次，而是在每个指令执行完毕后执行一次
 // 最合适的时机就是在pc要更新前，但是还没更新的时候
+uint8_t is_diff = 1;
 void is_difftest_time(Decode *_this, vaddr_t dnpc)
 {
   uint32_t pc_to_exu_ready = get_pc_to_exu_ready_data();
   uint32_t pc_current_state = get_pc_current_state_data();
-  if ((pc_to_exu_ready == 0) && (pc_current_state == 0))
-  { 
-    //sim_once();
-    printf("difftest run\n"); 
-    difftest_step(_this->pc, dnpc);
+  if ((pc_to_exu_ready == 1) && (pc_current_state == 1))
+  {
+    if (is_diff == 1)
+    {
+      sim_once();
+      sim_once();
+      // 先更新一下寄存器，因为寄存器只有在isa_exec_once这个函数中才会被更新
+      // 为了对齐difftest，我们在is_difftest_time这个函数中检测到合适的时机后又让它的时钟反转了两次
+      // 这两次时钟的翻转是不会引起寄存器的更新的，所以需要在这里手动更新一下寄存器
+      update_npcreg_data();
+
+      //printf("difftest run\n"); 
+      // difftest_step(_this->pc, dnpc);
+      // uint32_t currpc = get_npcpc_data();
+      // printf("currpc: %x\n", currpc);
+      difftest_step(get_npcpc_data(), dnpc);
+      //is_diff = 0;
+    }
   }
 }
 
@@ -95,7 +109,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   int i;
   uint8_t *inst = (uint8_t *)&s->isa.inst.val;
   for (i = ilen - 1; i >= 0; i --) {
-    p += snprintf(p, 4, " %02x", inst[i]);
+   p += snprintf(p, 4, " %02x", inst[i]);
   }
   int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
   int space_len = ilen_max - ilen;

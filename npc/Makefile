@@ -1,5 +1,5 @@
 # 编译选项
-VFLAGS = -O3 -fno-inline --cc --exe --trace --build
+VFLAGS = -O3 -fno-inline --cc --exe --trace --build --top-module top
 CFLAGS = -Wall -g $(shell llvm-config --cxxflags) -fPIE
 CXXFLAGS = -Wall -g
 LDFLAGS = -lreadline $(shell llvm-config --libs)
@@ -24,7 +24,7 @@ INCLUDES = $(addprefix -I, $(INCLUDE_DIRS))
 all: veri
 
 veri:
-	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(SRCS_CC) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
+	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(SRCS_CC) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
 
 # npc启动参数
 IMG = 

@@ -23,7 +23,6 @@ class Vtop_ysyx_23060196_SRAM final : public VerilatedModule {
     VL_IN(__PVT__raddr,31,0);
     VL_OUT(__PVT__rdata,31,0);
     IData/*31:0*/ __PVT__rdata_reg;
-    IData/*31:0*/ __PVT__tmp_data;
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

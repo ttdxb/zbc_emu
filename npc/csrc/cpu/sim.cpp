@@ -29,8 +29,8 @@ word_t pmem_read(paddr_t addr, int len);
 extern "C" {
 void __attribute__((optimize("O0"))) memwrite(int addr, int data, int mask)
 {
-	if (!(likely(in_pmem(addr))))
-        printf("write mem err: addr is: %x\n", addr);
+	// if (!(likely(in_pmem(addr))))
+    //     printf("write mem err: addr is: %x\n", addr);
 	if (device_step(addr, device_write_host, NULL, (uint32_t)data))
 		return;
 	switch (uint32_t(mask))
@@ -53,8 +53,8 @@ extern "C" {
 
 int __attribute__((optimize("O0"))) memread(int addr)
 {
-	if (!(likely(in_pmem(addr))))
-        printf("read mem err: addr is: %x\n", addr);
+	// if (!(likely(in_pmem(addr))))
+    //     printf("read mem err: addr is: %x\n", addr);
 	uint32_t ioe_read = 0;
 	if (device_step(addr, device_read_host, &ioe_read, 0))
 		return ioe_read;
@@ -67,8 +67,8 @@ extern "C" {
 
 int __attribute__((optimize("O0"))) memread2(int addr)
 {
-	if (!(likely(in_pmem(addr))))
-        printf("pc err: addr is: %x\n", addr);
+	// if (!(likely(in_pmem(addr))))
+    //     printf("pc err: addr is: %x\n", addr);
 	uint32_t ioe_read = 0;
 	if (device_step(addr, device_read_host, &ioe_read, 0))
 		return ioe_read;

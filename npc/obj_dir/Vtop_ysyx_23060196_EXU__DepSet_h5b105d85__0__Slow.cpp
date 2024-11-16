@@ -17,7 +17,8 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ys
                                    >> 3U));
     vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
                                   ? ((IData)(vlSelf->__PVT__current_state) 
-                                     & (~ (IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready)))
+                                     & (~ ((IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready) 
+                                           & (IData)(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_to_exu_ready))))
                                   : (IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_exu_valid));
 }
 

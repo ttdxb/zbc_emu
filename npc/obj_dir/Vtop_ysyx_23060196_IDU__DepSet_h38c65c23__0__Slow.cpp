@@ -15,10 +15,9 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___ctor_var_reset(Vtop_ysyx_23060196_IDU
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
     vlSelf->__PVT__inst = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__rd = VL_RAND_RESET_I(5);
     vlSelf->__PVT__rs1 = VL_RAND_RESET_I(5);
     vlSelf->__PVT__rs2 = VL_RAND_RESET_I(5);
-    VL_RAND_RESET_W(89, vlSelf->__PVT__exu_ctrl);
+    VL_RAND_RESET_W(94, vlSelf->__PVT__exu_ctrl);
     vlSelf->__PVT__mstatus_wen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mcause_wen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mepc_wen = VL_RAND_RESET_I(1);

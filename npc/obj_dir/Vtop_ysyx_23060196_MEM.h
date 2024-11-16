@@ -23,7 +23,6 @@ class Vtop_ysyx_23060196_MEM final : public VerilatedModule {
     VL_IN8(__PVT__Memload_Extend,1,0);
     VL_IN8(__PVT__load_signextern,1,0);
     VL_IN8(__PVT__current_state,0,0);
-    CData/*0:0*/ __PVT__sram_wen;
     VL_IN(__PVT__mask,31,0);
     VL_IN(__PVT__addr,31,0);
     VL_IN(__PVT__data,31,0);

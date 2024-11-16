@@ -2,12 +2,14 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	input clk,
 	input rst,
 	input [32-1:0] inst,
-	output [REG_ADDR_WIDTH-1:0] rd,
+	// 要将rd也打包进下面的控制信号
+	// 因为rd也需要ready-vaild握手才能被传入
+	// output [REG_ADDR_WIDTH-1:0] rd,
 	output [REG_ADDR_WIDTH-1:0] rs1,
 	output [REG_ADDR_WIDTH-1:0] rs2,
 
 	// 下面的数据会被打包成一个总线信号传递给EXU
-	output reg [88:0] exu_ctrl,
+	output reg [88+REG_ADDR_WIDTH:0] exu_ctrl,
 	// output [DATA_WIDTH-1:0] imm,
 	// output [1:0] Asel,
 	// output [2:0] Bsel,
@@ -61,6 +63,7 @@ wire [2:0] CMPSel;
 wire ebreak;
 wire inst_b;
 wire [1:0] load_signextern;
+wire [REG_ADDR_WIDTH-1:0] rd;
 
 // wire mstatus_wen;
 // wire mcause_wen;
@@ -120,7 +123,7 @@ always @(posedge clk) begin
                 idu_to_exu_valid <= 1'b1;
 				idu_to_ifu_ready <= 1'b0;
                 //inst_reg <= inst;
-				exu_ctrl <= {imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern};
+				exu_ctrl <= {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern};
 				//csr_ctrl <= {mstatus_wen, mcause_wen, mepc_wen, mtvec_wen, mstatus_data_sel, mcause_data_sel, mepc_data_sel, mtvec_data_sel};
             end
             default: begin

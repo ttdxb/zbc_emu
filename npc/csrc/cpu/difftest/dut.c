@@ -113,7 +113,9 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
       return false;
     }
   }
-  if (cpu.pc != ref_r->pc)
+  // if (cpu.pc != ref_r->pc)
+  // 注意，这里的pc不能用cpu.pc，因为cpu里的pc并不是在每个时钟周期里都会更新一次，只有传递进来的才是实时的pc
+  if (pc != ref_r->pc)
   {
       printf("difftest pc error\n");
       printf("ref_pc = %x\n", ref_r->pc);

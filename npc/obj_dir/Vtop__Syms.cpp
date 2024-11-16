@@ -5,17 +5,18 @@
 #include "Vtop.h"
 #include "Vtop___024root.h"
 #include "Vtop_top.h"
-#include "Vtop___024unit.h"
-#include "Vtop_ysyx_23060196_IFU.h"
-#include "Vtop_ysyx_23060196_EXU.h"
-#include "Vtop_ysyx_23060196_CSR.h"
 #include "Vtop_ysyx_23060196_PC.h"
+#include "Vtop___024unit.h"
 #include "Vtop_ysyx_23060196_LSU_SRAM.h"
 #include "Vtop_ysyx_23060196_IDU.h"
+#include "Vtop_ysyx_23060196_EXU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
+#include "Vtop_ysyx_23060196_IFU.h"
+#include "Vtop_ysyx_23060196_CSR.h"
+#include "Vtop_ysyx_23060196_WB.h"
+#include "Vtop_ysyx_23060196_CMP.h"
 #include "Vtop_ysyx_23060196_MEM.h"
 #include "Vtop_ysyx_23060196_Alu.h"
-#include "Vtop_ysyx_23060196_CMP.h"
 #include "Vtop_ysyx_23060196_SRAM.h"
 
 // FUNCTIONS
@@ -36,6 +37,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     , TOP__top__exu__cmp{this, Verilated::catName(namep, "top.exu.cmp")}
     , TOP__top__exu__mem{this, Verilated::catName(namep, "top.exu.mem")}
     , TOP__top__exu__mem__sram{this, Verilated::catName(namep, "top.exu.mem.sram")}
+    , TOP__top__exu__wb_module{this, Verilated::catName(namep, "top.exu.wb_module")}
     , TOP__top__idu{this, Verilated::catName(namep, "top.idu")}
     , TOP__top__ifu{this, Verilated::catName(namep, "top.ifu")}
     , TOP__top__lsu_sram{this, Verilated::catName(namep, "top.lsu_sram")}
@@ -54,6 +56,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top__exu.__PVT__cmp = &TOP__top__exu__cmp;
     TOP__top__exu.__PVT__mem = &TOP__top__exu__mem;
     TOP__top__exu__mem.__PVT__sram = &TOP__top__exu__mem__sram;
+    TOP__top__exu.__PVT__wb_module = &TOP__top__exu__wb_module;
     TOP__top.__PVT__idu = &TOP__top__idu;
     TOP__top.__PVT__ifu = &TOP__top__ifu;
     TOP__top.__PVT__lsu_sram = &TOP__top__lsu_sram;
@@ -69,6 +72,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top__exu__cmp.__Vconfigure(true);
     TOP__top__exu__mem.__Vconfigure(true);
     TOP__top__exu__mem__sram.__Vconfigure(true);
+    TOP__top__exu__wb_module.__Vconfigure(true);
     TOP__top__idu.__Vconfigure(true);
     TOP__top__ifu.__Vconfigure(true);
     TOP__top__lsu_sram.__Vconfigure(true);

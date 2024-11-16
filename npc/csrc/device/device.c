@@ -46,6 +46,13 @@ bool __attribute__((optimize("O0"))) device_step(uint32_t addr, int direction, u
             return true;
             break;
         
+        // 这里不能直接结束switch，因为现在的写设备会先读一下设备（为了照顾1字节和2字节的读写）
+        // 所以针对读不同的只能写的设备，需要有不同的处理方式
+        case SERIAL_PORT:
+            *read_data = 0;
+            return true;
+            break;
+
         default:
             break;
         }

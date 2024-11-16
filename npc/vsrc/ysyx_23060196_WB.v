@@ -1,0 +1,76 @@
+module ysyx_23060196_WB #(DATA_WIDTH = 32, REG_ADDR_WIDTH = 5) (
+    input clk,
+    input rst,
+    input [1:0] WBSel,
+    input [DATA_WIDTH - 1:0] alu_result,
+    input [DATA_WIDTH - 1:0] pc,
+    input [DATA_WIDTH - 1:0] memrdata,
+    input [REG_ADDR_WIDTH - 1:0] rd_input,
+    
+    output [REG_ADDR_WIDTH - 1:0] rd_output,
+    output [DATA_WIDTH - 1:0] wb_data,
+
+    input reg exu_to_wb_valid,
+    output reg wb_to_exu_ready
+);
+
+reg [DATA_WIDTH - 1:0] wb_data_reg;
+reg [REG_ADDR_WIDTH - 1:0] rd_output_reg;
+
+localparam IDLE    = 1'b0;
+localparam WAITING = 1'b1;
+
+reg current_state, next_state;
+
+// 更新状态寄存器
+always @(posedge clk) begin
+    if (rst) begin
+        current_state <= IDLE;
+    end else begin
+        current_state <= next_state;
+    end
+end
+
+// 计算下一个状态
+always @(*) begin
+    case (current_state)
+        IDLE: begin
+            if (exu_to_wb_valid)
+                next_state = WAITING;
+            else
+                next_state = IDLE;
+        end
+        WAITING: begin
+            next_state = IDLE;
+        end
+        default: begin
+            next_state = IDLE;
+        end
+    endcase
+end
+
+// 输出
+always @(posedge clk) begin
+    if (rst) begin
+    	wb_to_exu_ready <= 0;
+    end else begin
+        case (current_state)
+            IDLE: begin
+				wb_to_exu_ready <= 1'b1;
+            end
+            WAITING: begin
+				wb_data_reg <= (WBSel == 0) ? alu_result : 
+	                            (WBSel == 1) ? pc + 32'b100 : memrdata;
+                rd_output_reg <= rd_input;
+            end
+            default: begin
+				wb_to_exu_ready <= 1'b1;
+            end
+        endcase
+    end
+end
+
+assign wb_data = wb_data_reg;
+assign rd_output = rd_output_reg;
+
+endmodule
