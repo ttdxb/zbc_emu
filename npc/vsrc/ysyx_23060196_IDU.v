@@ -2,6 +2,12 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	input clk,
 	input rst,
 	input [32-1:0] inst,
+
+	// 这里引入了pc和rdata1，待会会将这两个打包传入csr
+	input [DATA_WIDTH-1:0] pc,
+	input [DATA_WIDTH-1:0] rdata1,
+	output reg [DATA_WIDTH * 2 - 1:0] csr_need_data,
+
 	// 要将rd也打包进下面的控制信号
 	// 因为rd也需要ready-vaild握手才能被传入
 	// output [REG_ADDR_WIDTH-1:0] rd,

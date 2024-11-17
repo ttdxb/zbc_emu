@@ -11,10 +11,12 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	input [DATA_WIDTH-1:0] rdata2,
 	input [DATA_WIDTH-1:0] pc,
 
-	input [DATA_WIDTH-1:0] mstatus_rdata,
-    input [DATA_WIDTH-1:0] mcause_rdata,
-    input [DATA_WIDTH-1:0] mepc_rdata,
-    input [DATA_WIDTH-1:0] mtvec_rdata,
+	// 同下，下面这些信号已经被打包成一个总的信号了
+	input [DATA_WIDTH * 4 - 1:0] csr_rdata,
+	// input [DATA_WIDTH-1:0] mstatus_rdata,
+    // input [DATA_WIDTH-1:0] mcause_rdata,
+    // input [DATA_WIDTH-1:0] mepc_rdata,
+    // input [DATA_WIDTH-1:0] mtvec_rdata,
 
 	// 下面的信号都是控制信号，已经打包成一个总的信号了
 	// 需要在exu里解包，解包顺序参照idu里的打包顺序
@@ -38,10 +40,17 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	output [DATA_WIDTH-1:0] alu_result,
 	output [REG_ADDR_WIDTH - 1:0]rd_output,
 
+	// 下面这些信号本身应该直接从csr寄存器堆给到pc模块的
+	// 但是那样的话csr和pc又要握手，所以就从已经完成和csr握手的exu出去
+	output [DATA_WIDTH-1:0] mepc_rdata,
+	output [DATA_WIDTH-1:0] mtvec_rdata,
+
 	input reg idu_to_exu_valid,
 	output reg exu_to_idu_ready,
 	input reg pc_to_exu_ready,
-	output reg exu_to_pc_valid
+	output reg exu_to_pc_valid,
+	input reg csr_to_exu_vaild,
+	output reg exu_to_csr_ready
 );
 
 reg exu_to_wb_valid;
@@ -65,7 +74,7 @@ end
 always @(*) begin
     case (current_state)
         IDLE: begin
-            if (idu_to_exu_valid)
+            if (idu_to_exu_valid & csr_to_exu_vaild)
                 next_state = WAITING;
             else
                 next_state = IDLE;
@@ -88,16 +97,19 @@ always @(posedge clk) begin
     	exu_to_idu_ready <= 0;
 		exu_to_pc_valid <= 0;
 		exu_to_wb_valid <= 0;
+		exu_to_csr_ready <= 0;
 		
     end else begin
         case (current_state)
             IDLE: begin
 				exu_to_idu_ready <= 1'b1;
+				exu_to_csr_ready <= 1'b1;
 				exu_to_pc_valid <= 1'b0;
 				exu_to_wb_valid <= 1'b0;
             end
             WAITING: begin
 				exu_to_idu_ready <= 1'b0;
+				exu_to_csr_ready <= 1'b0;
 				exu_to_pc_valid <= 1'b1;
 				exu_to_wb_valid <= 1'b1;
             end
@@ -124,19 +136,14 @@ wire inst_b;
 wire [1:0] load_signextern;
 wire [REG_ADDR_WIDTH-1:0] rd;
 assign {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern} = ctrl;
-// wire [DATA_WIDTH-1:0] imm = ctrl[88:57];
-// wire [1:0] Asel = ctrl[56:55];
-// wire [2:0] Bsel = ctrl[54:52];
-// wire [1:0] MemRW = ctrl[51:50];
-// wire [1:0] WBSel = ctrl[49:48];
-// wire [1:0] PCSel = ctrl[47:46];
-// wire [4:0] ALUSel = ctrl[45:41];
-// wire [1:0] Memload_Extend = ctrl[40:39];
-// wire [DATA_WIDTH-1:0] MemMask = ctrl[38:7];
-// wire [2:0] CMPSel = ctrl[6:4];
-// wire ebreak = ctrl[3];
-// wire inst_b = ctrl[2];
-// wire [1:0] load_signextern = ctrl[1:0];
+
+// 接着解包csr寄存器的数据
+wire [DATA_WIDTH-1:0] mstatus_rdata;
+wire [DATA_WIDTH-1:0] mcause_rdata;
+// mepc和mtvec没定义，主要是因为要将他俩直接给pc模块，在输出那里定义了
+// wire [DATA_WIDTH-1:0] mepc_rdata;
+// wire [DATA_WIDTH-1:0] mtvec_rdata;
+assign {mstatus_rdata, mcause_rdata, mepc_rdata, mtvec_rdata} = csr_rdata;
 
 // assign rdataddr1 = rs1;
 // assign rdataddr2 = rs2;

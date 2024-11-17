@@ -251,8 +251,8 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                         >> 0xeU)))
                                                     ? 2U
                                                     : 3U))))
-                                                ? vlSymsp->TOP__top__modcsr.__PVT__mepc
-                                                : vlSymsp->TOP__top__modcsr.__PVT__mtvec)));
+                                                ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]
+                                                : vlSymsp->TOP__top.mtvec)));
         }
     }
     vlSelf->__PVT__pc_to_exu_ready = (1U & ((~ (IData)(vlSymsp->TOP.rst)) 

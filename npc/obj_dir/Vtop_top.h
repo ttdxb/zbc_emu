@@ -40,6 +40,7 @@ class Vtop_top final : public VerilatedModule {
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __PVT__wdata;
+    IData/*31:0*/ __PVT__mtvec_rdata;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

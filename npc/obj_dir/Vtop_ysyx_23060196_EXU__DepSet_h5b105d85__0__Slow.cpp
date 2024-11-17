@@ -19,7 +19,8 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ys
                                   ? ((IData)(vlSelf->__PVT__current_state) 
                                      & (~ ((IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready) 
                                            & (IData)(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_to_exu_ready))))
-                                  : (IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_exu_valid));
+                                  : ((IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_exu_valid) 
+                                     & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild)));
 }
 
 VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1(Vtop_ysyx_23060196_EXU* vlSelf) {
@@ -40,19 +41,21 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1(Vtop_ys
                                       : ((2U == (7U 
                                                  & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
                                                     >> 0x14U)))
-                                          ? vlSymsp->TOP__top__modcsr.__PVT__mstatus
+                                          ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]
                                           : ((3U == 
                                               (7U & 
                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
                                                 >> 0x14U)))
-                                              ? vlSymsp->TOP__top__modcsr.__PVT__mcause
+                                              ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]
                                               : ((4U 
                                                   == 
                                                   (7U 
                                                    & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
                                                       >> 0x14U)))
-                                                  ? vlSymsp->TOP__top__modcsr.__PVT__mepc
-                                                  : vlSymsp->TOP__top__modcsr.__PVT__mtvec)))));
+                                                  ? 
+                                                 vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]
+                                                  : 
+                                                 vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[0U])))));
     vlSelf->__PVT__alu_input1 = ((1U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
                                                >> 0x17U)))
                                   ? vlSymsp->TOP__top__mpc.__PVT__curr_pc
