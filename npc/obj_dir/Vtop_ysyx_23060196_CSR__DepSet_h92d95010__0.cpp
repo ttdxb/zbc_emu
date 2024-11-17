@@ -79,7 +79,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1(Vto
         } else {
             vlSelf->__PVT__next_state = 0U;
         }
-    } else if (vlSelf->__PVT__idu_to_csr_vaild) {
+    } else if (vlSymsp->TOP__top__idu.__PVT__idu_to_csr_vaild) {
         vlSelf->__PVT__next_state = 1U;
     }
 }
@@ -91,34 +91,36 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__2(Vto
     // Body
     if ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                  ? 0U : 1U))) {
-        vlSelf->__PVT__mstatus_wdata = (vlSelf->__PVT__mstatus 
-                                        | vlSymsp->TOP__top__register.__PVT__rdata1);
-        vlSelf->__PVT__mtvec_wdata = (vlSelf->__PVT__mtvec 
-                                      | vlSymsp->TOP__top__register.__PVT__rdata1);
+        vlSelf->__PVT__mstatus_wdata = ((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data) 
+                                        | vlSelf->__PVT__mstatus);
+        vlSelf->__PVT__mtvec_wdata = ((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data) 
+                                      | vlSelf->__PVT__mtvec);
     } else if ((1U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                         ? 0U : 1U))) {
-        vlSelf->__PVT__mstatus_wdata = vlSymsp->TOP__top__register.__PVT__rdata1;
-        vlSelf->__PVT__mtvec_wdata = vlSymsp->TOP__top__register.__PVT__rdata1;
+        vlSelf->__PVT__mstatus_wdata = (IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data);
+        vlSelf->__PVT__mtvec_wdata = (IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data);
     } else if ((2U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                         ? 0U : 1U))) {
         vlSelf->__PVT__mstatus_wdata = 0x11U;
         vlSelf->__PVT__mtvec_wdata = 0x11U;
     } else {
-        vlSelf->__PVT__mstatus_wdata = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
-        vlSelf->__PVT__mtvec_wdata = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
+        vlSelf->__PVT__mstatus_wdata = (IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                                >> 0x20U));
+        vlSelf->__PVT__mtvec_wdata = (IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                              >> 0x20U));
     }
     vlSelf->__PVT__mcause_wdata = ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                             ? 0U : 
                                            ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                              ? 1U : 2U)))
-                                    ? (vlSelf->__PVT__mcause 
-                                       | vlSymsp->TOP__top__register.__PVT__rdata1)
+                                    ? ((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data) 
+                                       | vlSelf->__PVT__mcause)
                                     : ((1U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                                 ? 0U
                                                 : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                                     ? 1U
                                                     : 2U)))
-                                        ? vlSymsp->TOP__top__register.__PVT__rdata1
+                                        ? (IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)
                                         : ((2U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                                     ? 0U
                                                     : 
@@ -126,24 +128,28 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__2(Vto
                                                      ? 1U
                                                      : 2U)))
                                             ? 0x11U
-                                            : vlSymsp->TOP__top__mpc.__PVT__curr_pc)));
+                                            : (IData)(
+                                                      (vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                                       >> 0x20U)))));
     vlSelf->__PVT__mepc_wdata = ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                           ? 0U : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                                    ? 1U
                                                    : 3U)))
-                                  ? (vlSelf->__PVT__mepc 
-                                     | vlSymsp->TOP__top__register.__PVT__rdata1)
+                                  ? ((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data) 
+                                     | vlSelf->__PVT__mepc)
                                   : ((1U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                               ? 0U : 
                                              ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                                ? 1U
                                                : 3U)))
-                                      ? vlSymsp->TOP__top__register.__PVT__rdata1
+                                      ? (IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)
                                       : ((2U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                                   ? 0U
                                                   : 
                                                  ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                                    ? 1U
                                                    : 3U)))
-                                          ? 0x11U : vlSymsp->TOP__top__mpc.__PVT__curr_pc)));
+                                          ? 0x11U : (IData)(
+                                                            (vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                                             >> 0x20U)))));
 }

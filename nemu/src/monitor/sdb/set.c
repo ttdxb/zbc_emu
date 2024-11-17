@@ -16,7 +16,7 @@ paddr_t watch_addr = -1;
 		size++;\
 		args++;\
 	}\
-	if ((size == opsize) && (memcmp(args, "str", size)))\
+	if ((size == opsize) && (memcmp(args, "str", 4)))\
 	{\
 		opfun(args);\
         return;\

@@ -14,8 +14,7 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_CSR___ctor_var_reset(Vtop_ysyx_23060196_CSR
     // Body
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__regdata1 = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__pc = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__csr_need_data = VL_RAND_RESET_Q(64);
     vlSelf->__PVT__mstatus_wen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mcause_wen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mepc_wen = VL_RAND_RESET_I(1);

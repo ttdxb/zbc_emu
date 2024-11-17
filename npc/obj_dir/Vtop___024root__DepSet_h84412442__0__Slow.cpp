@@ -55,12 +55,11 @@ void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1(Vtop_ysyx_23060196_PC
 void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__exu__wb_module__1(Vtop_ysyx_23060196_WB* vlSelf);
 void Vtop_ysyx_23060196_MEM___nba_sequent__TOP__top__exu__mem__0(Vtop_ysyx_23060196_MEM* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0(Vtop_ysyx_23060196_IFU* vlSelf);
-void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1(Vtop_ysyx_23060196_CSR* vlSelf);
+VL_ATTR_COLD void Vtop_ysyx_23060196_CSR___stl_sequent__TOP__top__modcsr__0(Vtop_ysyx_23060196_CSR* vlSelf);
 VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf);
 void Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1(Vtop_ysyx_23060196_RegisterFile* vlSelf);
 void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf);
 VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1(Vtop_ysyx_23060196_EXU* vlSelf);
-void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__2(Vtop_ysyx_23060196_CSR* vlSelf);
 void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(Vtop_ysyx_23060196_Alu* vlSelf);
 
 VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
@@ -79,12 +78,11 @@ VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
         Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__exu__wb_module__1((&vlSymsp->TOP__top__exu__wb_module));
         Vtop_ysyx_23060196_MEM___nba_sequent__TOP__top__exu__mem__0((&vlSymsp->TOP__top__exu__mem));
         Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0((&vlSymsp->TOP__top__ifu));
-        Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1((&vlSymsp->TOP__top__modcsr));
+        Vtop_ysyx_23060196_CSR___stl_sequent__TOP__top__modcsr__0((&vlSymsp->TOP__top__modcsr));
         Vtop_top___stl_sequent__TOP__top__0((&vlSymsp->TOP__top));
         Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1((&vlSymsp->TOP__top__register));
         Vtop___024root___nba_sequent__TOP__1(vlSelf);
         Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1((&vlSymsp->TOP__top__exu));
-        Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__2((&vlSymsp->TOP__top__modcsr));
         Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0((&vlSymsp->TOP__top__exu__alu));
     }
 }

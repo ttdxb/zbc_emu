@@ -29,8 +29,6 @@ class Vtop_ysyx_23060196_CSR final : public VerilatedModule {
     VL_OUT8(__PVT__csr_to_idu_ready,0,0);
     CData/*0:0*/ __PVT__current_state;
     CData/*0:0*/ __PVT__next_state;
-    VL_IN(__PVT__regdata1,31,0);
-    VL_IN(__PVT__pc,31,0);
     VL_OUTW(__PVT__csr_rdata,127,0,4);
     VL_OUT(__PVT__mstatus,31,0);
     VL_OUT(__PVT__mcause,31,0);
@@ -40,6 +38,7 @@ class Vtop_ysyx_23060196_CSR final : public VerilatedModule {
     IData/*31:0*/ __PVT__mcause_wdata;
     IData/*31:0*/ __PVT__mepc_wdata;
     IData/*31:0*/ __PVT__mtvec_wdata;
+    VL_IN64(__PVT__csr_need_data,63,0);
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

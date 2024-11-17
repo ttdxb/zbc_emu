@@ -37,7 +37,7 @@ VM_MODPREFIX = Vtop
 VM_USER_CFLAGS = \
 	-Wall \
 	-g \
-	-I/usr/lib/llvm-14/include \
+	-I/usr/lib/llvm-10/include \
 	-std=c++14 \
 	-fno-exceptions \
 	-D_GNU_SOURCE \
@@ -57,9 +57,9 @@ VM_USER_CFLAGS = \
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
 	-lreadline \
-	-lLLVM-14 \
+	-lLLVM-10 \
 	-lreadline \
-	-lLLVM-14 \
+	-lLLVM-10 \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \

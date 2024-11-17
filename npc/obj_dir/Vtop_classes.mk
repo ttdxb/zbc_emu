@@ -58,6 +58,7 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_EXU__DepSet_h5b105d85__0__Slow \
 	Vtop_ysyx_23060196_EXU__DepSet_h8f9e2568__0__Slow \
 	Vtop_ysyx_23060196_CSR__Slow \
+	Vtop_ysyx_23060196_CSR__DepSet_h92d95010__0__Slow \
 	Vtop_ysyx_23060196_CSR__DepSet_hd65532fb__0__Slow \
 	Vtop_ysyx_23060196_PC__Slow \
 	Vtop_ysyx_23060196_PC__DepSet_h33992135__0__Slow \

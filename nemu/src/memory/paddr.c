@@ -70,8 +70,17 @@ void mtrace_read(paddr_t addr, int len)
     {
         if (log_fp != NULL)
             log_write("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
-        printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+        printf("read memory, pc:%x, read addr:%x, len:%d, ", cpu.pc, addr, len);
 
+        // 注意，下面会额外的读一遍目标地址，这会造成大量的性能损失，但是可以在mtrace里显示出读出来的数据
+        uint32_t data;
+        if (likely(in_pmem(addr)))
+        {
+            data = pmem_read(addr, len);
+            printf("readdata: %x\n", data);
+        }else
+            printf("\n");
+            
         // When mtrace traces an address equal to mwa, it prints a log
         if (is_watch_addr(addr, len))
         {
