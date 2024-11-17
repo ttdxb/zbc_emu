@@ -34,7 +34,8 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
                                                    >> 0xcU))));
     vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
                                   ? ((IData)(vlSelf->__PVT__current_state) 
-                                     & (~ (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_idu_ready)))
+                                     & (~ ((IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_idu_ready) 
+                                           & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready))))
                                   : (IData)(vlSymsp->TOP__top__ifu.__PVT__vaild));
     vlSelf->__VdfgTmp_hdcc769da__0 = (IData)((3U == 
                                               (0x1fU 

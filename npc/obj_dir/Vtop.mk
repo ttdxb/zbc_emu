@@ -37,7 +37,7 @@ VM_MODPREFIX = Vtop
 VM_USER_CFLAGS = \
 	-Wall \
 	-g \
-	-I/usr/lib/llvm-10/include \
+	-I/usr/lib/llvm-14/include \
 	-std=c++14 \
 	-fno-exceptions \
 	-D_GNU_SOURCE \
@@ -45,21 +45,21 @@ VM_USER_CFLAGS = \
 	-D__STDC_FORMAT_MACROS \
 	-D__STDC_LIMIT_MACROS \
 	-fPIE \
-	-I/home/zbc/ysyx-workbench/npc/csrc/include \
-	-I/home/zbc/ysyx-workbench/npc/csrc/include/cpu \
-	-I/home/zbc/ysyx-workbench/npc/csrc/include/memory \
-	-I/home/zbc/ysyx-workbench/npc/csrc/include/monitor \
-	-I/home/zbc/ysyx-workbench/npc/csrc/include/device \
-	-I/home/zbc/ysyx-workbench/npc/obj_dir/ \
+	-I/home/zbc/new/ysyx-workbench/npc/csrc/include \
+	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/cpu \
+	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/memory \
+	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/monitor \
+	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/device \
+	-I/home/zbc/new/ysyx-workbench/npc/obj_dir/ \
 	-I/usr/local/share/verilator/include \
 	-I/usr/local/share/verilator/include/vltstd \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
 	-lreadline \
-	-lLLVM-10 \
+	-lLLVM-14 \
 	-lreadline \
-	-lLLVM-10 \
+	-lLLVM-14 \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \

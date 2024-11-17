@@ -1,8 +1,10 @@
 module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
     input clk,
     input rst,
-    input [DATA_WIDTH-1:0] regdata1,
-    input [DATA_WIDTH-1:0] pc,
+    // 下面两个被csr_need_data取代了
+    input [DATA_WIDTH * 2 - 1:0] csr_need_data,
+    //input [DATA_WIDTH-1:0] regdata1,
+    //input [DATA_WIDTH-1:0] pc,
 
     input mstatus_wen,
     input mcause_wen,
@@ -84,6 +86,11 @@ always @(posedge clk) begin
         endcase
     end
 end
+
+// 解包csr_need_data
+wire [DATA_WIDTH-1:0] regdata1;
+wire [DATA_WIDTH-1:0] pc;
+assign {pc, regdata1} = csr_need_data;
 
 // 需要实现ecall、mreat、csrrw、csrrs
 

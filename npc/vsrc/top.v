@@ -58,7 +58,7 @@ wire [DATA_WIDTH * 4 - 1:0] csr_rdata;
 // wire [DATA_WIDTH-1:0] mcause_rdata;
 wire [DATA_WIDTH-1:0] mepc_rdata;
 wire [DATA_WIDTH-1:0] mtvec_rdata;
-
+wire [DATA_WIDTH * 2 - 1:0] csr_need_data;
 
 reg [DATA_WIDTH-1:0] inst_reg;
 reg [DATA_WIDTH-1:0] sram_get_inst_reg;
@@ -72,6 +72,8 @@ wire idu_to_exu_valid;
 wire exu_to_pc_valid;
 wire csr_to_exu_vaild;
 wire exu_to_csr_ready;
+wire idu_to_csr_vaild;
+wire csr_to_idu_ready;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
 
 ysyx_23060196_LSU_SRAM lsu_sram(
@@ -115,6 +117,8 @@ ysyx_23060196_IDU idu(
 	// .ebreak(ebreak),
 	// .inst_b(inst_b),
 	// .load_signextern(load_signextern),
+	.rdata1(rdata1),
+	.pc(pc),
 	.mstatus_wen(mstatus_wen),
 	.mcause_wen(mcause_wen),
 	.mepc_wen(mepc_wen),
@@ -123,10 +127,13 @@ ysyx_23060196_IDU idu(
 	.mcause_data_sel(mcause_data_sel),
 	.mepc_data_sel(mepc_data_sel),
 	.mtvec_data_sel(mtvec_data_sel),
+	.csr_need_data(csr_need_data),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
 	.exu_to_idu_ready(exu_to_idu_ready),
-	.idu_to_exu_valid(idu_to_exu_valid)
+	.idu_to_exu_valid(idu_to_exu_valid),
+	.idu_to_csr_vaild(idu_to_csr_vaild),
+	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
 ysyx_23060196_EXU exu(
@@ -196,8 +203,9 @@ ysyx_23060196_PC mpc(
 ysyx_23060196_CSR modcsr(
 	.clk(clk),
 	.rst(rst),
-	.regdata1(rdata1),
-	.pc(pc),
+	.csr_need_data(csr_need_data),
+	// .regdata1(rdata1),
+	// .pc(pc),
 	.mstatus_wen(mstatus_wen),
     .mcause_wen(mcause_wen),
     .mepc_wen(mepc_wen),
@@ -216,7 +224,9 @@ ysyx_23060196_CSR modcsr(
     .mepc(mepc),
     .mtvec(mtvec),
 	.csr_to_exu_vaild(csr_to_exu_vaild),
-	.exu_to_csr_ready(exu_to_csr_ready)
+	.exu_to_csr_ready(exu_to_csr_ready),
+	.idu_to_csr_vaild(idu_to_csr_vaild),
+	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
 

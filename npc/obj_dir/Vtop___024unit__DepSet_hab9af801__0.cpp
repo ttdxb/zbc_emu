@@ -8,6 +8,26 @@
 #include "Vtop__Syms.h"
 #include "Vtop___024unit.h"
 
+extern "C" int get_inst(int pc);
+
+VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit(IData/*31:0*/ pc, IData/*31:0*/ &get_inst__Vfuncrtn) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit\n"); );
+    // Body
+    int pc__Vcvt;
+    for (size_t pc__Vidx = 0; pc__Vidx < 1; ++pc__Vidx) pc__Vcvt = pc;
+    int get_inst__Vfuncrtn__Vcvt;
+    get_inst__Vfuncrtn__Vcvt = get_inst(pc__Vcvt);
+    get_inst__Vfuncrtn = get_inst__Vfuncrtn__Vcvt;
+}
+
+extern "C" void breakend();
+
+VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit() {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit\n"); );
+    // Body
+    breakend();
+}
+
 extern "C" void memwrite(int addr, int data, int mask);
 
 VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_memwrite_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ data, IData/*31:0*/ mask) {
@@ -44,24 +64,4 @@ VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_memread2_TOP____024unit(IData/*3
     int memread2__Vfuncrtn__Vcvt;
     memread2__Vfuncrtn__Vcvt = memread2(addr__Vcvt);
     memread2__Vfuncrtn = memread2__Vfuncrtn__Vcvt;
-}
-
-extern "C" void breakend();
-
-VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit() {
-    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop___024unit____Vdpiimwrap_breakend_TOP____024unit\n"); );
-    // Body
-    breakend();
-}
-
-extern "C" int get_inst(int pc);
-
-VL_INLINE_OPT void Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit(IData/*31:0*/ pc, IData/*31:0*/ &get_inst__Vfuncrtn) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop___024unit____Vdpiimwrap_get_inst_TOP____024unit\n"); );
-    // Body
-    int pc__Vcvt;
-    for (size_t pc__Vidx = 0; pc__Vidx < 1; ++pc__Vidx) pc__Vcvt = pc;
-    int get_inst__Vfuncrtn__Vcvt;
-    get_inst__Vfuncrtn__Vcvt = get_inst(pc__Vcvt);
-    get_inst__Vfuncrtn = get_inst__Vfuncrtn__Vcvt;
 }

@@ -15,15 +15,27 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__0(Vtop_y
     // Body
     if (vlSymsp->TOP.rst) {
         vlSelf->__PVT__idu_to_ifu_ready = 1U;
+        vlSelf->__PVT__idu_to_csr_vaild = 0U;
     } else if (vlSelf->__PVT__current_state) {
         if (vlSelf->__PVT__current_state) {
             vlSelf->__PVT__idu_to_ifu_ready = 0U;
+            vlSelf->__PVT__idu_to_csr_vaild = 1U;
         }
     } else {
         vlSelf->__PVT__idu_to_ifu_ready = 1U;
+        vlSelf->__PVT__idu_to_csr_vaild = 0U;
     }
     vlSelf->__PVT__idu_to_exu_valid = ((~ (IData)(vlSymsp->TOP.rst)) 
                                        & (IData)(vlSelf->__PVT__current_state));
+    if ((1U & (~ (IData)(vlSymsp->TOP.rst)))) {
+        if (vlSelf->__PVT__current_state) {
+            if (vlSelf->__PVT__current_state) {
+                vlSelf->__PVT__csr_need_data = (((QData)((IData)(vlSymsp->TOP__top__mpc.__PVT__curr_pc)) 
+                                                 << 0x20U) 
+                                                | (QData)((IData)(vlSymsp->TOP__top__register.__PVT__rdata1)));
+            }
+        }
+    }
 }
 
 VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_ysyx_23060196_IDU* vlSelf) {
@@ -723,7 +735,8 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_y
                                     & (IData)(vlSelf->__PVT__next_state));
     vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
                                   ? ((IData)(vlSelf->__PVT__current_state) 
-                                     & (~ (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_idu_ready)))
+                                     & (~ ((IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_idu_ready) 
+                                           & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready))))
                                   : (IData)(vlSymsp->TOP__top__ifu.__PVT__vaild));
 }
 
