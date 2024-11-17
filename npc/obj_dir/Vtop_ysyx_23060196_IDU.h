@@ -15,7 +15,6 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     VL_IN8(__PVT__rst,0,0);
-    VL_OUT8(__PVT__rd,4,0);
     VL_OUT8(__PVT__rs1,4,0);
     VL_OUT8(__PVT__rs2,4,0);
     VL_OUT8(__PVT__mstatus_wen,0,0);
@@ -54,8 +53,11 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
     CData/*0:0*/ __VdfgTmp_h93711e12__0;
     CData/*0:0*/ __VdfgTmp_h6e3e364e__0;
     VL_IN(__PVT__inst,31,0);
-    VL_OUTW(__PVT__exu_ctrl,88,0,3);
+    VL_IN(__PVT__pc,31,0);
+    VL_IN(__PVT__rdata1,31,0);
+    VL_OUTW(__PVT__exu_ctrl,93,0,3);
     IData/*31:0*/ __PVT__imm;
+    VL_OUT64(__PVT__csr_need_data,63,0);
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

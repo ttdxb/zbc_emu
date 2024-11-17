@@ -45,12 +45,12 @@ VM_USER_CFLAGS = \
 	-D__STDC_FORMAT_MACROS \
 	-D__STDC_LIMIT_MACROS \
 	-fPIE \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/cpu \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/memory \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/monitor \
-	-I/home/zbc/new/ysyx-workbench/npc/csrc/include/device \
-	-I/home/zbc/new/ysyx-workbench/npc/obj_dir/ \
+	-I/home/zbc/ysyx-workbench/npc/csrc/include \
+	-I/home/zbc/ysyx-workbench/npc/csrc/include/cpu \
+	-I/home/zbc/ysyx-workbench/npc/csrc/include/memory \
+	-I/home/zbc/ysyx-workbench/npc/csrc/include/monitor \
+	-I/home/zbc/ysyx-workbench/npc/csrc/include/device \
+	-I/home/zbc/ysyx-workbench/npc/obj_dir/ \
 	-I/usr/local/share/verilator/include \
 	-I/usr/local/share/verilator/include/vltstd \
 
@@ -81,7 +81,6 @@ VM_USER_CLASSES = \
 	set \
 	watchpoint \
 	reg \
-	disasm \
 	log \
 	state \
 	timer \
@@ -142,8 +141,6 @@ set.o: csrc/monitor/sdb/set.c
 watchpoint.o: csrc/monitor/sdb/watchpoint.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 reg.o: csrc/reg.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-disasm.o: csrc/utils/disasm.cc
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 log.o: csrc/utils/log.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<

@@ -23,5 +23,4 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_MEM___ctor_var_reset(Vtop_ysyx_23060196_MEM
     vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__read_loaded = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__sram_wen = VL_RAND_RESET_I(1);
 }

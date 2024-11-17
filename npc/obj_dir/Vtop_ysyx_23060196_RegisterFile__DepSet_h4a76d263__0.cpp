@@ -27,13 +27,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__regi
              & (IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_i)) 
             | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                | (0x6fU == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)))))) {
-        __Vdlyvval__rf__v0 = vlSymsp->TOP__top__exu.__PVT__wb;
+        __Vdlyvval__rf__v0 = vlSymsp->TOP__top__exu__wb_module.__PVT__wb_data_reg;
         __Vdlyvset__rf__v0 = 1U;
-        __Vdlyvdim0__rf__v0 = (((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                | (0x23U == (0x7fU 
-                                             & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                ? 0U : (0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                 >> 7U)));
+        __Vdlyvdim0__rf__v0 = vlSymsp->TOP__top__exu__wb_module.__PVT__rd_output_reg;
     }
     if (__Vdlyvset__rf__v0) {
         vlSelf->__PVT__rf[__Vdlyvdim0__rf__v0] = __Vdlyvval__rf__v0;

@@ -1,0 +1,43 @@
+# 编译选项
+VFLAGS = -O3 -fno-inline --cc --exe --trace --build
+CFLAGS = -Wall -g $(shell llvm-config --cxxflags) -fPIE
+CXXFLAGS = -Wall -g
+LDFLAGS = -lreadline $(shell llvm-config --libs)
+
+# 头文件目录
+INCLUDE_DIRS = csrc/include csrc/include/cpu csrc/include/memory csrc/include/monitor csrc/include/device obj_dir/
+VERIINCLUDE_DIRS = /usr/local/share/verilator/include /usr/local/share/verilator/include/vltstd
+# INCLUDE_DIRS = $(shell find csrc -name "*.h")
+
+# 自动查找源文件
+#SRCS = $(wildcard *.c $(addsuffix /*.c, $(SRC_DIRS)))
+#SRCS_CPP = $(wildcard *.cc $(addsuffix /*.cc, $(SRC_DIRS)))
+SRCS = $(shell find csrc -name "*.c")
+SRCS_CC = $(shell find csrc -name "*.cc")
+SRCS_CPP = $(shell find csrc -name "*.cpp")
+VSRC = $(shell find vsrc -name "*.v")
+
+# 包含目录
+INCLUDES = $(addprefix -I, $(INCLUDE_DIRS))
+
+# 默认目标
+all: veri
+
+veri:
+	verilator $(VFLAGS) $(VSRC) $(SRCS) $(SRCS_CPP) $(SRCS_CC) $(addprefix -CFLAGS , $(CFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I/home/zbc/new/ysyx-workbench/npc/, $(INCLUDE_DIRS)) $(addprefix -LDFLAGS , $(LDFLAGS)) $(addprefix -CFLAGS -I, $(VERIINCLUDE_DIRS))
+
+# npc启动参数
+IMG = 
+ARGS =
+
+run: veri
+	./obj_dir/Vtop $(ARGS) $(IMG)
+
+gdb: veri
+	udb ./obj_dir/Vtop	
+# 清理目标文件和可执行文件
+clean:
+	#rm -f $(OBJS) $(TARGET)
+	rm -rf obj_dir
+# 伪目标
+.PHONY: all clean

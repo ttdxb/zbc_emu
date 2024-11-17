@@ -703,8 +703,20 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_y
                                                    >> 0x20U)));
             vlSelf->__PVT__exu_ctrl[0U] = __Vtemp_hd00e02c1__0[0U];
             vlSelf->__PVT__exu_ctrl[1U] = __Vtemp_hd00e02c1__0[1U];
-            vlSelf->__PVT__exu_ctrl[2U] = (vlSelf->__PVT__imm 
-                                           >> 7U);
+            vlSelf->__PVT__exu_ctrl[2U] = (((((0x63U 
+                                               == (0x7fU 
+                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                              | (0x23U 
+                                                 == 
+                                                 (0x7fU 
+                                                  & vlSymsp->TOP__top__ifu.__PVT__inst)))
+                                              ? 0U : 
+                                             (0x1fU 
+                                              & (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                 >> 7U))) 
+                                            << 0x19U) 
+                                           | (vlSelf->__PVT__imm 
+                                              >> 7U));
         }
     }
     vlSelf->__PVT__current_state = ((~ (IData)(vlSymsp->TOP.rst)) 

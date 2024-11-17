@@ -68,12 +68,16 @@ static bool is_watch_addr(paddr_t addr, int len)
 void mtrace_read(paddr_t addr, int len)
 {
     
-    if (cpu.pc != addr && mtrace_nomal_info_sw == 1)
+    if (cpu.pc != addr && cpu.pc != addr - 4)
     {
         if (log_fp != NULL)
             log_write("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
         printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
-
+        // 注意，这里又读了一下相同的地址，方便trace
+        // uint32_t data;
+        // if (likely(in_pmem(addr))) 
+        //   data = pmem_read(addr, len);
+        // printf("read data: %x\n", data);
         // When mtrace traces an address equal to mwa, it prints a log
         if (is_watch_addr(addr, len))
         {
@@ -87,7 +91,7 @@ void mtrace_read(paddr_t addr, int len)
 
 void mtrace_write(paddr_t addr, int len, word_t data)
 {
-    if (mtrace_nomal_info_sw == 1)
+    if (1)
     {
         if (log_fp != NULL)
             log_write("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);

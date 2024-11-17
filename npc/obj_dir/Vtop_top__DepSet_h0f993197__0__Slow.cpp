@@ -13,10 +13,7 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+      Vtop_top___stl_sequent__TOP__top__0\n"); );
     // Body
-    vlSelf->__PVT__mtvec_rdata = vlSymsp->TOP__top__modcsr.__PVT__mtvec;
-    vlSelf->__PVT__mepc_rdata = vlSymsp->TOP__top__modcsr.__PVT__mepc;
-    vlSelf->__PVT__mcause_rdata = vlSymsp->TOP__top__modcsr.__PVT__mcause;
-    vlSelf->__PVT__mstatus_rdata = vlSymsp->TOP__top__modcsr.__PVT__mstatus;
+    vlSelf->mtvec = vlSymsp->TOP__top__modcsr.__PVT__mtvec;
     vlSelf->__Vcellout__register__rf[0x1fU] = vlSymsp->TOP__top__register.__PVT__rf
         [0x1fU];
     vlSelf->__Vcellout__register__rf[0x1eU] = vlSymsp->TOP__top__register.__PVT__rf

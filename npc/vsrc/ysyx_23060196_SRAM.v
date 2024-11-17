@@ -15,14 +15,6 @@ module ysyx_23060196_SRAM #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32
 
 reg [DATA_WIDTH-1:0] rdata_reg;
 
-// 用以下面写入的时候
-reg [DATA_WIDTH-1:0] tmp_data;
-
-always @(waddr or wmask or wdata) begin
-    if (~rst & wen)
-        tmp_data = memread(waddr);
-end
-
 assign rdata = rdata_reg;
 
 always @(posedge clk) begin
@@ -30,7 +22,7 @@ always @(posedge clk) begin
         rdata_reg <= 0;
     end else begin
         if (wen) begin
-            memwrite(waddr, (wdata & wmask) | (tmp_data & ~wmask), 32'hFFFFFFFF);
+            memwrite(waddr, (wdata & wmask) | (memread(waddr) & ~wmask), 32'hFFFFFFFF);
         end else if (ren) begin
             rdata_reg <= memread(raddr);
         end

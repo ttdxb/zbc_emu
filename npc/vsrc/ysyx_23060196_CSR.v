@@ -14,16 +14,83 @@ module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
 	input [1:0] mepc_data_sel,
 	input [1:0] mtvec_data_sel,
 
-    output [DATA_WIDTH-1:0] mstatus_rdata,
-    output [DATA_WIDTH-1:0] mcause_rdata,
-    output [DATA_WIDTH-1:0] mepc_rdata,
-    output [DATA_WIDTH-1:0] mtvec_rdata,
+    // 把下面的四个输出打包送给exu
+    output reg [DATA_WIDTH * 4 - 1:0] csr_rdata,
+    // output [DATA_WIDTH-1:0] mstatus_rdata,
+    // output [DATA_WIDTH-1:0] mcause_rdata,
+    // output [DATA_WIDTH-1:0] mepc_rdata,
+    // output [DATA_WIDTH-1:0] mtvec_rdata,
     output reg [DATA_WIDTH-1:0] mstatus,
     output reg [DATA_WIDTH-1:0] mcause,
     output reg [DATA_WIDTH-1:0] mepc,
-    output reg [DATA_WIDTH-1:0] mtvec
+    output reg [DATA_WIDTH-1:0] mtvec,
+
+    input reg exu_to_csr_ready,
+    output reg csr_to_exu_vaild,
+    input reg idu_to_csr_vaild,
+    output reg csr_to_idu_ready
 );
+
+localparam IDLE    = 1'b0;
+localparam WAITING = 1'b1;
+
+reg current_state, next_state;
+
+// 更新状态寄存器
+always @(posedge clk) begin
+    if (rst) begin
+        current_state <= IDLE;
+    end else begin
+        current_state <= next_state;
+    end
+end
+
+// 计算下一个状态
+always @(*) begin
+    case (current_state)
+        IDLE: begin
+            if (idu_to_csr_vaild)
+                next_state = WAITING;
+        end
+        WAITING: begin
+            if (exu_to_csr_ready)
+                next_state = IDLE;
+        end
+        default: begin
+            next_state = IDLE;
+        end
+    endcase
+end
+
+// 输出
+always @(posedge clk) begin
+    if (rst) begin
+    	csr_to_exu_vaild <= 1'b0;
+        csr_to_idu_ready <= 1'b1;
+    end else begin
+        case (current_state)
+            IDLE: begin
+				csr_to_exu_vaild <= 1'b0;
+                csr_to_idu_ready <= 1'b1;
+            end
+            WAITING: begin
+                csr_to_exu_vaild <= 1'b1;
+                csr_to_idu_ready <= 1'b0;
+                csr_rdata <= {mstatus_rdata, mcause_rdata, mepc_rdata, mtvec_rdata};
+            end
+            default: begin
+				csr_to_exu_vaild <= 1'b1;
+            end
+        endcase
+    end
+end
+
 // 需要实现ecall、mreat、csrrw、csrrs
+
+wire [DATA_WIDTH-1:0] mstatus_rdata;
+wire [DATA_WIDTH-1:0] mcause_rdata;
+wire [DATA_WIDTH-1:0] mepc_rdata;
+wire [DATA_WIDTH-1:0] mtvec_rdata;
 
 // 下面是data生成的部分
 wire [DATA_WIDTH-1:0] mstatus_wdata = (mstatus_data_sel == 2'b0) ? regdata1 | mstatus :

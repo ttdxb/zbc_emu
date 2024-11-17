@@ -25,7 +25,7 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [88:0] idu_to_exu_ctrl;
+wire [88+REG_ADDR_WIDTH:0] idu_to_exu_ctrl;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
@@ -53,8 +53,9 @@ wire [1:0] mstatus_data_sel;
 wire [1:0] mcause_data_sel;
 wire [1:0] mepc_data_sel;
 wire [1:0] mtvec_data_sel;
-wire [DATA_WIDTH-1:0] mstatus_rdata;
-wire [DATA_WIDTH-1:0] mcause_rdata;
+wire [DATA_WIDTH * 4 - 1:0] csr_rdata;
+// wire [DATA_WIDTH-1:0] mstatus_rdata;
+// wire [DATA_WIDTH-1:0] mcause_rdata;
 wire [DATA_WIDTH-1:0] mepc_rdata;
 wire [DATA_WIDTH-1:0] mtvec_rdata;
 
@@ -69,6 +70,8 @@ wire [DATA_WIDTH-1:0] ifu_out_pc;
 wire exu_to_idu_ready;
 wire idu_to_exu_valid;
 wire exu_to_pc_valid;
+wire csr_to_exu_vaild;
+wire exu_to_csr_ready;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
 
 ysyx_23060196_LSU_SRAM lsu_sram(
@@ -94,7 +97,7 @@ ysyx_23060196_IDU idu(
 	.clk(clk),
 	.rst(rst),
 	.inst(inst),
-	.rd(rd),
+	//.rd(rd),
 	.rs1(rs1),
 	.rs2(rs2),
 	.regwen(regwen),
@@ -149,14 +152,20 @@ ysyx_23060196_EXU exu(
 	.wb(wb),
 	.pc_jmp(pc_jmp),
 	.alu_result(alu_result),
-	.mstatus_rdata(mstatus_rdata),
-    .mcause_rdata(mcause_rdata),
-    .mepc_rdata(mepc_rdata),
-    .mtvec_rdata(mtvec_rdata),
+	.csr_rdata(csr_rdata),
+	// .mstatus_rdata(mstatus_rdata),
+    // .mcause_rdata(mcause_rdata),
+    // .mepc_rdata(mepc_rdata),
+    // .mtvec_rdata(mtvec_rdata),
+	.rd_output(rd),
+	.mepc_rdata(mepc_rdata),
+	.mtvec_rdata(mtvec),
 	.idu_to_exu_valid(idu_to_exu_valid),
 	.exu_to_idu_ready(exu_to_idu_ready),
 	.exu_to_pc_valid(exu_to_pc_valid),
-	.pc_to_exu_ready(pc_to_exu_ready)
+	.pc_to_exu_ready(pc_to_exu_ready),
+	.csr_to_exu_vaild(csr_to_exu_vaild),
+	.exu_to_csr_ready(exu_to_csr_ready)
 );
 
 ysyx_23060196_RegisterFile register(
@@ -197,14 +206,17 @@ ysyx_23060196_CSR modcsr(
 	.mcause_data_sel(mcause_data_sel),
 	.mepc_data_sel(mepc_data_sel),
 	.mtvec_data_sel(mtvec_data_sel),
-    .mstatus_rdata(mstatus_rdata),
-    .mcause_rdata(mcause_rdata),
-    .mepc_rdata(mepc_rdata),
-    .mtvec_rdata(mtvec_rdata),
+	.csr_rdata(csr_rdata),
+    // .mstatus_rdata(mstatus_rdata),
+    // .mcause_rdata(mcause_rdata),
+    // .mepc_rdata(mepc_rdata),
+    // .mtvec_rdata(mtvec_rdata),
     .mstatus(mstatus),
     .mcause(mcause),
     .mepc(mepc),
-    .mtvec(mtvec)
+    .mtvec(mtvec),
+	.csr_to_exu_vaild(csr_to_exu_vaild),
+	.exu_to_csr_ready(exu_to_csr_ready)
 );
 
 

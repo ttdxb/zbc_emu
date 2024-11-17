@@ -22,5 +22,4 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_SRAM___ctor_var_reset(Vtop_ysyx_23060196_SR
     vlSelf->__PVT__raddr = VL_RAND_RESET_I(32);
     vlSelf->__PVT__rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__rdata_reg = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__tmp_data = VL_RAND_RESET_I(32);
 }

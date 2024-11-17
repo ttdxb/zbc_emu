@@ -1,0 +1,56 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design implementation internals
+// See Vtop.h for the primary calling header
+
+#include "verilated.h"
+#include "verilated_dpi.h"
+
+#include "Vtop__Syms.h"
+#include "Vtop_ysyx_23060196_EXU.h"
+
+VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ysyx_23060196_EXU* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0\n"); );
+    // Body
+    vlSelf->__PVT__ebreak = (1U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[2U] 
+                                   >> 3U));
+    vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
+                                  ? ((IData)(vlSelf->__PVT__current_state) 
+                                     & (~ (IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready)))
+                                  : (IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_exu_valid));
+    vlSelf->__PVT__alu_input1 = ((1U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                               >> 0x17U)))
+                                  ? vlSymsp->TOP__top__mpc.__PVT__curr_pc
+                                  : ((0U == (3U & (
+                                                   vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                                   >> 0x17U)))
+                                      ? vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U]
+                                      : 0U));
+    vlSelf->__PVT__alu_input2 = ((0U == (7U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                               >> 0x14U)))
+                                  ? vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U]
+                                  : ((1U == (7U & (
+                                                   vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                                   >> 0x14U)))
+                                      ? ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[4U] 
+                                          << 7U) | 
+                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                          >> 0x19U))
+                                      : ((2U == (7U 
+                                                 & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                                    >> 0x14U)))
+                                          ? vlSymsp->TOP__top__modcsr.__PVT__mstatus
+                                          : ((3U == 
+                                              (7U & 
+                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                                >> 0x14U)))
+                                              ? vlSymsp->TOP__top__modcsr.__PVT__mcause
+                                              : ((4U 
+                                                  == 
+                                                  (7U 
+                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[3U] 
+                                                      >> 0x14U)))
+                                                  ? vlSymsp->TOP__top__modcsr.__PVT__mepc
+                                                  : vlSymsp->TOP__top__modcsr.__PVT__mtvec)))));
+}

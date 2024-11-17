@@ -1,0 +1,212 @@
+import "DPI-C" function int get_inst(input int pc);
+module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
+	input clk,
+	input rst,
+	//input [DATA_WIDTH-1:0] inst,
+	output [DATA_WIDTH-1:0] pc,
+	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0],
+	output [DATA_WIDTH-1:0] mstatus,
+	output [DATA_WIDTH-1:0] mcause,
+	output [DATA_WIDTH-1:0] mepc,
+	output [DATA_WIDTH-1:0] mtvec,
+	output pc_to_exu_ready,
+	output pc_current_state
+);
+
+wire [REG_ADDR_WIDTH-1:0] rd;
+wire [REG_ADDR_WIDTH-1:0] rs1;
+wire [REG_ADDR_WIDTH-1:0] rs2;
+
+
+wire [DATA_WIDTH-1:0] rdata1;
+wire [DATA_WIDTH-1:0] rdata2;
+wire [REG_ADDR_WIDTH-1:0] wdataddr;
+wire [DATA_WIDTH-1:0] wdata;
+
+wire regwen;
+
+wire [152:0] idu_to_exu_ctrl;
+//wire [DATA_WIDTH-1:0] imm;
+// wire [1:0] Asel;
+// wire [2:0] Bsel;
+// wire [1:0] MemRW;
+// wire [1:0] WBSel;
+// wire [1:0] PCSel;
+// wire [4:0] ALUSel;
+// wire [DATA_WIDTH-1:0] mem_mask;
+// wire [1:0] Memload_Extend;
+// wire [2:0] CMPSel;
+// wire ebreak;
+// wire inst_b;
+//wire [1:0] load_signextern;
+
+wire [DATA_WIDTH-1:0] wb;
+wire [1:0] pc_jmp;
+wire [DATA_WIDTH-1:0] alu_result;
+
+
+wire mstatus_wen;
+wire mcause_wen;
+wire mepc_wen;
+wire mtvec_wen;
+wire [1:0] mstatus_data_sel;
+wire [1:0] mcause_data_sel;
+wire [1:0] mepc_data_sel;
+wire [1:0] mtvec_data_sel;
+wire [DATA_WIDTH-1:0] mstatus_rdata;
+wire [DATA_WIDTH-1:0] mcause_rdata;
+wire [DATA_WIDTH-1:0] mepc_rdata;
+wire [DATA_WIDTH-1:0] mtvec_rdata;
+
+
+reg [DATA_WIDTH-1:0] inst_reg;
+reg [DATA_WIDTH-1:0] sram_get_inst_reg;
+wire [DATA_WIDTH-1:0] inst = inst_reg;
+wire [DATA_WIDTH-1:0] ifu_out_pc;
+wire idu_to_ifu_ready;
+wire ifu_to_idu_valid;
+wire [DATA_WIDTH-1:0] ifu_out_pc;
+wire exu_to_idu_ready;
+wire idu_to_exu_valid;
+wire exu_to_pc_valid;
+// wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
+
+ysyx_23060196_LSU_SRAM lsu_sram(
+	.clk(clk),
+	.rst(rst),
+	.addr(ifu_out_pc),
+	.inst(sram_get_inst_reg)
+);
+
+ysyx_23060196_IFU ifu(
+	.clk(clk),
+	.rst(rst),
+	.addr(pc),
+	.sram_inst(sram_get_inst_reg),
+	//.idu_ready(idu_to_ifu_ready),
+	.idu_ready(1),
+	.vaild(ifu_to_idu_valid),
+	.inst(inst_reg),
+	.sram_addr(ifu_out_pc)
+);
+
+ysyx_23060196_IDU idu(
+	.clk(clk),
+	.rst(rst),
+	.inst(inst),
+	.rdata1(rdata1),
+	.rdata2(rdata2),
+	.rd(rd),
+	.rs1(rs1),
+	.rs2(rs2),
+	.regwen(regwen),
+	.exu_ctrl(idu_to_exu_ctrl),
+	// .imm(imm),
+	// .Asel(Asel),
+	// .Bsel(Bsel),
+	// .MemRW(MemRW),
+	// .WBSel(WBSel),
+	// .PCSel(PCSel),
+	// .ALUSel(ALUSel),
+	// .MemMask(mem_mask),
+	// .CMPSel(CMPSel),
+	// .Memload_Extend(Memload_Extend),
+	// .ebreak(ebreak),
+	// .inst_b(inst_b),
+	// .load_signextern(load_signextern),
+	.mstatus_wen(mstatus_wen),
+	.mcause_wen(mcause_wen),
+	.mepc_wen(mepc_wen),
+	.mtvec_wen(mtvec_wen),
+	.mstatus_data_sel(mstatus_data_sel),
+	.mcause_data_sel(mcause_data_sel),
+	.mepc_data_sel(mepc_data_sel),
+	.mtvec_data_sel(mtvec_data_sel),
+	.ifu_to_idu_valid(ifu_to_idu_valid),
+	.idu_to_ifu_ready(idu_to_ifu_ready),
+	.exu_to_idu_ready(exu_to_idu_ready),
+	.idu_to_exu_valid(idu_to_exu_valid)
+);
+
+ysyx_23060196_EXU exu(
+	.clk(clk),
+	.rst(rst),
+	.pc(pc),
+
+	// .imm(imm),
+	// .CMPSel(CMPSel),
+	// .Asel(Asel),
+	// .Bsel(Bsel),
+	// .ALUSel(ALUSel),
+	// .MemRW(MemRW),
+	// .Memload_Extend(Memload_Extend),
+	// .MemMask(mem_mask),
+	// .WBSel(WBSel),
+	// .PCSel(PCSel),
+	// .ebreak(ebreak),
+	// .inst_b(inst_b),
+	//.load_signextern(load_signextern),
+	.ctrl(idu_to_exu_ctrl),
+	.wb(wb),
+	.pc_jmp(pc_jmp),
+	.alu_result(alu_result),
+	.mstatus_rdata(mstatus_rdata),
+    .mcause_rdata(mcause_rdata),
+    .mepc_rdata(mepc_rdata),
+    .mtvec_rdata(mtvec_rdata),
+	.idu_to_exu_valid(idu_to_exu_valid),
+	.exu_to_idu_ready(exu_to_idu_ready),
+	.exu_to_pc_valid(exu_to_pc_valid),
+	.pc_to_exu_ready(pc_to_exu_ready)
+);
+
+ysyx_23060196_RegisterFile register(
+	.clk(clk),
+	.wdata(wb),
+	.waddr(rd),
+	.raddr1(rs1),
+	.raddr2(rs2),
+	.wen(regwen),
+	.rdata1(rdata1),
+	.rdata2(rdata2),
+	.rf(rf)
+);
+
+ysyx_23060196_PC mpc(
+	.clk(clk),
+	.rst(rst),
+	.pc_jmp(pc_jmp),
+	.new_pc(pc),
+	.alu_result(alu_result),
+	.mepc(mepc_rdata),
+	.mtvec(mtvec),
+	.exu_to_pc_valid(exu_to_pc_valid),
+	.pc_to_exu_ready(pc_to_exu_ready),
+	.pc_current_state(pc_current_state)
+);
+
+ysyx_23060196_CSR modcsr(
+	.clk(clk),
+	.rst(rst),
+	.regdata1(rdata1),
+	.pc(pc),
+	.mstatus_wen(mstatus_wen),
+    .mcause_wen(mcause_wen),
+    .mepc_wen(mepc_wen),
+    .mtvec_wen(mtvec_wen),
+	.mstatus_data_sel(mstatus_data_sel),
+	.mcause_data_sel(mcause_data_sel),
+	.mepc_data_sel(mepc_data_sel),
+	.mtvec_data_sel(mtvec_data_sel),
+    .mstatus_rdata(mstatus_rdata),
+    .mcause_rdata(mcause_rdata),
+    .mepc_rdata(mepc_rdata),
+    .mtvec_rdata(mtvec_rdata),
+    .mstatus(mstatus),
+    .mcause(mcause),
+    .mepc(mepc),
+    .mtvec(mtvec)
+);
+
+
+endmodule
