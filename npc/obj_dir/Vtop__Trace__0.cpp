@@ -60,31 +60,30 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgIData(oldp+33,(vlSymsp->TOP__top__modcsr.__PVT__mcause),32);
         bufp->chgIData(oldp+34,(vlSymsp->TOP__top__modcsr.__PVT__mepc),32);
         bufp->chgIData(oldp+35,(vlSymsp->TOP__top__modcsr.__PVT__mtvec),32);
-        bufp->chgBit(oldp+36,(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready));
-        bufp->chgBit(oldp+37,(vlSymsp->TOP__top__mpc.__PVT__pc_current_state));
-        bufp->chgCData(oldp+38,((((0x63U == (0x7fU 
+        bufp->chgBit(oldp+36,(vlSymsp->TOP__top__mpc.__PVT__is_pcupdate_time));
+        bufp->chgCData(oldp+37,((((0x63U == (0x7fU 
                                              & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                   | (0x23U == (0x7fU 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                   ? 0U : (0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                    >> 7U)))),5);
-        bufp->chgCData(oldp+39,(vlSymsp->TOP__top__wb_module.__PVT__rd_output_reg),5);
-        bufp->chgCData(oldp+40,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgCData(oldp+38,(vlSymsp->TOP__top__wb_module.__PVT__rd_output_reg),5);
+        bufp->chgCData(oldp+39,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0xfU))),5);
-        bufp->chgCData(oldp+41,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgCData(oldp+40,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x14U))),5);
-        bufp->chgIData(oldp+42,(vlSymsp->TOP__top__register.__PVT__rdata1),32);
-        bufp->chgIData(oldp+43,(vlSymsp->TOP__top__register.__PVT__rdata2),32);
-        bufp->chgBit(oldp+44,(((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+        bufp->chgIData(oldp+41,(vlSymsp->TOP__top__register.__PVT__rdata1),32);
+        bufp->chgIData(oldp+42,(vlSymsp->TOP__top__register.__PVT__rdata2),32);
+        bufp->chgBit(oldp+43,(((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                | (((~ ((~ (IData)(vlSymsp->TOP__top__idu.__PVT__csrw)) 
                                        & (IData)(vlSymsp->TOP__top__idu.__PVT__system))) 
                                    & (IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_i)) 
                                   | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                      | (0x6fU == (0x7fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))))));
-        bufp->chgQData(oldp+45,(vlSymsp->TOP__top__idu.__PVT__exu_ctrl),49);
-        bufp->chgCData(oldp+47,(vlSymsp->TOP__top__idu.__PVT__MemRW),2);
-        bufp->chgCData(oldp+48,((((0x33U == (0x7fU 
+        bufp->chgQData(oldp+44,(vlSymsp->TOP__top__idu.__PVT__exu_ctrl),49);
+        bufp->chgCData(oldp+46,(vlSymsp->TOP__top__idu.__PVT__MemRW),2);
+        bufp->chgCData(oldp+47,((((0x33U == (0x7fU 
                                              & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                   | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                      | (0x63U == (0x7fU 
@@ -101,14 +100,14 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                     | (IData)(vlSymsp->TOP__top__idu.__PVT__load))
                                                     ? 2U
                                                     : 0U)))),2);
-        bufp->chgIData(oldp+49,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h298a5130__0)
+        bufp->chgIData(oldp+48,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h298a5130__0)
                                   ? 0xffU : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hdce3a0c4__0)
                                               ? 0xffffU
                                               : 0xffffffffU))),32);
-        bufp->chgCData(oldp+50,(vlSymsp->TOP__top__idu.__PVT__Memload_Extend),2);
-        bufp->chgCData(oldp+51,(vlSymsp->TOP__top__idu.__PVT__load_signextern),2);
-        bufp->chgIData(oldp+52,(vlSymsp->TOP__top__wb_module.__PVT__wb_data_reg),32);
-        bufp->chgCData(oldp+53,(((0U == (3U & (IData)(
+        bufp->chgCData(oldp+49,(vlSymsp->TOP__top__idu.__PVT__Memload_Extend),2);
+        bufp->chgCData(oldp+50,(vlSymsp->TOP__top__idu.__PVT__load_signextern),2);
+        bufp->chgIData(oldp+51,(vlSymsp->TOP__top__wb_module.__PVT__wb_data_reg),32);
+        bufp->chgCData(oldp+52,(((0U == (3U & (IData)(
                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                        >> 0xaU))))
                                   ? (1U & ((IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl) 
@@ -177,7 +176,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                            >> 0xaU))))
                                                ? 2U
                                                : 3U)))),2);
-        bufp->chgIData(oldp+54,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
+        bufp->chgIData(oldp+53,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
                                   ? (((- (IData)((1U 
                                                   & (vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg 
                                                      >> 7U)))) 
@@ -194,112 +193,105 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                       : ((2U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
                                           ? vlSymsp->TOP__top__lsu.__PVT__read_loaded
                                           : 0U)))),32);
-        bufp->chgBit(oldp+55,(vlSymsp->TOP__top__exu.__PVT__current_state));
-        bufp->chgBit(oldp+56,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+        bufp->chgBit(oldp+54,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                                & (0x300U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0x14U)))));
-        bufp->chgBit(oldp+57,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+        bufp->chgBit(oldp+55,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                                 & (0x342U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                               >> 0x14U))) 
                                | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))));
-        bufp->chgBit(oldp+58,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+        bufp->chgBit(oldp+56,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                                 & (0x341U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                               >> 0x14U))) 
                                | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))));
-        bufp->chgBit(oldp+59,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+        bufp->chgBit(oldp+57,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                                & (0x305U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0x14U)))));
-        bufp->chgCData(oldp+60,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+        bufp->chgCData(oldp+58,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                   ? 0U : 1U)),2);
-        bufp->chgCData(oldp+61,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+        bufp->chgCData(oldp+59,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                   ? 0U : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                            ? 1U : 2U))),2);
-        bufp->chgCData(oldp+62,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+        bufp->chgCData(oldp+60,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                   ? 0U : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                            ? 1U : 3U))),2);
-        bufp->chgWData(oldp+63,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata),128);
-        bufp->chgIData(oldp+67,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]),32);
-        bufp->chgIData(oldp+68,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[0U]),32);
-        bufp->chgQData(oldp+69,(vlSymsp->TOP__top__idu.__PVT__csr_need_data),64);
-        bufp->chgIData(oldp+71,(vlSymsp->TOP__top__ifu.__PVT__inst),32);
-        bufp->chgIData(oldp+72,(vlSymsp->TOP__top__inst_sram.__PVT__rdata),32);
-        bufp->chgBit(oldp+73,(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready));
-        bufp->chgBit(oldp+74,(vlSymsp->TOP__top__ifu.__PVT__vaild));
-        bufp->chgBit(oldp+75,(vlSymsp->TOP__top__exu.__PVT__exu_to_pc_valid));
-        bufp->chgBit(oldp+76,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
-        bufp->chgBit(oldp+77,(vlSymsp->TOP__top__exu.__PVT__exu_to_csr_ready));
-        bufp->chgBit(oldp+78,(vlSymsp->TOP__top__idu.__PVT__idu_to_csr_vaild));
-        bufp->chgBit(oldp+79,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready));
-        bufp->chgBit(oldp+80,(vlSymsp->TOP__top__wb_module.__PVT__wb_to_exu_ready));
-        bufp->chgBit(oldp+81,(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid));
-        bufp->chgIData(oldp+82,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__Memload_Extend))
+        bufp->chgWData(oldp+61,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata),128);
+        bufp->chgIData(oldp+65,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]),32);
+        bufp->chgIData(oldp+66,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[0U]),32);
+        bufp->chgQData(oldp+67,(vlSymsp->TOP__top__idu.__PVT__csr_need_data),64);
+        bufp->chgBit(oldp+69,(vlSymsp->TOP__top__wb_module.__PVT__pc_need_update));
+        bufp->chgIData(oldp+70,(vlSymsp->TOP__top__ifu.__PVT__inst),32);
+        bufp->chgIData(oldp+71,(vlSymsp->TOP__top__inst_sram.__PVT__rdata),32);
+        bufp->chgBit(oldp+72,(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready));
+        bufp->chgBit(oldp+73,(vlSymsp->TOP__top__ifu.__PVT__vaild));
+        bufp->chgBit(oldp+74,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
+        bufp->chgBit(oldp+75,(vlSymsp->TOP__top__exu.__PVT__exu_to_csr_ready));
+        bufp->chgBit(oldp+76,(vlSymsp->TOP__top__idu.__PVT__idu_to_csr_vaild));
+        bufp->chgBit(oldp+77,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready));
+        bufp->chgBit(oldp+78,(vlSymsp->TOP__top__wb_module.__PVT__wb_to_lsu_ready));
+        bufp->chgBit(oldp+79,(vlSymsp->TOP__top__lsu.__PVT__lsu_to_wb_vaild));
+        bufp->chgBit(oldp+80,(vlSymsp->TOP__top__lsu.__PVT__lsu_to_exu_ready));
+        bufp->chgBit(oldp+81,(vlSymsp->TOP__top__exu.__PVT__exu_to_lsu_vaild));
+        bufp->chgBit(oldp+82,(vlSymsp->TOP__top__lsu.__PVT__current_state));
+        bufp->chgBit(oldp+83,(vlSymsp->TOP__top__lsu.__PVT__next_state));
+        bufp->chgIData(oldp+84,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__Memload_Extend))
                                   ? 0xffU : ((2U == (IData)(vlSymsp->TOP__top__idu.__PVT__Memload_Extend))
                                               ? 0xffffU
                                               : 0xffffffffU))),32);
-        bufp->chgIData(oldp+83,(vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg),32);
-        bufp->chgIData(oldp+84,(vlSymsp->TOP__top__lsu.__PVT__read_loaded),32);
-        bufp->chgBit(oldp+85,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
-                               & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))));
-        bufp->chgBit(oldp+86,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
-                               & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))));
-        bufp->chgBit(oldp+87,(((IData)(vlSymsp->TOP__top__exu.__PVT__current_state)
-                                ? ((IData)(vlSymsp->TOP__top__exu.__PVT__current_state) 
-                                   & (~ ((IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready) 
-                                         & (IData)(vlSymsp->TOP__top__wb_module.__PVT__wb_to_exu_ready))))
-                                : (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild))));
-        bufp->chgIData(oldp+88,((IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgIData(oldp+85,(vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg),32);
+        bufp->chgIData(oldp+86,(vlSymsp->TOP__top__lsu.__PVT__read_loaded),32);
+        bufp->chgBit(oldp+87,(vlSymsp->TOP__top__lsu.__PVT__need_rw));
+        bufp->chgBit(oldp+88,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
+                               & (IData)(vlSymsp->TOP__top__lsu.__PVT__need_rw))));
+        bufp->chgBit(oldp+89,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
+                               & (IData)(vlSymsp->TOP__top__lsu.__PVT__need_rw))));
+        bufp->chgBit(oldp+90,(vlSymsp->TOP__top__exu.__PVT__current_state));
+        bufp->chgBit(oldp+91,(((~ (IData)(vlSymsp->TOP__top__exu.__PVT__current_state)) 
+                               & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild))));
+        bufp->chgIData(oldp+92,((IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                          >> 0x11U))),32);
-        bufp->chgCData(oldp+89,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgCData(oldp+93,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                >> 2U)))),3);
-        bufp->chgCData(oldp+90,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgCData(oldp+94,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                >> 0xfU)))),2);
-        bufp->chgCData(oldp+91,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgCData(oldp+95,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                >> 0xcU)))),3);
-        bufp->chgCData(oldp+92,((0x1fU & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgCData(oldp+96,((0x1fU & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                   >> 5U)))),5);
-        bufp->chgCData(oldp+93,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+        bufp->chgCData(oldp+97,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                >> 0xaU)))),2);
-        bufp->chgBit(oldp+94,(vlSymsp->TOP__top__exu.__PVT__ebreak));
-        bufp->chgBit(oldp+95,((1U & (IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl))));
-        bufp->chgIData(oldp+96,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]),32);
-        bufp->chgIData(oldp+97,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]),32);
-        bufp->chgIData(oldp+98,(vlSymsp->TOP__top__exu.__PVT__alu_input2),32);
-        bufp->chgBit(oldp+99,((1U & ((0U == (7U & (IData)(
-                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
-                                                           >> 2U))))
-                                      ? (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                         == vlSymsp->TOP__top__register.__PVT__rdata2)
-                                      : ((1U == (7U 
-                                                 & (IData)(
+        bufp->chgBit(oldp+98,(vlSymsp->TOP__top__exu.__PVT__ebreak));
+        bufp->chgBit(oldp+99,((1U & (IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl))));
+        bufp->chgIData(oldp+100,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]),32);
+        bufp->chgIData(oldp+101,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]),32);
+        bufp->chgIData(oldp+102,(vlSymsp->TOP__top__exu.__PVT__alu_input2),32);
+        bufp->chgBit(oldp+103,((1U & ((0U == (7U & (IData)(
                                                            (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                             >> 2U))))
-                                          ? (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                             != vlSymsp->TOP__top__register.__PVT__rdata2)
-                                          : ((2U == 
-                                              (7U & (IData)(
+                                       ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                          == vlSymsp->TOP__top__register.__PVT__rdata2)
+                                       : ((1U == (7U 
+                                                  & (IData)(
                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                              >> 2U))))
-                                              ? VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
-                                              : ((3U 
-                                                  == 
-                                                  (7U 
-                                                   & (IData)(
-                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
-                                                              >> 2U))))
-                                                  ? 
-                                                 VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                  : 
-                                                 ((4U 
+                                           ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                              != vlSymsp->TOP__top__register.__PVT__rdata2)
+                                           : ((2U == 
+                                               (7U 
+                                                & (IData)(
+                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                           >> 2U))))
+                                               ? VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
+                                               : ((3U 
                                                    == 
                                                    (7U 
                                                     & (IData)(
                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                                                >> 2U))))
                                                    ? 
-                                                  (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                   < vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                  VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                    : 
-                                                  ((5U 
+                                                  ((4U 
                                                     == 
                                                     (7U 
                                                      & (IData)(
@@ -307,32 +299,41 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                                 >> 2U))))
                                                     ? 
                                                    (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                    >= vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                    : 0U)))))))));
-        bufp->chgBit(oldp+100,(vlSymsp->TOP__top__modcsr.__PVT__current_state));
-        bufp->chgBit(oldp+101,(vlSymsp->TOP__top__modcsr.__PVT__next_state));
-        bufp->chgIData(oldp+102,((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)),32);
-        bufp->chgIData(oldp+103,((IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                                    < vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                    : 
+                                                   ((5U 
+                                                     == 
+                                                     (7U 
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 2U))))
+                                                     ? 
+                                                    (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                                     >= vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                     : 0U)))))))));
+        bufp->chgBit(oldp+104,(vlSymsp->TOP__top__modcsr.__PVT__current_state));
+        bufp->chgBit(oldp+105,(vlSymsp->TOP__top__modcsr.__PVT__next_state));
+        bufp->chgIData(oldp+106,((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)),32);
+        bufp->chgIData(oldp+107,((IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
                                           >> 0x20U))),32);
-        bufp->chgBit(oldp+104,(((~ (IData)(vlSymsp->TOP__top__mpc.__PVT__pc_current_state)) 
-                                & (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_pc_valid))));
-        bufp->chgBit(oldp+105,(vlSymsp->TOP__top__wb_module.__PVT__current_state));
-        bufp->chgBit(oldp+106,(((~ (IData)(vlSymsp->TOP__top__wb_module.__PVT__current_state)) 
-                                & (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid))));
-        bufp->chgBit(oldp+107,(vlSymsp->TOP__top__idu.__PVT__current_state));
-        bufp->chgBit(oldp+108,(((IData)(vlSymsp->TOP__top__idu.__PVT__current_state)
+        bufp->chgCData(oldp+108,(vlSymsp->TOP__top__mpc.__PVT__update_reg),2);
+        bufp->chgBit(oldp+109,(vlSymsp->TOP__top__wb_module.__PVT__current_state));
+        bufp->chgBit(oldp+110,(((~ (IData)(vlSymsp->TOP__top__wb_module.__PVT__current_state)) 
+                                & (IData)(vlSymsp->TOP__top__lsu.__PVT__lsu_to_wb_vaild))));
+        bufp->chgBit(oldp+111,(vlSymsp->TOP__top__idu.__PVT__current_state));
+        bufp->chgBit(oldp+112,(((IData)(vlSymsp->TOP__top__idu.__PVT__current_state)
                                  ? ((IData)(vlSymsp->TOP__top__idu.__PVT__current_state) 
                                     & (~ (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready)))
                                  : (IData)(vlSymsp->TOP__top__ifu.__PVT__vaild))));
-        bufp->chgIData(oldp+109,(vlSymsp->TOP__top__idu.__PVT__imm),32);
-        bufp->chgCData(oldp+110,((((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
+        bufp->chgIData(oldp+113,(vlSymsp->TOP__top__idu.__PVT__imm),32);
+        bufp->chgCData(oldp+114,((((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                    | ((0x63U == (0x7fU 
                                                  & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                       | (0x6fU == (0x7fU 
                                                    & vlSymsp->TOP__top__ifu.__PVT__inst))))
                                    ? 1U : ((IData)(vlSymsp->TOP__top__idu.__PVT__csrw)
                                             ? 2U : 0U))),2);
-        bufp->chgCData(oldp+111,((((0x63U == (0x7fU 
+        bufp->chgCData(oldp+115,((((0x63U == (0x7fU 
                                               & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                    | (((~ (IData)(vlSymsp->TOP__top__idu.__PVT__system)) 
                                        & (IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_i)) 
@@ -360,7 +361,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                    >> 0x14U))
                                                ? 5U
                                                : 0U)))))),3);
-        bufp->chgCData(oldp+112,((((IData)(vlSymsp->TOP__top__idu.__PVT__jalr) 
+        bufp->chgCData(oldp+116,((((IData)(vlSymsp->TOP__top__idu.__PVT__jalr) 
                                    | (IData)((0x6fU 
                                               == (0x7fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst))))
@@ -372,7 +373,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                 (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                  >> 0x14U)))
                                              ? 2U : 0U)))),2);
-        bufp->chgCData(oldp+113,(((((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
+        bufp->chgCData(oldp+117,(((((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
                                     & (0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                               >> 0x19U))) 
                                    | (((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
@@ -482,7 +483,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                                  & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                         ? 0x15U
                                                         : 0U)))))))))))),5);
-        bufp->chgCData(oldp+114,(((IData)((0x63U == 
+        bufp->chgCData(oldp+118,(((IData)((0x63U == 
                                            (0x707fU 
                                             & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                    ? 0U : ((IData)(
@@ -516,318 +517,317 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
                                                             & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                    ? 5U
                                                    : 0U))))))),3);
-        bufp->chgBit(oldp+115,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
+        bufp->chgBit(oldp+119,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
                                 & (1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x14U)))));
-        bufp->chgBit(oldp+116,((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgCData(oldp+117,((0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)),7);
-        bufp->chgCData(oldp+118,((7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+120,((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgCData(oldp+121,((0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)),7);
+        bufp->chgCData(oldp+122,((7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                         >> 0xcU))),3);
-        bufp->chgCData(oldp+119,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgCData(oldp+123,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 7U))),5);
-        bufp->chgCData(oldp+120,((vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgCData(oldp+124,((vlSymsp->TOP__top__ifu.__PVT__inst 
                                   >> 0x19U)),7);
-        bufp->chgBit(oldp+121,((0U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+122,((1U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+123,((2U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+124,((3U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+125,((0U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+125,((0U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+126,((1U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+127,((2U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+128,((3U == (3U & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+129,((0U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+126,((1U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+130,((1U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+127,((2U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+131,((2U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+128,((3U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+132,((3U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+129,((4U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+133,((4U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+130,((5U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+134,((5U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+131,((6U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+135,((6U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+132,((7U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+136,((7U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 2U)))));
-        bufp->chgBit(oldp+133,((0U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+137,((0U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 5U)))));
-        bufp->chgBit(oldp+134,((1U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+138,((1U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 5U)))));
-        bufp->chgBit(oldp+135,((2U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+139,((2U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 5U)))));
-        bufp->chgBit(oldp+136,((3U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+140,((3U == (3U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 5U)))));
-        bufp->chgBit(oldp+137,((0U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+141,((0U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+138,((1U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+142,((1U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+139,((2U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+143,((2U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+140,((3U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+144,((3U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+141,((4U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+145,((4U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+142,((5U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+146,((5U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+143,((6U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+147,((6U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+144,((7U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+148,((7U == (7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0xcU)))));
-        bufp->chgBit(oldp+145,((0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+149,((0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+146,((0x20U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+150,((0x20U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+147,((1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+151,((1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+148,((5U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+152,((5U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+149,((9U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+153,((9U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+150,((0xdU == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+154,((0xdU == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                          >> 0x19U))));
-        bufp->chgBit(oldp+151,((0x15U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+155,((0x15U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+152,((0x21U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+156,((0x21U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+153,((0x11U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+157,((0x11U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+154,((0x2dU == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+158,((0x2dU == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+155,((0x7fU == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+159,((0x7fU == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+156,((4U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+160,((4U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+157,((8U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+161,((8U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x19U))));
-        bufp->chgBit(oldp+158,((0xcU == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+162,((0xcU == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                          >> 0x19U))));
-        bufp->chgBit(oldp+159,((0x2cU == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+163,((0x2cU == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+160,((0x10U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+164,((0x10U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+161,((0x14U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+165,((0x14U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+162,((0x60U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+166,((0x60U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+163,((0x70U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+167,((0x70U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+164,((0x50U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+168,((0x50U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+165,((0x68U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+169,((0x68U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+166,((0x78U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+170,((0x78U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+167,((0x51U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+171,((0x51U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+168,((0x71U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+172,((0x71U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+169,((0x61U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+173,((0x61U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+170,((0x69U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+174,((0x69U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+171,((0x73U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+175,((0x73U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U))));
-        bufp->chgBit(oldp+172,((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+173,(vlSymsp->TOP__top__idu.__PVT__inst_type_i));
-        bufp->chgBit(oldp+174,((0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+175,(vlSymsp->TOP__top__idu.__PVT__inst_type_u));
-        bufp->chgBit(oldp+176,((0x6fU == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
-        bufp->chgBit(oldp+177,(vlSymsp->TOP__top__idu.__PVT__load));
-        bufp->chgBit(oldp+178,((IData)(((0x20U == (0x60U 
+        bufp->chgBit(oldp+176,((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+177,(vlSymsp->TOP__top__idu.__PVT__inst_type_i));
+        bufp->chgBit(oldp+178,((0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+179,(vlSymsp->TOP__top__idu.__PVT__inst_type_u));
+        bufp->chgBit(oldp+180,((0x6fU == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
+        bufp->chgBit(oldp+181,(vlSymsp->TOP__top__idu.__PVT__load));
+        bufp->chgBit(oldp+182,((IData)(((0x20U == (0x60U 
                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                         & (IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hdcc769da__0)))));
-        bufp->chgBit(oldp+179,(vlSymsp->TOP__top__idu.__PVT__jalr));
-        bufp->chgBit(oldp+180,((IData)((0x6fU == (0x7fU 
+        bufp->chgBit(oldp+183,(vlSymsp->TOP__top__idu.__PVT__jalr));
+        bufp->chgBit(oldp+184,((IData)((0x6fU == (0x7fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+181,(vlSymsp->TOP__top__idu.__PVT__op_imm));
-        bufp->chgBit(oldp+182,(vlSymsp->TOP__top__idu.__PVT__op));
-        bufp->chgBit(oldp+183,(vlSymsp->TOP__top__idu.__PVT__system));
-        bufp->chgBit(oldp+184,((IData)((0x17U == (0x7fU 
+        bufp->chgBit(oldp+185,(vlSymsp->TOP__top__idu.__PVT__op_imm));
+        bufp->chgBit(oldp+186,(vlSymsp->TOP__top__idu.__PVT__op));
+        bufp->chgBit(oldp+187,(vlSymsp->TOP__top__idu.__PVT__system));
+        bufp->chgBit(oldp+188,((IData)((0x17U == (0x7fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+185,((IData)((0x37U == (0x7fU 
+        bufp->chgBit(oldp+189,((IData)((0x37U == (0x7fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+186,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+190,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0U == (0x7000U & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+187,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+191,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0x2000U == (0x7000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+188,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+192,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0x3000U == (0x7000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+189,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+193,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0x4000U == (0x7000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+190,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+194,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0x6000U == (0x7000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+191,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
+        bufp->chgBit(oldp+195,(((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
                                 & (0x7000U == (0x7000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+192,(vlSymsp->TOP__top__idu.__PVT__slli));
-        bufp->chgBit(oldp+193,(vlSymsp->TOP__top__idu.__PVT__srli));
-        bufp->chgBit(oldp+194,(vlSymsp->TOP__top__idu.__PVT__srai));
-        bufp->chgBit(oldp+195,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
+        bufp->chgBit(oldp+196,(vlSymsp->TOP__top__idu.__PVT__slli));
+        bufp->chgBit(oldp+197,(vlSymsp->TOP__top__idu.__PVT__srli));
+        bufp->chgBit(oldp+198,(vlSymsp->TOP__top__idu.__PVT__srai));
+        bufp->chgBit(oldp+199,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
                                 & (0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U)))));
-        bufp->chgBit(oldp+196,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
+        bufp->chgBit(oldp+200,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
                                 & (0x20U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0x19U)))));
-        bufp->chgBit(oldp+197,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+201,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x1000U == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+198,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+202,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (IData)((0x2000U 
                                            == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))));
-        bufp->chgBit(oldp+199,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+203,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x3000U == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+200,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+204,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x4000U == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+201,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
+        bufp->chgBit(oldp+205,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
                                 & (0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U)))));
-        bufp->chgBit(oldp+202,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
+        bufp->chgBit(oldp+206,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
                                 & (0x20U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                              >> 0x19U)))));
-        bufp->chgBit(oldp+203,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+207,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (IData)((0x6000U 
                                            == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))));
-        bufp->chgBit(oldp+204,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+208,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (IData)((0x7000U 
                                            == (0xfe007000U 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))));
-        bufp->chgBit(oldp+205,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
+        bufp->chgBit(oldp+209,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
                                 & (1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U)))));
-        bufp->chgBit(oldp+206,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+210,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x2001000U == (0xfe007000U 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+207,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+211,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x2003000U == (0xfe007000U 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+208,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
+        bufp->chgBit(oldp+212,(((IData)(vlSymsp->TOP__top__idu.__PVT__op) 
                                 & (0x2004000U == (0xfe007000U 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+209,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
+        bufp->chgBit(oldp+213,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h6e3e364e__0) 
                                 & (1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x19U)))));
-        bufp->chgBit(oldp+210,((IData)((0x63U == (0x707fU 
+        bufp->chgBit(oldp+214,((IData)((0x63U == (0x707fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+211,((IData)((0x1063U == 
+        bufp->chgBit(oldp+215,((IData)((0x1063U == 
                                         (0x707fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+212,((IData)((0x4063U == 
+        bufp->chgBit(oldp+216,((IData)((0x4063U == 
                                         (0x707fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+213,((IData)((0x5063U == 
+        bufp->chgBit(oldp+217,((IData)((0x5063U == 
                                         (0x707fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+214,((IData)((0x6063U == 
+        bufp->chgBit(oldp+218,((IData)((0x6063U == 
                                         (0x707fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+215,((IData)((0x7063U == 
+        bufp->chgBit(oldp+219,((IData)((0x7063U == 
                                         (0x707fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-        bufp->chgBit(oldp+216,(vlSymsp->TOP__top__idu.__PVT__csrw));
-        bufp->chgBit(oldp+217,(vlSymsp->TOP__top__idu.__PVT__ecall));
-        bufp->chgBit(oldp+218,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
+        bufp->chgBit(oldp+220,(vlSymsp->TOP__top__idu.__PVT__csrw));
+        bufp->chgBit(oldp+221,(vlSymsp->TOP__top__idu.__PVT__ecall));
+        bufp->chgBit(oldp+222,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
                                 & (0x302U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                               >> 0x14U)))));
-        bufp->chgBit(oldp+219,((0x300U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+223,((0x300U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))));
-        bufp->chgBit(oldp+220,((0x342U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+224,((0x342U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))));
-        bufp->chgBit(oldp+221,((0x341U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+225,((0x341U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))));
-        bufp->chgBit(oldp+222,((0x305U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+        bufp->chgBit(oldp+226,((0x305U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))));
-        bufp->chgIData(oldp+223,(vlSymsp->TOP__top__register.__PVT__rf[0]),32);
-        bufp->chgIData(oldp+224,(vlSymsp->TOP__top__register.__PVT__rf[1]),32);
-        bufp->chgIData(oldp+225,(vlSymsp->TOP__top__register.__PVT__rf[2]),32);
-        bufp->chgIData(oldp+226,(vlSymsp->TOP__top__register.__PVT__rf[3]),32);
-        bufp->chgIData(oldp+227,(vlSymsp->TOP__top__register.__PVT__rf[4]),32);
-        bufp->chgIData(oldp+228,(vlSymsp->TOP__top__register.__PVT__rf[5]),32);
-        bufp->chgIData(oldp+229,(vlSymsp->TOP__top__register.__PVT__rf[6]),32);
-        bufp->chgIData(oldp+230,(vlSymsp->TOP__top__register.__PVT__rf[7]),32);
-        bufp->chgIData(oldp+231,(vlSymsp->TOP__top__register.__PVT__rf[8]),32);
-        bufp->chgIData(oldp+232,(vlSymsp->TOP__top__register.__PVT__rf[9]),32);
-        bufp->chgIData(oldp+233,(vlSymsp->TOP__top__register.__PVT__rf[10]),32);
-        bufp->chgIData(oldp+234,(vlSymsp->TOP__top__register.__PVT__rf[11]),32);
-        bufp->chgIData(oldp+235,(vlSymsp->TOP__top__register.__PVT__rf[12]),32);
-        bufp->chgIData(oldp+236,(vlSymsp->TOP__top__register.__PVT__rf[13]),32);
-        bufp->chgIData(oldp+237,(vlSymsp->TOP__top__register.__PVT__rf[14]),32);
-        bufp->chgIData(oldp+238,(vlSymsp->TOP__top__register.__PVT__rf[15]),32);
-        bufp->chgIData(oldp+239,(vlSymsp->TOP__top__register.__PVT__rf[16]),32);
-        bufp->chgIData(oldp+240,(vlSymsp->TOP__top__register.__PVT__rf[17]),32);
-        bufp->chgIData(oldp+241,(vlSymsp->TOP__top__register.__PVT__rf[18]),32);
-        bufp->chgIData(oldp+242,(vlSymsp->TOP__top__register.__PVT__rf[19]),32);
-        bufp->chgIData(oldp+243,(vlSymsp->TOP__top__register.__PVT__rf[20]),32);
-        bufp->chgIData(oldp+244,(vlSymsp->TOP__top__register.__PVT__rf[21]),32);
-        bufp->chgIData(oldp+245,(vlSymsp->TOP__top__register.__PVT__rf[22]),32);
-        bufp->chgIData(oldp+246,(vlSymsp->TOP__top__register.__PVT__rf[23]),32);
-        bufp->chgIData(oldp+247,(vlSymsp->TOP__top__register.__PVT__rf[24]),32);
-        bufp->chgIData(oldp+248,(vlSymsp->TOP__top__register.__PVT__rf[25]),32);
-        bufp->chgIData(oldp+249,(vlSymsp->TOP__top__register.__PVT__rf[26]),32);
-        bufp->chgIData(oldp+250,(vlSymsp->TOP__top__register.__PVT__rf[27]),32);
-        bufp->chgIData(oldp+251,(vlSymsp->TOP__top__register.__PVT__rf[28]),32);
-        bufp->chgIData(oldp+252,(vlSymsp->TOP__top__register.__PVT__rf[29]),32);
-        bufp->chgIData(oldp+253,(vlSymsp->TOP__top__register.__PVT__rf[30]),32);
-        bufp->chgIData(oldp+254,(vlSymsp->TOP__top__register.__PVT__rf[31]),32);
+        bufp->chgIData(oldp+227,(vlSymsp->TOP__top__register.__PVT__rf[0]),32);
+        bufp->chgIData(oldp+228,(vlSymsp->TOP__top__register.__PVT__rf[1]),32);
+        bufp->chgIData(oldp+229,(vlSymsp->TOP__top__register.__PVT__rf[2]),32);
+        bufp->chgIData(oldp+230,(vlSymsp->TOP__top__register.__PVT__rf[3]),32);
+        bufp->chgIData(oldp+231,(vlSymsp->TOP__top__register.__PVT__rf[4]),32);
+        bufp->chgIData(oldp+232,(vlSymsp->TOP__top__register.__PVT__rf[5]),32);
+        bufp->chgIData(oldp+233,(vlSymsp->TOP__top__register.__PVT__rf[6]),32);
+        bufp->chgIData(oldp+234,(vlSymsp->TOP__top__register.__PVT__rf[7]),32);
+        bufp->chgIData(oldp+235,(vlSymsp->TOP__top__register.__PVT__rf[8]),32);
+        bufp->chgIData(oldp+236,(vlSymsp->TOP__top__register.__PVT__rf[9]),32);
+        bufp->chgIData(oldp+237,(vlSymsp->TOP__top__register.__PVT__rf[10]),32);
+        bufp->chgIData(oldp+238,(vlSymsp->TOP__top__register.__PVT__rf[11]),32);
+        bufp->chgIData(oldp+239,(vlSymsp->TOP__top__register.__PVT__rf[12]),32);
+        bufp->chgIData(oldp+240,(vlSymsp->TOP__top__register.__PVT__rf[13]),32);
+        bufp->chgIData(oldp+241,(vlSymsp->TOP__top__register.__PVT__rf[14]),32);
+        bufp->chgIData(oldp+242,(vlSymsp->TOP__top__register.__PVT__rf[15]),32);
+        bufp->chgIData(oldp+243,(vlSymsp->TOP__top__register.__PVT__rf[16]),32);
+        bufp->chgIData(oldp+244,(vlSymsp->TOP__top__register.__PVT__rf[17]),32);
+        bufp->chgIData(oldp+245,(vlSymsp->TOP__top__register.__PVT__rf[18]),32);
+        bufp->chgIData(oldp+246,(vlSymsp->TOP__top__register.__PVT__rf[19]),32);
+        bufp->chgIData(oldp+247,(vlSymsp->TOP__top__register.__PVT__rf[20]),32);
+        bufp->chgIData(oldp+248,(vlSymsp->TOP__top__register.__PVT__rf[21]),32);
+        bufp->chgIData(oldp+249,(vlSymsp->TOP__top__register.__PVT__rf[22]),32);
+        bufp->chgIData(oldp+250,(vlSymsp->TOP__top__register.__PVT__rf[23]),32);
+        bufp->chgIData(oldp+251,(vlSymsp->TOP__top__register.__PVT__rf[24]),32);
+        bufp->chgIData(oldp+252,(vlSymsp->TOP__top__register.__PVT__rf[25]),32);
+        bufp->chgIData(oldp+253,(vlSymsp->TOP__top__register.__PVT__rf[26]),32);
+        bufp->chgIData(oldp+254,(vlSymsp->TOP__top__register.__PVT__rf[27]),32);
+        bufp->chgIData(oldp+255,(vlSymsp->TOP__top__register.__PVT__rf[28]),32);
+        bufp->chgIData(oldp+256,(vlSymsp->TOP__top__register.__PVT__rf[29]),32);
+        bufp->chgIData(oldp+257,(vlSymsp->TOP__top__register.__PVT__rf[30]),32);
+        bufp->chgIData(oldp+258,(vlSymsp->TOP__top__register.__PVT__rf[31]),32);
     }
     if (VL_UNLIKELY(vlSelf->__Vm_traceActivity[2U])) {
-        bufp->chgIData(oldp+255,(vlSymsp->TOP__top__mpc.__PVT__curr_pc),32);
-        bufp->chgIData(oldp+256,(vlSymsp->TOP__top__exu__alu.__PVT__result),32);
-        bufp->chgIData(oldp+257,(vlSymsp->TOP__top__exu.__PVT__alu_input1),32);
+        bufp->chgIData(oldp+259,(vlSymsp->TOP__top__mpc.__PVT__curr_pc),32);
+        bufp->chgIData(oldp+260,(vlSymsp->TOP__top__exu__alu.__PVT__result),32);
+        bufp->chgIData(oldp+261,(vlSymsp->TOP__top__exu.__PVT__alu_input1),32);
     }
-    bufp->chgBit(oldp+258,(vlSelf->clk));
-    bufp->chgBit(oldp+259,(vlSelf->rst));
-    bufp->chgIData(oldp+260,(vlSelf->pc),32);
-    bufp->chgIData(oldp+261,(vlSelf->rf[0]),32);
-    bufp->chgIData(oldp+262,(vlSelf->rf[1]),32);
-    bufp->chgIData(oldp+263,(vlSelf->rf[2]),32);
-    bufp->chgIData(oldp+264,(vlSelf->rf[3]),32);
-    bufp->chgIData(oldp+265,(vlSelf->rf[4]),32);
-    bufp->chgIData(oldp+266,(vlSelf->rf[5]),32);
-    bufp->chgIData(oldp+267,(vlSelf->rf[6]),32);
-    bufp->chgIData(oldp+268,(vlSelf->rf[7]),32);
-    bufp->chgIData(oldp+269,(vlSelf->rf[8]),32);
-    bufp->chgIData(oldp+270,(vlSelf->rf[9]),32);
-    bufp->chgIData(oldp+271,(vlSelf->rf[10]),32);
-    bufp->chgIData(oldp+272,(vlSelf->rf[11]),32);
-    bufp->chgIData(oldp+273,(vlSelf->rf[12]),32);
-    bufp->chgIData(oldp+274,(vlSelf->rf[13]),32);
-    bufp->chgIData(oldp+275,(vlSelf->rf[14]),32);
-    bufp->chgIData(oldp+276,(vlSelf->rf[15]),32);
-    bufp->chgIData(oldp+277,(vlSelf->rf[16]),32);
-    bufp->chgIData(oldp+278,(vlSelf->rf[17]),32);
-    bufp->chgIData(oldp+279,(vlSelf->rf[18]),32);
-    bufp->chgIData(oldp+280,(vlSelf->rf[19]),32);
-    bufp->chgIData(oldp+281,(vlSelf->rf[20]),32);
-    bufp->chgIData(oldp+282,(vlSelf->rf[21]),32);
-    bufp->chgIData(oldp+283,(vlSelf->rf[22]),32);
-    bufp->chgIData(oldp+284,(vlSelf->rf[23]),32);
-    bufp->chgIData(oldp+285,(vlSelf->rf[24]),32);
-    bufp->chgIData(oldp+286,(vlSelf->rf[25]),32);
-    bufp->chgIData(oldp+287,(vlSelf->rf[26]),32);
-    bufp->chgIData(oldp+288,(vlSelf->rf[27]),32);
-    bufp->chgIData(oldp+289,(vlSelf->rf[28]),32);
-    bufp->chgIData(oldp+290,(vlSelf->rf[29]),32);
-    bufp->chgIData(oldp+291,(vlSelf->rf[30]),32);
-    bufp->chgIData(oldp+292,(vlSelf->rf[31]),32);
-    bufp->chgIData(oldp+293,(vlSelf->mstatus),32);
-    bufp->chgIData(oldp+294,(vlSelf->mcause),32);
-    bufp->chgIData(oldp+295,(vlSelf->mepc),32);
-    bufp->chgIData(oldp+296,(vlSelf->mtvec),32);
-    bufp->chgBit(oldp+297,(vlSelf->pc_to_exu_ready));
-    bufp->chgBit(oldp+298,(vlSelf->pc_current_state));
-    bufp->chgBit(oldp+299,(vlSymsp->TOP__top__ifu.__PVT__current_state));
-    bufp->chgBit(oldp+300,(((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state)
+    bufp->chgBit(oldp+262,(vlSelf->clk));
+    bufp->chgBit(oldp+263,(vlSelf->rst));
+    bufp->chgIData(oldp+264,(vlSelf->pc),32);
+    bufp->chgIData(oldp+265,(vlSelf->rf[0]),32);
+    bufp->chgIData(oldp+266,(vlSelf->rf[1]),32);
+    bufp->chgIData(oldp+267,(vlSelf->rf[2]),32);
+    bufp->chgIData(oldp+268,(vlSelf->rf[3]),32);
+    bufp->chgIData(oldp+269,(vlSelf->rf[4]),32);
+    bufp->chgIData(oldp+270,(vlSelf->rf[5]),32);
+    bufp->chgIData(oldp+271,(vlSelf->rf[6]),32);
+    bufp->chgIData(oldp+272,(vlSelf->rf[7]),32);
+    bufp->chgIData(oldp+273,(vlSelf->rf[8]),32);
+    bufp->chgIData(oldp+274,(vlSelf->rf[9]),32);
+    bufp->chgIData(oldp+275,(vlSelf->rf[10]),32);
+    bufp->chgIData(oldp+276,(vlSelf->rf[11]),32);
+    bufp->chgIData(oldp+277,(vlSelf->rf[12]),32);
+    bufp->chgIData(oldp+278,(vlSelf->rf[13]),32);
+    bufp->chgIData(oldp+279,(vlSelf->rf[14]),32);
+    bufp->chgIData(oldp+280,(vlSelf->rf[15]),32);
+    bufp->chgIData(oldp+281,(vlSelf->rf[16]),32);
+    bufp->chgIData(oldp+282,(vlSelf->rf[17]),32);
+    bufp->chgIData(oldp+283,(vlSelf->rf[18]),32);
+    bufp->chgIData(oldp+284,(vlSelf->rf[19]),32);
+    bufp->chgIData(oldp+285,(vlSelf->rf[20]),32);
+    bufp->chgIData(oldp+286,(vlSelf->rf[21]),32);
+    bufp->chgIData(oldp+287,(vlSelf->rf[22]),32);
+    bufp->chgIData(oldp+288,(vlSelf->rf[23]),32);
+    bufp->chgIData(oldp+289,(vlSelf->rf[24]),32);
+    bufp->chgIData(oldp+290,(vlSelf->rf[25]),32);
+    bufp->chgIData(oldp+291,(vlSelf->rf[26]),32);
+    bufp->chgIData(oldp+292,(vlSelf->rf[27]),32);
+    bufp->chgIData(oldp+293,(vlSelf->rf[28]),32);
+    bufp->chgIData(oldp+294,(vlSelf->rf[29]),32);
+    bufp->chgIData(oldp+295,(vlSelf->rf[30]),32);
+    bufp->chgIData(oldp+296,(vlSelf->rf[31]),32);
+    bufp->chgIData(oldp+297,(vlSelf->mstatus),32);
+    bufp->chgIData(oldp+298,(vlSelf->mcause),32);
+    bufp->chgIData(oldp+299,(vlSelf->mepc),32);
+    bufp->chgIData(oldp+300,(vlSelf->mtvec),32);
+    bufp->chgBit(oldp+301,(vlSelf->is_pcupdate_time));
+    bufp->chgBit(oldp+302,(vlSymsp->TOP__top__ifu.__PVT__current_state));
+    bufp->chgBit(oldp+303,(((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state)
                              ? ((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state) 
                                 & (~ (IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready)))
                              : (vlSymsp->TOP__top__ifu.__PVT__addr_reg 
                                 != vlSymsp->TOP__top__mpc.__PVT__curr_pc))));
-    bufp->chgIData(oldp+301,(vlSymsp->TOP__top__ifu.__PVT__addr_reg),32);
-    bufp->chgQData(oldp+302,(((QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input1)) 
+    bufp->chgIData(oldp+304,(vlSymsp->TOP__top__ifu.__PVT__addr_reg),32);
+    bufp->chgQData(oldp+305,(((QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input1)) 
                               * (QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input2)))),64);
-    bufp->chgQData(oldp+304,(VL_MULS_QQQ(64, VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input1), 
+    bufp->chgQData(oldp+307,(VL_MULS_QQQ(64, VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input1), 
                                          VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input2))),64);
-    bufp->chgIData(oldp+306,(((0x1fU >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
+    bufp->chgIData(oldp+309,(((0x1fU >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                ? VL_SHIFTRS_III(32,32,32, vlSymsp->TOP__top__exu.__PVT__alu_input1, vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                : (- (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                      >> 0x1fU)))),32);

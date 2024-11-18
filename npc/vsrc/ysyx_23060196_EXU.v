@@ -46,24 +46,22 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 
 	// 下面是给lsu访存模块的
 	// 应该还有一个alu_result要给lsu，但是这个信号已经在上面传出去了，忘了是给谁了
-	output reg current_state,
+	// output reg current_state,
 
-
-	input reg pc_to_exu_ready,
-	output reg exu_to_pc_valid,
+	//output reg exu_to_pc_valid,
 	input reg csr_to_exu_vaild,
 	output reg exu_to_csr_ready,
-	input reg wb_to_exu_ready,
-	output reg exu_to_wb_valid
+	input reg lsu_to_exu_ready,
+	output reg exu_to_lsu_vaild
 );
 
-// reg exu_to_wb_valid;
-// reg wb_to_exu_ready;
+// reg exu_to_lsu_valid;
+// reg lsu_to_exu_ready;
 
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;
 
-reg next_state;
+reg current_state, next_state;
 
 // 更新状态寄存器
 always @(posedge clk) begin
@@ -84,10 +82,7 @@ always @(*) begin
                 next_state = IDLE;
         end
         WAITING: begin
-			if (pc_to_exu_ready & wb_to_exu_ready)
-                next_state = IDLE;
-            else
-                next_state = WAITING;
+            next_state = IDLE;
         end
         default: begin
             next_state = IDLE;
@@ -98,21 +93,21 @@ end
 // 输出
 always @(posedge clk) begin
     if (rst) begin
-		exu_to_pc_valid <= 0;
-		exu_to_wb_valid <= 0;
+		// exu_to_pc_valid <= 0;
+		exu_to_lsu_vaild <= 0;
 		exu_to_csr_ready <= 0;
 		
     end else begin
         case (current_state)
             IDLE: begin
 				exu_to_csr_ready <= 1'b1;
-				exu_to_pc_valid <= 1'b0;
-				exu_to_wb_valid <= 1'b0;
+				// exu_to_pc_valid <= 1'b0;
+				exu_to_lsu_vaild <= 1'b0;
             end
             WAITING: begin
 				exu_to_csr_ready <= 1'b0;
-				exu_to_pc_valid <= 1'b1;
-				exu_to_wb_valid <= 1'b1;
+				// exu_to_pc_valid <= 1'b1;
+				exu_to_lsu_vaild <= 1'b1;
             end
             default: begin
 				exu_to_csr_ready <= 1'b0;

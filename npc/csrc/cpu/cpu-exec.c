@@ -52,15 +52,17 @@ void device_update();
 uint8_t is_diff = 1;
 void is_difftest_time(Decode *_this, vaddr_t dnpc)
 {
-  uint32_t pc_to_exu_ready = get_pc_to_exu_ready_data();
-  uint32_t pc_current_state = get_pc_current_state_data();
-  if ((pc_to_exu_ready == 1) && (pc_current_state == 1))
+  // uint32_t pc_to_exu_ready = get_pc_to_exu_ready_data();
+  // uint32_t pc_current_state = get_pc_current_state_data();
+  int pcupdate_time = get_is_pcupdate_time_data();
+  if (pcupdate_time == 1)
   {
+    // printf("difftest!,pcupdate_time = %x", pcupdate_time);
     if (is_diff == 1)
     {
       // printf("difftest!\n");
       sim_once();
-      sim_once();
+      // sim_once();
       // 先更新一下寄存器，因为寄存器只有在isa_exec_once这个函数中才会被更新
       // 为了对齐difftest，我们在is_difftest_time这个函数中检测到合适的时机后又让它的时钟反转了两次
       // 这两次时钟的翻转是不会引起寄存器的更新的，所以需要在这里手动更新一下寄存器
@@ -136,7 +138,7 @@ static void execute(uint64_t n) {
     g_nr_guest_inst ++;
     // difftest_step((&s)->pc, cpu.pc);
     check_breakpoint(&s);
-    // trace_and_difftest(&s, cpu.pc);
+    trace_and_difftest(&s, cpu.pc);
     if (nemu_state.state != NEMU_RUNNING) break;
 //    IFDEF(CONFIG_DEVICE, device_update());
   }

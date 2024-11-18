@@ -124,8 +124,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->mcause = VL_RAND_RESET_I(32);
     vlSelf->mepc = VL_RAND_RESET_I(32);
     vlSelf->mtvec = VL_RAND_RESET_I(32);
-    vlSelf->pc_to_exu_ready = VL_RAND_RESET_I(1);
-    vlSelf->pc_current_state = VL_RAND_RESET_I(1);
+    vlSelf->is_pcupdate_time = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__clk = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__rst = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__top__exu____PVT__ebreak = VL_RAND_RESET_I(1);

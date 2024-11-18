@@ -18,8 +18,9 @@ class Vtop_ysyx_23060196_WB final : public VerilatedModule {
     VL_IN8(__PVT__WBSel,1,0);
     VL_IN8(__PVT__rd_input,4,0);
     VL_OUT8(__PVT__rd_output,4,0);
-    VL_IN8(__PVT__exu_to_wb_valid,0,0);
-    VL_OUT8(__PVT__wb_to_exu_ready,0,0);
+    VL_OUT8(__PVT__pc_need_update,0,0);
+    VL_IN8(__PVT__lsu_to_wb_vaild,0,0);
+    VL_OUT8(__PVT__wb_to_lsu_ready,0,0);
     CData/*4:0*/ __PVT__rd_output_reg;
     CData/*0:0*/ __PVT__current_state;
     CData/*0:0*/ __PVT__next_state;

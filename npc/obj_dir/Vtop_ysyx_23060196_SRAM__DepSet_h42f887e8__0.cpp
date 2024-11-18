@@ -24,7 +24,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM___nba_sequent__TOP__top__lsu__sram__0
     if (vlSymsp->TOP.rst) {
         vlSelf->__PVT__rdata_reg = 0U;
     } else if (((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
-                & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))) {
+                & (IData)(vlSymsp->TOP__top__lsu.__PVT__need_rw))) {
         Vtop___024unit____Vdpiimwrap_memread_TOP____024unit(vlSymsp->TOP__top__exu__alu.__PVT__result, __Vfunc_memread__1__Vfuncout);
         Vtop___024unit____Vdpiimwrap_memwrite_TOP____024unit(vlSymsp->TOP__top__exu__alu.__PVT__result, 
                                                              ((vlSymsp->TOP__top__register.__PVT__rdata2 
@@ -43,7 +43,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM___nba_sequent__TOP__top__lsu__sram__0
                                                                        ? 0xffffU
                                                                        : 0xffffffffU))))), 0xffffffffU);
     } else if (((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
-                & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))) {
+                & (IData)(vlSymsp->TOP__top__lsu.__PVT__need_rw))) {
         Vtop___024unit____Vdpiimwrap_memread_TOP____024unit(vlSymsp->TOP__top__exu__alu.__PVT__result, __Vfunc_memread__2__Vfuncout);
         vlSelf->__PVT__rdata_reg = __Vfunc_memread__2__Vfuncout;
     }

@@ -21,8 +21,7 @@ class Vtop___024root final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(rst,0,0);
-    VL_OUT8(pc_to_exu_ready,0,0);
-    VL_OUT8(pc_current_state,0,0);
+    VL_OUT8(is_pcupdate_time,0,0);
     CData/*0:0*/ __Vtrigrprev__TOP__clk;
     CData/*0:0*/ __Vtrigrprev__TOP__rst;
     CData/*0:0*/ __Vtrigrprev__TOP__top__exu____PVT__ebreak;

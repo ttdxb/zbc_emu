@@ -23,13 +23,11 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     CData/*0:0*/ __PVT__ebreak;
     VL_IN8(__PVT__rst,0,0);
     VL_OUT8(__PVT__pc_jmp,1,0);
-    VL_OUT8(__PVT__current_state,0,0);
-    VL_IN8(__PVT__pc_to_exu_ready,0,0);
-    VL_OUT8(__PVT__exu_to_pc_valid,0,0);
     VL_IN8(__PVT__csr_to_exu_vaild,0,0);
     VL_OUT8(__PVT__exu_to_csr_ready,0,0);
-    VL_IN8(__PVT__wb_to_exu_ready,0,0);
-    VL_OUT8(__PVT__exu_to_wb_valid,0,0);
+    VL_IN8(__PVT__lsu_to_exu_ready,0,0);
+    VL_OUT8(__PVT__exu_to_lsu_vaild,0,0);
+    CData/*0:0*/ __PVT__current_state;
     CData/*0:0*/ __PVT__next_state;
     CData/*1:0*/ __PVT__load_signextern;
     VL_IN(__PVT__rdata1,31,0);

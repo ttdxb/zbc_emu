@@ -99,8 +99,8 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	// tfp->dump(count);
-	// count++;
+	tfp->dump(count);
+	count++;
 }
 
 void clkupdate(Vtop* top)
@@ -173,15 +173,20 @@ extern CPU_state cpu;
 		return top->pc;
 	}
 
-	int get_pc_to_exu_ready_data()
+	int get_is_pcupdate_time_data()
 	{
-		return top->pc_to_exu_ready;
+		return top->is_pcupdate_time;
 	}
 
-	int get_pc_current_state_data()
-	{
-		return top->pc_current_state;
-	}
+	// int get_pc_to_exu_ready_data()
+	// {
+	// 	return top->pc_to_exu_ready;
+	// }
+
+	// int get_pc_current_state_data()
+	// {
+	// 	return top->pc_current_state;
+	// }
 //}
 
 // int main(int argc, char** argv) {

@@ -23,13 +23,11 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___ctor_var_reset(Vtop_ysyx_23060196_EXU
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mepc_rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mtvec_rdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__pc_to_exu_ready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__exu_to_pc_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__csr_to_exu_vaild = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_csr_ready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__wb_to_exu_ready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__exu_to_wb_valid = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__lsu_to_exu_ready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__exu_to_lsu_vaild = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__next_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__PVT__load_signextern = VL_RAND_RESET_I(2);

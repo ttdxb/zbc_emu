@@ -35,9 +35,9 @@ class Vtop_top final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(rst,0,0);
-    VL_OUT8(pc_to_exu_ready,0,0);
-    VL_OUT8(pc_current_state,0,0);
+    VL_OUT8(is_pcupdate_time,0,0);
     CData/*4:0*/ __PVT__wdataddr;
+    CData/*0:0*/ __PVT__exu_current_state;
     CData/*0:0*/ __PVT__exu_to_idu_ready;
     CData/*0:0*/ __PVT__idu_to_exu_valid;
     VL_OUT(pc,31,0);

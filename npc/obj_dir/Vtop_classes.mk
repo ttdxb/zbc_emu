@@ -43,7 +43,6 @@ VM_CLASSES_FAST += \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-	Vtop__ConstPool_0 \
 	Vtop___024root__Slow \
 	Vtop___024root__DepSet_h84412442__0__Slow \
 	Vtop___024root__DepSet_heccd7ead__0__Slow \
@@ -54,6 +53,7 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_IFU__Slow \
 	Vtop_ysyx_23060196_IFU__DepSet_hff717080__0__Slow \
 	Vtop_ysyx_23060196_LSU__Slow \
+	Vtop_ysyx_23060196_LSU__DepSet_hc4a3536e__0__Slow \
 	Vtop_ysyx_23060196_LSU__DepSet_h2bef2f91__0__Slow \
 	Vtop_ysyx_23060196_EXU__Slow \
 	Vtop_ysyx_23060196_EXU__DepSet_h5b105d85__0__Slow \
@@ -65,6 +65,7 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_INST_SRAM__Slow \
 	Vtop_ysyx_23060196_INST_SRAM__DepSet_he6afd857__0__Slow \
 	Vtop_ysyx_23060196_WB__Slow \
+	Vtop_ysyx_23060196_WB__DepSet_h64eeae77__0__Slow \
 	Vtop_ysyx_23060196_WB__DepSet_hcc23f49a__0__Slow \
 	Vtop_ysyx_23060196_IDU__Slow \
 	Vtop_ysyx_23060196_IDU__DepSet_hf04806f8__0__Slow \

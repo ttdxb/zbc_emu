@@ -41,8 +41,6 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___stl_sequent__TOP__0\n"); );
     // Body
-    vlSelf->pc_current_state = vlSymsp->TOP__top__mpc.__PVT__pc_current_state;
-    vlSelf->pc_to_exu_ready = vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready;
     vlSelf->mtvec = vlSymsp->TOP__top__modcsr.__PVT__mtvec;
     vlSelf->mepc = vlSymsp->TOP__top__modcsr.__PVT__mepc;
     vlSelf->mcause = vlSymsp->TOP__top__modcsr.__PVT__mcause;
@@ -50,17 +48,56 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelf->pc = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
 }
 
+VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__1(Vtop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___stl_sequent__TOP__1\n"); );
+    // Body
+    vlSelf->is_pcupdate_time = vlSymsp->TOP__top__mpc.__PVT__is_pcupdate_time;
+    vlSelf->rf[0x1fU] = vlSymsp->TOP__top.rf[0x1fU];
+    vlSelf->rf[0x1eU] = vlSymsp->TOP__top.rf[0x1eU];
+    vlSelf->rf[0x1dU] = vlSymsp->TOP__top.rf[0x1dU];
+    vlSelf->rf[0x1cU] = vlSymsp->TOP__top.rf[0x1cU];
+    vlSelf->rf[0x1bU] = vlSymsp->TOP__top.rf[0x1bU];
+    vlSelf->rf[0x1aU] = vlSymsp->TOP__top.rf[0x1aU];
+    vlSelf->rf[0x19U] = vlSymsp->TOP__top.rf[0x19U];
+    vlSelf->rf[0x18U] = vlSymsp->TOP__top.rf[0x18U];
+    vlSelf->rf[0x17U] = vlSymsp->TOP__top.rf[0x17U];
+    vlSelf->rf[0x16U] = vlSymsp->TOP__top.rf[0x16U];
+    vlSelf->rf[0x15U] = vlSymsp->TOP__top.rf[0x15U];
+    vlSelf->rf[0x14U] = vlSymsp->TOP__top.rf[0x14U];
+    vlSelf->rf[0x13U] = vlSymsp->TOP__top.rf[0x13U];
+    vlSelf->rf[0x12U] = vlSymsp->TOP__top.rf[0x12U];
+    vlSelf->rf[0x11U] = vlSymsp->TOP__top.rf[0x11U];
+    vlSelf->rf[0x10U] = vlSymsp->TOP__top.rf[0x10U];
+    vlSelf->rf[0xfU] = vlSymsp->TOP__top.rf[0xfU];
+    vlSelf->rf[0xeU] = vlSymsp->TOP__top.rf[0xeU];
+    vlSelf->rf[0xdU] = vlSymsp->TOP__top.rf[0xdU];
+    vlSelf->rf[0xcU] = vlSymsp->TOP__top.rf[0xcU];
+    vlSelf->rf[0xbU] = vlSymsp->TOP__top.rf[0xbU];
+    vlSelf->rf[0xaU] = vlSymsp->TOP__top.rf[0xaU];
+    vlSelf->rf[9U] = vlSymsp->TOP__top.rf[9U];
+    vlSelf->rf[8U] = vlSymsp->TOP__top.rf[8U];
+    vlSelf->rf[7U] = vlSymsp->TOP__top.rf[7U];
+    vlSelf->rf[6U] = vlSymsp->TOP__top.rf[6U];
+    vlSelf->rf[5U] = vlSymsp->TOP__top.rf[5U];
+    vlSelf->rf[4U] = vlSymsp->TOP__top.rf[4U];
+    vlSelf->rf[3U] = vlSymsp->TOP__top.rf[3U];
+    vlSelf->rf[2U] = vlSymsp->TOP__top.rf[2U];
+    vlSelf->rf[1U] = vlSymsp->TOP__top.rf[1U];
+    vlSelf->rf[0U] = vlSymsp->TOP__top.rf[0U];
+}
+
 VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ysyx_23060196_IDU* vlSelf);
-void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1(Vtop_ysyx_23060196_PC* vlSelf);
-void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__1(Vtop_ysyx_23060196_WB* vlSelf);
+VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ysyx_23060196_EXU* vlSelf);
+VL_ATTR_COLD void Vtop_ysyx_23060196_WB___stl_sequent__TOP__top__wb_module__0(Vtop_ysyx_23060196_WB* vlSelf);
+VL_ATTR_COLD void Vtop_ysyx_23060196_LSU___stl_sequent__TOP__top__lsu__0(Vtop_ysyx_23060196_LSU* vlSelf);
 void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1(Vtop_ysyx_23060196_CSR* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0(Vtop_ysyx_23060196_IFU* vlSelf);
-VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ysyx_23060196_EXU* vlSelf);
+VL_ATTR_COLD void Vtop_ysyx_23060196_PC___stl_sequent__TOP__top__mpc__0(Vtop_ysyx_23060196_PC* vlSelf);
 void Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1(Vtop_ysyx_23060196_RegisterFile* vlSelf);
 void Vtop_top___nba_sequent__TOP__top__0(Vtop_top* vlSelf);
-void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0(Vtop_ysyx_23060196_LSU* vlSelf);
 VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1(Vtop_ysyx_23060196_EXU* vlSelf);
-void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf);
 void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(Vtop_ysyx_23060196_Alu* vlSelf);
 
 VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
@@ -74,16 +111,16 @@ VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
         vlSelf->__Vm_traceActivity[1U] = 1U;
         vlSelf->__Vm_traceActivity[0U] = 1U;
         Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0((&vlSymsp->TOP__top__idu));
-        Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1((&vlSymsp->TOP__top__mpc));
-        Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__1((&vlSymsp->TOP__top__wb_module));
+        Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0((&vlSymsp->TOP__top__exu));
+        Vtop_ysyx_23060196_WB___stl_sequent__TOP__top__wb_module__0((&vlSymsp->TOP__top__wb_module));
+        Vtop_ysyx_23060196_LSU___stl_sequent__TOP__top__lsu__0((&vlSymsp->TOP__top__lsu));
         Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1((&vlSymsp->TOP__top__modcsr));
         Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0((&vlSymsp->TOP__top__ifu));
-        Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0((&vlSymsp->TOP__top__exu));
+        Vtop_ysyx_23060196_PC___stl_sequent__TOP__top__mpc__0((&vlSymsp->TOP__top__mpc));
         Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1((&vlSymsp->TOP__top__register));
         Vtop_top___nba_sequent__TOP__top__0((&vlSymsp->TOP__top));
-        Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0((&vlSymsp->TOP__top__lsu));
+        Vtop___024root___stl_sequent__TOP__1(vlSelf);
         Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__1((&vlSymsp->TOP__top__exu));
-        Vtop___024root___nba_sequent__TOP__1(vlSelf);
         Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0((&vlSymsp->TOP__top__exu__alu));
     }
 }
