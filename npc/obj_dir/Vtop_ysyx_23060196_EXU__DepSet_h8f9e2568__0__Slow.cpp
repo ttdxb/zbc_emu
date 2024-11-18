@@ -18,21 +18,21 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___ctor_var_reset(Vtop_ysyx_23060196_EXU
     vlSelf->__PVT__rdata2 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__pc = VL_RAND_RESET_I(32);
     VL_RAND_RESET_W(128, vlSelf->__PVT__csr_rdata);
-    VL_RAND_RESET_W(94, vlSelf->__PVT__ctrl);
-    vlSelf->__PVT__wb = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__ctrl = VL_RAND_RESET_Q(49);
     vlSelf->__PVT__pc_jmp = VL_RAND_RESET_I(2);
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__rd_output = VL_RAND_RESET_I(5);
     vlSelf->__PVT__mepc_rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mtvec_rdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__pc_to_exu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_pc_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__csr_to_exu_vaild = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_csr_ready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__wb_to_exu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_wb_valid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__next_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ebreak = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__load_signextern = VL_RAND_RESET_I(2);
     vlSelf->__PVT__alu_input1 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__alu_input2 = VL_RAND_RESET_I(32);
 }

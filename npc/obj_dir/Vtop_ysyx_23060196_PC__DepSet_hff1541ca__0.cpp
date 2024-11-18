@@ -21,16 +21,17 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
             vlSelf->__Vdly__curr_pc = ((0U == ((0U 
                                                 == 
                                                 (3U 
-                                                 & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                    >> 0xeU)))
+                                                 & (IData)(
+                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                            >> 0xaU))))
                                                 ? (1U 
-                                                   & ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                       >> 2U) 
+                                                   & ((IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl) 
                                                       & ((0U 
                                                           == 
                                                           (7U 
-                                                           & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                              >> 4U)))
+                                                           & (IData)(
+                                                                     (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                      >> 2U))))
                                                           ? 
                                                          (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                           == vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -38,8 +39,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                          ((1U 
                                                            == 
                                                            (7U 
-                                                            & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                               >> 4U)))
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                       >> 2U))))
                                                            ? 
                                                           (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                            != vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -47,24 +49,27 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                           ((2U 
                                                             == 
                                                             (7U 
-                                                             & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                >> 4U)))
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
                                                             ? 
                                                            VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                             : 
                                                            ((3U 
                                                              == 
                                                              (7U 
-                                                              & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                 >> 4U)))
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
                                                              ? 
                                                             VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                              : 
                                                             ((4U 
                                                               == 
                                                               (7U 
-                                                               & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                  >> 4U)))
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
                                                               ? 
                                                              (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                               < vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -72,8 +77,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                              ((5U 
                                                                == 
                                                                (7U 
-                                                                & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                   >> 4U)))
+                                                                & (IData)(
+                                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                           >> 2U))))
                                                                ? 
                                                               (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                                >= vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -82,15 +88,17 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                    (1U 
                                                     == 
                                                     (3U 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                        >> 0xeU)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 0xaU))))
                                                     ? 1U
                                                     : 
                                                    ((2U 
                                                      == 
                                                      (3U 
-                                                      & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                         >> 0xeU)))
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 0xaU))))
                                                      ? 2U
                                                      : 3U))))
                                         ? ((IData)(4U) 
@@ -99,17 +107,18 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                    (0U 
                                                     == 
                                                     (3U 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                        >> 0xeU)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 0xaU))))
                                                     ? 
                                                    (1U 
-                                                    & ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                        >> 2U) 
+                                                    & ((IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl) 
                                                        & ((0U 
                                                            == 
                                                            (7U 
-                                                            & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                               >> 4U)))
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                       >> 2U))))
                                                            ? 
                                                           (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                            == vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -117,8 +126,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                           ((1U 
                                                             == 
                                                             (7U 
-                                                             & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                >> 4U)))
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
                                                             ? 
                                                            (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                             != vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -126,24 +136,27 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                            ((2U 
                                                              == 
                                                              (7U 
-                                                              & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                 >> 4U)))
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
                                                              ? 
                                                             VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                              : 
                                                             ((3U 
                                                               == 
                                                               (7U 
-                                                               & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                  >> 4U)))
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
                                                               ? 
                                                              VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                               : 
                                                              ((4U 
                                                                == 
                                                                (7U 
-                                                                & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                   >> 4U)))
+                                                                & (IData)(
+                                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                           >> 2U))))
                                                                ? 
                                                               (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                                < vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -151,8 +164,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                               ((5U 
                                                                 == 
                                                                 (7U 
-                                                                 & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                    >> 4U)))
+                                                                 & (IData)(
+                                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                            >> 2U))))
                                                                 ? 
                                                                (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                                 >= vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -161,15 +175,17 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                    ((1U 
                                                      == 
                                                      (3U 
-                                                      & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                         >> 0xeU)))
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 0xaU))))
                                                      ? 1U
                                                      : 
                                                     ((2U 
                                                       == 
                                                       (3U 
-                                                       & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                          >> 0xeU)))
+                                                       & (IData)(
+                                                                 (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                  >> 0xaU))))
                                                       ? 2U
                                                       : 3U))))
                                             ? vlSymsp->TOP__top__exu__alu.__PVT__result
@@ -178,17 +194,18 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                 ((0U 
                                                   == 
                                                   (3U 
-                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                      >> 0xeU)))
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 0xaU))))
                                                   ? 
                                                  (1U 
-                                                  & ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                      >> 2U) 
+                                                  & ((IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl) 
                                                      & ((0U 
                                                          == 
                                                          (7U 
-                                                          & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                             >> 4U)))
+                                                          & (IData)(
+                                                                    (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                     >> 2U))))
                                                          ? 
                                                         (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                          == vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -196,8 +213,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                         ((1U 
                                                           == 
                                                           (7U 
-                                                           & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                              >> 4U)))
+                                                           & (IData)(
+                                                                     (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                      >> 2U))))
                                                           ? 
                                                          (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                           != vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -205,24 +223,27 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                          ((2U 
                                                            == 
                                                            (7U 
-                                                            & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                               >> 4U)))
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                       >> 2U))))
                                                            ? 
                                                           VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                            : 
                                                           ((3U 
                                                             == 
                                                             (7U 
-                                                             & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                >> 4U)))
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
                                                             ? 
                                                            VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                             : 
                                                            ((4U 
                                                              == 
                                                              (7U 
-                                                              & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                 >> 4U)))
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
                                                              ? 
                                                             (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                              < vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -230,8 +251,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                             ((5U 
                                                               == 
                                                               (7U 
-                                                               & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                                  >> 4U)))
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
                                                               ? 
                                                              (vlSymsp->TOP__top__register.__PVT__rdata1 
                                                               >= vlSymsp->TOP__top__register.__PVT__rdata2)
@@ -240,15 +262,17 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ys
                                                  ((1U 
                                                    == 
                                                    (3U 
-                                                    & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                       >> 0xeU)))
+                                                    & (IData)(
+                                                              (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                               >> 0xaU))))
                                                    ? 1U
                                                    : 
                                                   ((2U 
                                                     == 
                                                     (3U 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                        >> 0xeU)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 0xaU))))
                                                     ? 2U
                                                     : 3U))))
                                                 ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]

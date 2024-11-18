@@ -8,25 +8,29 @@
 #include "verilated.h"
 
 class Vtop__Syms;
-class Vtop_ysyx_23060196_LSU_SRAM;
+class Vtop_ysyx_23060196_INST_SRAM;
 class Vtop_ysyx_23060196_IFU;
 class Vtop_ysyx_23060196_IDU;
 class Vtop_ysyx_23060196_EXU;
 class Vtop_ysyx_23060196_RegisterFile;
 class Vtop_ysyx_23060196_PC;
 class Vtop_ysyx_23060196_CSR;
+class Vtop_ysyx_23060196_LSU;
+class Vtop_ysyx_23060196_WB;
 
 
 class Vtop_top final : public VerilatedModule {
   public:
     // CELLS
-    Vtop_ysyx_23060196_LSU_SRAM* __PVT__lsu_sram;
+    Vtop_ysyx_23060196_INST_SRAM* __PVT__inst_sram;
     Vtop_ysyx_23060196_IFU* __PVT__ifu;
     Vtop_ysyx_23060196_IDU* __PVT__idu;
     Vtop_ysyx_23060196_EXU* __PVT__exu;
     Vtop_ysyx_23060196_RegisterFile* __PVT__register;
     Vtop_ysyx_23060196_PC* __PVT__mpc;
     Vtop_ysyx_23060196_CSR* __PVT__modcsr;
+    Vtop_ysyx_23060196_LSU* __PVT__lsu;
+    Vtop_ysyx_23060196_WB* __PVT__wb_module;
 
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);

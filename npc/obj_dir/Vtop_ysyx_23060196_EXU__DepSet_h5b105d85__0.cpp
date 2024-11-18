@@ -44,32 +44,33 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__2(Vtop_y
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__2\n"); );
     // Body
-    vlSelf->__PVT__ebreak = (1U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                   >> 3U));
-    vlSelf->__PVT__alu_input2 = ((0U == (7U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                               >> 0x14U)))
+    vlSelf->__PVT__ebreak = (1U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                           >> 1U)));
+    vlSelf->__PVT__alu_input2 = ((0U == (7U & (IData)(
+                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                       >> 0xcU))))
                                   ? vlSymsp->TOP__top__register.__PVT__rdata2
-                                  : ((1U == (7U & (
-                                                   vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                   >> 0x14U)))
-                                      ? ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[2U] 
-                                          << 7U) | 
-                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                          >> 0x19U))
+                                  : ((1U == (7U & (IData)(
+                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                           >> 0xcU))))
+                                      ? (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                 >> 0x11U))
                                       : ((2U == (7U 
-                                                 & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                    >> 0x14U)))
+                                                 & (IData)(
+                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                            >> 0xcU))))
                                           ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]
                                           : ((3U == 
-                                              (7U & 
-                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                >> 0x14U)))
+                                              (7U & (IData)(
+                                                            (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                             >> 0xcU))))
                                               ? vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]
                                               : ((4U 
                                                   == 
                                                   (7U 
-                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                      >> 0x14U)))
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 0xcU))))
                                                   ? 
                                                  vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]
                                                   : 
@@ -79,7 +80,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__2(Vtop_y
     vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
                                   ? ((IData)(vlSelf->__PVT__current_state) 
                                      & (~ ((IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready) 
-                                           & (IData)(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_to_exu_ready))))
+                                           & (IData)(vlSymsp->TOP__top__wb_module.__PVT__wb_to_exu_ready))))
                                   : (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
 }
 
@@ -88,12 +89,13 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__3(Vtop_y
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__3\n"); );
     // Body
-    vlSelf->__PVT__alu_input1 = ((1U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                               >> 0x17U)))
+    vlSelf->__PVT__alu_input1 = ((1U == (3U & (IData)(
+                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                       >> 0xfU))))
                                   ? vlSymsp->TOP__top__mpc.__PVT__curr_pc
-                                  : ((0U == (3U & (
-                                                   vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                   >> 0x17U)))
+                                  : ((0U == (3U & (IData)(
+                                                          (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                           >> 0xfU))))
                                       ? vlSymsp->TOP__top__register.__PVT__rdata1
                                       : 0U));
 }

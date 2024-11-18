@@ -10,25 +10,26 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 
 	// 要将rd也打包进下面的控制信号
 	// 因为rd也需要ready-vaild握手才能被传入
-	// output [REG_ADDR_WIDTH-1:0] rd,
+	// 现在rd不需要了，rd不传给exu了，直接传给wb，写回只会发生在适当的时候
+	output [REG_ADDR_WIDTH-1:0] rd,
 	output [REG_ADDR_WIDTH-1:0] rs1,
 	output [REG_ADDR_WIDTH-1:0] rs2,
 
 	// 下面的数据会被打包成一个总线信号传递给EXU
-	output reg [88+REG_ADDR_WIDTH:0] exu_ctrl,
+	output reg [48:0] exu_ctrl,
 	// output [DATA_WIDTH-1:0] imm,
 	// output [1:0] Asel,
 	// output [2:0] Bsel,
-	// output [1:0] MemRW,
-	// output [1:0] WBSel,
+	output [1:0] MemRW,
+	output [1:0] WBSel,
 	// output [1:0] PCSel,
 	// output [4:0] ALUSel,
-	// output [1:0] Memload_Extend,
-	// output [DATA_WIDTH-1:0] MemMask,
+	output [1:0] Memload_Extend,
+	output [DATA_WIDTH-1:0] MemMask,
 	// output [2:0] CMPSel,
 	// output ebreak,
 	// output inst_b,
-	// output [1:0] load_signextern,
+	output [1:0] load_signextern,
 
 	// 下面的数据会被打包成一个总线信号传递给CSR
 	//output reg [11:0] csr_ctrl,
@@ -59,17 +60,17 @@ reg [ADDR_WIDTH-1:0] inst_reg;
 wire [DATA_WIDTH-1:0] imm;
 wire [1:0] Asel;
 wire [2:0] Bsel;
-wire [1:0] MemRW;
-wire [1:0] WBSel;
+// wire [1:0] MemRW;
+// wire [1:0] WBSel;
 wire [1:0] PCSel;
 wire [4:0] ALUSel;
-wire [1:0] Memload_Extend;
-wire [DATA_WIDTH-1:0] MemMask;
+// wire [1:0] Memload_Extend;
+// wire [DATA_WIDTH-1:0] MemMask;
 wire [2:0] CMPSel;
 wire ebreak;
 wire inst_b;
-wire [1:0] load_signextern;
-wire [REG_ADDR_WIDTH-1:0] rd;
+// wire [1:0] load_signextern;
+// wire [REG_ADDR_WIDTH-1:0] rd;
 
 // wire mstatus_wen;
 // wire mcause_wen;
@@ -137,7 +138,7 @@ always @(posedge clk) begin
         endcase
     end
 end
-assign exu_ctrl = {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern};
+assign exu_ctrl = {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
 assign inst_reg = inst;
 
 wire [6:0] opcode = inst_reg[6:0];

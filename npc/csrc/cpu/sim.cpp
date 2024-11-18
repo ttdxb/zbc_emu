@@ -99,8 +99,8 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	tfp->dump(count);
-	count++;
+	// tfp->dump(count);
+	// count++;
 }
 
 void clkupdate(Vtop* top)

@@ -22,7 +22,7 @@ extern "C" {
     extern int get_inst(int pc);
     // DPI import at vsrc/ysyx_23060196_SRAM.v:2:29
     extern int memread(int addr);
-    // DPI import at vsrc/ysyx_23060196_lSU_SRAM.v:1:29
+    // DPI import at vsrc/ysyx_23060196_INST_SRAM.v:1:29
     extern int memread2(int addr);
     // DPI import at vsrc/ysyx_23060196_SRAM.v:1:30
     extern void memwrite(int addr, int data, int mask);

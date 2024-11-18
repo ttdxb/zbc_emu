@@ -17,14 +17,15 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
     __VdfgTmp_h7bbdb29a__0 = 0;
     CData/*0:0*/ __VdfgTmp_h840ba0c3__0;
     __VdfgTmp_h840ba0c3__0 = 0;
-    VlWide<3>/*95:0*/ __Vtemp_hd00e02c1__0;
     // Body
+    vlSelf->__PVT__MemRW = ((0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))
+                             ? 1U : ((3U == (0x7fU 
+                                             & vlSymsp->TOP__top__ifu.__PVT__inst))
+                                      ? 0U : 2U));
     vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
                                   ? ((IData)(vlSelf->__PVT__current_state) 
                                      & (~ (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready)))
                                   : (IData)(vlSymsp->TOP__top__ifu.__PVT__vaild));
-    vlSelf->__PVT__jalr = (IData)((0x67U == (0x7fU 
-                                             & vlSymsp->TOP__top__ifu.__PVT__inst)));
     vlSelf->__VdfgTmp_h298a5130__0 = ((0U == (7U & 
                                               (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                >> 0xcU))) 
@@ -37,8 +38,11 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
                                       | (5U == (7U 
                                                 & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                    >> 0xcU))));
-    vlSelf->__VdfgTmp_hdcc769da__0 = (IData)((3U == 
-                                              (0x1fU 
+    vlSelf->__PVT__jalr = (IData)((0x67U == (0x7fU 
+                                             & vlSymsp->TOP__top__ifu.__PVT__inst)));
+    vlSelf->__PVT__inst_type_u = ((0x37U == (0x7fU 
+                                             & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                  | (0x17U == (0x7fU 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)));
     vlSelf->__PVT__inst_type_i = ((0x13U == (0x7fU 
                                              & vlSymsp->TOP__top__ifu.__PVT__inst)) 
@@ -48,9 +52,8 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                         | (0x73U == 
                                            (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)))));
-    vlSelf->__PVT__inst_type_u = ((0x37U == (0x7fU 
-                                             & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                  | (0x17U == (0x7fU 
+    vlSelf->__VdfgTmp_hdcc769da__0 = (IData)((3U == 
+                                              (0x1fU 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)));
     __VdfgTmp_h7bbdb29a__0 = (IData)((0x13U == (0x1fU 
                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)));
@@ -64,6 +67,22 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
     vlSelf->__PVT__op_imm = (IData)(((0U == (0x60U 
                                              & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                      & (IData)(__VdfgTmp_h7bbdb29a__0)));
+    vlSelf->__PVT__load_signextern = (((IData)(vlSelf->__PVT__load) 
+                                       & (0U == (0x7000U 
+                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
+                                       ? 0U : (((IData)(vlSelf->__PVT__load) 
+                                                & (0x1000U 
+                                                   == 
+                                                   (0x7000U 
+                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)))
+                                                ? 1U
+                                                : 2U));
+    vlSelf->__PVT__Memload_Extend = (((IData)(vlSelf->__PVT__load) 
+                                      & (IData)(vlSelf->__VdfgTmp_h298a5130__0))
+                                      ? 1U : (((IData)(vlSelf->__PVT__load) 
+                                               & (IData)(vlSelf->__VdfgTmp_hdce3a0c4__0))
+                                               ? 2U
+                                               : 0U));
     vlSelf->__VdfgTmp_h93711e12__0 = ((IData)(vlSelf->__PVT__op) 
                                       & (0U == (0x7000U 
                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)));
@@ -171,216 +190,173 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
                                                               & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                                  >> 0x14U))))))
                                                   : 0U)))))));
-    __Vtemp_hd00e02c1__0[0U] = (IData)((((QData)((IData)(
-                                                         (((IData)(vlSelf->__PVT__inst_type_u) 
-                                                           | ((0x63U 
-                                                               == 
-                                                               (0x7fU 
-                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                              | (0x6fU 
-                                                                 == 
-                                                                 (0x7fU 
-                                                                  & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                           ? 1U
-                                                           : 
-                                                          ((IData)(vlSelf->__PVT__csrw)
-                                                            ? 2U
-                                                            : 0U)))) 
-                                         << 0x37U) 
-                                        | (((QData)((IData)(
-                                                            (((0x63U 
-                                                               == 
-                                                               (0x7fU 
-                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                              | (((~ (IData)(vlSelf->__PVT__system)) 
-                                                                  & (IData)(vlSelf->__PVT__inst_type_i)) 
-                                                                 | ((IData)(vlSelf->__PVT__inst_type_u) 
-                                                                    | ((0x6fU 
-                                                                        == 
-                                                                        (0x7fU 
-                                                                         & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                       | (0x23U 
-                                                                          == 
-                                                                          (0x7fU 
-                                                                           & vlSymsp->TOP__top__ifu.__PVT__inst))))))
-                                                              ? 1U
-                                                              : 
-                                                             ((0x300U 
-                                                               == 
-                                                               (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                >> 0x14U))
-                                                               ? 2U
-                                                               : 
-                                                              ((0x342U 
-                                                                == 
-                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                 >> 0x14U))
-                                                                ? 3U
-                                                                : 
-                                                               ((0x341U 
-                                                                 == 
-                                                                 (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                  >> 0x14U))
-                                                                 ? 4U
-                                                                 : 
-                                                                ((0x305U 
-                                                                  == 
-                                                                  (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                   >> 0x14U))
-                                                                  ? 5U
-                                                                  : 0U))))))) 
-                                            << 0x34U) 
-                                           | (((QData)((IData)(
-                                                               ((0x23U 
-                                                                 == 
-                                                                 (0x7fU 
-                                                                  & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                                                 ? 1U
-                                                                 : 
-                                                                ((3U 
-                                                                  == 
-                                                                  (0x7fU 
-                                                                   & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                                                  ? 0U
-                                                                  : 2U)))) 
-                                               << 0x32U) 
-                                              | (((QData)((IData)(
-                                                                  (((0x33U 
-                                                                     == 
-                                                                     (0x7fU 
-                                                                      & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                    | ((IData)(vlSelf->__PVT__inst_type_u) 
-                                                                       | (0x63U 
-                                                                          == 
-                                                                          (0x7fU 
-                                                                           & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                    ? 0U
-                                                                    : 
-                                                                   (((0x6fU 
+    vlSelf->__PVT__exu_ctrl = (((QData)((IData)(vlSelf->__PVT__imm)) 
+                                << 0x11U) | (QData)((IData)(
+                                                            (((((IData)(vlSelf->__PVT__inst_type_u) 
+                                                                | ((0x63U 
+                                                                    == 
+                                                                    (0x7fU 
+                                                                     & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                                   | (0x6fU 
                                                                       == 
                                                                       (0x7fU 
-                                                                       & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                     | (IData)(vlSelf->__PVT__jalr))
-                                                                     ? 1U
+                                                                       & vlSymsp->TOP__top__ifu.__PVT__inst))))
+                                                                ? 1U
+                                                                : 
+                                                               ((IData)(vlSelf->__PVT__csrw)
+                                                                 ? 2U
+                                                                 : 0U)) 
+                                                              << 0xfU) 
+                                                             | (((((0x63U 
+                                                                    == 
+                                                                    (0x7fU 
+                                                                     & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                                   | (((~ (IData)(vlSelf->__PVT__system)) 
+                                                                       & (IData)(vlSelf->__PVT__inst_type_i)) 
+                                                                      | ((IData)(vlSelf->__PVT__inst_type_u) 
+                                                                         | ((0x6fU 
+                                                                             == 
+                                                                             (0x7fU 
+                                                                              & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                                            | (0x23U 
+                                                                               == 
+                                                                               (0x7fU 
+                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))))
+                                                                   ? 1U
+                                                                   : 
+                                                                  ((0x300U 
+                                                                    == 
+                                                                    (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                     >> 0x14U))
+                                                                    ? 2U
+                                                                    : 
+                                                                   ((0x342U 
+                                                                     == 
+                                                                     (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                      >> 0x14U))
+                                                                     ? 3U
                                                                      : 
-                                                                    (((0x23U 
+                                                                    ((0x341U 
+                                                                      == 
+                                                                      (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                       >> 0x14U))
+                                                                      ? 4U
+                                                                      : 
+                                                                     ((0x305U 
                                                                        == 
-                                                                       (0x7fU 
-                                                                        & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                      | (IData)(vlSelf->__PVT__load))
-                                                                      ? 2U
-                                                                      : 0U))))) 
-                                                  << 0x30U) 
-                                                 | (((QData)((IData)(
-                                                                     (((IData)(vlSelf->__PVT__jalr) 
-                                                                       | (IData)(
+                                                                       (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                        >> 0x14U))
+                                                                       ? 5U
+                                                                       : 0U))))) 
+                                                                 << 0xcU) 
+                                                                | (((((IData)(vlSelf->__PVT__jalr) 
+                                                                      | (IData)(
                                                                                 (0x6fU 
                                                                                 == 
                                                                                 (0x7fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                       ? 1U
+                                                                      ? 1U
+                                                                      : 
+                                                                     ((IData)(vlSelf->__PVT__ecall)
+                                                                       ? 3U
                                                                        : 
-                                                                      ((IData)(vlSelf->__PVT__ecall)
-                                                                        ? 3U
-                                                                        : 
-                                                                       (((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
-                                                                         & (0x302U 
-                                                                            == 
-                                                                            (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                             >> 0x14U)))
-                                                                         ? 2U
-                                                                         : 0U))))) 
-                                                     << 0x2eU) 
-                                                    | (((QData)((IData)(
-                                                                        ((((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
-                                                                           & (0U 
-                                                                              == 
-                                                                              (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                               >> 0x19U))) 
-                                                                          | (((IData)(vlSelf->__PVT__op_imm) 
-                                                                              & (0U 
+                                                                      (((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
+                                                                        & (0x302U 
+                                                                           == 
+                                                                           (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                            >> 0x14U)))
+                                                                        ? 2U
+                                                                        : 0U))) 
+                                                                    << 0xaU) 
+                                                                   | ((((((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
+                                                                          & (0U 
+                                                                             == 
+                                                                             (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                              >> 0x19U))) 
+                                                                         | (((IData)(vlSelf->__PVT__op_imm) 
+                                                                             & (0U 
                                                                                 == 
                                                                                 (0x7000U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                             | ((IData)(vlSelf->__PVT__load) 
-                                                                                | (IData)(
+                                                                            | ((IData)(vlSelf->__PVT__load) 
+                                                                               | (IData)(
                                                                                 ((0x20U 
                                                                                 == 
                                                                                 (0x60U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                                                                 & (IData)(vlSelf->__VdfgTmp_hdcc769da__0))))))
-                                                                          ? 0U
+                                                                         ? 0U
+                                                                         : 
+                                                                        (((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
+                                                                          & (0x20U 
+                                                                             == 
+                                                                             (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                              >> 0x19U)))
+                                                                          ? 1U
                                                                           : 
-                                                                         (((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
-                                                                           & (0x20U 
-                                                                              == 
-                                                                              (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                               >> 0x19U)))
-                                                                           ? 1U
+                                                                         ((((IData)(vlSelf->__PVT__op) 
+                                                                            & (IData)(
+                                                                                (0x7000U 
+                                                                                == 
+                                                                                (0xfe007000U 
+                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
+                                                                           | ((IData)(vlSelf->__PVT__op_imm) 
+                                                                              & (0x7000U 
+                                                                                == 
+                                                                                (0x7000U 
+                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
+                                                                           ? 8U
                                                                            : 
                                                                           ((((IData)(vlSelf->__PVT__op) 
                                                                              & (IData)(
-                                                                                (0x7000U 
+                                                                                (0x6000U 
                                                                                 == 
                                                                                 (0xfe007000U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
                                                                             | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                               & (0x7000U 
+                                                                               & (0x6000U 
                                                                                 == 
                                                                                 (0x7000U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                            ? 8U
+                                                                            ? 9U
                                                                             : 
                                                                            ((((IData)(vlSelf->__PVT__op) 
-                                                                              & (IData)(
-                                                                                (0x6000U 
+                                                                              & (0x4000U 
                                                                                 == 
                                                                                 (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
+                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
                                                                              | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x6000U 
+                                                                                & (0x4000U 
                                                                                 == 
                                                                                 (0x7000U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                             ? 9U
+                                                                             ? 0xaU
                                                                              : 
                                                                             ((((IData)(vlSelf->__PVT__op) 
-                                                                               & (0x4000U 
+                                                                               & (0x1000U 
                                                                                 == 
                                                                                 (0xfe007000U 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                              | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x4000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                              ? 0xaU
+                                                                              | (IData)(vlSelf->__PVT__slli))
+                                                                              ? 0xbU
                                                                               : 
-                                                                             ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (0x1000U 
+                                                                             ((((IData)(vlSelf->__VdfgTmp_h6e3e364e__0) 
+                                                                                & (0U 
                                                                                 == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                               | (IData)(vlSelf->__PVT__slli))
-                                                                               ? 0xbU
+                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                                                >> 0x19U))) 
+                                                                               | (IData)(vlSelf->__PVT__srli))
+                                                                               ? 0xcU
                                                                                : 
                                                                               ((((IData)(vlSelf->__VdfgTmp_h6e3e364e__0) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x19U))) 
-                                                                                | (IData)(vlSelf->__PVT__srli))
-                                                                                ? 0xcU
-                                                                                : 
-                                                                               ((((IData)(vlSelf->__VdfgTmp_h6e3e364e__0) 
                                                                                 & (0x20U 
                                                                                 == 
                                                                                 (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                                                 >> 0x19U))) 
                                                                                 | (IData)(vlSelf->__PVT__srai))
-                                                                                 ? 0xdU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
+                                                                                ? 0xdU
+                                                                                : 
+                                                                               ((((IData)(vlSelf->__PVT__op) 
                                                                                 & (IData)(
                                                                                 (0x2000U 
                                                                                 == 
@@ -411,436 +387,59 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___stl_sequent__TOP__top__idu__0(Vtop_ys
                                                                                 (0x7fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                                                  ? 0x15U
-                                                                                 : 0U))))))))))))) 
-                                                        << 0x29U) 
-                                                       | (((QData)((IData)(
-                                                                           (((IData)(vlSelf->__PVT__load) 
-                                                                             & (IData)(vlSelf->__VdfgTmp_h298a5130__0))
-                                                                             ? 1U
-                                                                             : 
-                                                                            (((IData)(vlSelf->__PVT__load) 
-                                                                              & (IData)(vlSelf->__VdfgTmp_hdce3a0c4__0))
-                                                                              ? 2U
-                                                                              : 0U)))) 
-                                                           << 0x27U) 
-                                                          | (((QData)((IData)(
-                                                                              ((IData)(vlSelf->__VdfgTmp_h298a5130__0)
-                                                                                ? 0xffU
-                                                                                : 
-                                                                               ((IData)(vlSelf->__VdfgTmp_hdce3a0c4__0)
-                                                                                 ? 0xffffU
-                                                                                 : 0xffffffffU)))) 
-                                                              << 7U) 
-                                                             | (QData)((IData)(
-                                                                               ((((IData)(
+                                                                                 : 0U))))))))))) 
+                                                                       << 5U) 
+                                                                      | ((((IData)(
                                                                                 (0x63U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                ((IData)(
+                                                                            ? 0U
+                                                                            : 
+                                                                           ((IData)(
                                                                                 (0x1063U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                ((IData)(
+                                                                             ? 1U
+                                                                             : 
+                                                                            ((IData)(
                                                                                 (0x4063U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 2U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x5063U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 3U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x6063U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 4U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x7063U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 5U
-                                                                                 : 0U)))))) 
-                                                                                << 4U) 
-                                                                                | ((((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
-                                                                                & (1U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x14U))) 
-                                                                                << 3U) 
-                                                                                | (((0x63U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                << 2U) 
-                                                                                | (((IData)(vlSelf->__PVT__load) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                (((IData)(vlSelf->__PVT__load) 
-                                                                                & (0x1000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 1U
-                                                                                 : 2U))))))))))))))));
-    __Vtemp_hd00e02c1__0[1U] = ((vlSelf->__PVT__imm 
-                                 << 0x19U) | (IData)(
-                                                     ((((QData)((IData)(
-                                                                        (((IData)(vlSelf->__PVT__inst_type_u) 
-                                                                          | ((0x63U 
-                                                                              == 
-                                                                              (0x7fU 
-                                                                               & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                             | (0x6fU 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                          ? 1U
-                                                                          : 
-                                                                         ((IData)(vlSelf->__PVT__csrw)
-                                                                           ? 2U
-                                                                           : 0U)))) 
-                                                        << 0x37U) 
-                                                       | (((QData)((IData)(
-                                                                           (((0x63U 
-                                                                              == 
-                                                                              (0x7fU 
-                                                                               & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                             | (((~ (IData)(vlSelf->__PVT__system)) 
-                                                                                & (IData)(vlSelf->__PVT__inst_type_i)) 
-                                                                                | ((IData)(vlSelf->__PVT__inst_type_u) 
-                                                                                | ((0x6fU 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                | (0x23U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))))
-                                                                             ? 1U
-                                                                             : 
-                                                                            ((0x300U 
-                                                                              == 
-                                                                              (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                               >> 0x14U))
                                                                               ? 2U
                                                                               : 
-                                                                             ((0x342U 
-                                                                               == 
-                                                                               (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x14U))
-                                                                               ? 3U
-                                                                               : 
-                                                                              ((0x341U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x14U))
-                                                                                ? 4U
-                                                                                : 
-                                                                               ((0x305U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x14U))
-                                                                                 ? 5U
-                                                                                 : 0U))))))) 
-                                                           << 0x34U) 
-                                                          | (((QData)((IData)(
-                                                                              ((0x23U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                                                                ? 1U
-                                                                                : 
-                                                                               ((3U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                                                                 ? 0U
-                                                                                 : 2U)))) 
-                                                              << 0x32U) 
-                                                             | (((QData)((IData)(
-                                                                                (((0x33U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                | ((IData)(vlSelf->__PVT__inst_type_u) 
-                                                                                | (0x63U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                (((0x6fU 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                | (IData)(vlSelf->__PVT__jalr))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                (((0x23U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                | (IData)(vlSelf->__PVT__load))
-                                                                                 ? 2U
-                                                                                 : 0U))))) 
-                                                                 << 0x30U) 
-                                                                | (((QData)((IData)(
-                                                                                (((IData)(vlSelf->__PVT__jalr) 
-                                                                                | (IData)(
-                                                                                (0x6fU 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                ((IData)(vlSelf->__PVT__ecall)
-                                                                                 ? 3U
-                                                                                 : 
-                                                                                (((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
-                                                                                & (0x302U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x14U)))
-                                                                                 ? 2U
-                                                                                 : 0U))))) 
-                                                                    << 0x2eU) 
-                                                                   | (((QData)((IData)(
-                                                                                ((((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x19U))) 
-                                                                                | (((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                                | ((IData)(vlSelf->__PVT__load) 
-                                                                                | (IData)(
-                                                                                ((0x20U 
-                                                                                == 
-                                                                                (0x60U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                & (IData)(vlSelf->__VdfgTmp_hdcc769da__0))))))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                (((IData)(vlSelf->__VdfgTmp_h93711e12__0) 
-                                                                                & (0x20U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x19U)))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (IData)(
-                                                                                (0x7000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
-                                                                                | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x7000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 8U
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (IData)(
-                                                                                (0x6000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
-                                                                                | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x6000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 9U
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (0x4000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                                | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x4000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 0xaU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (0x1000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                                | (IData)(vlSelf->__PVT__slli))
-                                                                                 ? 0xbU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__VdfgTmp_h6e3e364e__0) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x19U))) 
-                                                                                | (IData)(vlSelf->__PVT__srli))
-                                                                                 ? 0xcU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__VdfgTmp_h6e3e364e__0) 
-                                                                                & (0x20U 
-                                                                                == 
-                                                                                (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                                                >> 0x19U))) 
-                                                                                | (IData)(vlSelf->__PVT__srai))
-                                                                                 ? 0xdU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (IData)(
-                                                                                (0x2000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))) 
-                                                                                | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x2000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 0xfU
-                                                                                 : 
-                                                                                ((((IData)(vlSelf->__PVT__op) 
-                                                                                & (0x3000U 
-                                                                                == 
-                                                                                (0xfe007000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))) 
-                                                                                | ((IData)(vlSelf->__PVT__op_imm) 
-                                                                                & (0x3000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                                                                 ? 0x10U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x37U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 0x15U
-                                                                                 : 0U))))))))))))) 
-                                                                       << 0x29U) 
-                                                                      | (((QData)((IData)(
-                                                                                (((IData)(vlSelf->__PVT__load) 
-                                                                                & (IData)(vlSelf->__VdfgTmp_h298a5130__0))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                (((IData)(vlSelf->__PVT__load) 
-                                                                                & (IData)(vlSelf->__VdfgTmp_hdce3a0c4__0))
-                                                                                 ? 2U
-                                                                                 : 0U)))) 
-                                                                          << 0x27U) 
-                                                                         | (((QData)((IData)(
-                                                                                ((IData)(vlSelf->__VdfgTmp_h298a5130__0)
-                                                                                 ? 0xffU
-                                                                                 : 
-                                                                                ((IData)(vlSelf->__VdfgTmp_hdce3a0c4__0)
-                                                                                 ? 0xffffU
-                                                                                 : 0xffffffffU)))) 
-                                                                             << 7U) 
-                                                                            | (QData)((IData)(
-                                                                                ((((IData)(
-                                                                                (0x63U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x1063U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 1U
-                                                                                 : 
-                                                                                ((IData)(
-                                                                                (0x4063U 
-                                                                                == 
-                                                                                (0x707fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 2U
-                                                                                 : 
-                                                                                ((IData)(
+                                                                             ((IData)(
                                                                                 (0x5063U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 3U
-                                                                                 : 
-                                                                                ((IData)(
+                                                                               ? 3U
+                                                                               : 
+                                                                              ((IData)(
                                                                                 (0x6063U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 4U
-                                                                                 : 
-                                                                                ((IData)(
+                                                                                ? 4U
+                                                                                : 
+                                                                               ((IData)(
                                                                                 (0x7063U 
                                                                                 == 
                                                                                 (0x707fU 
                                                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                                                  ? 5U
                                                                                  : 0U)))))) 
-                                                                                << 4U) 
-                                                                                | ((((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
-                                                                                & (1U 
+                                                                          << 2U) 
+                                                                         | ((((IData)(vlSelf->__VdfgTmp_h23370bb6__0) 
+                                                                              & (1U 
                                                                                 == 
                                                                                 (vlSymsp->TOP__top__ifu.__PVT__inst 
                                                                                 >> 0x14U))) 
-                                                                                << 3U) 
-                                                                                | (((0x63U 
-                                                                                == 
-                                                                                (0x7fU 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                                                << 2U) 
-                                                                                | (((IData)(vlSelf->__PVT__load) 
-                                                                                & (0U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 0U
-                                                                                 : 
-                                                                                (((IData)(vlSelf->__PVT__load) 
-                                                                                & (0x1000U 
-                                                                                == 
-                                                                                (0x7000U 
-                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                                                                 ? 1U
-                                                                                 : 2U))))))))))))))) 
-                                                      >> 0x20U)));
-    vlSelf->__PVT__exu_ctrl[0U] = __Vtemp_hd00e02c1__0[0U];
-    vlSelf->__PVT__exu_ctrl[1U] = __Vtemp_hd00e02c1__0[1U];
-    vlSelf->__PVT__exu_ctrl[2U] = (((((0x63U == (0x7fU 
-                                                 & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                      | (0x23U == (0x7fU 
-                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                      ? 0U : (0x1fU 
-                                              & (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                 >> 7U))) 
-                                    << 0x19U) | (vlSelf->__PVT__imm 
-                                                 >> 7U));
+                                                                             << 1U) 
+                                                                            | (0x63U 
+                                                                               == 
+                                                                               (0x7fU 
+                                                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))))))))));
 }

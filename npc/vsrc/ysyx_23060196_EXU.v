@@ -20,7 +20,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 
 	// 下面的信号都是控制信号，已经打包成一个总的信号了
 	// 需要在exu里解包，解包顺序参照idu里的打包顺序
-	input reg [88 + REG_ADDR_WIDTH:0] ctrl,
+	input reg [48:0] ctrl,
 	// input [DATA_WIDTH-1:0] imm,
 	// input [2:0] CMPSel,
 	// input [1:0] Asel,
@@ -35,30 +35,35 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	// input inst_b,
 	// input [1:0] load_signextern,
 
-	output [DATA_WIDTH-1:0] wb,
 	output [1:0] pc_jmp,
 	output [DATA_WIDTH-1:0] alu_result,
-	output [REG_ADDR_WIDTH - 1:0]rd_output,
+	// output [REG_ADDR_WIDTH - 1:0]rd_output,
 
 	// 下面这些信号本身应该直接从csr寄存器堆给到pc模块的
 	// 但是那样的话csr和pc又要握手，所以就从已经完成和csr握手的exu出去
 	output [DATA_WIDTH-1:0] mepc_rdata,
 	output [DATA_WIDTH-1:0] mtvec_rdata,
 
+	// 下面是给lsu访存模块的
+	// 应该还有一个alu_result要给lsu，但是这个信号已经在上面传出去了，忘了是给谁了
+	output reg current_state,
+
 
 	input reg pc_to_exu_ready,
 	output reg exu_to_pc_valid,
 	input reg csr_to_exu_vaild,
-	output reg exu_to_csr_ready
+	output reg exu_to_csr_ready,
+	input reg wb_to_exu_ready,
+	output reg exu_to_wb_valid
 );
 
-reg exu_to_wb_valid;
-reg wb_to_exu_ready;
+// reg exu_to_wb_valid;
+// reg wb_to_exu_ready;
 
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;
 
-reg current_state, next_state;
+reg next_state;
 
 // 更新状态寄存器
 always @(posedge clk) begin
@@ -122,16 +127,16 @@ wire [2:0] CMPSel;
 wire [1:0] Asel;
 wire [2:0] Bsel;
 wire [4:0] ALUSel;
-wire [1:0] MemRW;
-wire [DATA_WIDTH-1:0] MemMask;
-wire [1:0] Memload_Extend;
-wire [1:0] WBSel;
+// wire [1:0] MemRW;
+// wire [DATA_WIDTH-1:0] MemMask;
+// wire [1:0] Memload_Extend;
+// wire [1:0] WBSel;
 wire [1:0] PCSel;
 wire ebreak;
 wire inst_b;
 wire [1:0] load_signextern;
-wire [REG_ADDR_WIDTH-1:0] rd;
-assign {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern} = ctrl;
+// wire [REG_ADDR_WIDTH-1:0] rd;
+assign {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b} = ctrl;
 
 // 接着解包csr寄存器的数据
 wire [DATA_WIDTH-1:0] mstatus_rdata;
@@ -149,7 +154,6 @@ wire [DATA_WIDTH-1:0] alu_input2;
 //wire [DATA_WIDTH-1:0] alu_result;
 
 wire cmp_result;
-wire [DATA_WIDTH-1:0] memrdata;
 
 ysyx_23060196_CMP cmp(
 	.num1(rdata1),
@@ -175,35 +179,18 @@ ysyx_23060196_Alu alu(
 	.result(alu_result)
 );
 
-ysyx_23060196_MEM mem(
-	.clk(clk),
-	.rst(rst),
-	.MemRW(MemRW),
-	.Memload_Extend(Memload_Extend),
-	.mask(MemMask),
-	.addr(alu_result),
-	.data(rdata2),
-	.rdata(memrdata),
-	.current_state(current_state),
-	.load_signextern(load_signextern)
-);
-
-// assign wb = (WBSel == 0) ? alu_result : 
-// 	(WBSel == 1) ? pc + 32'b100 : memrdata;
-
-ysyx_23060196_WB wb_module(
-	.clk(clk),
-	.rst(rst),
-	.WBSel(WBSel),
-	.alu_result(alu_result),
-	.pc(pc),
-	.memrdata(memrdata),
-	.wb_data(wb),
-	.rd_input(rd),
-	.rd_output(rd_output),
-	.exu_to_wb_valid(exu_to_wb_valid),
-	.wb_to_exu_ready(wb_to_exu_ready)
-);
+// ysyx_23060196_LSU lsu(
+// 	.clk(clk),
+// 	.rst(rst),
+// 	.MemRW(MemRW),
+// 	.Memload_Extend(Memload_Extend),
+// 	.load_signextern(load_signextern),
+// 	.mask(MemMask),
+// 	.addr(alu_result),
+// 	.data(rdata2),
+// 	.rdata(memrdata),
+// 	.current_state(current_state)
+// );
 
 // 原图是用pcsel判断pc是跳转还是正常+4
 // 但是pcsel是在idu中生成的，有条件分支指令是否满足条件却是在exu中判断的

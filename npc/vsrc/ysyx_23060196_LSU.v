@@ -1,7 +1,7 @@
 // import "DPI-C" function void memwrite(input int addr, input int data, input int mask);
 // import "DPI-C" function int memread(input int addr);
 
-module ysyx_23060196_MEM #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
+module ysyx_23060196_LSU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
 	input clk,
 	input rst,
 	input [1:0] MemRW,
@@ -25,17 +25,6 @@ wire [DATA_WIDTH-1:0] read_loaded = rdata_reg & load_mask;
 assign rdata = (load_signextern == 2'b0) ? {{24{rdata_reg[7]}}, {read_loaded[7:0]}} :
     (load_signextern == 2'b01) ? {{16{rdata_reg[15]}}, {read_loaded[15:0]}} :
     (load_signextern == 2'b10) ? read_loaded : 0;
-
-
-
-// always @(MemRW or addr or data or mask or load_mask) begin
-//     rdata_reg = 32'b0;  // 默认赋值
-//     if (MemRW == 2'b00) begin
-//         rdata_reg = memread(addr);
-//     end else if (MemRW == 2'b01) begin
-//         memwrite(addr, data, mask);
-//     end
-// end
 
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;

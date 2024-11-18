@@ -14,6 +14,9 @@ module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
 );
 
 wire [REG_ADDR_WIDTH-1:0] rd;
+wire [REG_ADDR_WIDTH-1:0] rd_output;
+// 注意，上面出现了两个rd，第一个rd是idu译码时产生的
+// 第二个rd是wb模块产生的，用于写回寄存器堆
 wire [REG_ADDR_WIDTH-1:0] rs1;
 wire [REG_ADDR_WIDTH-1:0] rs2;
 
@@ -25,25 +28,27 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [88+REG_ADDR_WIDTH:0] idu_to_exu_ctrl;
+wire [48:0] idu_to_exu_ctrl;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
-// wire [1:0] MemRW;
-// wire [1:0] WBSel;
+wire [1:0] MemRW;
+wire [1:0] WBSel;
 // wire [1:0] PCSel;
 // wire [4:0] ALUSel;
-// wire [DATA_WIDTH-1:0] mem_mask;
-// wire [1:0] Memload_Extend;
+wire [DATA_WIDTH-1:0] mem_mask;
+wire [1:0] Memload_Extend;
 // wire [2:0] CMPSel;
 // wire ebreak;
 // wire inst_b;
-//wire [1:0] load_signextern;
+wire [1:0] load_signextern;
 
 wire [DATA_WIDTH-1:0] wb;
 wire [1:0] pc_jmp;
 wire [DATA_WIDTH-1:0] alu_result;
 
+wire [DATA_WIDTH-1:0] memrdata;
+wire exu_current_state;
 
 wire mstatus_wen;
 wire mcause_wen;
@@ -74,6 +79,8 @@ wire csr_to_exu_vaild;
 wire exu_to_csr_ready;
 wire idu_to_csr_vaild;
 wire csr_to_idu_ready;
+wire wb_to_exu_ready;
+wire exu_to_wb_valid;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
 
 ysyx_23060196_INST_SRAM inst_sram(
@@ -99,7 +106,7 @@ ysyx_23060196_IDU idu(
 	.clk(clk),
 	.rst(rst),
 	.inst(inst),
-	//.rd(rd),
+	.rd(rd),
 	.rs1(rs1),
 	.rs2(rs2),
 	.regwen(regwen),
@@ -107,16 +114,16 @@ ysyx_23060196_IDU idu(
 	// .imm(imm),
 	// .Asel(Asel),
 	// .Bsel(Bsel),
-	// .MemRW(MemRW),
-	// .WBSel(WBSel),
+	.MemRW(MemRW),
+	.WBSel(WBSel),
 	// .PCSel(PCSel),
 	// .ALUSel(ALUSel),
-	// .MemMask(mem_mask),
+	.MemMask(mem_mask),
 	// .CMPSel(CMPSel),
-	// .Memload_Extend(Memload_Extend),
+	.Memload_Extend(Memload_Extend),
 	// .ebreak(ebreak),
 	// .inst_b(inst_b),
-	// .load_signextern(load_signextern),
+	.load_signextern(load_signextern),
 	.rdata1(rdata1),
 	.pc(pc),
 	.mstatus_wen(mstatus_wen),
@@ -154,27 +161,30 @@ ysyx_23060196_EXU exu(
 	// .inst_b(inst_b),
 	//.load_signextern(load_signextern),
 	.ctrl(idu_to_exu_ctrl),
-	.wb(wb),
+	// .wb(wb),
 	.pc_jmp(pc_jmp),
 	.alu_result(alu_result),
 	.csr_rdata(csr_rdata),
+	.current_state(exu_current_state),
 	// .mstatus_rdata(mstatus_rdata),
     // .mcause_rdata(mcause_rdata),
     // .mepc_rdata(mepc_rdata),
     // .mtvec_rdata(mtvec_rdata),
-	.rd_output(rd),
+	// .rd_output(rd),
 	.mepc_rdata(mepc_rdata),
 	.mtvec_rdata(mtvec_rdata),
 	.exu_to_pc_valid(exu_to_pc_valid),
 	.pc_to_exu_ready(pc_to_exu_ready),
 	.csr_to_exu_vaild(csr_to_exu_vaild),
-	.exu_to_csr_ready(exu_to_csr_ready)
+	.exu_to_csr_ready(exu_to_csr_ready),
+	.wb_to_exu_ready(wb_to_exu_ready),
+	.exu_to_wb_valid(exu_to_wb_valid)
 );
 
 ysyx_23060196_RegisterFile register(
 	.clk(clk),
 	.wdata(wb),
-	.waddr(rd),
+	.waddr(rd_output),
 	.raddr1(rs1),
 	.raddr2(rs2),
 	.wen(regwen),
@@ -225,5 +235,31 @@ ysyx_23060196_CSR modcsr(
 	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
+ysyx_23060196_LSU lsu(
+	.clk(clk),
+	.rst(rst),
+	.MemRW(MemRW),
+	.Memload_Extend(Memload_Extend),
+	.load_signextern(load_signextern),
+	.mask(mem_mask),
+	.addr(alu_result),
+	.data(rdata2),
+	.rdata(memrdata),
+	.current_state(exu_current_state)
+);
+
+ysyx_23060196_WB wb_module(
+	.clk(clk),
+	.rst(rst),
+	.WBSel(WBSel),
+	.alu_result(alu_result),
+	.pc(pc),
+	.memrdata(memrdata),
+	.wb_data(wb),
+	.rd_input(rd),
+	.rd_output(rd_output),
+	.exu_to_wb_valid(exu_to_wb_valid),
+	.wb_to_exu_ready(wb_to_exu_ready)
+);
 
 endmodule

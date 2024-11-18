@@ -19,7 +19,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__0(Vtop_y
         vlSelf->__PVT__inst = 0U;
     } else if (vlSelf->__PVT__current_state) {
         if (vlSelf->__PVT__current_state) {
-            vlSelf->__PVT__inst = vlSymsp->TOP__top__lsu_sram.__PVT__rdata;
+            vlSelf->__PVT__inst = vlSymsp->TOP__top__inst_sram.__PVT__rdata;
         }
     }
 }

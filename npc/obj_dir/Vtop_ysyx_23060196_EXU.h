@@ -10,8 +10,6 @@
 class Vtop__Syms;
 class Vtop_ysyx_23060196_CMP;
 class Vtop_ysyx_23060196_Alu;
-class Vtop_ysyx_23060196_MEM;
-class Vtop_ysyx_23060196_WB;
 
 
 class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
@@ -19,33 +17,31 @@ class Vtop_ysyx_23060196_EXU final : public VerilatedModule {
     // CELLS
     Vtop_ysyx_23060196_CMP* __PVT__cmp;
     Vtop_ysyx_23060196_Alu* __PVT__alu;
-    Vtop_ysyx_23060196_MEM* __PVT__mem;
-    Vtop_ysyx_23060196_WB* __PVT__wb_module;
 
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     CData/*0:0*/ __PVT__ebreak;
     VL_IN8(__PVT__rst,0,0);
     VL_OUT8(__PVT__pc_jmp,1,0);
-    VL_OUT8(__PVT__rd_output,4,0);
+    VL_OUT8(__PVT__current_state,0,0);
     VL_IN8(__PVT__pc_to_exu_ready,0,0);
     VL_OUT8(__PVT__exu_to_pc_valid,0,0);
     VL_IN8(__PVT__csr_to_exu_vaild,0,0);
     VL_OUT8(__PVT__exu_to_csr_ready,0,0);
-    CData/*0:0*/ __PVT__exu_to_wb_valid;
-    CData/*0:0*/ __PVT__current_state;
+    VL_IN8(__PVT__wb_to_exu_ready,0,0);
+    VL_OUT8(__PVT__exu_to_wb_valid,0,0);
     CData/*0:0*/ __PVT__next_state;
+    CData/*1:0*/ __PVT__load_signextern;
     VL_IN(__PVT__rdata1,31,0);
     VL_IN(__PVT__rdata2,31,0);
     VL_IN(__PVT__pc,31,0);
     VL_INW(__PVT__csr_rdata,127,0,4);
-    VL_INW(__PVT__ctrl,93,0,3);
-    VL_OUT(__PVT__wb,31,0);
     VL_OUT(__PVT__alu_result,31,0);
     VL_OUT(__PVT__mepc_rdata,31,0);
     VL_OUT(__PVT__mtvec_rdata,31,0);
     IData/*31:0*/ __PVT__alu_input1;
     IData/*31:0*/ __PVT__alu_input2;
+    VL_IN64(__PVT__ctrl,48,0);
 
     // INTERNAL VARIABLES
     Vtop__Syms* const vlSymsp;

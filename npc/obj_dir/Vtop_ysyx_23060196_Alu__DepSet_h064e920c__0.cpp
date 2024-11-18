@@ -13,35 +13,41 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0\n"); );
     // Body
-    vlSelf->__PVT__result = ((0U == (0x1fU & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                              >> 9U)))
+    vlSelf->__PVT__result = ((0U == (0x1fU & (IData)(
+                                                     (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                      >> 5U))))
                               ? (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                  + vlSymsp->TOP__top__exu.__PVT__alu_input2)
-                              : ((1U == (0x1fU & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                  >> 9U)))
+                              : ((1U == (0x1fU & (IData)(
+                                                         (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                          >> 5U))))
                                   ? (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                      - vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                   : ((8U == (0x1fU 
-                                             & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                >> 9U)))
+                                             & (IData)(
+                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                        >> 5U))))
                                       ? (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                          & vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                       : ((9U == (0x1fU 
-                                                 & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                    >> 9U)))
+                                                 & (IData)(
+                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                            >> 5U))))
                                           ? (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                              | vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                           : ((0xaU 
                                               == (0x1fU 
-                                                  & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                     >> 9U)))
+                                                  & (IData)(
+                                                            (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                             >> 5U))))
                                               ? (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                                  ^ vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                               : ((0xbU 
                                                   == 
                                                   (0x1fU 
-                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                      >> 9U)))
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 5U))))
                                                   ? 
                                                  ((0x1fU 
                                                    >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
@@ -53,8 +59,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                  ((0xcU 
                                                    == 
                                                    (0x1fU 
-                                                    & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                       >> 9U)))
+                                                    & (IData)(
+                                                              (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                               >> 5U))))
                                                    ? 
                                                   ((0x1fU 
                                                     >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
@@ -66,8 +73,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                   ((0xdU 
                                                     == 
                                                     (0x1fU 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                        >> 9U)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 5U))))
                                                     ? 
                                                    ((0x1fU 
                                                      >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
@@ -81,8 +89,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                    ((0xeU 
                                                      == 
                                                      (0x1fU 
-                                                      & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                         >> 9U)))
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 5U))))
                                                      ? 
                                                     (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                                      == vlSymsp->TOP__top__exu.__PVT__alu_input2)
@@ -90,16 +99,18 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                     ((0xfU 
                                                       == 
                                                       (0x1fU 
-                                                       & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                          >> 9U)))
+                                                       & (IData)(
+                                                                 (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                  >> 5U))))
                                                       ? 
                                                      VL_LTS_III(32, vlSymsp->TOP__top__exu.__PVT__alu_input1, vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                                       : 
                                                      ((0x10U 
                                                        == 
                                                        (0x1fU 
-                                                        & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                           >> 9U)))
+                                                        & (IData)(
+                                                                  (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                   >> 5U))))
                                                        ? 
                                                       (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                                        < vlSymsp->TOP__top__exu.__PVT__alu_input2)
@@ -107,16 +118,18 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                       ((0x12U 
                                                         == 
                                                         (0x1fU 
-                                                         & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                            >> 9U)))
+                                                         & (IData)(
+                                                                   (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                    >> 5U))))
                                                         ? 
                                                        VL_MODDIV_III(32, vlSymsp->TOP__top__exu.__PVT__alu_input1, vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                                         : 
                                                        ((0x13U 
                                                          == 
                                                          (0x1fU 
-                                                          & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                             >> 9U)))
+                                                          & (IData)(
+                                                                    (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                     >> 5U))))
                                                          ? 
                                                         (vlSymsp->TOP__top__exu.__PVT__alu_input2 
                                                          << 0xcU)
@@ -124,8 +137,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                         ((0x14U 
                                                           == 
                                                           (0x1fU 
-                                                           & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                              >> 9U)))
+                                                           & (IData)(
+                                                                     (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                      >> 5U))))
                                                           ? 
                                                          ((vlSymsp->TOP__top__exu.__PVT__alu_input2 
                                                            << 0xcU) 
@@ -134,8 +148,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(V
                                                          ((0x15U 
                                                            == 
                                                            (0x1fU 
-                                                            & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                               >> 9U)))
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                       >> 5U))))
                                                            ? vlSymsp->TOP__top__exu.__PVT__alu_input2
                                                            : 0U)))))))))))))));
 }

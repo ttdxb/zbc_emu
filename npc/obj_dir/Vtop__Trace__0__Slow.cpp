@@ -11,18 +11,18 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+268,"pc", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+261,"pc", false,-1, 31,0);
     for (int i = 0; i < 32; ++i) {
-        tracep->declBus(c+269+i*1,"rf", true,(i+0), 31,0);
+        tracep->declBus(c+262+i*1,"rf", true,(i+0), 31,0);
     }
-    tracep->declBus(c+301,"mstatus", false,-1, 31,0);
-    tracep->declBus(c+302,"mcause", false,-1, 31,0);
-    tracep->declBus(c+303,"mepc", false,-1, 31,0);
-    tracep->declBus(c+304,"mtvec", false,-1, 31,0);
-    tracep->declBit(c+305,"pc_to_exu_ready", false,-1);
-    tracep->declBit(c+306,"pc_current_state", false,-1);
+    tracep->declBus(c+294,"mstatus", false,-1, 31,0);
+    tracep->declBus(c+295,"mcause", false,-1, 31,0);
+    tracep->declBus(c+296,"mepc", false,-1, 31,0);
+    tracep->declBus(c+297,"mtvec", false,-1, 31,0);
+    tracep->declBit(c+298,"pc_to_exu_ready", false,-1);
+    tracep->declBit(c+299,"pc_current_state", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -32,12 +32,12 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__0(Vtop___024root* vl
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+317,"INSTTYPE_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+263,"pc", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+310,"INSTTYPE_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+256,"pc", false,-1, 31,0);
     for (int i = 0; i < 32; ++i) {
         tracep->declBus(c+1+i*1,"rf", true,(i+0), 31,0);
     }
@@ -48,42 +48,52 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__0(Vtop___024root* vl
     tracep->declBit(c+37,"pc_to_exu_ready", false,-1);
     tracep->declBit(c+38,"pc_current_state", false,-1);
     tracep->declBus(c+39,"rd", false,-1, 4,0);
-    tracep->declBus(c+40,"rs1", false,-1, 4,0);
-    tracep->declBus(c+41,"rs2", false,-1, 4,0);
-    tracep->declBus(c+42,"rdata1", false,-1, 31,0);
-    tracep->declBus(c+43,"rdata2", false,-1, 31,0);
-    tracep->declBus(c+318,"wdataddr", false,-1, 4,0);
-    tracep->declBus(c+319,"wdata", false,-1, 31,0);
-    tracep->declBit(c+44,"regwen", false,-1);
-    tracep->declArray(c+45,"idu_to_exu_ctrl", false,-1, 93,0);
-    tracep->declBus(c+48,"wb", false,-1, 31,0);
-    tracep->declBus(c+49,"pc_jmp", false,-1, 1,0);
-    tracep->declBus(c+264,"alu_result", false,-1, 31,0);
-    tracep->declBit(c+50,"mstatus_wen", false,-1);
-    tracep->declBit(c+51,"mcause_wen", false,-1);
-    tracep->declBit(c+52,"mepc_wen", false,-1);
-    tracep->declBit(c+53,"mtvec_wen", false,-1);
-    tracep->declBus(c+54,"mstatus_data_sel", false,-1, 1,0);
-    tracep->declBus(c+55,"mcause_data_sel", false,-1, 1,0);
-    tracep->declBus(c+56,"mepc_data_sel", false,-1, 1,0);
-    tracep->declBus(c+54,"mtvec_data_sel", false,-1, 1,0);
-    tracep->declArray(c+57,"csr_rdata", false,-1, 127,0);
-    tracep->declBus(c+61,"mepc_rdata", false,-1, 31,0);
-    tracep->declBus(c+62,"mtvec_rdata", false,-1, 31,0);
-    tracep->declQuad(c+63,"csr_need_data", false,-1, 63,0);
-    tracep->declBus(c+65,"inst_reg", false,-1, 31,0);
-    tracep->declBus(c+66,"sram_get_inst_reg", false,-1, 31,0);
-    tracep->declBus(c+65,"inst", false,-1, 31,0);
-    tracep->declBus(c+263,"ifu_out_pc", false,-1, 31,0);
-    tracep->declBit(c+67,"idu_to_ifu_ready", false,-1);
-    tracep->declBit(c+68,"ifu_to_idu_valid", false,-1);
-    tracep->declBit(c+320,"exu_to_idu_ready", false,-1);
-    tracep->declBit(c+321,"idu_to_exu_valid", false,-1);
-    tracep->declBit(c+69,"exu_to_pc_valid", false,-1);
-    tracep->declBit(c+70,"csr_to_exu_vaild", false,-1);
-    tracep->declBit(c+71,"exu_to_csr_ready", false,-1);
-    tracep->declBit(c+72,"idu_to_csr_vaild", false,-1);
-    tracep->declBit(c+73,"csr_to_idu_ready", false,-1);
+    tracep->declBus(c+40,"rd_output", false,-1, 4,0);
+    tracep->declBus(c+41,"rs1", false,-1, 4,0);
+    tracep->declBus(c+42,"rs2", false,-1, 4,0);
+    tracep->declBus(c+43,"rdata1", false,-1, 31,0);
+    tracep->declBus(c+44,"rdata2", false,-1, 31,0);
+    tracep->declBus(c+311,"wdataddr", false,-1, 4,0);
+    tracep->declBus(c+312,"wdata", false,-1, 31,0);
+    tracep->declBit(c+45,"regwen", false,-1);
+    tracep->declQuad(c+46,"idu_to_exu_ctrl", false,-1, 48,0);
+    tracep->declBus(c+48,"MemRW", false,-1, 1,0);
+    tracep->declBus(c+49,"WBSel", false,-1, 1,0);
+    tracep->declBus(c+50,"mem_mask", false,-1, 31,0);
+    tracep->declBus(c+51,"Memload_Extend", false,-1, 1,0);
+    tracep->declBus(c+52,"load_signextern", false,-1, 1,0);
+    tracep->declBus(c+53,"wb", false,-1, 31,0);
+    tracep->declBus(c+54,"pc_jmp", false,-1, 1,0);
+    tracep->declBus(c+257,"alu_result", false,-1, 31,0);
+    tracep->declBus(c+55,"memrdata", false,-1, 31,0);
+    tracep->declBit(c+56,"exu_current_state", false,-1);
+    tracep->declBit(c+57,"mstatus_wen", false,-1);
+    tracep->declBit(c+58,"mcause_wen", false,-1);
+    tracep->declBit(c+59,"mepc_wen", false,-1);
+    tracep->declBit(c+60,"mtvec_wen", false,-1);
+    tracep->declBus(c+61,"mstatus_data_sel", false,-1, 1,0);
+    tracep->declBus(c+62,"mcause_data_sel", false,-1, 1,0);
+    tracep->declBus(c+63,"mepc_data_sel", false,-1, 1,0);
+    tracep->declBus(c+61,"mtvec_data_sel", false,-1, 1,0);
+    tracep->declArray(c+64,"csr_rdata", false,-1, 127,0);
+    tracep->declBus(c+68,"mepc_rdata", false,-1, 31,0);
+    tracep->declBus(c+69,"mtvec_rdata", false,-1, 31,0);
+    tracep->declQuad(c+70,"csr_need_data", false,-1, 63,0);
+    tracep->declBus(c+72,"inst_reg", false,-1, 31,0);
+    tracep->declBus(c+73,"sram_get_inst_reg", false,-1, 31,0);
+    tracep->declBus(c+72,"inst", false,-1, 31,0);
+    tracep->declBus(c+256,"ifu_out_pc", false,-1, 31,0);
+    tracep->declBit(c+74,"idu_to_ifu_ready", false,-1);
+    tracep->declBit(c+75,"ifu_to_idu_valid", false,-1);
+    tracep->declBit(c+313,"exu_to_idu_ready", false,-1);
+    tracep->declBit(c+314,"idu_to_exu_valid", false,-1);
+    tracep->declBit(c+76,"exu_to_pc_valid", false,-1);
+    tracep->declBit(c+77,"csr_to_exu_vaild", false,-1);
+    tracep->declBit(c+78,"exu_to_csr_ready", false,-1);
+    tracep->declBit(c+79,"idu_to_csr_vaild", false,-1);
+    tracep->declBit(c+80,"csr_to_idu_ready", false,-1);
+    tracep->declBit(c+81,"wb_to_exu_ready", false,-1);
+    tracep->declBit(c+82,"exu_to_wb_valid", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__ifu__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -93,21 +103,51 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__ifu__0(Vtop___024roo
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+263,"addr", false,-1, 31,0);
-    tracep->declBus(c+66,"sram_inst", false,-1, 31,0);
-    tracep->declBit(c+67,"idu_ready", false,-1);
-    tracep->declBit(c+68,"vaild", false,-1);
-    tracep->declBus(c+65,"inst", false,-1, 31,0);
-    tracep->declBus(c+263,"sram_addr", false,-1, 31,0);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+307,"current_state", false,-1);
-    tracep->declBit(c+308,"next_state", false,-1);
-    tracep->declBus(c+309,"addr_reg", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+256,"addr", false,-1, 31,0);
+    tracep->declBus(c+73,"sram_inst", false,-1, 31,0);
+    tracep->declBit(c+74,"idu_ready", false,-1);
+    tracep->declBit(c+75,"vaild", false,-1);
+    tracep->declBus(c+72,"inst", false,-1, 31,0);
+    tracep->declBus(c+256,"sram_addr", false,-1, 31,0);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+300,"current_state", false,-1);
+    tracep->declBit(c+301,"next_state", false,-1);
+    tracep->declBus(c+302,"addr_reg", false,-1, 31,0);
+}
+
+VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__lsu__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__lsu__0\n"); );
+    // Init
+    const int c = vlSymsp->__Vm_baseCode;
+    // Body
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+48,"MemRW", false,-1, 1,0);
+    tracep->declBus(c+50,"mask", false,-1, 31,0);
+    tracep->declBus(c+51,"Memload_Extend", false,-1, 1,0);
+    tracep->declBus(c+257,"addr", false,-1, 31,0);
+    tracep->declBus(c+44,"data", false,-1, 31,0);
+    tracep->declBus(c+52,"load_signextern", false,-1, 1,0);
+    tracep->declBit(c+56,"current_state", false,-1);
+    tracep->declBus(c+55,"rdata", false,-1, 31,0);
+    tracep->declBus(c+83,"load_mask", false,-1, 31,0);
+    tracep->declBus(c+84,"rdata_reg", false,-1, 31,0);
+    tracep->declBus(c+85,"read_loaded", false,-1, 31,0);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+56,"exu_state_WATING", false,-1);
+    tracep->declBit(c+86,"sram_wen", false,-1);
+    tracep->declBit(c+87,"sram_ren", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -117,52 +157,44 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__0(Vtop___024roo
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+42,"rdata1", false,-1, 31,0);
-    tracep->declBus(c+43,"rdata2", false,-1, 31,0);
-    tracep->declBus(c+263,"pc", false,-1, 31,0);
-    tracep->declArray(c+57,"csr_rdata", false,-1, 127,0);
-    tracep->declArray(c+45,"ctrl", false,-1, 93,0);
-    tracep->declBus(c+48,"wb", false,-1, 31,0);
-    tracep->declBus(c+49,"pc_jmp", false,-1, 1,0);
-    tracep->declBus(c+264,"alu_result", false,-1, 31,0);
-    tracep->declBus(c+39,"rd_output", false,-1, 4,0);
-    tracep->declBus(c+61,"mepc_rdata", false,-1, 31,0);
-    tracep->declBus(c+62,"mtvec_rdata", false,-1, 31,0);
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+43,"rdata1", false,-1, 31,0);
+    tracep->declBus(c+44,"rdata2", false,-1, 31,0);
+    tracep->declBus(c+256,"pc", false,-1, 31,0);
+    tracep->declArray(c+64,"csr_rdata", false,-1, 127,0);
+    tracep->declQuad(c+46,"ctrl", false,-1, 48,0);
+    tracep->declBus(c+54,"pc_jmp", false,-1, 1,0);
+    tracep->declBus(c+257,"alu_result", false,-1, 31,0);
+    tracep->declBus(c+68,"mepc_rdata", false,-1, 31,0);
+    tracep->declBus(c+69,"mtvec_rdata", false,-1, 31,0);
+    tracep->declBit(c+56,"current_state", false,-1);
     tracep->declBit(c+37,"pc_to_exu_ready", false,-1);
-    tracep->declBit(c+69,"exu_to_pc_valid", false,-1);
-    tracep->declBit(c+70,"csr_to_exu_vaild", false,-1);
-    tracep->declBit(c+71,"exu_to_csr_ready", false,-1);
-    tracep->declBit(c+74,"exu_to_wb_valid", false,-1);
-    tracep->declBit(c+75,"wb_to_exu_ready", false,-1);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+76,"current_state", false,-1);
-    tracep->declBit(c+77,"next_state", false,-1);
-    tracep->declBus(c+78,"imm", false,-1, 31,0);
-    tracep->declBus(c+79,"CMPSel", false,-1, 2,0);
-    tracep->declBus(c+80,"Asel", false,-1, 1,0);
-    tracep->declBus(c+81,"Bsel", false,-1, 2,0);
-    tracep->declBus(c+82,"ALUSel", false,-1, 4,0);
-    tracep->declBus(c+83,"MemRW", false,-1, 1,0);
-    tracep->declBus(c+84,"MemMask", false,-1, 31,0);
-    tracep->declBus(c+85,"Memload_Extend", false,-1, 1,0);
-    tracep->declBus(c+86,"WBSel", false,-1, 1,0);
-    tracep->declBus(c+87,"PCSel", false,-1, 1,0);
-    tracep->declBit(c+88,"ebreak", false,-1);
-    tracep->declBit(c+89,"inst_b", false,-1);
-    tracep->declBus(c+90,"load_signextern", false,-1, 1,0);
-    tracep->declBus(c+91,"rd", false,-1, 4,0);
-    tracep->declBus(c+92,"mstatus_rdata", false,-1, 31,0);
-    tracep->declBus(c+93,"mcause_rdata", false,-1, 31,0);
-    tracep->declBus(c+265,"alu_input1", false,-1, 31,0);
-    tracep->declBus(c+94,"alu_input2", false,-1, 31,0);
-    tracep->declBit(c+95,"cmp_result", false,-1);
-    tracep->declBus(c+96,"memrdata", false,-1, 31,0);
+    tracep->declBit(c+76,"exu_to_pc_valid", false,-1);
+    tracep->declBit(c+77,"csr_to_exu_vaild", false,-1);
+    tracep->declBit(c+78,"exu_to_csr_ready", false,-1);
+    tracep->declBit(c+81,"wb_to_exu_ready", false,-1);
+    tracep->declBit(c+82,"exu_to_wb_valid", false,-1);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+88,"next_state", false,-1);
+    tracep->declBus(c+89,"imm", false,-1, 31,0);
+    tracep->declBus(c+90,"CMPSel", false,-1, 2,0);
+    tracep->declBus(c+91,"Asel", false,-1, 1,0);
+    tracep->declBus(c+92,"Bsel", false,-1, 2,0);
+    tracep->declBus(c+93,"ALUSel", false,-1, 4,0);
+    tracep->declBus(c+94,"PCSel", false,-1, 1,0);
+    tracep->declBit(c+95,"ebreak", false,-1);
+    tracep->declBit(c+96,"inst_b", false,-1);
+    tracep->declBus(c+317,"load_signextern", false,-1, 1,0);
+    tracep->declBus(c+97,"mstatus_rdata", false,-1, 31,0);
+    tracep->declBus(c+98,"mcause_rdata", false,-1, 31,0);
+    tracep->declBus(c+258,"alu_input1", false,-1, 31,0);
+    tracep->declBus(c+99,"alu_input2", false,-1, 31,0);
+    tracep->declBit(c+100,"cmp_result", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__modcsr__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -172,33 +204,33 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__modcsr__0(Vtop___024
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declQuad(c+63,"csr_need_data", false,-1, 63,0);
-    tracep->declBit(c+50,"mstatus_wen", false,-1);
-    tracep->declBit(c+51,"mcause_wen", false,-1);
-    tracep->declBit(c+52,"mepc_wen", false,-1);
-    tracep->declBit(c+53,"mtvec_wen", false,-1);
-    tracep->declBus(c+54,"mstatus_data_sel", false,-1, 1,0);
-    tracep->declBus(c+55,"mcause_data_sel", false,-1, 1,0);
-    tracep->declBus(c+56,"mepc_data_sel", false,-1, 1,0);
-    tracep->declBus(c+54,"mtvec_data_sel", false,-1, 1,0);
-    tracep->declArray(c+57,"csr_rdata", false,-1, 127,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declQuad(c+70,"csr_need_data", false,-1, 63,0);
+    tracep->declBit(c+57,"mstatus_wen", false,-1);
+    tracep->declBit(c+58,"mcause_wen", false,-1);
+    tracep->declBit(c+59,"mepc_wen", false,-1);
+    tracep->declBit(c+60,"mtvec_wen", false,-1);
+    tracep->declBus(c+61,"mstatus_data_sel", false,-1, 1,0);
+    tracep->declBus(c+62,"mcause_data_sel", false,-1, 1,0);
+    tracep->declBus(c+63,"mepc_data_sel", false,-1, 1,0);
+    tracep->declBus(c+61,"mtvec_data_sel", false,-1, 1,0);
+    tracep->declArray(c+64,"csr_rdata", false,-1, 127,0);
     tracep->declBus(c+33,"mstatus", false,-1, 31,0);
     tracep->declBus(c+34,"mcause", false,-1, 31,0);
     tracep->declBus(c+35,"mepc", false,-1, 31,0);
     tracep->declBus(c+36,"mtvec", false,-1, 31,0);
-    tracep->declBit(c+71,"exu_to_csr_ready", false,-1);
-    tracep->declBit(c+70,"csr_to_exu_vaild", false,-1);
-    tracep->declBit(c+72,"idu_to_csr_vaild", false,-1);
-    tracep->declBit(c+73,"csr_to_idu_ready", false,-1);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+97,"current_state", false,-1);
-    tracep->declBit(c+98,"next_state", false,-1);
-    tracep->declBus(c+99,"regdata1", false,-1, 31,0);
-    tracep->declBus(c+100,"pc", false,-1, 31,0);
+    tracep->declBit(c+78,"exu_to_csr_ready", false,-1);
+    tracep->declBit(c+77,"csr_to_exu_vaild", false,-1);
+    tracep->declBit(c+79,"idu_to_csr_vaild", false,-1);
+    tracep->declBit(c+80,"csr_to_idu_ready", false,-1);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+101,"current_state", false,-1);
+    tracep->declBit(c+102,"next_state", false,-1);
+    tracep->declBus(c+103,"regdata1", false,-1, 31,0);
+    tracep->declBus(c+104,"pc", false,-1, 31,0);
     tracep->declBus(c+33,"mstatus_rdata", false,-1, 31,0);
     tracep->declBus(c+34,"mcause_rdata", false,-1, 31,0);
     tracep->declBus(c+35,"mepc_rdata", false,-1, 31,0);
@@ -212,37 +244,65 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__mpc__0(Vtop___024roo
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+49,"pc_jmp", false,-1, 1,0);
-    tracep->declBus(c+264,"alu_result", false,-1, 31,0);
-    tracep->declBus(c+61,"mepc", false,-1, 31,0);
-    tracep->declBus(c+62,"mtvec", false,-1, 31,0);
-    tracep->declBus(c+263,"new_pc", false,-1, 31,0);
-    tracep->declBit(c+69,"exu_to_pc_valid", false,-1);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+54,"pc_jmp", false,-1, 1,0);
+    tracep->declBus(c+257,"alu_result", false,-1, 31,0);
+    tracep->declBus(c+68,"mepc", false,-1, 31,0);
+    tracep->declBus(c+69,"mtvec", false,-1, 31,0);
+    tracep->declBus(c+256,"new_pc", false,-1, 31,0);
+    tracep->declBit(c+76,"exu_to_pc_valid", false,-1);
     tracep->declBit(c+37,"pc_to_exu_ready", false,-1);
     tracep->declBit(c+38,"pc_current_state", false,-1);
-    tracep->declBus(c+263,"curr_pc", false,-1, 31,0);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+101,"pc_next_state", false,-1);
+    tracep->declBus(c+256,"curr_pc", false,-1, 31,0);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+105,"pc_next_state", false,-1);
 }
 
-VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__lsu_sram__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
+VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__inst_sram__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__lsu_sram__0\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__inst_sram__0\n"); );
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+263,"addr", false,-1, 31,0);
-    tracep->declBus(c+66,"inst", false,-1, 31,0);
-    tracep->declBus(c+66,"rdata", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+256,"addr", false,-1, 31,0);
+    tracep->declBus(c+73,"inst", false,-1, 31,0);
+    tracep->declBus(c+73,"rdata", false,-1, 31,0);
+}
+
+VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__wb_module__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__wb_module__0\n"); );
+    // Init
+    const int c = vlSymsp->__Vm_baseCode;
+    // Body
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+49,"WBSel", false,-1, 1,0);
+    tracep->declBus(c+257,"alu_result", false,-1, 31,0);
+    tracep->declBus(c+256,"pc", false,-1, 31,0);
+    tracep->declBus(c+55,"memrdata", false,-1, 31,0);
+    tracep->declBus(c+39,"rd_input", false,-1, 4,0);
+    tracep->declBus(c+40,"rd_output", false,-1, 4,0);
+    tracep->declBus(c+53,"wb_data", false,-1, 31,0);
+    tracep->declBit(c+82,"exu_to_wb_valid", false,-1);
+    tracep->declBit(c+81,"wb_to_exu_ready", false,-1);
+    tracep->declBus(c+53,"wb_data_reg", false,-1, 31,0);
+    tracep->declBus(c+40,"rd_output_reg", false,-1, 4,0);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+106,"current_state", false,-1);
+    tracep->declBit(c+107,"next_state", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__idu__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -252,51 +312,51 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__idu__0(Vtop___024roo
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+317,"INSTTYPE_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+65,"inst", false,-1, 31,0);
-    tracep->declBus(c+263,"pc", false,-1, 31,0);
-    tracep->declBus(c+42,"rdata1", false,-1, 31,0);
-    tracep->declQuad(c+63,"csr_need_data", false,-1, 63,0);
-    tracep->declBus(c+40,"rs1", false,-1, 4,0);
-    tracep->declBus(c+41,"rs2", false,-1, 4,0);
-    tracep->declArray(c+45,"exu_ctrl", false,-1, 93,0);
-    tracep->declBit(c+50,"mstatus_wen", false,-1);
-    tracep->declBit(c+51,"mcause_wen", false,-1);
-    tracep->declBit(c+52,"mepc_wen", false,-1);
-    tracep->declBit(c+53,"mtvec_wen", false,-1);
-    tracep->declBus(c+54,"mstatus_data_sel", false,-1, 1,0);
-    tracep->declBus(c+55,"mcause_data_sel", false,-1, 1,0);
-    tracep->declBus(c+56,"mepc_data_sel", false,-1, 1,0);
-    tracep->declBus(c+54,"mtvec_data_sel", false,-1, 1,0);
-    tracep->declBit(c+44,"regwen", false,-1);
-    tracep->declBit(c+68,"ifu_to_idu_valid", false,-1);
-    tracep->declBit(c+67,"idu_to_ifu_ready", false,-1);
-    tracep->declBit(c+73,"csr_to_idu_ready", false,-1);
-    tracep->declBit(c+72,"idu_to_csr_vaild", false,-1);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+102,"current_state", false,-1);
-    tracep->declBit(c+103,"next_state", false,-1);
-    tracep->declBus(c+65,"inst_reg", false,-1, 31,0);
-    tracep->declBus(c+104,"imm", false,-1, 31,0);
-    tracep->declBus(c+105,"Asel", false,-1, 1,0);
-    tracep->declBus(c+106,"Bsel", false,-1, 2,0);
-    tracep->declBus(c+107,"MemRW", false,-1, 1,0);
-    tracep->declBus(c+108,"WBSel", false,-1, 1,0);
-    tracep->declBus(c+109,"PCSel", false,-1, 1,0);
-    tracep->declBus(c+110,"ALUSel", false,-1, 4,0);
-    tracep->declBus(c+111,"Memload_Extend", false,-1, 1,0);
-    tracep->declBus(c+112,"MemMask", false,-1, 31,0);
-    tracep->declBus(c+113,"CMPSel", false,-1, 2,0);
-    tracep->declBit(c+114,"ebreak", false,-1);
-    tracep->declBit(c+115,"inst_b", false,-1);
-    tracep->declBus(c+116,"load_signextern", false,-1, 1,0);
-    tracep->declBus(c+117,"rd", false,-1, 4,0);
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+310,"INSTTYPE_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBus(c+72,"inst", false,-1, 31,0);
+    tracep->declBus(c+256,"pc", false,-1, 31,0);
+    tracep->declBus(c+43,"rdata1", false,-1, 31,0);
+    tracep->declQuad(c+70,"csr_need_data", false,-1, 63,0);
+    tracep->declBus(c+39,"rd", false,-1, 4,0);
+    tracep->declBus(c+41,"rs1", false,-1, 4,0);
+    tracep->declBus(c+42,"rs2", false,-1, 4,0);
+    tracep->declQuad(c+46,"exu_ctrl", false,-1, 48,0);
+    tracep->declBus(c+48,"MemRW", false,-1, 1,0);
+    tracep->declBus(c+49,"WBSel", false,-1, 1,0);
+    tracep->declBus(c+51,"Memload_Extend", false,-1, 1,0);
+    tracep->declBus(c+50,"MemMask", false,-1, 31,0);
+    tracep->declBus(c+52,"load_signextern", false,-1, 1,0);
+    tracep->declBit(c+57,"mstatus_wen", false,-1);
+    tracep->declBit(c+58,"mcause_wen", false,-1);
+    tracep->declBit(c+59,"mepc_wen", false,-1);
+    tracep->declBit(c+60,"mtvec_wen", false,-1);
+    tracep->declBus(c+61,"mstatus_data_sel", false,-1, 1,0);
+    tracep->declBus(c+62,"mcause_data_sel", false,-1, 1,0);
+    tracep->declBus(c+63,"mepc_data_sel", false,-1, 1,0);
+    tracep->declBus(c+61,"mtvec_data_sel", false,-1, 1,0);
+    tracep->declBit(c+45,"regwen", false,-1);
+    tracep->declBit(c+75,"ifu_to_idu_valid", false,-1);
+    tracep->declBit(c+74,"idu_to_ifu_ready", false,-1);
+    tracep->declBit(c+80,"csr_to_idu_ready", false,-1);
+    tracep->declBit(c+79,"idu_to_csr_vaild", false,-1);
+    tracep->declBus(c+315,"IDLE", false,-1, 0,0);
+    tracep->declBus(c+316,"WAITING", false,-1, 0,0);
+    tracep->declBit(c+108,"current_state", false,-1);
+    tracep->declBit(c+109,"next_state", false,-1);
+    tracep->declBus(c+72,"inst_reg", false,-1, 31,0);
+    tracep->declBus(c+110,"imm", false,-1, 31,0);
+    tracep->declBus(c+111,"Asel", false,-1, 1,0);
+    tracep->declBus(c+112,"Bsel", false,-1, 2,0);
+    tracep->declBus(c+113,"PCSel", false,-1, 1,0);
+    tracep->declBus(c+114,"ALUSel", false,-1, 4,0);
+    tracep->declBus(c+115,"CMPSel", false,-1, 2,0);
+    tracep->declBit(c+116,"ebreak", false,-1);
+    tracep->declBit(c+117,"inst_b", false,-1);
     tracep->declBus(c+118,"opcode", false,-1, 6,0);
     tracep->declBus(c+119,"funct3", false,-1, 2,0);
     tracep->declBus(c+120,"raw_rd", false,-1, 4,0);
@@ -355,7 +415,7 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__idu__0(Vtop___024roo
     tracep->declBit(c+173,"inst_type_r", false,-1);
     tracep->declBit(c+174,"inst_type_i", false,-1);
     tracep->declBit(c+175,"inst_type_s", false,-1);
-    tracep->declBit(c+115,"inst_type_b", false,-1);
+    tracep->declBit(c+117,"inst_type_b", false,-1);
     tracep->declBit(c+176,"inst_type_u", false,-1);
     tracep->declBit(c+177,"inst_type_j", false,-1);
     tracep->declBit(c+178,"load", false,-1);
@@ -414,77 +474,41 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__register__0(Vtop___0
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+316,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBus(c+48,"wdata", false,-1, 31,0);
-    tracep->declBus(c+39,"waddr", false,-1, 4,0);
-    tracep->declBit(c+44,"wen", false,-1);
-    tracep->declBus(c+40,"raddr1", false,-1, 4,0);
-    tracep->declBus(c+42,"rdata1", false,-1, 31,0);
-    tracep->declBus(c+41,"raddr2", false,-1, 4,0);
-    tracep->declBus(c+43,"rdata2", false,-1, 31,0);
+    tracep->declBus(c+309,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBus(c+53,"wdata", false,-1, 31,0);
+    tracep->declBus(c+40,"waddr", false,-1, 4,0);
+    tracep->declBit(c+45,"wen", false,-1);
+    tracep->declBus(c+41,"raddr1", false,-1, 4,0);
+    tracep->declBus(c+43,"rdata1", false,-1, 31,0);
+    tracep->declBus(c+42,"raddr2", false,-1, 4,0);
+    tracep->declBus(c+44,"rdata2", false,-1, 31,0);
     for (int i = 0; i < 32; ++i) {
         tracep->declBus(c+224+i*1,"rf", true,(i+0), 31,0);
     }
 }
 
-VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__wb_module__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
+VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__lsu__sram__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__exu__wb_module__0\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__lsu__sram__0\n"); );
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+86,"WBSel", false,-1, 1,0);
-    tracep->declBus(c+264,"alu_result", false,-1, 31,0);
-    tracep->declBus(c+263,"pc", false,-1, 31,0);
-    tracep->declBus(c+96,"memrdata", false,-1, 31,0);
-    tracep->declBus(c+91,"rd_input", false,-1, 4,0);
-    tracep->declBus(c+39,"rd_output", false,-1, 4,0);
-    tracep->declBus(c+48,"wb_data", false,-1, 31,0);
-    tracep->declBit(c+74,"exu_to_wb_valid", false,-1);
-    tracep->declBit(c+75,"wb_to_exu_ready", false,-1);
-    tracep->declBus(c+48,"wb_data_reg", false,-1, 31,0);
-    tracep->declBus(c+39,"rd_output_reg", false,-1, 4,0);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+256,"current_state", false,-1);
-    tracep->declBit(c+257,"next_state", false,-1);
-}
-
-VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__mem__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__exu__mem__0\n"); );
-    // Init
-    const int c = vlSymsp->__Vm_baseCode;
-    // Body
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBus(c+83,"MemRW", false,-1, 1,0);
-    tracep->declBus(c+84,"mask", false,-1, 31,0);
-    tracep->declBus(c+85,"Memload_Extend", false,-1, 1,0);
-    tracep->declBus(c+264,"addr", false,-1, 31,0);
-    tracep->declBus(c+43,"data", false,-1, 31,0);
-    tracep->declBus(c+90,"load_signextern", false,-1, 1,0);
-    tracep->declBit(c+76,"current_state", false,-1);
-    tracep->declBus(c+96,"rdata", false,-1, 31,0);
-    tracep->declBus(c+258,"load_mask", false,-1, 31,0);
-    tracep->declBus(c+259,"rdata_reg", false,-1, 31,0);
-    tracep->declBus(c+260,"read_loaded", false,-1, 31,0);
-    tracep->declBus(c+322,"IDLE", false,-1, 0,0);
-    tracep->declBus(c+323,"WAITING", false,-1, 0,0);
-    tracep->declBit(c+76,"exu_state_WATING", false,-1);
-    tracep->declBit(c+261,"sram_wen", false,-1);
-    tracep->declBit(c+262,"sram_ren", false,-1);
+    tracep->declBus(c+309,"REG_ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+308,"ADDR_WIDTH", false,-1, 31,0);
+    tracep->declBit(c+259,"clk", false,-1);
+    tracep->declBit(c+260,"rst", false,-1);
+    tracep->declBit(c+86,"wen", false,-1);
+    tracep->declBit(c+87,"ren", false,-1);
+    tracep->declBus(c+50,"wmask", false,-1, 31,0);
+    tracep->declBus(c+257,"waddr", false,-1, 31,0);
+    tracep->declBus(c+44,"wdata", false,-1, 31,0);
+    tracep->declBus(c+257,"raddr", false,-1, 31,0);
+    tracep->declBus(c+84,"rdata", false,-1, 31,0);
+    tracep->declBus(c+84,"rdata_reg", false,-1, 31,0);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__alu__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -494,15 +518,15 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__alu__0(Vtop___0
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+316,"ALUSEL_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+265,"num1", false,-1, 31,0);
-    tracep->declBus(c+94,"num2", false,-1, 31,0);
-    tracep->declBus(c+82,"alu_sel", false,-1, 4,0);
-    tracep->declBus(c+264,"result", false,-1, 31,0);
-    tracep->declQuad(c+310,"mul_high_result_unsigned", false,-1, 63,0);
-    tracep->declQuad(c+312,"mul_high_result_signed", false,-1, 63,0);
-    tracep->declBus(c+314,"sra", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+309,"ALUSEL_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+258,"num1", false,-1, 31,0);
+    tracep->declBus(c+99,"num2", false,-1, 31,0);
+    tracep->declBus(c+93,"alu_sel", false,-1, 4,0);
+    tracep->declBus(c+257,"result", false,-1, 31,0);
+    tracep->declQuad(c+303,"mul_high_result_unsigned", false,-1, 63,0);
+    tracep->declQuad(c+305,"mul_high_result_signed", false,-1, 63,0);
+    tracep->declBus(c+307,"sra", false,-1, 31,0);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__cmp__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -512,34 +536,12 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__cmp__0(Vtop___0
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+317,"CMPSEL_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+42,"num1", false,-1, 31,0);
-    tracep->declBus(c+43,"num2", false,-1, 31,0);
-    tracep->declBus(c+79,"cmp_sel", false,-1, 2,0);
-    tracep->declBit(c+95,"result", false,-1);
-}
-
-VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__top__exu__mem__sram__0(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_init_sub__TOP__top__exu__mem__sram__0\n"); );
-    // Init
-    const int c = vlSymsp->__Vm_baseCode;
-    // Body
-    tracep->declBus(c+316,"REG_ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"DATA_WIDTH", false,-1, 31,0);
-    tracep->declBus(c+315,"ADDR_WIDTH", false,-1, 31,0);
-    tracep->declBit(c+266,"clk", false,-1);
-    tracep->declBit(c+267,"rst", false,-1);
-    tracep->declBit(c+261,"wen", false,-1);
-    tracep->declBit(c+262,"ren", false,-1);
-    tracep->declBus(c+84,"wmask", false,-1, 31,0);
-    tracep->declBus(c+264,"waddr", false,-1, 31,0);
-    tracep->declBus(c+43,"wdata", false,-1, 31,0);
-    tracep->declBus(c+264,"raddr", false,-1, 31,0);
-    tracep->declBus(c+259,"rdata", false,-1, 31,0);
-    tracep->declBus(c+259,"rdata_reg", false,-1, 31,0);
+    tracep->declBus(c+308,"DATA_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+310,"CMPSEL_WIDTH", false,-1, 31,0);
+    tracep->declBus(c+43,"num1", false,-1, 31,0);
+    tracep->declBus(c+44,"num2", false,-1, 31,0);
+    tracep->declBus(c+90,"cmp_sel", false,-1, 2,0);
+    tracep->declBit(c+100,"result", false,-1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -557,14 +559,6 @@ VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, Verilat
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("cmp ");
     Vtop___024root__trace_init_sub__TOP__top__exu__cmp__0(vlSelf, tracep);
-    tracep->popNamePrefix(1);
-    tracep->pushNamePrefix("mem ");
-    Vtop___024root__trace_init_sub__TOP__top__exu__mem__0(vlSelf, tracep);
-    tracep->pushNamePrefix("sram ");
-    Vtop___024root__trace_init_sub__TOP__top__exu__mem__sram__0(vlSelf, tracep);
-    tracep->popNamePrefix(2);
-    tracep->pushNamePrefix("wb_module ");
-    Vtop___024root__trace_init_sub__TOP__top__exu__wb_module__0(vlSelf, tracep);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("idu ");
     Vtop___024root__trace_init_sub__TOP__top__idu__0(vlSelf, tracep);
@@ -572,9 +566,14 @@ VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, Verilat
     tracep->pushNamePrefix("ifu ");
     Vtop___024root__trace_init_sub__TOP__top__ifu__0(vlSelf, tracep);
     tracep->popNamePrefix(1);
-    tracep->pushNamePrefix("lsu_sram ");
-    Vtop___024root__trace_init_sub__TOP__top__lsu_sram__0(vlSelf, tracep);
+    tracep->pushNamePrefix("inst_sram ");
+    Vtop___024root__trace_init_sub__TOP__top__inst_sram__0(vlSelf, tracep);
     tracep->popNamePrefix(1);
+    tracep->pushNamePrefix("lsu ");
+    Vtop___024root__trace_init_sub__TOP__top__lsu__0(vlSelf, tracep);
+    tracep->pushNamePrefix("sram ");
+    Vtop___024root__trace_init_sub__TOP__top__lsu__sram__0(vlSelf, tracep);
+    tracep->popNamePrefix(2);
     tracep->pushNamePrefix("modcsr ");
     Vtop___024root__trace_init_sub__TOP__top__modcsr__0(vlSelf, tracep);
     tracep->popNamePrefix(1);
@@ -583,6 +582,9 @@ VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, Verilat
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("register ");
     Vtop___024root__trace_init_sub__TOP__top__register__0(vlSelf, tracep);
+    tracep->popNamePrefix(1);
+    tracep->pushNamePrefix("wb_module ");
+    Vtop___024root__trace_init_sub__TOP__top__wb_module__0(vlSelf, tracep);
     tracep->popNamePrefix(2);
 }
 
@@ -656,231 +658,264 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
     bufp->fullIData(oldp+36,(vlSymsp->TOP__top__modcsr.__PVT__mtvec),32);
     bufp->fullBit(oldp+37,(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready));
     bufp->fullBit(oldp+38,(vlSymsp->TOP__top__mpc.__PVT__pc_current_state));
-    bufp->fullCData(oldp+39,(vlSymsp->TOP__top__exu__wb_module.__PVT__rd_output_reg),5);
-    bufp->fullCData(oldp+40,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                       >> 0xfU))),5);
+    bufp->fullCData(oldp+39,((((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                               | (0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)))
+                               ? 0U : (0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                >> 7U)))),5);
+    bufp->fullCData(oldp+40,(vlSymsp->TOP__top__wb_module.__PVT__rd_output_reg),5);
     bufp->fullCData(oldp+41,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                       >> 0xfU))),5);
+    bufp->fullCData(oldp+42,((0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x14U))),5);
-    bufp->fullIData(oldp+42,(vlSymsp->TOP__top__register.__PVT__rdata1),32);
-    bufp->fullIData(oldp+43,(vlSymsp->TOP__top__register.__PVT__rdata2),32);
-    bufp->fullBit(oldp+44,(((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+    bufp->fullIData(oldp+43,(vlSymsp->TOP__top__register.__PVT__rdata1),32);
+    bufp->fullIData(oldp+44,(vlSymsp->TOP__top__register.__PVT__rdata2),32);
+    bufp->fullBit(oldp+45,(((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                             | (((~ ((~ (IData)(vlSymsp->TOP__top__idu.__PVT__csrw)) 
                                     & (IData)(vlSymsp->TOP__top__idu.__PVT__system))) 
                                 & (IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_i)) 
                                | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                   | (0x6fU == (0x7fU 
                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))))));
-    bufp->fullWData(oldp+45,(vlSymsp->TOP__top__idu.__PVT__exu_ctrl),94);
-    bufp->fullIData(oldp+48,(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_data_reg),32);
-    bufp->fullCData(oldp+49,(((0U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                            >> 0xeU)))
-                               ? (1U & ((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                         >> 2U) & (
-                                                   (0U 
+    bufp->fullQData(oldp+46,(vlSymsp->TOP__top__idu.__PVT__exu_ctrl),49);
+    bufp->fullCData(oldp+48,(vlSymsp->TOP__top__idu.__PVT__MemRW),2);
+    bufp->fullCData(oldp+49,((((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                               | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
+                                  | (0x63U == (0x7fU 
+                                               & vlSymsp->TOP__top__ifu.__PVT__inst))))
+                               ? 0U : (((0x6fU == (0x7fU 
+                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                        | (IData)(vlSymsp->TOP__top__idu.__PVT__jalr))
+                                        ? 1U : (((0x23U 
+                                                  == 
+                                                  (0x7fU 
+                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                 | (IData)(vlSymsp->TOP__top__idu.__PVT__load))
+                                                 ? 2U
+                                                 : 0U)))),2);
+    bufp->fullIData(oldp+50,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h298a5130__0)
+                               ? 0xffU : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hdce3a0c4__0)
+                                           ? 0xffffU
+                                           : 0xffffffffU))),32);
+    bufp->fullCData(oldp+51,(vlSymsp->TOP__top__idu.__PVT__Memload_Extend),2);
+    bufp->fullCData(oldp+52,(vlSymsp->TOP__top__idu.__PVT__load_signextern),2);
+    bufp->fullIData(oldp+53,(vlSymsp->TOP__top__wb_module.__PVT__wb_data_reg),32);
+    bufp->fullCData(oldp+54,(((0U == (3U & (IData)(
+                                                   (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                    >> 0xaU))))
+                               ? (1U & ((IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl) 
+                                        & ((0U == (7U 
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 2U))))
+                                            ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                               == vlSymsp->TOP__top__register.__PVT__rdata2)
+                                            : ((1U 
+                                                == 
+                                                (7U 
+                                                 & (IData)(
+                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                            >> 2U))))
+                                                ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                                   != vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                : (
+                                                   (2U 
                                                     == 
                                                     (7U 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                        >> 4U)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 2U))))
                                                     ? 
-                                                   (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                    == vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                   VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                     : 
-                                                   ((1U 
+                                                   ((3U 
                                                      == 
                                                      (7U 
-                                                      & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                         >> 4U)))
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 2U))))
                                                      ? 
-                                                    (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                     != vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                    VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
                                                      : 
-                                                    ((2U 
+                                                    ((4U 
                                                       == 
                                                       (7U 
-                                                       & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                          >> 4U)))
+                                                       & (IData)(
+                                                                 (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                  >> 2U))))
                                                       ? 
-                                                     VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                     (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                                      < vlSymsp->TOP__top__register.__PVT__rdata2)
                                                       : 
-                                                     ((3U 
+                                                     ((5U 
                                                        == 
                                                        (7U 
-                                                        & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                           >> 4U)))
+                                                        & (IData)(
+                                                                  (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                   >> 2U))))
                                                        ? 
-                                                      VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                       : 
-                                                      ((4U 
-                                                        == 
-                                                        (7U 
-                                                         & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                            >> 4U)))
-                                                        ? 
-                                                       (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                        < vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                        : 
-                                                       ((5U 
-                                                         == 
-                                                         (7U 
-                                                          & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                             >> 4U)))
-                                                         ? 
-                                                        (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                         >= vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                         : 0U))))))))
-                               : ((1U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                >> 0xeU)))
+                                                      (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                                       >= vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                       : 0U))))))))
+                               : ((1U == (3U & (IData)(
+                                                       (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                        >> 0xaU))))
                                    ? 1U : ((2U == (3U 
-                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                      >> 0xeU)))
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 0xaU))))
                                             ? 2U : 3U)))),2);
-    bufp->fullBit(oldp+50,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+    bufp->fullIData(oldp+55,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
+                               ? (((- (IData)((1U & 
+                                               (vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg 
+                                                >> 7U)))) 
+                                   << 8U) | (0xffU 
+                                             & vlSymsp->TOP__top__lsu.__PVT__read_loaded))
+                               : ((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
+                                   ? (((- (IData)((1U 
+                                                   & (vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg 
+                                                      >> 0xfU)))) 
+                                       << 0x10U) | 
+                                      (0xffffU & vlSymsp->TOP__top__lsu.__PVT__read_loaded))
+                                   : ((2U == (IData)(vlSymsp->TOP__top__idu.__PVT__load_signextern))
+                                       ? vlSymsp->TOP__top__lsu.__PVT__read_loaded
+                                       : 0U)))),32);
+    bufp->fullBit(oldp+56,(vlSymsp->TOP__top__exu.__PVT__current_state));
+    bufp->fullBit(oldp+57,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                             & (0x300U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x14U)))));
-    bufp->fullBit(oldp+51,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+    bufp->fullBit(oldp+58,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                              & (0x342U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))) 
                             | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))));
-    bufp->fullBit(oldp+52,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+    bufp->fullBit(oldp+59,((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                              & (0x341U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x14U))) 
                             | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))));
-    bufp->fullBit(oldp+53,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
+    bufp->fullBit(oldp+60,(((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
                             & (0x305U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                           >> 0x14U)))));
-    bufp->fullCData(oldp+54,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+    bufp->fullCData(oldp+61,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                ? 0U : 1U)),2);
-    bufp->fullCData(oldp+55,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+    bufp->fullCData(oldp+62,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                ? 0U : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                         ? 1U : 2U))),2);
-    bufp->fullCData(oldp+56,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
+    bufp->fullCData(oldp+63,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                ? 0U : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hfa1de16c__0)
                                         ? 1U : 3U))),2);
-    bufp->fullWData(oldp+57,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata),128);
-    bufp->fullIData(oldp+61,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]),32);
-    bufp->fullIData(oldp+62,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[0U]),32);
-    bufp->fullQData(oldp+63,(vlSymsp->TOP__top__idu.__PVT__csr_need_data),64);
-    bufp->fullIData(oldp+65,(vlSymsp->TOP__top__ifu.__PVT__inst),32);
-    bufp->fullIData(oldp+66,(vlSymsp->TOP__top__lsu_sram.__PVT__rdata),32);
-    bufp->fullBit(oldp+67,(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready));
-    bufp->fullBit(oldp+68,(vlSymsp->TOP__top__ifu.__PVT__vaild));
-    bufp->fullBit(oldp+69,(vlSymsp->TOP__top__exu.__PVT__exu_to_pc_valid));
-    bufp->fullBit(oldp+70,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
-    bufp->fullBit(oldp+71,(vlSymsp->TOP__top__exu.__PVT__exu_to_csr_ready));
-    bufp->fullBit(oldp+72,(vlSymsp->TOP__top__idu.__PVT__idu_to_csr_vaild));
-    bufp->fullBit(oldp+73,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready));
-    bufp->fullBit(oldp+74,(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid));
-    bufp->fullBit(oldp+75,(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_to_exu_ready));
-    bufp->fullBit(oldp+76,(vlSymsp->TOP__top__exu.__PVT__current_state));
-    bufp->fullBit(oldp+77,(((IData)(vlSymsp->TOP__top__exu.__PVT__current_state)
+    bufp->fullWData(oldp+64,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata),128);
+    bufp->fullIData(oldp+68,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[1U]),32);
+    bufp->fullIData(oldp+69,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[0U]),32);
+    bufp->fullQData(oldp+70,(vlSymsp->TOP__top__idu.__PVT__csr_need_data),64);
+    bufp->fullIData(oldp+72,(vlSymsp->TOP__top__ifu.__PVT__inst),32);
+    bufp->fullIData(oldp+73,(vlSymsp->TOP__top__inst_sram.__PVT__rdata),32);
+    bufp->fullBit(oldp+74,(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready));
+    bufp->fullBit(oldp+75,(vlSymsp->TOP__top__ifu.__PVT__vaild));
+    bufp->fullBit(oldp+76,(vlSymsp->TOP__top__exu.__PVT__exu_to_pc_valid));
+    bufp->fullBit(oldp+77,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
+    bufp->fullBit(oldp+78,(vlSymsp->TOP__top__exu.__PVT__exu_to_csr_ready));
+    bufp->fullBit(oldp+79,(vlSymsp->TOP__top__idu.__PVT__idu_to_csr_vaild));
+    bufp->fullBit(oldp+80,(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready));
+    bufp->fullBit(oldp+81,(vlSymsp->TOP__top__wb_module.__PVT__wb_to_exu_ready));
+    bufp->fullBit(oldp+82,(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid));
+    bufp->fullIData(oldp+83,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__Memload_Extend))
+                               ? 0xffU : ((2U == (IData)(vlSymsp->TOP__top__idu.__PVT__Memload_Extend))
+                                           ? 0xffffU
+                                           : 0xffffffffU))),32);
+    bufp->fullIData(oldp+84,(vlSymsp->TOP__top__lsu__sram.__PVT__rdata_reg),32);
+    bufp->fullIData(oldp+85,(vlSymsp->TOP__top__lsu.__PVT__read_loaded),32);
+    bufp->fullBit(oldp+86,(((1U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
+                            & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))));
+    bufp->fullBit(oldp+87,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
+                            & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state))));
+    bufp->fullBit(oldp+88,(((IData)(vlSymsp->TOP__top__exu.__PVT__current_state)
                              ? ((IData)(vlSymsp->TOP__top__exu.__PVT__current_state) 
                                 & (~ ((IData)(vlSymsp->TOP__top__mpc.__PVT__pc_to_exu_ready) 
-                                      & (IData)(vlSymsp->TOP__top__exu__wb_module.__PVT__wb_to_exu_ready))))
+                                      & (IData)(vlSymsp->TOP__top__wb_module.__PVT__wb_to_exu_ready))))
                              : (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild))));
-    bufp->fullIData(oldp+78,(((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[2U] 
-                               << 7U) | (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                         >> 0x19U))),32);
-    bufp->fullCData(oldp+79,((7U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                    >> 4U))),3);
-    bufp->fullCData(oldp+80,((3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 0x17U))),2);
-    bufp->fullCData(oldp+81,((7U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 0x14U))),3);
-    bufp->fullCData(oldp+82,((0x1fU & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                       >> 9U))),5);
-    bufp->fullCData(oldp+83,((3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 0x12U))),2);
-    bufp->fullIData(oldp+84,(((vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                               << 0x19U) | (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                            >> 7U))),32);
-    bufp->fullCData(oldp+85,((3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 7U))),2);
-    bufp->fullCData(oldp+86,((3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 0x10U))),2);
-    bufp->fullCData(oldp+87,((3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                    >> 0xeU))),2);
-    bufp->fullBit(oldp+88,(vlSymsp->TOP__top__exu.__PVT__ebreak));
-    bufp->fullBit(oldp+89,((1U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                  >> 2U))));
-    bufp->fullCData(oldp+90,((3U & vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U])),2);
-    bufp->fullCData(oldp+91,((0x1fU & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[2U] 
-                                       >> 0x19U))),5);
-    bufp->fullIData(oldp+92,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]),32);
-    bufp->fullIData(oldp+93,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]),32);
-    bufp->fullIData(oldp+94,(vlSymsp->TOP__top__exu.__PVT__alu_input2),32);
-    bufp->fullBit(oldp+95,((1U & ((0U == (7U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                >> 4U)))
-                                   ? (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                      == vlSymsp->TOP__top__register.__PVT__rdata2)
-                                   : ((1U == (7U & 
-                                              (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                               >> 4U)))
-                                       ? (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                          != vlSymsp->TOP__top__register.__PVT__rdata2)
-                                       : ((2U == (7U 
-                                                  & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                     >> 4U)))
-                                           ? VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
-                                           : ((3U == 
-                                               (7U 
-                                                & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                   >> 4U)))
-                                               ? VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
-                                               : ((4U 
-                                                   == 
-                                                   (7U 
-                                                    & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                       >> 4U)))
-                                                   ? 
-                                                  (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                   < vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                   : 
-                                                  ((5U 
+    bufp->fullIData(oldp+89,((IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                      >> 0x11U))),32);
+    bufp->fullCData(oldp+90,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                            >> 2U)))),3);
+    bufp->fullCData(oldp+91,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                            >> 0xfU)))),2);
+    bufp->fullCData(oldp+92,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                            >> 0xcU)))),3);
+    bufp->fullCData(oldp+93,((0x1fU & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                               >> 5U)))),5);
+    bufp->fullCData(oldp+94,((3U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                            >> 0xaU)))),2);
+    bufp->fullBit(oldp+95,(vlSymsp->TOP__top__exu.__PVT__ebreak));
+    bufp->fullBit(oldp+96,((1U & (IData)(vlSymsp->TOP__top__idu.__PVT__exu_ctrl))));
+    bufp->fullIData(oldp+97,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[3U]),32);
+    bufp->fullIData(oldp+98,(vlSymsp->TOP__top__modcsr.__PVT__csr_rdata[2U]),32);
+    bufp->fullIData(oldp+99,(vlSymsp->TOP__top__exu.__PVT__alu_input2),32);
+    bufp->fullBit(oldp+100,((1U & ((0U == (7U & (IData)(
+                                                        (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                         >> 2U))))
+                                    ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                       == vlSymsp->TOP__top__register.__PVT__rdata2)
+                                    : ((1U == (7U & (IData)(
+                                                            (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                             >> 2U))))
+                                        ? (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                           != vlSymsp->TOP__top__register.__PVT__rdata2)
+                                        : ((2U == (7U 
+                                                   & (IData)(
+                                                             (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                              >> 2U))))
+                                            ? VL_LTS_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
+                                            : ((3U 
+                                                == 
+                                                (7U 
+                                                 & (IData)(
+                                                           (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                            >> 2U))))
+                                                ? VL_GTES_III(32, vlSymsp->TOP__top__register.__PVT__rdata1, vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                : (
+                                                   (4U 
                                                     == 
                                                     (7U 
-                                                     & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U] 
-                                                        >> 4U)))
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                >> 2U))))
                                                     ? 
                                                    (vlSymsp->TOP__top__register.__PVT__rdata1 
-                                                    >= vlSymsp->TOP__top__register.__PVT__rdata2)
-                                                    : 0U)))))))));
-    bufp->fullIData(oldp+96,(((0U == (3U & vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U]))
-                               ? (((- (IData)((1U & 
-                                               (vlSymsp->TOP__top__exu__mem__sram.__PVT__rdata_reg 
-                                                >> 7U)))) 
-                                   << 8U) | (0xffU 
-                                             & vlSymsp->TOP__top__exu__mem.__PVT__read_loaded))
-                               : ((1U == (3U & vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U]))
-                                   ? (((- (IData)((1U 
-                                                   & (vlSymsp->TOP__top__exu__mem__sram.__PVT__rdata_reg 
-                                                      >> 0xfU)))) 
-                                       << 0x10U) | 
-                                      (0xffffU & vlSymsp->TOP__top__exu__mem.__PVT__read_loaded))
-                                   : ((2U == (3U & 
-                                              vlSymsp->TOP__top__idu.__PVT__exu_ctrl[0U]))
-                                       ? vlSymsp->TOP__top__exu__mem.__PVT__read_loaded
-                                       : 0U)))),32);
-    bufp->fullBit(oldp+97,(vlSymsp->TOP__top__modcsr.__PVT__current_state));
-    bufp->fullBit(oldp+98,(vlSymsp->TOP__top__modcsr.__PVT__next_state));
-    bufp->fullIData(oldp+99,((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)),32);
-    bufp->fullIData(oldp+100,((IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
+                                                    < vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                    : 
+                                                   ((5U 
+                                                     == 
+                                                     (7U 
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
+                                                                 >> 2U))))
+                                                     ? 
+                                                    (vlSymsp->TOP__top__register.__PVT__rdata1 
+                                                     >= vlSymsp->TOP__top__register.__PVT__rdata2)
+                                                     : 0U)))))))));
+    bufp->fullBit(oldp+101,(vlSymsp->TOP__top__modcsr.__PVT__current_state));
+    bufp->fullBit(oldp+102,(vlSymsp->TOP__top__modcsr.__PVT__next_state));
+    bufp->fullIData(oldp+103,((IData)(vlSymsp->TOP__top__idu.__PVT__csr_need_data)),32);
+    bufp->fullIData(oldp+104,((IData)((vlSymsp->TOP__top__idu.__PVT__csr_need_data 
                                        >> 0x20U))),32);
-    bufp->fullBit(oldp+101,(((~ (IData)(vlSymsp->TOP__top__mpc.__PVT__pc_current_state)) 
+    bufp->fullBit(oldp+105,(((~ (IData)(vlSymsp->TOP__top__mpc.__PVT__pc_current_state)) 
                              & (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_pc_valid))));
-    bufp->fullBit(oldp+102,(vlSymsp->TOP__top__idu.__PVT__current_state));
-    bufp->fullBit(oldp+103,(((IData)(vlSymsp->TOP__top__idu.__PVT__current_state)
+    bufp->fullBit(oldp+106,(vlSymsp->TOP__top__wb_module.__PVT__current_state));
+    bufp->fullBit(oldp+107,(((~ (IData)(vlSymsp->TOP__top__wb_module.__PVT__current_state)) 
+                             & (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid))));
+    bufp->fullBit(oldp+108,(vlSymsp->TOP__top__idu.__PVT__current_state));
+    bufp->fullBit(oldp+109,(((IData)(vlSymsp->TOP__top__idu.__PVT__current_state)
                               ? ((IData)(vlSymsp->TOP__top__idu.__PVT__current_state) 
                                  & (~ (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready)))
                               : (IData)(vlSymsp->TOP__top__ifu.__PVT__vaild))));
-    bufp->fullIData(oldp+104,(vlSymsp->TOP__top__idu.__PVT__imm),32);
-    bufp->fullCData(oldp+105,((((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
+    bufp->fullIData(oldp+110,(vlSymsp->TOP__top__idu.__PVT__imm),32);
+    bufp->fullCData(oldp+111,((((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                 | ((0x63U == (0x7fU 
                                               & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                    | (0x6fU == (0x7fU 
                                                 & vlSymsp->TOP__top__ifu.__PVT__inst))))
                                 ? 1U : ((IData)(vlSymsp->TOP__top__idu.__PVT__csrw)
                                          ? 2U : 0U))),2);
-    bufp->fullCData(oldp+106,((((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+    bufp->fullCData(oldp+112,((((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
                                 | (((~ (IData)(vlSymsp->TOP__top__idu.__PVT__system)) 
                                     & (IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_i)) 
                                    | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
@@ -910,25 +945,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
                                                      >> 0x14U))
                                                     ? 5U
                                                     : 0U)))))),3);
-    bufp->fullCData(oldp+107,(((0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                ? 1U : ((3U == (0x7fU 
-                                                & vlSymsp->TOP__top__ifu.__PVT__inst))
-                                         ? 0U : 2U))),2);
-    bufp->fullCData(oldp+108,((((0x33U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
-                                   | (0x63U == (0x7fU 
-                                                & vlSymsp->TOP__top__ifu.__PVT__inst))))
-                                ? 0U : (((0x6fU == 
-                                          (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                         | (IData)(vlSymsp->TOP__top__idu.__PVT__jalr))
-                                         ? 1U : (((0x23U 
-                                                   == 
-                                                   (0x7fU 
-                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                                  | (IData)(vlSymsp->TOP__top__idu.__PVT__load))
-                                                  ? 2U
-                                                  : 0U)))),2);
-    bufp->fullCData(oldp+109,((((IData)(vlSymsp->TOP__top__idu.__PVT__jalr) 
+    bufp->fullCData(oldp+113,((((IData)(vlSymsp->TOP__top__idu.__PVT__jalr) 
                                 | (IData)((0x6fU == 
                                            (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))))
                                 ? 1U : ((IData)(vlSymsp->TOP__top__idu.__PVT__ecall)
@@ -939,7 +956,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
                                                       >> 0x14U)))
                                                   ? 2U
                                                   : 0U)))),2);
-    bufp->fullCData(oldp+110,(((((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
+    bufp->fullCData(oldp+114,(((((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h93711e12__0) 
                                  & (0U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                            >> 0x19U))) 
                                 | (((IData)(vlSymsp->TOP__top__idu.__PVT__op_imm) 
@@ -1049,16 +1066,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
                                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                           ? 0x15U
                                                           : 0U)))))))))))),5);
-    bufp->fullCData(oldp+111,((((IData)(vlSymsp->TOP__top__idu.__PVT__load) 
-                                & (IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h298a5130__0))
-                                ? 1U : (((IData)(vlSymsp->TOP__top__idu.__PVT__load) 
-                                         & (IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hdce3a0c4__0))
-                                         ? 2U : 0U))),2);
-    bufp->fullIData(oldp+112,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h298a5130__0)
-                                ? 0xffU : ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_hdce3a0c4__0)
-                                            ? 0xffffU
-                                            : 0xffffffffU))),32);
-    bufp->fullCData(oldp+113,(((IData)((0x63U == (0x707fU 
+    bufp->fullCData(oldp+115,(((IData)((0x63U == (0x707fU 
                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                 ? 0U : ((IData)((0x1063U 
                                                  == 
@@ -1092,22 +1100,10 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
                                                               & vlSymsp->TOP__top__ifu.__PVT__inst)))
                                                      ? 5U
                                                      : 0U))))))),3);
-    bufp->fullBit(oldp+114,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
+    bufp->fullBit(oldp+116,(((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_h23370bb6__0) 
                              & (1U == (vlSymsp->TOP__top__ifu.__PVT__inst 
                                        >> 0x14U)))));
-    bufp->fullBit(oldp+115,((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
-    bufp->fullCData(oldp+116,((((IData)(vlSymsp->TOP__top__idu.__PVT__load) 
-                                & (0U == (0x7000U & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                ? 0U : (((IData)(vlSymsp->TOP__top__idu.__PVT__load) 
-                                         & (0x1000U 
-                                            == (0x7000U 
-                                                & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                         ? 1U : 2U))),2);
-    bufp->fullCData(oldp+117,((((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)) 
-                                | (0x23U == (0x7fU 
-                                             & vlSymsp->TOP__top__ifu.__PVT__inst)))
-                                ? 0U : (0x1fU & (vlSymsp->TOP__top__ifu.__PVT__inst 
-                                                 >> 7U)))),5);
+    bufp->fullBit(oldp+117,((0x63U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst))));
     bufp->fullCData(oldp+118,((0x7fU & vlSymsp->TOP__top__ifu.__PVT__inst)),7);
     bufp->fullCData(oldp+119,((7U & (vlSymsp->TOP__top__ifu.__PVT__inst 
                                      >> 0xcU))),3);
@@ -1357,90 +1353,73 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
     bufp->fullIData(oldp+253,(vlSymsp->TOP__top__register.__PVT__rf[29]),32);
     bufp->fullIData(oldp+254,(vlSymsp->TOP__top__register.__PVT__rf[30]),32);
     bufp->fullIData(oldp+255,(vlSymsp->TOP__top__register.__PVT__rf[31]),32);
-    bufp->fullBit(oldp+256,(vlSymsp->TOP__top__exu__wb_module.__PVT__current_state));
-    bufp->fullBit(oldp+257,(((~ (IData)(vlSymsp->TOP__top__exu__wb_module.__PVT__current_state)) 
-                             & (IData)(vlSymsp->TOP__top__exu.__PVT__exu_to_wb_valid))));
-    bufp->fullIData(oldp+258,(((1U == (3U & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                             >> 7U)))
-                                ? 0xffU : ((2U == (3U 
-                                                   & (vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U] 
-                                                      >> 7U)))
-                                            ? 0xffffU
-                                            : 0xffffffffU))),32);
-    bufp->fullIData(oldp+259,(vlSymsp->TOP__top__exu__mem__sram.__PVT__rdata_reg),32);
-    bufp->fullIData(oldp+260,(vlSymsp->TOP__top__exu__mem.__PVT__read_loaded),32);
-    bufp->fullBit(oldp+261,((IData)(((0x40000U == (0xc0000U 
-                                                   & vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U])) 
-                                     & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state)))));
-    bufp->fullBit(oldp+262,((IData)(((0U == (0xc0000U 
-                                             & vlSymsp->TOP__top__idu.__PVT__exu_ctrl[1U])) 
-                                     & (IData)(vlSymsp->TOP__top__exu.__PVT__current_state)))));
-    bufp->fullIData(oldp+263,(vlSymsp->TOP__top__mpc.__PVT__curr_pc),32);
-    bufp->fullIData(oldp+264,(vlSymsp->TOP__top__exu__alu.__PVT__result),32);
-    bufp->fullIData(oldp+265,(vlSymsp->TOP__top__exu.__PVT__alu_input1),32);
-    bufp->fullBit(oldp+266,(vlSelf->clk));
-    bufp->fullBit(oldp+267,(vlSelf->rst));
-    bufp->fullIData(oldp+268,(vlSelf->pc),32);
-    bufp->fullIData(oldp+269,(vlSelf->rf[0]),32);
-    bufp->fullIData(oldp+270,(vlSelf->rf[1]),32);
-    bufp->fullIData(oldp+271,(vlSelf->rf[2]),32);
-    bufp->fullIData(oldp+272,(vlSelf->rf[3]),32);
-    bufp->fullIData(oldp+273,(vlSelf->rf[4]),32);
-    bufp->fullIData(oldp+274,(vlSelf->rf[5]),32);
-    bufp->fullIData(oldp+275,(vlSelf->rf[6]),32);
-    bufp->fullIData(oldp+276,(vlSelf->rf[7]),32);
-    bufp->fullIData(oldp+277,(vlSelf->rf[8]),32);
-    bufp->fullIData(oldp+278,(vlSelf->rf[9]),32);
-    bufp->fullIData(oldp+279,(vlSelf->rf[10]),32);
-    bufp->fullIData(oldp+280,(vlSelf->rf[11]),32);
-    bufp->fullIData(oldp+281,(vlSelf->rf[12]),32);
-    bufp->fullIData(oldp+282,(vlSelf->rf[13]),32);
-    bufp->fullIData(oldp+283,(vlSelf->rf[14]),32);
-    bufp->fullIData(oldp+284,(vlSelf->rf[15]),32);
-    bufp->fullIData(oldp+285,(vlSelf->rf[16]),32);
-    bufp->fullIData(oldp+286,(vlSelf->rf[17]),32);
-    bufp->fullIData(oldp+287,(vlSelf->rf[18]),32);
-    bufp->fullIData(oldp+288,(vlSelf->rf[19]),32);
-    bufp->fullIData(oldp+289,(vlSelf->rf[20]),32);
-    bufp->fullIData(oldp+290,(vlSelf->rf[21]),32);
-    bufp->fullIData(oldp+291,(vlSelf->rf[22]),32);
-    bufp->fullIData(oldp+292,(vlSelf->rf[23]),32);
-    bufp->fullIData(oldp+293,(vlSelf->rf[24]),32);
-    bufp->fullIData(oldp+294,(vlSelf->rf[25]),32);
-    bufp->fullIData(oldp+295,(vlSelf->rf[26]),32);
-    bufp->fullIData(oldp+296,(vlSelf->rf[27]),32);
-    bufp->fullIData(oldp+297,(vlSelf->rf[28]),32);
-    bufp->fullIData(oldp+298,(vlSelf->rf[29]),32);
-    bufp->fullIData(oldp+299,(vlSelf->rf[30]),32);
-    bufp->fullIData(oldp+300,(vlSelf->rf[31]),32);
-    bufp->fullIData(oldp+301,(vlSelf->mstatus),32);
-    bufp->fullIData(oldp+302,(vlSelf->mcause),32);
-    bufp->fullIData(oldp+303,(vlSelf->mepc),32);
-    bufp->fullIData(oldp+304,(vlSelf->mtvec),32);
-    bufp->fullBit(oldp+305,(vlSelf->pc_to_exu_ready));
-    bufp->fullBit(oldp+306,(vlSelf->pc_current_state));
-    bufp->fullBit(oldp+307,(vlSymsp->TOP__top__ifu.__PVT__current_state));
-    bufp->fullBit(oldp+308,(((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state)
+    bufp->fullIData(oldp+256,(vlSymsp->TOP__top__mpc.__PVT__curr_pc),32);
+    bufp->fullIData(oldp+257,(vlSymsp->TOP__top__exu__alu.__PVT__result),32);
+    bufp->fullIData(oldp+258,(vlSymsp->TOP__top__exu.__PVT__alu_input1),32);
+    bufp->fullBit(oldp+259,(vlSelf->clk));
+    bufp->fullBit(oldp+260,(vlSelf->rst));
+    bufp->fullIData(oldp+261,(vlSelf->pc),32);
+    bufp->fullIData(oldp+262,(vlSelf->rf[0]),32);
+    bufp->fullIData(oldp+263,(vlSelf->rf[1]),32);
+    bufp->fullIData(oldp+264,(vlSelf->rf[2]),32);
+    bufp->fullIData(oldp+265,(vlSelf->rf[3]),32);
+    bufp->fullIData(oldp+266,(vlSelf->rf[4]),32);
+    bufp->fullIData(oldp+267,(vlSelf->rf[5]),32);
+    bufp->fullIData(oldp+268,(vlSelf->rf[6]),32);
+    bufp->fullIData(oldp+269,(vlSelf->rf[7]),32);
+    bufp->fullIData(oldp+270,(vlSelf->rf[8]),32);
+    bufp->fullIData(oldp+271,(vlSelf->rf[9]),32);
+    bufp->fullIData(oldp+272,(vlSelf->rf[10]),32);
+    bufp->fullIData(oldp+273,(vlSelf->rf[11]),32);
+    bufp->fullIData(oldp+274,(vlSelf->rf[12]),32);
+    bufp->fullIData(oldp+275,(vlSelf->rf[13]),32);
+    bufp->fullIData(oldp+276,(vlSelf->rf[14]),32);
+    bufp->fullIData(oldp+277,(vlSelf->rf[15]),32);
+    bufp->fullIData(oldp+278,(vlSelf->rf[16]),32);
+    bufp->fullIData(oldp+279,(vlSelf->rf[17]),32);
+    bufp->fullIData(oldp+280,(vlSelf->rf[18]),32);
+    bufp->fullIData(oldp+281,(vlSelf->rf[19]),32);
+    bufp->fullIData(oldp+282,(vlSelf->rf[20]),32);
+    bufp->fullIData(oldp+283,(vlSelf->rf[21]),32);
+    bufp->fullIData(oldp+284,(vlSelf->rf[22]),32);
+    bufp->fullIData(oldp+285,(vlSelf->rf[23]),32);
+    bufp->fullIData(oldp+286,(vlSelf->rf[24]),32);
+    bufp->fullIData(oldp+287,(vlSelf->rf[25]),32);
+    bufp->fullIData(oldp+288,(vlSelf->rf[26]),32);
+    bufp->fullIData(oldp+289,(vlSelf->rf[27]),32);
+    bufp->fullIData(oldp+290,(vlSelf->rf[28]),32);
+    bufp->fullIData(oldp+291,(vlSelf->rf[29]),32);
+    bufp->fullIData(oldp+292,(vlSelf->rf[30]),32);
+    bufp->fullIData(oldp+293,(vlSelf->rf[31]),32);
+    bufp->fullIData(oldp+294,(vlSelf->mstatus),32);
+    bufp->fullIData(oldp+295,(vlSelf->mcause),32);
+    bufp->fullIData(oldp+296,(vlSelf->mepc),32);
+    bufp->fullIData(oldp+297,(vlSelf->mtvec),32);
+    bufp->fullBit(oldp+298,(vlSelf->pc_to_exu_ready));
+    bufp->fullBit(oldp+299,(vlSelf->pc_current_state));
+    bufp->fullBit(oldp+300,(vlSymsp->TOP__top__ifu.__PVT__current_state));
+    bufp->fullBit(oldp+301,(((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state)
                               ? ((IData)(vlSymsp->TOP__top__ifu.__PVT__current_state) 
                                  & (~ (IData)(vlSymsp->TOP__top__idu.__PVT__idu_to_ifu_ready)))
                               : (vlSymsp->TOP__top__ifu.__PVT__addr_reg 
                                  != vlSymsp->TOP__top__mpc.__PVT__curr_pc))));
-    bufp->fullIData(oldp+309,(vlSymsp->TOP__top__ifu.__PVT__addr_reg),32);
-    bufp->fullQData(oldp+310,(((QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input1)) 
+    bufp->fullIData(oldp+302,(vlSymsp->TOP__top__ifu.__PVT__addr_reg),32);
+    bufp->fullQData(oldp+303,(((QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input1)) 
                                * (QData)((IData)(vlSymsp->TOP__top__exu.__PVT__alu_input2)))),64);
-    bufp->fullQData(oldp+312,(VL_MULS_QQQ(64, VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input1), 
+    bufp->fullQData(oldp+305,(VL_MULS_QQQ(64, VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input1), 
                                           VL_EXTENDS_QI(64,32, vlSymsp->TOP__top__exu.__PVT__alu_input2))),64);
-    bufp->fullIData(oldp+314,(((0x1fU >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
+    bufp->fullIData(oldp+307,(((0x1fU >= vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                 ? VL_SHIFTRS_III(32,32,32, vlSymsp->TOP__top__exu.__PVT__alu_input1, vlSymsp->TOP__top__exu.__PVT__alu_input2)
                                 : (- (vlSymsp->TOP__top__exu.__PVT__alu_input1 
                                       >> 0x1fU)))),32);
-    bufp->fullIData(oldp+315,(0x20U),32);
-    bufp->fullIData(oldp+316,(5U),32);
-    bufp->fullIData(oldp+317,(3U),32);
-    bufp->fullCData(oldp+318,(vlSymsp->TOP__top.__PVT__wdataddr),5);
-    bufp->fullIData(oldp+319,(vlSymsp->TOP__top.__PVT__wdata),32);
-    bufp->fullBit(oldp+320,(vlSymsp->TOP__top.__PVT__exu_to_idu_ready));
-    bufp->fullBit(oldp+321,(vlSymsp->TOP__top.__PVT__idu_to_exu_valid));
-    bufp->fullBit(oldp+322,(0U));
-    bufp->fullBit(oldp+323,(1U));
+    bufp->fullIData(oldp+308,(0x20U),32);
+    bufp->fullIData(oldp+309,(5U),32);
+    bufp->fullIData(oldp+310,(3U),32);
+    bufp->fullCData(oldp+311,(vlSymsp->TOP__top.__PVT__wdataddr),5);
+    bufp->fullIData(oldp+312,(vlSymsp->TOP__top.__PVT__wdata),32);
+    bufp->fullBit(oldp+313,(vlSymsp->TOP__top.__PVT__exu_to_idu_ready));
+    bufp->fullBit(oldp+314,(vlSymsp->TOP__top.__PVT__idu_to_exu_valid));
+    bufp->fullBit(oldp+315,(0U));
+    bufp->fullBit(oldp+316,(1U));
+    bufp->fullCData(oldp+317,(vlSymsp->TOP__top__exu.__PVT__load_signextern),2);
 }
