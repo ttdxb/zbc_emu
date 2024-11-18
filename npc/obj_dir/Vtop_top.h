@@ -34,13 +34,14 @@ class Vtop_top final : public VerilatedModule {
     VL_OUT8(pc_to_exu_ready,0,0);
     VL_OUT8(pc_current_state,0,0);
     CData/*4:0*/ __PVT__wdataddr;
+    CData/*0:0*/ __PVT__exu_to_idu_ready;
+    CData/*0:0*/ __PVT__idu_to_exu_valid;
     VL_OUT(pc,31,0);
     VL_OUT(mstatus,31,0);
     VL_OUT(mcause,31,0);
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __PVT__wdata;
-    IData/*31:0*/ __PVT__mtvec_rdata;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

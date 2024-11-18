@@ -45,8 +45,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	output [DATA_WIDTH-1:0] mepc_rdata,
 	output [DATA_WIDTH-1:0] mtvec_rdata,
 
-	input reg idu_to_exu_valid,
-	output reg exu_to_idu_ready,
+
 	input reg pc_to_exu_ready,
 	output reg exu_to_pc_valid,
 	input reg csr_to_exu_vaild,
@@ -74,7 +73,7 @@ end
 always @(*) begin
     case (current_state)
         IDLE: begin
-            if (idu_to_exu_valid & csr_to_exu_vaild)
+            if (csr_to_exu_vaild)
                 next_state = WAITING;
             else
                 next_state = IDLE;
@@ -94,7 +93,6 @@ end
 // 输出
 always @(posedge clk) begin
     if (rst) begin
-    	exu_to_idu_ready <= 0;
 		exu_to_pc_valid <= 0;
 		exu_to_wb_valid <= 0;
 		exu_to_csr_ready <= 0;
@@ -102,19 +100,17 @@ always @(posedge clk) begin
     end else begin
         case (current_state)
             IDLE: begin
-				exu_to_idu_ready <= 1'b1;
 				exu_to_csr_ready <= 1'b1;
 				exu_to_pc_valid <= 1'b0;
 				exu_to_wb_valid <= 1'b0;
             end
             WAITING: begin
-				exu_to_idu_ready <= 1'b0;
 				exu_to_csr_ready <= 1'b0;
 				exu_to_pc_valid <= 1'b1;
 				exu_to_wb_valid <= 1'b1;
             end
             default: begin
-				exu_to_idu_ready <= 1'b1;
+				exu_to_csr_ready <= 1'b0;
             end
         endcase
     end

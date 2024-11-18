@@ -28,8 +28,6 @@ class Vtop_ysyx_23060196_IDU final : public VerilatedModule {
     VL_OUT8(__PVT__regwen,0,0);
     VL_IN8(__PVT__ifu_to_idu_valid,0,0);
     VL_OUT8(__PVT__idu_to_ifu_ready,0,0);
-    VL_IN8(__PVT__exu_to_idu_ready,0,0);
-    VL_OUT8(__PVT__idu_to_exu_valid,0,0);
     VL_IN8(__PVT__csr_to_idu_ready,0,0);
     VL_OUT8(__PVT__idu_to_csr_vaild,0,0);
     CData/*0:0*/ __PVT__current_state;

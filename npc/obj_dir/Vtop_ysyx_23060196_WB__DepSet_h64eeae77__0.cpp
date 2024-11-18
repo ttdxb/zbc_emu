@@ -13,15 +13,8 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__exu__wb_module
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__exu__wb_module__0\n"); );
     // Body
-    if (vlSymsp->TOP.rst) {
-        vlSelf->__PVT__wb_to_exu_ready = 0U;
-    } else if (vlSelf->__PVT__current_state) {
-        if ((1U & (~ (IData)(vlSelf->__PVT__current_state)))) {
-            vlSelf->__PVT__wb_to_exu_ready = 1U;
-        }
-    } else {
-        vlSelf->__PVT__wb_to_exu_ready = 1U;
-    }
+    vlSelf->__PVT__wb_to_exu_ready = (1U & ((~ (IData)(vlSymsp->TOP.rst)) 
+                                            & (~ (IData)(vlSelf->__PVT__current_state))));
     if ((1U & (~ (IData)(vlSymsp->TOP.rst)))) {
         if (vlSelf->__PVT__current_state) {
             if (vlSelf->__PVT__current_state) {

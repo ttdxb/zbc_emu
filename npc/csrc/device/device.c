@@ -38,10 +38,12 @@ bool __attribute__((optimize("O0"))) device_step(uint32_t addr, int direction, u
         }
     }else if (direction == device_read_host)
     {
+        void difftest_skip_ref();
         switch (addr)
         {
         case RTC_ADDR:
         case RTC_ADDR + 4:
+            difftest_skip_ref();
             *read_data = rtc_device_read_host(addr);
             return true;
             break;

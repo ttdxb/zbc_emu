@@ -58,7 +58,7 @@ void is_difftest_time(Decode *_this, vaddr_t dnpc)
   {
     if (is_diff == 1)
     {
-      printf("difftest!\n");
+      // printf("difftest!\n");
       sim_once();
       sim_once();
       // 先更新一下寄存器，因为寄存器只有在isa_exec_once这个函数中才会被更新
@@ -136,7 +136,7 @@ static void execute(uint64_t n) {
     g_nr_guest_inst ++;
     // difftest_step((&s)->pc, cpu.pc);
     check_breakpoint(&s);
-    trace_and_difftest(&s, cpu.pc);
+    // trace_and_difftest(&s, cpu.pc);
     if (nemu_state.state != NEMU_RUNNING) break;
 //    IFDEF(CONFIG_DEVICE, device_update());
   }

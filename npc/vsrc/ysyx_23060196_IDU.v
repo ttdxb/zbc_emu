@@ -45,8 +45,6 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 
 	input reg ifu_to_idu_valid,
 	output reg idu_to_ifu_ready,
-	input reg exu_to_idu_ready,
-	output reg idu_to_exu_valid,
 	input reg csr_to_idu_ready,
 	output reg idu_to_csr_vaild
 	//output wreg_zero
@@ -103,7 +101,7 @@ always @(*) begin
                 next_state = IDLE;
         end
         WAITING: begin
-            if(exu_to_idu_ready & csr_to_idu_ready)
+            if(csr_to_idu_ready)
                 next_state = IDLE;
             else
                 next_state = WAITING;
@@ -117,34 +115,29 @@ end
 // 输出
 always @(posedge clk) begin
     if (rst) begin
-		exu_ctrl <= 0;
         idu_to_ifu_ready <= 1'b1;
-        idu_to_exu_valid <= 0;
 		idu_to_csr_vaild <= 0;
     end else begin
         case (current_state)
             IDLE: begin
 				idu_to_ifu_ready <= 1'b1;
-                idu_to_exu_valid <= 1'b0;
 				idu_to_csr_vaild <= 1'b0;
                 //inst <= 0;
             end
             WAITING: begin
-                idu_to_exu_valid <= 1'b1;
 				idu_to_csr_vaild <= 1'b1;
 				idu_to_ifu_ready <= 1'b0;
                 //inst_reg <= inst;
-				exu_ctrl <= {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern};
 				//csr_ctrl <= {mstatus_wen, mcause_wen, mepc_wen, mtvec_wen, mstatus_data_sel, mcause_data_sel, mepc_data_sel, mtvec_data_sel};
 				csr_need_data <= {pc, rdata1};
             end
             default: begin
-                idu_to_exu_valid <= 1'b0;
+                idu_to_csr_vaild <= 1'b1;
             end
         endcase
     end
 end
-
+assign exu_ctrl = {rd, imm, Asel, Bsel, MemRW, WBSel, PCSel, ALUSel, Memload_Extend, MemMask, CMPSel, ebreak, inst_b, load_signextern};
 assign inst_reg = inst;
 
 wire [6:0] opcode = inst_reg[6:0];

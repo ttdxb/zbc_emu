@@ -77,7 +77,6 @@ VL_INLINE_OPT void Vtop_top___nba_sequent__TOP__top__0(Vtop_top* vlSelf) {
         [1U];
     vlSelf->__Vcellout__register__rf[0U] = vlSymsp->TOP__top__register.__PVT__rf
         [0U];
-    vlSelf->mtvec = vlSymsp->TOP__top__modcsr.__PVT__mtvec;
     vlSelf->rf[0x1fU] = vlSelf->__Vcellout__register__rf
         [0x1fU];
     vlSelf->rf[0x1eU] = vlSelf->__Vcellout__register__rf

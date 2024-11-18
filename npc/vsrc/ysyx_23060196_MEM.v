@@ -44,6 +44,10 @@ wire exu_state_WATING = (current_state == WAITING);
 
 wire sram_wen = (MemRW == 2'b01) & exu_state_WATING;
 wire sram_ren = (MemRW == 2'b00) & exu_state_WATING;
+
+// wire sram_wen = (MemRW == 2'b01);
+// wire sram_ren = (MemRW == 2'b00);
+
 ysyx_23060196_SRAM sram(
     .clk(clk),
     .rst(rst),

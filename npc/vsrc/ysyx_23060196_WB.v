@@ -62,6 +62,7 @@ always @(posedge clk) begin
 				wb_data_reg <= (WBSel == 0) ? alu_result : 
 	                            (WBSel == 1) ? pc + 32'b100 : memrdata;
                 rd_output_reg <= rd_input;
+                wb_to_exu_ready <= 1'b0;
             end
             default: begin
 				wb_to_exu_ready <= 1'b1;

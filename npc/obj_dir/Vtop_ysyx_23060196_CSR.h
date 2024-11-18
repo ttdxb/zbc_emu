@@ -34,10 +34,6 @@ class Vtop_ysyx_23060196_CSR final : public VerilatedModule {
     VL_OUT(__PVT__mcause,31,0);
     VL_OUT(__PVT__mepc,31,0);
     VL_OUT(__PVT__mtvec,31,0);
-    IData/*31:0*/ __PVT__mstatus_wdata;
-    IData/*31:0*/ __PVT__mcause_wdata;
-    IData/*31:0*/ __PVT__mepc_wdata;
-    IData/*31:0*/ __PVT__mtvec_wdata;
     VL_IN64(__PVT__csr_need_data,63,0);
 
     // INTERNAL VARIABLES

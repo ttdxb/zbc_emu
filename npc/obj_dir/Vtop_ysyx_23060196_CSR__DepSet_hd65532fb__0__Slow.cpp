@@ -34,8 +34,4 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_CSR___ctor_var_reset(Vtop_ysyx_23060196_CSR
     vlSelf->__PVT__csr_to_idu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__next_state = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__mstatus_wdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mcause_wdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mepc_wdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mtvec_wdata = VL_RAND_RESET_I(32);
 }

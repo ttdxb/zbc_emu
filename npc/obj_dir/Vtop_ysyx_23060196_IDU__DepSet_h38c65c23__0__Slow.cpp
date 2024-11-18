@@ -32,8 +32,6 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_IDU___ctor_var_reset(Vtop_ysyx_23060196_IDU
     vlSelf->__PVT__regwen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ifu_to_idu_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__idu_to_ifu_ready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__exu_to_idu_ready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__idu_to_exu_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__csr_to_idu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__idu_to_csr_vaild = VL_RAND_RESET_I(1);
     vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);

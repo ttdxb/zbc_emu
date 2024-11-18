@@ -76,7 +76,7 @@ wire idu_to_csr_vaild;
 wire csr_to_idu_ready;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
 
-ysyx_23060196_LSU_SRAM lsu_sram(
+ysyx_23060196_INST_SRAM inst_sram(
 	.clk(clk),
 	.rst(rst),
 	.addr(ifu_out_pc),
@@ -89,7 +89,7 @@ ysyx_23060196_IFU ifu(
 	.addr(pc),
 	.sram_inst(sram_get_inst_reg),
 	//.idu_ready(idu_to_ifu_ready),
-	.idu_ready(1),
+	.idu_ready(idu_to_ifu_ready),
 	.vaild(ifu_to_idu_valid),
 	.inst(inst_reg),
 	.sram_addr(ifu_out_pc)
@@ -130,8 +130,6 @@ ysyx_23060196_IDU idu(
 	.csr_need_data(csr_need_data),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
-	.exu_to_idu_ready(exu_to_idu_ready),
-	.idu_to_exu_valid(idu_to_exu_valid),
 	.idu_to_csr_vaild(idu_to_csr_vaild),
 	.csr_to_idu_ready(csr_to_idu_ready)
 );
@@ -166,9 +164,7 @@ ysyx_23060196_EXU exu(
     // .mtvec_rdata(mtvec_rdata),
 	.rd_output(rd),
 	.mepc_rdata(mepc_rdata),
-	.mtvec_rdata(mtvec),
-	.idu_to_exu_valid(idu_to_exu_valid),
-	.exu_to_idu_ready(exu_to_idu_ready),
+	.mtvec_rdata(mtvec_rdata),
 	.exu_to_pc_valid(exu_to_pc_valid),
 	.pc_to_exu_ready(pc_to_exu_ready),
 	.csr_to_exu_vaild(csr_to_exu_vaild),
@@ -194,7 +190,7 @@ ysyx_23060196_PC mpc(
 	.new_pc(pc),
 	.alu_result(alu_result),
 	.mepc(mepc_rdata),
-	.mtvec(mtvec),
+	.mtvec(mtvec_rdata),
 	.exu_to_pc_valid(exu_to_pc_valid),
 	.pc_to_exu_ready(pc_to_exu_ready),
 	.pc_current_state(pc_current_state)
