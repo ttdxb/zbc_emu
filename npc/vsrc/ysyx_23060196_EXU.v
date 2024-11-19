@@ -82,7 +82,8 @@ always @(*) begin
                 next_state = IDLE;
         end
         WAITING: begin
-            next_state = IDLE;
+			if (lsu_to_exu_ready)
+            	next_state = IDLE;
         end
         default: begin
             next_state = IDLE;

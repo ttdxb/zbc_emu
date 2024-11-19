@@ -79,7 +79,6 @@ always @(posedge clk) begin
     end
 end
 
-
 // reg [1:0] test1;
 // always @(posedge clk) begin
 //     test1 <= {current_state, test1[1]}; 

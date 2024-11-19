@@ -246,8 +246,7 @@ void Vtop___024root__trace_chg_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgBit(oldp+89,(((0U == (IData)(vlSymsp->TOP__top__idu.__PVT__MemRW)) 
                                & (IData)(vlSymsp->TOP__top__lsu.__PVT__need_rw))));
         bufp->chgBit(oldp+90,(vlSymsp->TOP__top__exu.__PVT__current_state));
-        bufp->chgBit(oldp+91,(((~ (IData)(vlSymsp->TOP__top__exu.__PVT__current_state)) 
-                               & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild))));
+        bufp->chgBit(oldp+91,(vlSymsp->TOP__top__exu.__PVT__next_state));
         bufp->chgIData(oldp+92,((IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                          >> 0x11U))),32);
         bufp->chgCData(oldp+93,((7U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 

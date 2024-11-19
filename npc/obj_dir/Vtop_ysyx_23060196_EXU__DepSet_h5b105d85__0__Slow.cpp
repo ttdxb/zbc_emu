@@ -13,8 +13,17 @@ VL_ATTR_COLD void Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0(Vtop_ys
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_EXU___stl_sequent__TOP__top__exu__0\n"); );
     // Body
-    vlSelf->__PVT__next_state = ((~ (IData)(vlSelf->__PVT__current_state)) 
-                                 & (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild));
+    if (vlSelf->__PVT__current_state) {
+        if (vlSelf->__PVT__current_state) {
+            if (vlSymsp->TOP__top__lsu.__PVT__lsu_to_exu_ready) {
+                vlSelf->__PVT__next_state = 0U;
+            }
+        } else {
+            vlSelf->__PVT__next_state = 0U;
+        }
+    } else {
+        vlSelf->__PVT__next_state = vlSymsp->TOP__top__modcsr.__PVT__csr_to_exu_vaild;
+    }
     vlSelf->__PVT__ebreak = (1U & (IData)((vlSymsp->TOP__top__idu.__PVT__exu_ctrl 
                                            >> 1U)));
 }
