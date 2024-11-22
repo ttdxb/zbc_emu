@@ -16,6 +16,7 @@ class Vtop_ysyx_23060196_RegisterFile;
 class Vtop_ysyx_23060196_PC;
 class Vtop_ysyx_23060196_CSR;
 class Vtop_ysyx_23060196_LSU;
+class Vtop_ysyx_23060196_SRAM_AXI_LITE;
 class Vtop_ysyx_23060196_WB;
 
 
@@ -30,6 +31,7 @@ class Vtop_top final : public VerilatedModule {
     Vtop_ysyx_23060196_PC* __PVT__mpc;
     Vtop_ysyx_23060196_CSR* __PVT__modcsr;
     Vtop_ysyx_23060196_LSU* __PVT__lsu;
+    Vtop_ysyx_23060196_SRAM_AXI_LITE* __PVT__lsu_sram;
     Vtop_ysyx_23060196_WB* __PVT__wb_module;
 
     // DESIGN SPECIFIC STATE
@@ -46,6 +48,7 @@ class Vtop_top final : public VerilatedModule {
     VL_OUT(mepc,31,0);
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __PVT__wdata;
+    IData/*31:0*/ __PVT__memrdata;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

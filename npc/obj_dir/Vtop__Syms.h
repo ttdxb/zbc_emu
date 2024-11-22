@@ -24,9 +24,9 @@
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_INST_SRAM.h"
 #include "Vtop_ysyx_23060196_WB.h"
+#include "Vtop_ysyx_23060196_SRAM_AXI_LITE.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
-#include "Vtop_ysyx_23060196_SRAM.h"
 #include "Vtop_ysyx_23060196_Alu.h"
 #include "Vtop_ysyx_23060196_CMP.h"
 
@@ -53,7 +53,7 @@ class Vtop__Syms final : public VerilatedSyms {
     Vtop_ysyx_23060196_IFU         TOP__top__ifu;
     Vtop_ysyx_23060196_INST_SRAM   TOP__top__inst_sram;
     Vtop_ysyx_23060196_LSU         TOP__top__lsu;
-    Vtop_ysyx_23060196_SRAM        TOP__top__lsu__sram;
+    Vtop_ysyx_23060196_SRAM_AXI_LITE TOP__top__lsu_sram;
     Vtop_ysyx_23060196_CSR         TOP__top__modcsr;
     Vtop_ysyx_23060196_PC          TOP__top__mpc;
     Vtop_ysyx_23060196_RegisterFile TOP__top__register;

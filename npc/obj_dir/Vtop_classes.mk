@@ -36,9 +36,9 @@ VM_CLASSES_FAST += \
 	Vtop_ysyx_23060196_PC__DepSet_h33992135__0 \
 	Vtop_ysyx_23060196_INST_SRAM__DepSet_h82628ab4__0 \
 	Vtop_ysyx_23060196_WB__DepSet_h64eeae77__0 \
+	Vtop_ysyx_23060196_SRAM_AXI_LITE__DepSet_h6e941a3d__0 \
 	Vtop_ysyx_23060196_IDU__DepSet_hf04806f8__0 \
 	Vtop_ysyx_23060196_RegisterFile__DepSet_h4a76d263__0 \
-	Vtop_ysyx_23060196_SRAM__DepSet_h42f887e8__0 \
 	Vtop_ysyx_23060196_Alu__DepSet_h064e920c__0 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
@@ -53,7 +53,6 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_IFU__Slow \
 	Vtop_ysyx_23060196_IFU__DepSet_hff717080__0__Slow \
 	Vtop_ysyx_23060196_LSU__Slow \
-	Vtop_ysyx_23060196_LSU__DepSet_hc4a3536e__0__Slow \
 	Vtop_ysyx_23060196_LSU__DepSet_h2bef2f91__0__Slow \
 	Vtop_ysyx_23060196_EXU__Slow \
 	Vtop_ysyx_23060196_EXU__DepSet_h5b105d85__0__Slow \
@@ -65,15 +64,14 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_INST_SRAM__Slow \
 	Vtop_ysyx_23060196_INST_SRAM__DepSet_he6afd857__0__Slow \
 	Vtop_ysyx_23060196_WB__Slow \
-	Vtop_ysyx_23060196_WB__DepSet_h64eeae77__0__Slow \
 	Vtop_ysyx_23060196_WB__DepSet_hcc23f49a__0__Slow \
+	Vtop_ysyx_23060196_SRAM_AXI_LITE__Slow \
+	Vtop_ysyx_23060196_SRAM_AXI_LITE__DepSet_hc21a68e0__0__Slow \
 	Vtop_ysyx_23060196_IDU__Slow \
 	Vtop_ysyx_23060196_IDU__DepSet_hf04806f8__0__Slow \
 	Vtop_ysyx_23060196_IDU__DepSet_h38c65c23__0__Slow \
 	Vtop_ysyx_23060196_RegisterFile__Slow \
 	Vtop_ysyx_23060196_RegisterFile__DepSet_h9ebbb08e__0__Slow \
-	Vtop_ysyx_23060196_SRAM__Slow \
-	Vtop_ysyx_23060196_SRAM__DepSet_ha635db13__0__Slow \
 	Vtop_ysyx_23060196_Alu__Slow \
 	Vtop_ysyx_23060196_Alu__DepSet_h6ac3f0ef__0__Slow \
 	Vtop_ysyx_23060196_CMP__Slow \

@@ -13,9 +13,9 @@
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_INST_SRAM.h"
 #include "Vtop_ysyx_23060196_WB.h"
+#include "Vtop_ysyx_23060196_SRAM_AXI_LITE.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
-#include "Vtop_ysyx_23060196_SRAM.h"
 #include "Vtop_ysyx_23060196_Alu.h"
 #include "Vtop_ysyx_23060196_CMP.h"
 
@@ -39,7 +39,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     , TOP__top__ifu{this, Verilated::catName(namep, "top.ifu")}
     , TOP__top__inst_sram{this, Verilated::catName(namep, "top.inst_sram")}
     , TOP__top__lsu{this, Verilated::catName(namep, "top.lsu")}
-    , TOP__top__lsu__sram{this, Verilated::catName(namep, "top.lsu.sram")}
+    , TOP__top__lsu_sram{this, Verilated::catName(namep, "top.lsu_sram")}
     , TOP__top__modcsr{this, Verilated::catName(namep, "top.modcsr")}
     , TOP__top__mpc{this, Verilated::catName(namep, "top.mpc")}
     , TOP__top__register{this, Verilated::catName(namep, "top.register")}
@@ -58,7 +58,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top.__PVT__ifu = &TOP__top__ifu;
     TOP__top.__PVT__inst_sram = &TOP__top__inst_sram;
     TOP__top.__PVT__lsu = &TOP__top__lsu;
-    TOP__top__lsu.__PVT__sram = &TOP__top__lsu__sram;
+    TOP__top.__PVT__lsu_sram = &TOP__top__lsu_sram;
     TOP__top.__PVT__modcsr = &TOP__top__modcsr;
     TOP__top.__PVT__mpc = &TOP__top__mpc;
     TOP__top.__PVT__register = &TOP__top__register;
@@ -74,7 +74,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top__ifu.__Vconfigure(true);
     TOP__top__inst_sram.__Vconfigure(true);
     TOP__top__lsu.__Vconfigure(true);
-    TOP__top__lsu__sram.__Vconfigure(true);
+    TOP__top__lsu_sram.__Vconfigure(true);
     TOP__top__modcsr.__Vconfigure(true);
     TOP__top__mpc.__Vconfigure(true);
     TOP__top__register.__Vconfigure(true);

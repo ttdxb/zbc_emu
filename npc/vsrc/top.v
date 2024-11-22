@@ -1,5 +1,5 @@
 import "DPI-C" function int get_inst(input int pc);
-module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3) (
+module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3, ADDR_WIDTH = 32) (
 	input clk,
 	input rst,
 	//input [DATA_WIDTH-1:0] inst,
@@ -90,6 +90,44 @@ wire lsu_to_wb_vaild;
 wire lsu_to_exu_ready;
 wire exu_to_lsu_vaild;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
+
+// wire lsu_araddr;
+// wire lsu_arvalid;
+// wire lsu_arready;
+// wire lsu_rdata;
+// wire lsu_rresp;
+// wire lsu_rvalid;
+// wire lsu_rready;
+// wire lsu_awaddr;
+// wire lsu_awvalid;
+// wire lsu_awready;
+// wire lsu_wdata;
+// wire lsu_wstrb;
+// wire lsu_wvalid;
+// wire lsu_wready;
+// wire lsu_bresp;
+// wire lsu_bvalid;
+// wire lsu_bready;
+
+wire [ADDR_WIDTH-1:0] lsu_araddr;
+wire lsu_arvalid;
+wire lsu_arready;
+wire [DATA_WIDTH-1:0] lsu_rdata;
+wire [1:0] lsu_rresp;
+wire lsu_rvalid;
+wire lsu_rready;
+wire [ADDR_WIDTH-1:0] lsu_awaddr;
+wire lsu_awvalid;
+wire lsu_awready;
+wire [DATA_WIDTH-1:0] lsu_wdata;
+wire [DATA_WIDTH/8-1:0] lsu_wstrb;
+wire lsu_wvalid;
+wire lsu_wready;
+wire [1:0] lsu_bresp;
+wire lsu_bvalid;
+wire lsu_bready;
+
+wire [DATA_WIDTH-1:0] out_rdata;
 
 ysyx_23060196_INST_SRAM inst_sram(
 	.clk(clk),
@@ -206,10 +244,10 @@ ysyx_23060196_PC mpc(
 	.rst(rst),
 	.pc_jmp(pc_jmp),
 	.new_pc(pc),
-	.pc_need_update(pc_need_update),
 	.alu_result(alu_result),
 	.mepc(mepc_rdata),
 	.mtvec(mtvec_rdata),
+	.pc_need_update(pc_need_update),
 	.is_pcupdate_time(is_pcupdate_time)
 );
 
@@ -242,6 +280,24 @@ ysyx_23060196_CSR modcsr(
 	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
+// ysyx_23060196_LSU lsu(
+// 	.clk(clk),
+// 	.rst(rst),
+// 	.MemRW(MemRW),
+// 	// .pc(pc),
+// 	.Memload_Extend(Memload_Extend),
+// 	.load_signextern(load_signextern),
+// 	.mask(mem_mask),
+// 	.addr(alu_result),
+// 	.data(rdata2),
+// 	.rdata(out_rdata),
+// 	.wb_to_lsu_ready(wb_to_lsu_ready),
+//     .lsu_to_wb_vaild(lsu_to_wb_vaild),
+// 	.lsu_to_exu_ready(lsu_to_exu_ready),
+// 	.exu_to_lsu_vaild(exu_to_lsu_valid)
+// 	// .current_state(exu_current_state)
+// );
+
 ysyx_23060196_LSU lsu(
 	.clk(clk),
 	.rst(rst),
@@ -252,12 +308,51 @@ ysyx_23060196_LSU lsu(
 	.mask(mem_mask),
 	.addr(alu_result),
 	.data(rdata2),
-	.rdata(memrdata),
+	.out_rdata(out_rdata),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_vaild(lsu_to_wb_vaild),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
-	.exu_to_lsu_vaild(exu_to_lsu_vaild)
+	.exu_to_lsu_vaild(exu_to_lsu_vaild),
+	.araddr(lsu_araddr),
+	.arvalid(lsu_arvalid),
+	.arready(lsu_arready),
+	.rdata(lsu_rdata),
+	.rresp(lsu_rresp),
+	.rvalid(lsu_rvalid),
+	.rready(lsu_rready),
+	.awaddr(lsu_awaddr),
+	.awvalid(lsu_awvalid),
+	.awready(lsu_awready),
+	.wdata(lsu_wdata),
+	.wstrb(lsu_wstrb),
+	.wvalid(lsu_wvalid),
+	.wready(lsu_wready),
+	.bresp(lsu_bresp),
+	.bvalid(lsu_bvalid),
+	.bready(lsu_bready)
 	// .current_state(exu_current_state)
+);
+
+ysyx_23060196_SRAM_AXI_LITE lsu_sram(
+	.clk(clk),
+	.rst(rst),
+	.araddr(lsu_araddr),
+	.arvalid(lsu_arvalid),
+	.arready(lsu_arready),
+	.rdata(lsu_rdata),
+	.rresp(lsu_rresp),
+	.rvalid(lsu_rvalid),
+	.rready(lsu_rready),
+	.awaddr(lsu_awaddr),
+	.awvalid(lsu_awvalid),
+	.awready(lsu_awready),
+	.wdata(lsu_wdata),
+	.wstrb(lsu_wstrb),
+	.wvalid(lsu_wvalid),
+	.wready(lsu_wready),
+	.bresp(lsu_bresp),
+	.bvalid(lsu_bvalid),
+	.bready(lsu_bready)
 );
 
 ysyx_23060196_WB wb_module(
@@ -267,7 +362,7 @@ ysyx_23060196_WB wb_module(
 	.alu_result(alu_result),
 	.pc(pc),
 	.pc_need_update(pc_need_update),
-	.memrdata(memrdata),
+	.memrdata(out_rdata),
 	.wb_data(wb),
 	.rd_input(rd),
 	.rd_output(rd_output),

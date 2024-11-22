@@ -25,6 +25,7 @@ VL_ATTR_COLD void Vtop_top___ctor_var_reset(Vtop_top* vlSelf) {
     vlSelf->is_pcupdate_time = VL_RAND_RESET_I(1);
     vlSelf->__PVT__wdataddr = VL_RAND_RESET_I(5);
     vlSelf->__PVT__wdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__memrdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__exu_current_state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_idu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__idu_to_exu_valid = VL_RAND_RESET_I(1);

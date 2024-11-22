@@ -107,7 +107,7 @@ void mtrace_write(paddr_t addr, int len, word_t data)
 }
 
 word_t paddr_read(paddr_t addr, int len) {
-  //mtrace_read(addr, len);
+  // mtrace_read(addr, len);
   IFDEF(CONFIG_MTRACE, mtrace_read(addr, len));
 
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
@@ -120,7 +120,7 @@ word_t paddr_read(paddr_t addr, int len) {
 }
 
 void __attribute__((optimize("O0"))) paddr_write(paddr_t addr, int len, word_t data) {
-  //mtrace_write(addr, len, data);
+  // mtrace_write(addr, len, data);
   IFDEF(CONFIG_MTRACE, mtrace_write(addr, len, data));
 
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
