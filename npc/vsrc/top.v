@@ -127,25 +127,92 @@ wire [1:0] lsu_bresp;
 wire lsu_bvalid;
 wire lsu_bready;
 
+wire [ADDR_WIDTH-1:0] ifu_araddr;
+wire ifu_arvalid;
+wire ifu_arready;
+wire [DATA_WIDTH-1:0] ifu_rdata;
+wire [1:0] ifu_rresp;
+wire ifu_rvalid;
+wire ifu_rready;
+wire [ADDR_WIDTH-1:0] ifu_awaddr;
+wire ifu_awvalid;
+wire ifu_awready;
+wire [DATA_WIDTH-1:0] ifu_wdata;
+wire [DATA_WIDTH/8-1:0] ifu_wstrb;
+wire ifu_wvalid;
+wire ifu_wready;
+wire [1:0] ifu_bresp;
+wire ifu_bvalid;
+wire ifu_bready;
+
+
 wire [DATA_WIDTH-1:0] out_rdata;
 
-ysyx_23060196_INST_SRAM inst_sram(
+// ysyx_23060196_INST_SRAM inst_sram(
+// 	.clk(clk),
+// 	.rst(rst),
+// 	.addr(ifu_out_pc),
+// 	.inst(sram_get_inst_reg)
+// );
+
+// ysyx_23060196_IFU ifu(
+// 	.clk(clk),
+// 	.rst(rst),
+// 	.addr(pc),
+// 	.sram_inst(sram_get_inst_reg),
+// 	//.idu_ready(idu_to_ifu_ready),
+// 	.idu_ready(idu_to_ifu_ready),
+// 	.vaild(ifu_to_idu_valid),
+// 	.inst(inst_reg),
+// 	.sram_addr(ifu_out_pc)
+// );
+
+ysyx_23060196_SRAM_AXI_LITE inst_sram(
 	.clk(clk),
 	.rst(rst),
-	.addr(ifu_out_pc),
-	.inst(sram_get_inst_reg)
+	.araddr(ifu_araddr),
+	.arvalid(ifu_arvalid),
+	.arready(ifu_arready),
+	.rdata(ifu_rdata),
+	.rresp(ifu_rresp),
+	.rvalid(ifu_rvalid),
+	.rready(ifu_rready),
+	.awaddr(ifu_awaddr),
+	.awvalid(ifu_awvalid),
+	.awready(ifu_awready),
+	.wdata(ifu_wdata),
+	.wstrb(ifu_wstrb),
+	.wvalid(ifu_wvalid),
+	.wready(ifu_wready),
+	.bresp(ifu_bresp),
+	.bvalid(ifu_bvalid),
+	.bready(ifu_bready)
 );
 
 ysyx_23060196_IFU ifu(
 	.clk(clk),
 	.rst(rst),
 	.addr(pc),
-	.sram_inst(sram_get_inst_reg),
-	//.idu_ready(idu_to_ifu_ready),
-	.idu_ready(idu_to_ifu_ready),
-	.vaild(ifu_to_idu_valid),
-	.inst(inst_reg),
-	.sram_addr(ifu_out_pc)
+	.out_rdata(inst_reg),
+	.idu_to_ifu_ready(idu_to_ifu_ready),
+	.ifu_to_idu_valid(ifu_to_idu_valid),
+	.araddr(ifu_araddr),
+	.arvalid(ifu_arvalid),
+	.arready(ifu_arready),
+	.rdata(ifu_rdata),
+	.rresp(ifu_rresp),
+	.rvalid(ifu_rvalid),
+	.rready(ifu_rready),
+	.awaddr(ifu_awaddr),
+	.awvalid(ifu_awvalid),
+	.awready(ifu_awready),
+	.wdata(ifu_wdata),
+	.wstrb(ifu_wstrb),
+	.wvalid(ifu_wvalid),
+	.wready(ifu_wready),
+	.bresp(ifu_bresp),
+	.bvalid(ifu_bvalid),
+	.bready(ifu_bready)
 );
 
 ysyx_23060196_IDU idu(

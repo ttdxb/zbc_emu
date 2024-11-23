@@ -15,14 +15,29 @@ class Vtop_ysyx_23060196_IFU final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     VL_IN8(__PVT__rst,0,0);
-    VL_IN8(__PVT__idu_ready,0,0);
-    VL_OUT8(__PVT__vaild,0,0);
-    CData/*0:0*/ __PVT__current_state;
-    CData/*0:0*/ __PVT__next_state;
+    VL_IN8(__PVT__idu_to_ifu_ready,0,0);
+    VL_OUT8(__PVT__ifu_to_idu_valid,0,0);
+    VL_OUT8(__PVT__arvalid,0,0);
+    VL_IN8(__PVT__arready,0,0);
+    VL_IN8(__PVT__rresp,1,0);
+    VL_IN8(__PVT__rvalid,0,0);
+    VL_OUT8(__PVT__rready,0,0);
+    VL_OUT8(__PVT__awvalid,0,0);
+    VL_IN8(__PVT__awready,0,0);
+    VL_OUT8(__PVT__wstrb,3,0);
+    VL_OUT8(__PVT__wvalid,0,0);
+    VL_IN8(__PVT__wready,0,0);
+    VL_IN8(__PVT__bresp,1,0);
+    VL_IN8(__PVT__bvalid,0,0);
+    VL_OUT8(__PVT__bready,0,0);
+    CData/*2:0*/ __PVT__current_state;
+    CData/*2:0*/ __PVT__next_state;
     VL_IN(__PVT__addr,31,0);
-    VL_IN(__PVT__sram_inst,31,0);
-    VL_OUT(__PVT__inst,31,0);
-    VL_OUT(__PVT__sram_addr,31,0);
+    VL_OUT(__PVT__out_rdata,31,0);
+    VL_OUT(__PVT__araddr,31,0);
+    VL_IN(__PVT__rdata,31,0);
+    VL_OUT(__PVT__awaddr,31,0);
+    VL_OUT(__PVT__wdata,31,0);
     IData/*31:0*/ __PVT__addr_reg;
 
     // INTERNAL VARIABLES

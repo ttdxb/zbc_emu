@@ -1,20 +1,63 @@
-module ysyx_23060196_IFU #(ADDR_WIDTH = 32, DATA_WIDTH = 32) (
-    input clk,
-    input rst,
+// import "DPI-C" function void memwrite(input int addr, input int data, input int mask);
+// import "DPI-C" function int memread(input int addr);
+
+module ysyx_23060196_IFU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
+	input clk,
+	input rst,
     input [ADDR_WIDTH-1:0] addr,
-    input [DATA_WIDTH-1:0] sram_inst,
-    input idu_ready,
-    output reg vaild,
-    output reg [DATA_WIDTH-1:0] inst,
-    output [DATA_WIDTH-1:0] sram_addr
+    output reg [DATA_WIDTH-1:0] out_rdata,
+
+    input reg idu_to_ifu_ready,
+    output reg ifu_to_idu_valid,
+
+    // AXI-Lite interface
+    // Read address channel
+    output reg [ADDR_WIDTH-1:0] araddr,
+    output reg                  arvalid,
+    input wire                  arready,
+
+    // Read data channel
+    input wire [DATA_WIDTH-1:0] rdata,
+    input wire [1:0]            rresp,
+    input wire                  rvalid,
+    output reg                  rready,
+
+    // Write address channel
+    output reg [ADDR_WIDTH-1:0] awaddr,
+    output reg                  awvalid,
+    input wire                  awready,
+
+    // Write data channel
+    output reg [DATA_WIDTH-1:0] wdata,
+    output reg [DATA_WIDTH/8-1:0] wstrb,
+    output reg                  wvalid,
+    input wire                  wready,
+
+    // Write response channel
+    input wire [1:0]            bresp,
+    input wire                  bvalid,
+    output reg                  bready
+
 );
 
-assign sram_addr = addr;
+// localparam IDLE         =   3'b0;
+// localparam WRITE_REQ    =   3'b01;        // 发起写请求
+// localparam WRITE_RESP   =   3'b10;        // 等待写响应
+// localparam READ_REQ     =   3'b11;        // 发起读请求
+// localparam READ_RESP    =   3'b100;       // 等待读响应
 
-localparam IDLE    = 1'b0;
-localparam WAITING = 1'b1;
+typedef enum logic [2:0] {
+    IDLE,          // 空闲状态
+    READ_ADDR,     // 发送读地址
+    READ_RESP,     // 等待读响应
+    WRITE_ADDR,    // 发送写地址
+    WRITE_DATA,    // 发送写数据
+    WRITE_RESP,    // 等待写响应
+    WAITING        // 等待状态，当前指令不是访存指令
+} state_t;
 
-reg current_state, next_state;
+reg [2:0] current_state, next_state;
+
 reg [ADDR_WIDTH-1:0] addr_reg;
 
 // 更新状态寄存器
@@ -31,16 +74,46 @@ end
 // 计算下一个状态
 always @(*) begin
     case (current_state)
-        IDLE: begin
-            if (addr_reg != addr)
-                next_state = WAITING;
-            else
+        IDLE: begin 
+            if (addr_reg != addr) begin
+                next_state = READ_ADDR; 
+            end else
                 next_state = IDLE;
         end
-        WAITING: begin
-            if(idu_ready)
+        READ_ADDR: begin
+            if (arready) begin
+                next_state = READ_RESP;
+            end else
+                next_state = READ_ADDR;
+        end
+        READ_RESP: begin
+            if (rvalid & idu_to_ifu_ready) begin
                 next_state = IDLE;
-            else
+            end else
+                next_state = READ_RESP;
+        end
+        WRITE_ADDR: begin
+            if (awready) begin
+                next_state = WRITE_DATA;
+            end else
+                next_state = WRITE_ADDR;
+        end
+        WRITE_DATA: begin
+            if (wready) begin
+                next_state = WRITE_RESP;
+            end else
+                next_state = WRITE_DATA;
+        end
+        WRITE_RESP: begin
+            if (bvalid & idu_to_ifu_ready) begin
+                next_state = IDLE;
+            end else
+                next_state = WRITE_RESP;
+        end
+        WAITING: begin
+            if (idu_to_ifu_ready) begin
+                next_state = IDLE;
+            end else
                 next_state = WAITING;
         end
         default: begin
@@ -52,24 +125,74 @@ end
 // 输出
 always @(posedge clk) begin
     if (rst) begin
-        vaild <= 1'b0;
-        inst <= 0;
+        awaddr <= 0;
+        awvalid <= 0;
+        wdata <= 0;
+        wstrb <= 0;
+        wvalid <= 0;
+        bready <= 0;
+        araddr <= 0;
+        arvalid <= 0;
+        rready <= 0;
+    	ifu_to_idu_valid <= 1'b0;
+        // need_rw <= 1'b1;
     end else begin
         case (current_state)
             IDLE: begin
-                vaild <= 1'b0;
-                //inst <= 0;
+				ifu_to_idu_valid <= 1'b0;
+                rready <= 0;
+                // if (test1[0] & ~ test1[1])
+                //     need_rw <= 1'b1;
+                // else`
+                // need_rw <= 0;
+            end
+            READ_ADDR: begin
+                arvalid <= 1;
+                araddr <= addr;
+            end
+            READ_RESP: begin
+                arvalid <= 0;
+                rready <= 1;
+                if (rvalid) begin
+                    // out_rdata要在这里输出，以前sram是在lsu内部的，所以lsu只要一个rdata就可以了
+                    // 现在sram是一个独立的模块，所以需要一个out_rdata来存储sram的输出
+                    out_rdata <= rdata;
+                    // 下面应该还有一个检测是否成功读取的信号，但是暂时没做
+                    // 也就是默认一定会成功
+                    // out_rresp <= (rresp == 2'b00);
+                    ifu_to_idu_valid <= 1'b1;
+                end
+            end 
+            WRITE_ADDR: begin
+                awvalid <= 1;
+                awaddr <= addr;
+            end
+            WRITE_DATA: begin
+                awvalid <= 0;
+                wvalid <= 1;
+                wdata <= 0;
+                wstrb <= out_wstrb;       
+            end
+            WRITE_RESP: begin
+                bready <= 1;
+                if (bvalid) begin
+                    wvalid <= 0;
+                    // 下面应该还有一个检测是否成功写入的信号，但是暂时没做
+                    // 也就是默认一定会成功
+                    // out_rresp <= (bresp == 2'b00);
+                    ifu_to_idu_valid <= 1'b1;
+                end
             end
             WAITING: begin
-                vaild <= 1'b1;
-                inst <= sram_inst;
+                ifu_to_idu_valid <= 1'b1;
             end
             default: begin
-                vaild <= 1'b0;
-                //inst <= 0;
+				ifu_to_idu_valid <= 1'b1;
             end
         endcase
     end
 end
+
+wire [DATA_WIDTH / 8 - 1:0] out_wstrb = 4'b1111;
 
 endmodule

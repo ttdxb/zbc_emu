@@ -30,39 +30,39 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__0(V
                 vlSelf->__PVT__rd_output_reg = (((0x63U 
                                                   == 
                                                   (0x7fU 
-                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                   & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                  | (0x23U 
                                                     == 
                                                     (0x7fU 
-                                                     & vlSymsp->TOP__top__ifu.__PVT__inst)))
+                                                     & vlSymsp->TOP__top__ifu.__PVT__out_rdata)))
                                                  ? 0U
                                                  : 
                                                 (0x1fU 
-                                                 & (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                                 & (vlSymsp->TOP__top__ifu.__PVT__out_rdata 
                                                     >> 7U)));
                 vlSelf->__PVT__wb_data_reg = ((0U == 
                                                (((0x33U 
                                                   == 
                                                   (0x7fU 
-                                                   & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                   & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                  | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                                     | (0x63U 
                                                        == 
                                                        (0x7fU 
-                                                        & vlSymsp->TOP__top__ifu.__PVT__inst))))
+                                                        & vlSymsp->TOP__top__ifu.__PVT__out_rdata))))
                                                  ? 0U
                                                  : 
                                                 (((0x6fU 
                                                    == 
                                                    (0x7fU 
-                                                    & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                    & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                   | (IData)(vlSymsp->TOP__top__idu.__PVT__jalr))
                                                   ? 1U
                                                   : 
                                                  (((0x23U 
                                                     == 
                                                     (0x7fU 
-                                                     & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                     & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                    | (IData)(vlSymsp->TOP__top__idu.__PVT__load))
                                                    ? 2U
                                                    : 0U))))
@@ -72,25 +72,25 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__0(V
                                                    (((0x33U 
                                                       == 
                                                       (0x7fU 
-                                                       & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                       & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                      | ((IData)(vlSymsp->TOP__top__idu.__PVT__inst_type_u) 
                                                         | (0x63U 
                                                            == 
                                                            (0x7fU 
-                                                            & vlSymsp->TOP__top__ifu.__PVT__inst))))
+                                                            & vlSymsp->TOP__top__ifu.__PVT__out_rdata))))
                                                      ? 0U
                                                      : 
                                                     (((0x6fU 
                                                        == 
                                                        (0x7fU 
-                                                        & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                        & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                       | (IData)(vlSymsp->TOP__top__idu.__PVT__jalr))
                                                       ? 1U
                                                       : 
                                                      (((0x23U 
                                                         == 
                                                         (0x7fU 
-                                                         & vlSymsp->TOP__top__ifu.__PVT__inst)) 
+                                                         & vlSymsp->TOP__top__ifu.__PVT__out_rdata)) 
                                                        | (IData)(vlSymsp->TOP__top__idu.__PVT__load))
                                                        ? 2U
                                                        : 0U))))

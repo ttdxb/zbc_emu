@@ -30,7 +30,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0(Vto
         if (vlSelf->__PVT__current_state) {
             if (vlSelf->__PVT__current_state) {
                 __Vdly__mtvec = (((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
-                                  & (0x305U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                  & (0x305U == (vlSymsp->TOP__top__ifu.__PVT__out_rdata 
                                                 >> 0x14U)))
                                   ? ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                               ? 0U : 1U))
@@ -50,7 +50,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0(Vto
                                                          >> 0x20U)))))
                                   : vlSelf->__PVT__mtvec);
                 __Vdly__mepc = ((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
-                                  & (0x341U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                  & (0x341U == (vlSymsp->TOP__top__ifu.__PVT__out_rdata 
                                                 >> 0x14U))) 
                                  | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))
                                  ? ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
@@ -78,7 +78,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0(Vto
                                                         >> 0x20U)))))
                                  : vlSelf->__PVT__mepc);
                 __Vdly__mcause = ((((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
-                                    & (0x342U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                    & (0x342U == (vlSymsp->TOP__top__ifu.__PVT__out_rdata 
                                                   >> 0x14U))) 
                                    | (IData)(vlSymsp->TOP__top__idu.__PVT__ecall))
                                    ? ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
@@ -127,7 +127,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0(Vto
     } else if (vlSelf->__PVT__current_state) {
         if (vlSelf->__PVT__current_state) {
             __Vdly__mstatus = (((IData)(vlSymsp->TOP__top__idu.__PVT__csrw) 
-                                & (0x300U == (vlSymsp->TOP__top__ifu.__PVT__inst 
+                                & (0x300U == (vlSymsp->TOP__top__ifu.__PVT__out_rdata 
                                               >> 0x14U)))
                                 ? ((0U == ((IData)(vlSymsp->TOP__top__idu.__VdfgTmp_he5e1c2b7__0)
                                             ? 0U : 1U))

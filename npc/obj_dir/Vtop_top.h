@@ -8,7 +8,7 @@
 #include "verilated.h"
 
 class Vtop__Syms;
-class Vtop_ysyx_23060196_INST_SRAM;
+class Vtop_ysyx_23060196_SRAM_AXI_LITE;
 class Vtop_ysyx_23060196_IFU;
 class Vtop_ysyx_23060196_IDU;
 class Vtop_ysyx_23060196_EXU;
@@ -16,14 +16,13 @@ class Vtop_ysyx_23060196_RegisterFile;
 class Vtop_ysyx_23060196_PC;
 class Vtop_ysyx_23060196_CSR;
 class Vtop_ysyx_23060196_LSU;
-class Vtop_ysyx_23060196_SRAM_AXI_LITE;
 class Vtop_ysyx_23060196_WB;
 
 
 class Vtop_top final : public VerilatedModule {
   public:
     // CELLS
-    Vtop_ysyx_23060196_INST_SRAM* __PVT__inst_sram;
+    Vtop_ysyx_23060196_SRAM_AXI_LITE* __PVT__inst_sram;
     Vtop_ysyx_23060196_IFU* __PVT__ifu;
     Vtop_ysyx_23060196_IDU* __PVT__idu;
     Vtop_ysyx_23060196_EXU* __PVT__exu;
@@ -49,6 +48,8 @@ class Vtop_top final : public VerilatedModule {
     VL_OUT(mtvec,31,0);
     IData/*31:0*/ __PVT__wdata;
     IData/*31:0*/ __PVT__memrdata;
+    IData/*31:0*/ __PVT__sram_get_inst_reg;
+    IData/*31:0*/ __PVT__ifu_out_pc;
     VL_OUT(rf[32],31,0);
     VlUnpacked<IData/*31:0*/, 32> __Vcellout__register__rf;
 

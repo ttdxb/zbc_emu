@@ -1,5 +1,5 @@
 # 编译选项
-VFLAGS = -O3 -fno-inline --cc --exe --trace --build
+VFLAGS = -O3 -fno-inline --cc --exe --trace --build --top-module top
 CFLAGS = -Wall -g $(shell llvm-config --cxxflags) -fPIE
 CXXFLAGS = -Wall -g
 LDFLAGS = -lreadline $(shell llvm-config --libs)

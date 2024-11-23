@@ -8,9 +8,13 @@
 #include "verilated.h"
 
 class Vtop__Syms;
+class Vtop_lfsr;
+
 
 class Vtop_ysyx_23060196_SRAM_AXI_LITE final : public VerilatedModule {
   public:
+    // CELLS
+    Vtop_lfsr* __PVT__delay_generator;
 
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
@@ -34,9 +38,16 @@ class Vtop_ysyx_23060196_SRAM_AXI_LITE final : public VerilatedModule {
     CData/*0:0*/ __PVT__arready_reg;
     CData/*0:0*/ __PVT__rvalid_reg;
     CData/*1:0*/ __PVT__bresp_reg;
+    CData/*3:0*/ __PVT__delay_counter;
+    CData/*0:0*/ __PVT__delay_active;
+    CData/*0:0*/ __PVT__write_watting;
+    CData/*0:0*/ __PVT__read_watting;
     CData/*0:0*/ __PVT__write_active;
     CData/*0:0*/ __Vdly__bvalid_reg;
+    CData/*0:0*/ __Vdly__delay_active;
+    CData/*3:0*/ __Vdly__delay_counter;
     CData/*0:0*/ __Vdly__arready_reg;
+    CData/*0:0*/ __Vdly__read_watting;
     VL_IN(__PVT__awaddr,31,0);
     VL_IN(__PVT__wdata,31,0);
     VL_IN(__PVT__araddr,31,0);

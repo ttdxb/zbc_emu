@@ -217,40 +217,8 @@ wire [DATA_WIDTH-1:0] load_mask = (Memload_Extend == 2'b1) ? {24'b0, 8'b11111111
 
 wire [DATA_WIDTH-1:0] read_loaded = rdata & load_mask;
 
-// assign out_rdata = (load_signextern == 2'b0) ? {{24{rdata[7]}}, {read_loaded[7:0]}} :
-//     (load_signextern == 2'b01) ? {{16{rdata[15]}}, {read_loaded[15:0]}} :
-//     (load_signextern == 2'b10) ? read_loaded : 0;
-
-// wire exu_state_WATING = (current_state == WAITING);
-
-// wire sram_wen = (MemRW == 2'b01) & exu_state_WATING;
-// wire sram_ren = (MemRW == 2'b00) & exu_state_WATING;
-
-// reg [DATA_WIDTH*2-1:0] pc_data;
-// reg [3:0] pc_can_change_count;
-// always @(posedge clk) begin
-//     pc_data <= {pc_data[DATA_WIDTH-1:0], pc}; 
-// end
-
-// wire is_pc_change = pc_data[DATA_WIDTH-1:0] != pc_data[DATA_WIDTH*2-1:DATA_WIDTH];
-
-// need_rw用来在lsu和sram不握手的情况下控制一个周期只进行一次读写
-// 但是现在lsu和sram会通过axi lite协议握手，那理论上就不需要了
-// reg need_rw;
-
 wire sram_wen = (MemRW == 2'b01)/* & need_rw*/;
 wire sram_ren = (MemRW == 2'b00)/* & need_rw*/;
 
-// ysyx_23060196_SRAM sram(
-//     .clk(clk),
-//     .rst(rst),
-//     .wen(sram_wen),
-//     .ren(sram_ren),
-//     .wmask(mask),
-//     .waddr(addr),
-//     .wdata(data),
-//     .raddr(addr),
-//     .rdata(rdata_reg)
-// );
 
 endmodule

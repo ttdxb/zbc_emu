@@ -13,10 +13,10 @@ class Vtop_ysyx_23060196_INST_SRAM final : public VerilatedModule {
   public:
 
     // DESIGN SPECIFIC STATE
-    VL_IN8(__PVT__clk,0,0);
-    VL_IN8(__PVT__rst,0,0);
-    VL_IN(__PVT__addr,31,0);
-    VL_OUT(__PVT__inst,31,0);
+    VL_IN8(clk,0,0);
+    VL_IN8(rst,0,0);
+    VL_IN(addr,31,0);
+    VL_OUT(inst,31,0);
     IData/*31:0*/ __PVT__rdata;
 
     // INTERNAL VARIABLES
