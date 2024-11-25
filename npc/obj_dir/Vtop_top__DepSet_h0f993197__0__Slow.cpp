@@ -77,6 +77,7 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf) {
         [1U];
     vlSelf->__Vcellout__register__rf[0U] = vlSymsp->TOP__top__register.__PVT__rf
         [0U];
+    vlSelf->__PVT__lsu_arready = vlSymsp->TOP__top__arb.__PVT__m1_arready;
     vlSelf->rf[0x1fU] = vlSelf->__Vcellout__register__rf
         [0x1fU];
     vlSelf->rf[0x1eU] = vlSelf->__Vcellout__register__rf
@@ -141,12 +142,4 @@ VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__0(Vtop_top* vlSelf) {
         [1U];
     vlSelf->rf[0U] = vlSelf->__Vcellout__register__rf
         [0U];
-}
-
-VL_ATTR_COLD void Vtop_top___stl_sequent__TOP__top__1(Vtop_top* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+      Vtop_top___stl_sequent__TOP__top__1\n"); );
-    // Body
-    vlSelf->__PVT__pc_need_update = vlSymsp->TOP__top__mpc.__PVT__is_pcupdate_time;
 }

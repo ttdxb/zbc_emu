@@ -43,11 +43,6 @@ class Vtop_ysyx_23060196_SRAM_AXI_LITE final : public VerilatedModule {
     CData/*0:0*/ __PVT__write_watting;
     CData/*0:0*/ __PVT__read_watting;
     CData/*0:0*/ __PVT__write_active;
-    CData/*0:0*/ __Vdly__bvalid_reg;
-    CData/*0:0*/ __Vdly__delay_active;
-    CData/*3:0*/ __Vdly__delay_counter;
-    CData/*0:0*/ __Vdly__arready_reg;
-    CData/*0:0*/ __Vdly__read_watting;
     VL_IN(__PVT__awaddr,31,0);
     VL_IN(__PVT__wdata,31,0);
     VL_IN(__PVT__araddr,31,0);

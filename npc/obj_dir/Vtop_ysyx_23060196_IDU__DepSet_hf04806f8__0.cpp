@@ -41,6 +41,17 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_y
     if (false && vlSelf) {}  // Prevent unused
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1\n"); );
+    // Body
+    vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
+                                  ? ((IData)(vlSelf->__PVT__current_state) 
+                                     & (~ (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready)))
+                                  : (IData)(vlSymsp->TOP__top__ifu.__PVT__ifu_to_idu_valid));
+}
+
+VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__2(Vtop_ysyx_23060196_IDU* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+        Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__2\n"); );
     // Init
     CData/*0:0*/ __VdfgTmp_h298a5130__0;
     __VdfgTmp_h298a5130__0 = 0;
@@ -51,10 +62,6 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_y
     CData/*0:0*/ __VdfgTmp_h840ba0c3__0;
     __VdfgTmp_h840ba0c3__0 = 0;
     // Body
-    vlSelf->__PVT__next_state = ((IData)(vlSelf->__PVT__current_state)
-                                  ? ((IData)(vlSelf->__PVT__current_state) 
-                                     & (~ (IData)(vlSymsp->TOP__top__modcsr.__PVT__csr_to_idu_ready)))
-                                  : (IData)(vlSymsp->TOP__top__ifu.__PVT__ifu_to_idu_valid));
     vlSelf->__PVT__MemRW = ((0x23U == (0x7fU & vlSymsp->TOP__top__ifu.__PVT__out_rdata))
                              ? 1U : ((3U == (0x7fU 
                                              & vlSymsp->TOP__top__ifu.__PVT__out_rdata))

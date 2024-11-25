@@ -24,6 +24,7 @@
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_WB.h"
 #include "Vtop_ysyx_23060196_SRAM_AXI_LITE.h"
+#include "Vtop_ysyx_23060196_ARB.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
 #include "Vtop_lfsr.h"
@@ -46,19 +47,18 @@ class Vtop__Syms final : public VerilatedSyms {
     Vtop___024root                 TOP;
     Vtop___024unit                 TOP____024unit;
     Vtop_top                       TOP__top;
+    Vtop_ysyx_23060196_ARB         TOP__top__arb;
     Vtop_ysyx_23060196_EXU         TOP__top__exu;
     Vtop_ysyx_23060196_Alu         TOP__top__exu__alu;
     Vtop_ysyx_23060196_CMP         TOP__top__exu__cmp;
     Vtop_ysyx_23060196_IDU         TOP__top__idu;
     Vtop_ysyx_23060196_IFU         TOP__top__ifu;
-    Vtop_ysyx_23060196_SRAM_AXI_LITE TOP__top__inst_sram;
-    Vtop_lfsr                      TOP__top__inst_sram__delay_generator;
     Vtop_ysyx_23060196_LSU         TOP__top__lsu;
-    Vtop_ysyx_23060196_SRAM_AXI_LITE TOP__top__lsu_sram;
-    Vtop_lfsr                      TOP__top__lsu_sram__delay_generator;
     Vtop_ysyx_23060196_CSR         TOP__top__modcsr;
     Vtop_ysyx_23060196_PC          TOP__top__mpc;
     Vtop_ysyx_23060196_RegisterFile TOP__top__register;
+    Vtop_ysyx_23060196_SRAM_AXI_LITE TOP__top__sram;
+    Vtop_lfsr                      TOP__top__sram__delay_generator;
     Vtop_ysyx_23060196_WB          TOP__top__wb_module;
 
     // CONSTRUCTORS

@@ -145,49 +145,26 @@ wire [1:0] ifu_bresp;
 wire ifu_bvalid;
 wire ifu_bready;
 
+wire [ADDR_WIDTH-1:0] sram_araddr;
+wire sram_arvalid;
+wire sram_arready;
+wire [DATA_WIDTH-1:0] sram_rdata;
+wire [1:0] sram_rresp;
+wire sram_rvalid;
+wire sram_rready;
+wire [ADDR_WIDTH-1:0] sram_awaddr;
+wire sram_awvalid;
+wire sram_awready;
+wire [DATA_WIDTH-1:0] sram_wdata;
+wire [DATA_WIDTH/8-1:0] sram_wstrb;
+wire sram_wvalid;
+wire sram_wready;
+wire [1:0] sram_bresp;
+wire sram_bvalid;
+wire sram_bready;
+
 
 wire [DATA_WIDTH-1:0] out_rdata;
-
-// ysyx_23060196_INST_SRAM inst_sram(
-// 	.clk(clk),
-// 	.rst(rst),
-// 	.addr(ifu_out_pc),
-// 	.inst(sram_get_inst_reg)
-// );
-
-// ysyx_23060196_IFU ifu(
-// 	.clk(clk),
-// 	.rst(rst),
-// 	.addr(pc),
-// 	.sram_inst(sram_get_inst_reg),
-// 	//.idu_ready(idu_to_ifu_ready),
-// 	.idu_ready(idu_to_ifu_ready),
-// 	.vaild(ifu_to_idu_valid),
-// 	.inst(inst_reg),
-// 	.sram_addr(ifu_out_pc)
-// );
-
-ysyx_23060196_SRAM_AXI_LITE inst_sram(
-	.clk(clk),
-	.rst(rst),
-	.araddr(ifu_araddr),
-	.arvalid(ifu_arvalid),
-	.arready(ifu_arready),
-	.rdata(ifu_rdata),
-	.rresp(ifu_rresp),
-	.rvalid(ifu_rvalid),
-	.rready(ifu_rready),
-	.awaddr(ifu_awaddr),
-	.awvalid(ifu_awvalid),
-	.awready(ifu_awready),
-	.wdata(ifu_wdata),
-	.wstrb(ifu_wstrb),
-	.wvalid(ifu_wvalid),
-	.wready(ifu_wready),
-	.bresp(ifu_bresp),
-	.bvalid(ifu_bvalid),
-	.bready(ifu_bready)
-);
 
 ysyx_23060196_IFU ifu(
 	.clk(clk),
@@ -400,26 +377,26 @@ ysyx_23060196_LSU lsu(
 	// .current_state(exu_current_state)
 );
 
-ysyx_23060196_SRAM_AXI_LITE lsu_sram(
+ysyx_23060196_SRAM_AXI_LITE sram(
 	.clk(clk),
 	.rst(rst),
-	.araddr(lsu_araddr),
-	.arvalid(lsu_arvalid),
-	.arready(lsu_arready),
-	.rdata(lsu_rdata),
-	.rresp(lsu_rresp),
-	.rvalid(lsu_rvalid),
-	.rready(lsu_rready),
-	.awaddr(lsu_awaddr),
-	.awvalid(lsu_awvalid),
-	.awready(lsu_awready),
-	.wdata(lsu_wdata),
-	.wstrb(lsu_wstrb),
-	.wvalid(lsu_wvalid),
-	.wready(lsu_wready),
-	.bresp(lsu_bresp),
-	.bvalid(lsu_bvalid),
-	.bready(lsu_bready)
+	.araddr(sram_araddr),
+	.arvalid(sram_arvalid),
+	.arready(sram_arready),
+	.rdata(sram_rdata),
+	.rresp(sram_rresp),
+	.rvalid(sram_rvalid),
+	.rready(sram_rready),
+	.awaddr(sram_awaddr),
+	.awvalid(sram_awvalid),
+	.awready(sram_awready),
+	.wdata(sram_wdata),
+	.wstrb(sram_wstrb),
+	.wvalid(sram_wvalid),
+	.wready(sram_wready),
+	.bresp(sram_bresp),
+	.bvalid(sram_bvalid),
+	.bready(sram_bready)
 );
 
 ysyx_23060196_WB wb_module(
@@ -435,6 +412,62 @@ ysyx_23060196_WB wb_module(
 	.rd_output(rd_output),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_vaild(lsu_to_wb_vaild)
+);
+
+ysyx_23060196_ARB arb(
+    .clk(clk),
+    .rst(rst),
+    .m0_awaddr(ifu_awaddr),
+    .m0_awvalid(ifu_awvalid),
+    .m0_awready(ifu_awready),
+    .m0_wdata(ifu_wdata),
+    .m0_wvalid(ifu_wvalid),
+    .m0_wready(ifu_wready),
+    .m0_wstrb(ifu_wstrb),
+    .m0_bresp(ifu_bresp),
+    .m0_bvalid(ifu_bvalid),
+    .m0_bready(ifu_bready),
+    .m0_araddr(ifu_araddr),
+    .m0_arvalid(ifu_arvalid),
+    .m0_arready(ifu_arready),
+    .m0_rdata(ifu_rdata),
+    .m0_rresp(ifu_rresp),
+    .m0_rvalid(ifu_rvalid),
+    .m0_rready(ifu_rready),
+    .m1_awaddr(lsu_awaddr),
+    .m1_awvalid(lsu_awvalid),
+    .m1_awready(lsu_awready),
+    .m1_wdata(lsu_wdata),
+    .m1_wvalid(lsu_wvalid),
+    .m1_wready(lsu_wready),
+    .m1_wstrb(lsu_wstrb),
+    .m1_bresp(lsu_bresp),
+    .m1_bvalid(lsu_bvalid),
+    .m1_bready(lsu_bready),
+    .m1_araddr(lsu_araddr),
+    .m1_arvalid(lsu_arvalid),
+    .m1_arready(lsu_arready),
+    .m1_rdata(lsu_rdata),
+    .m1_rresp(lsu_rresp),
+    .m1_rvalid(lsu_rvalid),
+    .m1_rready(lsu_rready),
+    .s_awaddr(sram_awaddr),
+    .s_awvalid(sram_awvalid),
+    .s_awready(sram_awready),
+    .s_wdata(sram_wdata),
+    .s_wvalid(sram_wvalid),
+    .s_wready(sram_wready),
+	.s_wstrb(sram_wstrb),
+    .s_bresp(sram_bresp),
+    .s_bvalid(sram_bvalid),
+    .s_bready(sram_bready),
+    .s_araddr(sram_araddr),
+    .s_arvalid(sram_arvalid),
+    .s_arready(sram_arready),
+    .s_rdata(sram_rdata),
+    .s_rresp(sram_rresp),
+    .s_rvalid(sram_rvalid),
+    .s_rready(sram_rready)
 );
 
 endmodule

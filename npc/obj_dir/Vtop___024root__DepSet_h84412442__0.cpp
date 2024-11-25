@@ -25,6 +25,10 @@ void Vtop___024root___eval_triggers__act(Vtop___024root* vlSelf) {
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk)));
     vlSelf->__VactTriggered.at(2U) = ((IData)(vlSymsp->TOP__top__exu.__PVT__ebreak) 
                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__top__exu____PVT__ebreak)));
+    vlSelf->__VactTriggered.at(3U) = (((IData)(vlSelf->clk) 
+                                       & (~ (IData)(vlSelf->__Vtrigrprev__TOP__clk))) 
+                                      | ((~ (IData)(vlSelf->rst)) 
+                                         & (IData)(vlSelf->__Vtrigrprev__TOP__rst)));
     vlSelf->__Vtrigrprev__TOP__clk = vlSelf->clk;
     vlSelf->__Vtrigrprev__TOP__rst = vlSelf->rst;
     vlSelf->__Vtrigrprev__TOP__top__exu____PVT__ebreak 
@@ -85,45 +89,39 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) 
     vlSelf->rf[2U] = vlSymsp->TOP__top.rf[2U];
     vlSelf->rf[1U] = vlSymsp->TOP__top.rf[1U];
     vlSelf->rf[0U] = vlSymsp->TOP__top.rf[0U];
-}
-
-VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__2(Vtop___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__2\n"); );
-    // Body
     vlSelf->pc = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
 }
 
 void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__0(Vtop_ysyx_23060196_EXU* vlSelf);
-void Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__0(Vtop_lfsr* vlSelf);
+void Vtop_lfsr___nba_sequent__TOP__top__sram__delay_generator__0(Vtop_lfsr* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__0(Vtop_ysyx_23060196_IFU* vlSelf);
 void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0(Vtop_ysyx_23060196_PC* vlSelf);
-void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__lsu_sram__0(Vtop_ysyx_23060196_SRAM_AXI_LITE* vlSelf);
-void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__inst_sram__0(Vtop_ysyx_23060196_SRAM_AXI_LITE* vlSelf);
+void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sram__0(Vtop_ysyx_23060196_SRAM_AXI_LITE* vlSelf);
 void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0(Vtop_ysyx_23060196_CSR* vlSelf);
 void Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__0(Vtop_ysyx_23060196_RegisterFile* vlSelf);
 void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__1(Vtop_ysyx_23060196_EXU* vlSelf);
 void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__0(Vtop_ysyx_23060196_IDU* vlSelf);
 void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__0(Vtop_ysyx_23060196_WB* vlSelf);
-void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0(Vtop_ysyx_23060196_LSU* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__1(Vtop_ysyx_23060196_IFU* vlSelf);
+void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0(Vtop_ysyx_23060196_LSU* vlSelf);
 void Vtop_top___nba_sequent__TOP__top__0(Vtop_top* vlSelf);
 void Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1(Vtop_ysyx_23060196_CSR* vlSelf);
-void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__lsu_sram__1(Vtop_ysyx_23060196_SRAM_AXI_LITE* vlSelf);
+void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1(Vtop_ysyx_23060196_PC* vlSelf);
+void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_ysyx_23060196_IDU* vlSelf);
+void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__2(Vtop_ysyx_23060196_IFU* vlSelf);
 void Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__1(Vtop_ysyx_23060196_WB* vlSelf);
 void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__2(Vtop_ysyx_23060196_EXU* vlSelf);
-void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__inst_sram__1(Vtop_ysyx_23060196_SRAM_AXI_LITE* vlSelf);
-void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1(Vtop_ysyx_23060196_IDU* vlSelf);
+void Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__2(Vtop_ysyx_23060196_IDU* vlSelf);
 void Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1(Vtop_ysyx_23060196_RegisterFile* vlSelf);
-void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__1(Vtop_ysyx_23060196_LSU* vlSelf);
-void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__2(Vtop_ysyx_23060196_IFU* vlSelf);
 void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__3(Vtop_ysyx_23060196_EXU* vlSelf);
-void Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1(Vtop_ysyx_23060196_PC* vlSelf);
-void Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__4(Vtop_ysyx_23060196_EXU* vlSelf);
 void Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0(Vtop_ysyx_23060196_Alu* vlSelf);
-void Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__1(Vtop_lfsr* vlSelf);
+void Vtop_ysyx_23060196_ARB___nba_sequent__TOP__top__arb__0(Vtop_ysyx_23060196_ARB* vlSelf);
+void Vtop_lfsr___nba_sequent__TOP__top__sram__delay_generator__1(Vtop_lfsr* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__3(Vtop_ysyx_23060196_IFU* vlSelf);
+void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__1(Vtop_ysyx_23060196_LSU* vlSelf);
+void Vtop_ysyx_23060196_ARB___nba_comb__TOP__top__arb__0(Vtop_ysyx_23060196_ARB* vlSelf);
+void Vtop_ysyx_23060196_LSU___nba_comb__TOP__top__lsu__0(Vtop_ysyx_23060196_LSU* vlSelf);
+void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__4(Vtop_ysyx_23060196_IFU* vlSelf);
 void Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0(Vtop_ysyx_23060196_IFU* vlSelf);
 
 void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
@@ -135,47 +133,55 @@ void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
         Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__0((&vlSymsp->TOP__top__exu));
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__0((&vlSymsp->TOP__top__inst_sram__delay_generator));
-        Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__0((&vlSymsp->TOP__top__lsu_sram__delay_generator));
+        Vtop_lfsr___nba_sequent__TOP__top__sram__delay_generator__0((&vlSymsp->TOP__top__sram__delay_generator));
         Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__0((&vlSymsp->TOP__top__ifu));
     }
     if (vlSelf->__VnbaTriggered.at(1U)) {
         Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__0((&vlSymsp->TOP__top__mpc));
         vlSelf->__Vm_traceActivity[1U] = 1U;
-        Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__lsu_sram__0((&vlSymsp->TOP__top__lsu_sram));
-        Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__inst_sram__0((&vlSymsp->TOP__top__inst_sram));
+        Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sram__0((&vlSymsp->TOP__top__sram));
         Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__0((&vlSymsp->TOP__top__modcsr));
         Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__0((&vlSymsp->TOP__top__register));
         Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__1((&vlSymsp->TOP__top__exu));
         Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__0((&vlSymsp->TOP__top__idu));
         Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__0((&vlSymsp->TOP__top__wb_module));
-        Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0((&vlSymsp->TOP__top__lsu));
         Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__1((&vlSymsp->TOP__top__ifu));
+        Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0((&vlSymsp->TOP__top__lsu));
         Vtop___024root___nba_sequent__TOP__0(vlSelf);
         Vtop_top___nba_sequent__TOP__top__0((&vlSymsp->TOP__top));
         Vtop_ysyx_23060196_CSR___nba_sequent__TOP__top__modcsr__1((&vlSymsp->TOP__top__modcsr));
-        Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__lsu_sram__1((&vlSymsp->TOP__top__lsu_sram));
+        Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1((&vlSymsp->TOP__top__mpc));
+        Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1((&vlSymsp->TOP__top__idu));
+        Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__2((&vlSymsp->TOP__top__ifu));
         Vtop_ysyx_23060196_WB___nba_sequent__TOP__top__wb_module__1((&vlSymsp->TOP__top__wb_module));
         Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__2((&vlSymsp->TOP__top__exu));
-        Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__inst_sram__1((&vlSymsp->TOP__top__inst_sram));
-        Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__1((&vlSymsp->TOP__top__idu));
-        Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1((&vlSymsp->TOP__top__register));
         Vtop___024root___nba_sequent__TOP__1(vlSelf);
-        Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__1((&vlSymsp->TOP__top__lsu));
-        Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__2((&vlSymsp->TOP__top__ifu));
+        Vtop_ysyx_23060196_IDU___nba_sequent__TOP__top__idu__2((&vlSymsp->TOP__top__idu));
+        Vtop_ysyx_23060196_RegisterFile___nba_sequent__TOP__top__register__1((&vlSymsp->TOP__top__register));
         Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__3((&vlSymsp->TOP__top__exu));
-        Vtop_ysyx_23060196_PC___nba_sequent__TOP__top__mpc__1((&vlSymsp->TOP__top__mpc));
-        Vtop___024root___nba_sequent__TOP__2(vlSelf);
-        Vtop_ysyx_23060196_EXU___nba_sequent__TOP__top__exu__4((&vlSymsp->TOP__top__exu));
         Vtop_ysyx_23060196_Alu___nba_sequent__TOP__top__exu__alu__0((&vlSymsp->TOP__top__exu__alu));
     }
-    if (vlSelf->__VnbaTriggered.at(0U)) {
-        Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__1((&vlSymsp->TOP__top__lsu_sram__delay_generator));
-        vlSelf->__Vm_traceActivity[2U] = 1U;
-        Vtop_lfsr___nba_sequent__TOP__top__inst_sram__delay_generator__1((&vlSymsp->TOP__top__inst_sram__delay_generator));
-        Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__3((&vlSymsp->TOP__top__ifu));
+    if (vlSelf->__VnbaTriggered.at(3U)) {
+        Vtop_ysyx_23060196_ARB___nba_sequent__TOP__top__arb__0((&vlSymsp->TOP__top__arb));
     }
-    if ((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U))) {
+    if (vlSelf->__VnbaTriggered.at(0U)) {
+        Vtop_lfsr___nba_sequent__TOP__top__sram__delay_generator__1((&vlSymsp->TOP__top__sram__delay_generator));
+    }
+    if (vlSelf->__VnbaTriggered.at(1U)) {
+        Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__3((&vlSymsp->TOP__top__ifu));
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__1((&vlSymsp->TOP__top__lsu));
+    }
+    if ((vlSelf->__VnbaTriggered.at(1U) | vlSelf->__VnbaTriggered.at(3U))) {
+        Vtop_ysyx_23060196_ARB___nba_comb__TOP__top__arb__0((&vlSymsp->TOP__top__arb));
+        vlSelf->__Vm_traceActivity[3U] = 1U;
+        Vtop_ysyx_23060196_LSU___nba_comb__TOP__top__lsu__0((&vlSymsp->TOP__top__lsu));
+    }
+    if (vlSelf->__VnbaTriggered.at(0U)) {
+        Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__4((&vlSymsp->TOP__top__ifu));
+    }
+    if (((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U)) 
+         | vlSelf->__VnbaTriggered.at(3U))) {
         Vtop_ysyx_23060196_IFU___nba_comb__TOP__top__ifu__0((&vlSymsp->TOP__top__ifu));
     }
 }
