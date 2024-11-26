@@ -6,6 +6,7 @@
 #include "Vtop___024root.h"
 #include "Vtop_top.h"
 #include "Vtop___024unit.h"
+#include "Vtop_ysyx_23060196_XBAR.h"
 #include "Vtop_ysyx_23060196_IFU.h"
 #include "Vtop_ysyx_23060196_LSU.h"
 #include "Vtop_ysyx_23060196_EXU.h"
@@ -13,6 +14,7 @@
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_WB.h"
 #include "Vtop_ysyx_23060196_SRAM_AXI_LITE.h"
+#include "Vtop_ysyx_23060196_UART.h"
 #include "Vtop_ysyx_23060196_ARB.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
@@ -45,7 +47,9 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     , TOP__top__register{this, Verilated::catName(namep, "top.register")}
     , TOP__top__sram{this, Verilated::catName(namep, "top.sram")}
     , TOP__top__sram__delay_generator{this, Verilated::catName(namep, "top.sram.delay_generator")}
+    , TOP__top__uart{this, Verilated::catName(namep, "top.uart")}
     , TOP__top__wb_module{this, Verilated::catName(namep, "top.wb_module")}
+    , TOP__top__xbar{this, Verilated::catName(namep, "top.xbar")}
 {
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-12);
@@ -65,7 +69,9 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top.__PVT__register = &TOP__top__register;
     TOP__top.__PVT__sram = &TOP__top__sram;
     TOP__top__sram.__PVT__delay_generator = &TOP__top__sram__delay_generator;
+    TOP__top.__PVT__uart = &TOP__top__uart;
     TOP__top.__PVT__wb_module = &TOP__top__wb_module;
+    TOP__top.__PVT__xbar = &TOP__top__xbar;
     // Setup each module's pointer back to symbol table (for public functions)
     TOP.__Vconfigure(true);
     TOP____024unit.__Vconfigure(true);
@@ -82,7 +88,9 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     TOP__top__register.__Vconfigure(true);
     TOP__top__sram.__Vconfigure(true);
     TOP__top__sram__delay_generator.__Vconfigure(true);
+    TOP__top__uart.__Vconfigure(true);
     TOP__top__wb_module.__Vconfigure(true);
+    TOP__top__xbar.__Vconfigure(true);
     // Setup export functions
     for (int __Vfinal = 0; __Vfinal < 2; ++__Vfinal) {
     }

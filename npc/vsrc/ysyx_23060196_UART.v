@@ -1,3 +1,5 @@
+import "DPI-C" function int memread2(input int addr);
+
 module ysyx_23060196_UART #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
     input clk,
     input rst,
@@ -61,7 +63,7 @@ always @(posedge clk) begin
         end else if (wvalid && !wready_reg) begin
             wready_reg <= 1'b1;
             // 写入数据到SRAM
-            $write("%c", wdata); 
+            $write("%c", wdata[7:0]); 
             write_active <= 1'b1;
             bresp_reg <= 2'b00; // 成功状态
         end else if (write_active && !bvalid_reg) begin
@@ -88,7 +90,7 @@ always @(posedge clk) begin
 
         end else if (rready) begin
             // 读取数据
-            rdata_reg <= 0;
+            rdata_reg <= memread2(araddr);
             rvalid_reg <= 1'b1;
             //rvalid_reg <= 1'b0;
             arready_reg <= 1'b0;

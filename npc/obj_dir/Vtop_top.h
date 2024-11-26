@@ -16,8 +16,10 @@ class Vtop_ysyx_23060196_PC;
 class Vtop_ysyx_23060196_CSR;
 class Vtop_ysyx_23060196_LSU;
 class Vtop_ysyx_23060196_SRAM_AXI_LITE;
+class Vtop_ysyx_23060196_UART;
 class Vtop_ysyx_23060196_WB;
 class Vtop_ysyx_23060196_ARB;
+class Vtop_ysyx_23060196_XBAR;
 
 
 class Vtop_top final : public VerilatedModule {
@@ -31,8 +33,10 @@ class Vtop_top final : public VerilatedModule {
     Vtop_ysyx_23060196_CSR* __PVT__modcsr;
     Vtop_ysyx_23060196_LSU* __PVT__lsu;
     Vtop_ysyx_23060196_SRAM_AXI_LITE* __PVT__sram;
+    Vtop_ysyx_23060196_UART* __PVT__uart;
     Vtop_ysyx_23060196_WB* __PVT__wb_module;
     Vtop_ysyx_23060196_ARB* __PVT__arb;
+    Vtop_ysyx_23060196_XBAR* __PVT__xbar;
 
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);

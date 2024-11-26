@@ -26,9 +26,9 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__1(Vtop_y
         vlSelf->__PVT__wstrb = 0U;
         vlSelf->__PVT__wdata = 0U;
         vlSelf->__PVT__wvalid = 0U;
-        vlSelf->__PVT__awaddr = 0U;
-        vlSelf->__PVT__araddr = 0U;
         vlSelf->__PVT__ifu_to_idu_valid = 0U;
+        vlSelf->__PVT__araddr = 0U;
+        vlSelf->__PVT__awaddr = 0U;
     } else {
         if ((4U & (IData)(vlSelf->__PVT__current_state))) {
             if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
@@ -63,15 +63,15 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_IFU___nba_sequent__TOP__top__ifu__1(Vtop_y
         }
         if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
                       >> 2U)))) {
-            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
-                if ((1U & (IData)(vlSelf->__PVT__current_state))) {
-                    vlSelf->__PVT__awaddr = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
-                }
-            }
             if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
                           >> 1U)))) {
                 if ((1U & (IData)(vlSelf->__PVT__current_state))) {
                     vlSelf->__PVT__araddr = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
+                }
+            }
+            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
+                if ((1U & (IData)(vlSelf->__PVT__current_state))) {
+                    vlSelf->__PVT__awaddr = vlSymsp->TOP__top__mpc.__PVT__curr_pc;
                 }
             }
         }

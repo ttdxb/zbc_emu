@@ -28,6 +28,7 @@ VM_CLASSES_FAST += \
 	Vtop___024root__DepSet_heccd7ead__0 \
 	Vtop_top__DepSet_h0f993197__0 \
 	Vtop___024unit__DepSet_hab9af801__0 \
+	Vtop_ysyx_23060196_XBAR__DepSet_h87cebb1e__0 \
 	Vtop_ysyx_23060196_IFU__DepSet_hab3d129d__0 \
 	Vtop_ysyx_23060196_LSU__DepSet_hc4a3536e__0 \
 	Vtop_ysyx_23060196_EXU__DepSet_h5b105d85__0 \
@@ -36,6 +37,7 @@ VM_CLASSES_FAST += \
 	Vtop_ysyx_23060196_PC__DepSet_h33992135__0 \
 	Vtop_ysyx_23060196_WB__DepSet_h64eeae77__0 \
 	Vtop_ysyx_23060196_SRAM_AXI_LITE__DepSet_h6e941a3d__0 \
+	Vtop_ysyx_23060196_UART__DepSet_h941c92bf__0 \
 	Vtop_ysyx_23060196_ARB__DepSet_h2ab6b6ca__0 \
 	Vtop_ysyx_23060196_IDU__DepSet_hf04806f8__0 \
 	Vtop_ysyx_23060196_RegisterFile__DepSet_h4a76d263__0 \
@@ -53,10 +55,11 @@ VM_CLASSES_SLOW += \
 	Vtop_top__DepSet_h6315917a__0__Slow \
 	Vtop___024unit__Slow \
 	Vtop___024unit__DepSet_hff17caec__0__Slow \
+	Vtop_ysyx_23060196_XBAR__Slow \
+	Vtop_ysyx_23060196_XBAR__DepSet_heb440801__0__Slow \
 	Vtop_ysyx_23060196_IFU__Slow \
 	Vtop_ysyx_23060196_IFU__DepSet_hff717080__0__Slow \
 	Vtop_ysyx_23060196_LSU__Slow \
-	Vtop_ysyx_23060196_LSU__DepSet_hc4a3536e__0__Slow \
 	Vtop_ysyx_23060196_LSU__DepSet_h2bef2f91__0__Slow \
 	Vtop_ysyx_23060196_EXU__Slow \
 	Vtop_ysyx_23060196_EXU__DepSet_h8f9e2568__0__Slow \
@@ -68,6 +71,8 @@ VM_CLASSES_SLOW += \
 	Vtop_ysyx_23060196_WB__DepSet_hcc23f49a__0__Slow \
 	Vtop_ysyx_23060196_SRAM_AXI_LITE__Slow \
 	Vtop_ysyx_23060196_SRAM_AXI_LITE__DepSet_hc21a68e0__0__Slow \
+	Vtop_ysyx_23060196_UART__Slow \
+	Vtop_ysyx_23060196_UART__DepSet_hdc91f062__0__Slow \
 	Vtop_ysyx_23060196_ARB__Slow \
 	Vtop_ysyx_23060196_ARB__DepSet_h2ab6b6ca__0__Slow \
 	Vtop_ysyx_23060196_ARB__DepSet_h7dfc0c35__0__Slow \

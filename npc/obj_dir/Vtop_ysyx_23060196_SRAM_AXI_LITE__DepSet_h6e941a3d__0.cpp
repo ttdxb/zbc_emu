@@ -55,7 +55,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sra
         vlSelf->__PVT__rdata_reg = 0U;
         __Vdly__delay_active = 0U;
         __Vdly__delay_counter = 0U;
-    } else if (((IData)(vlSymsp->TOP__top__arb.__PVT__s_arvalid) 
+    } else if (((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_arvalid) 
                 & (~ (IData)(vlSelf->__PVT__arready_reg)))) {
         __Vdly__arready_reg = 1U;
         __Vdly__delay_active = 1U;
@@ -69,13 +69,13 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sra
     } else if ((((IData)(vlSelf->__PVT__delay_active) 
                  & (0U == (IData)(vlSelf->__PVT__delay_counter))) 
                 & (IData)(vlSelf->__PVT__read_watting))) {
-        Vtop___024unit____Vdpiimwrap_memread_TOP____024unit(vlSymsp->TOP__top__arb.__PVT__s_araddr, __Vfunc_memread__1__Vfuncout);
+        Vtop___024unit____Vdpiimwrap_memread_TOP____024unit(vlSymsp->TOP__top__xbar.__PVT__s1_araddr, __Vfunc_memread__1__Vfuncout);
         __Vdly__delay_active = 0U;
         vlSelf->__PVT__rdata_reg = __Vfunc_memread__1__Vfuncout;
         vlSelf->__PVT__rvalid_reg = 1U;
         __Vdly__arready_reg = 0U;
         __Vdly__read_watting = 0U;
-    } else if (((IData)(vlSelf->__PVT__rvalid) & (IData)(vlSymsp->TOP__top__arb.__PVT__s_rready))) {
+    } else if (((IData)(vlSelf->__PVT__rvalid) & (IData)(vlSymsp->TOP__top__xbar.__PVT__s1_rready))) {
         vlSelf->__PVT__rvalid_reg = 0U;
     }
     if (vlSymsp->TOP.rst) {
@@ -86,11 +86,11 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sra
         __Vdly__write_active = 0U;
         __Vdly__delay_active = 0U;
         __Vdly__delay_counter = 0U;
-    } else if (((IData)(vlSymsp->TOP__top__arb.__PVT__s_awvalid) 
+    } else if (((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_awvalid) 
                 & (~ (IData)(vlSelf->__PVT__awready_reg)))) {
         __Vdly__awready_reg = 1U;
-        __Vdly__awaddr_reg = vlSymsp->TOP__top__arb.__PVT__s_awaddr;
-    } else if (((IData)(vlSymsp->TOP__top__arb.__PVT__s_wvalid) 
+        __Vdly__awaddr_reg = vlSymsp->TOP__top__xbar.__PVT__s1_awaddr;
+    } else if (((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_wvalid) 
                 & (~ (IData)(vlSelf->__PVT__wready_reg)))) {
         __Vdly__wready_reg = 1U;
         __Vdly__delay_active = 1U;
@@ -104,28 +104,28 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sra
     } else if ((((IData)(vlSelf->__PVT__delay_active) 
                  & (0U == (IData)(vlSelf->__PVT__delay_counter))) 
                 & (IData)(vlSelf->__PVT__write_watting))) {
-        Vtop___024unit____Vdpiimwrap_memwrite_TOP____024unit(vlSelf->__PVT__awaddr_reg, vlSymsp->TOP__top__arb.__PVT__s_wdata, 
+        Vtop___024unit____Vdpiimwrap_memwrite_TOP____024unit(vlSelf->__PVT__awaddr_reg, vlSymsp->TOP__top__xbar.__PVT__s1_wdata, 
                                                              (((- (IData)(
                                                                           (1U 
-                                                                           & ((IData)(vlSymsp->TOP__top__arb.__PVT__s_wstrb) 
+                                                                           & ((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_wstrb) 
                                                                               >> 3U)))) 
                                                                << 0x18U) 
                                                               | ((0xff0000U 
                                                                   & ((- (IData)(
                                                                                 (1U 
-                                                                                & ((IData)(vlSymsp->TOP__top__arb.__PVT__s_wstrb) 
+                                                                                & ((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_wstrb) 
                                                                                 >> 2U)))) 
                                                                      << 0x10U)) 
                                                                  | ((0xff00U 
                                                                      & ((- (IData)(
                                                                                 (1U 
-                                                                                & ((IData)(vlSymsp->TOP__top__arb.__PVT__s_wstrb) 
+                                                                                & ((IData)(vlSymsp->TOP__top__xbar.__PVT__s1_wstrb) 
                                                                                 >> 1U)))) 
                                                                         << 8U)) 
                                                                     | (0xffU 
                                                                        & (- (IData)(
                                                                                 (1U 
-                                                                                & (IData)(vlSymsp->TOP__top__arb.__PVT__s_wstrb)))))))));
+                                                                                & (IData)(vlSymsp->TOP__top__xbar.__PVT__s1_wstrb)))))))));
         __Vdly__delay_active = 0U;
         __Vdly__write_active = 1U;
         vlSelf->__PVT__bresp_reg = 0U;
@@ -133,7 +133,7 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_SRAM_AXI_LITE___nba_sequent__TOP__top__sra
     } else if (((IData)(vlSelf->__PVT__write_active) 
                 & (~ (IData)(vlSelf->__PVT__bvalid_reg)))) {
         __Vdly__bvalid_reg = 1U;
-    } else if (((IData)(vlSelf->__PVT__bvalid) & (IData)(vlSymsp->TOP__top__arb.__PVT__s_bready))) {
+    } else if (((IData)(vlSelf->__PVT__bvalid) & (IData)(vlSymsp->TOP__top__xbar.__PVT__s1_bready))) {
         __Vdly__bvalid_reg = 0U;
         __Vdly__write_active = 0U;
         __Vdly__awready_reg = 0U;

@@ -17,6 +17,7 @@
 #include "Vtop___024root.h"
 #include "Vtop_top.h"
 #include "Vtop___024unit.h"
+#include "Vtop_ysyx_23060196_XBAR.h"
 #include "Vtop_ysyx_23060196_IFU.h"
 #include "Vtop_ysyx_23060196_LSU.h"
 #include "Vtop_ysyx_23060196_EXU.h"
@@ -24,6 +25,7 @@
 #include "Vtop_ysyx_23060196_PC.h"
 #include "Vtop_ysyx_23060196_WB.h"
 #include "Vtop_ysyx_23060196_SRAM_AXI_LITE.h"
+#include "Vtop_ysyx_23060196_UART.h"
 #include "Vtop_ysyx_23060196_ARB.h"
 #include "Vtop_ysyx_23060196_IDU.h"
 #include "Vtop_ysyx_23060196_RegisterFile.h"
@@ -59,7 +61,9 @@ class Vtop__Syms final : public VerilatedSyms {
     Vtop_ysyx_23060196_RegisterFile TOP__top__register;
     Vtop_ysyx_23060196_SRAM_AXI_LITE TOP__top__sram;
     Vtop_lfsr                      TOP__top__sram__delay_generator;
+    Vtop_ysyx_23060196_UART        TOP__top__uart;
     Vtop_ysyx_23060196_WB          TOP__top__wb_module;
+    Vtop_ysyx_23060196_XBAR        TOP__top__xbar;
 
     // CONSTRUCTORS
     Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* modelp);

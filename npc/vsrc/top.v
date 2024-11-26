@@ -163,6 +163,41 @@ wire [1:0] sram_bresp;
 wire sram_bvalid;
 wire sram_bready;
 
+wire [ADDR_WIDTH-1:0] uart_araddr;
+wire uart_arvalid;
+wire uart_arready;
+wire [DATA_WIDTH-1:0] uart_rdata;
+wire [1:0] uart_rresp;
+wire uart_rvalid;
+wire uart_rready;
+wire [ADDR_WIDTH-1:0] uart_awaddr;
+wire uart_awvalid;
+wire uart_awready;
+wire [DATA_WIDTH-1:0] uart_wdata;
+wire [DATA_WIDTH/8-1:0] uart_wstrb;
+wire uart_wvalid;
+wire uart_wready;
+wire [1:0] uart_bresp;
+wire uart_bvalid;
+wire uart_bready;
+
+wire [ADDR_WIDTH-1:0] arb_to_xbar_araddr;
+wire arb_to_xbar_arvalid;
+wire arb_to_xbar_arready;
+wire [DATA_WIDTH-1:0] arb_to_xbar_rdata;
+wire [1:0] arb_to_xbar_rresp;
+wire arb_to_xbar_rvalid;
+wire arb_to_xbar_rready;
+wire [ADDR_WIDTH-1:0] arb_to_xbar_awaddr;
+wire arb_to_xbar_awvalid;
+wire arb_to_xbar_awready;
+wire [DATA_WIDTH-1:0] arb_to_xbar_wdata;
+wire [DATA_WIDTH/8-1:0] arb_to_xbar_wstrb;
+wire arb_to_xbar_wvalid;
+wire arb_to_xbar_wready;
+wire [1:0] arb_to_xbar_bresp;
+wire arb_to_xbar_bvalid;
+wire arb_to_xbar_bready;
 
 wire [DATA_WIDTH-1:0] out_rdata;
 
@@ -399,6 +434,28 @@ ysyx_23060196_SRAM_AXI_LITE sram(
 	.bready(sram_bready)
 );
 
+ysyx_23060196_UART uart(
+	.clk(clk),
+	.rst(rst),
+	.araddr(uart_araddr),
+	.arvalid(uart_arvalid),
+	.arready(uart_arready),
+	.rdata(uart_rdata),
+	.rresp(uart_rresp),
+	.rvalid(uart_rvalid),
+	.rready(uart_rready),
+	.awaddr(uart_awaddr),
+	.awvalid(uart_awvalid),
+	.awready(uart_awready),
+	.wdata(uart_wdata),
+	.wstrb(uart_wstrb),
+	.wvalid(uart_wvalid),
+	.wready(uart_wready),
+	.bresp(uart_bresp),
+	.bvalid(uart_bvalid),
+	.bready(uart_bready)
+);
+
 ysyx_23060196_WB wb_module(
 	.clk(clk),
 	.rst(rst),
@@ -451,23 +508,79 @@ ysyx_23060196_ARB arb(
     .m1_rresp(lsu_rresp),
     .m1_rvalid(lsu_rvalid),
     .m1_rready(lsu_rready),
-    .s_awaddr(sram_awaddr),
-    .s_awvalid(sram_awvalid),
-    .s_awready(sram_awready),
-    .s_wdata(sram_wdata),
-    .s_wvalid(sram_wvalid),
-    .s_wready(sram_wready),
-	.s_wstrb(sram_wstrb),
-    .s_bresp(sram_bresp),
-    .s_bvalid(sram_bvalid),
-    .s_bready(sram_bready),
-    .s_araddr(sram_araddr),
-    .s_arvalid(sram_arvalid),
-    .s_arready(sram_arready),
-    .s_rdata(sram_rdata),
-    .s_rresp(sram_rresp),
-    .s_rvalid(sram_rvalid),
-    .s_rready(sram_rready)
+    .s_awaddr(arb_to_xbar_awaddr),
+    .s_awvalid(arb_to_xbar_awvalid),
+    .s_awready(arb_to_xbar_awready),
+    .s_wdata(arb_to_xbar_wdata),
+    .s_wvalid(arb_to_xbar_wvalid),
+    .s_wready(arb_to_xbar_wready),
+	.s_wstrb(arb_to_xbar_wstrb),
+    .s_bresp(arb_to_xbar_bresp),
+    .s_bvalid(arb_to_xbar_bvalid),
+    .s_bready(arb_to_xbar_bready),
+    .s_araddr(arb_to_xbar_araddr),
+    .s_arvalid(arb_to_xbar_arvalid),
+    .s_arready(arb_to_xbar_arready),
+    .s_rdata(arb_to_xbar_rdata),
+    .s_rresp(arb_to_xbar_rresp),
+    .s_rvalid(arb_to_xbar_rvalid),
+    .s_rready(arb_to_xbar_rready)
+);
+
+ysyx_23060196_XBAR xbar(
+	.clk(clk),
+    .rst(rst),
+    .s0_awaddr(uart_awaddr),
+    .s0_awvalid(uart_awvalid),
+    .s0_awready(uart_awready),
+    .s0_wdata(uart_wdata),
+    .s0_wvalid(uart_wvalid),
+    .s0_wready(uart_wready),
+    .s0_wstrb(uart_wstrb),
+    .s0_bresp(uart_bresp),
+    .s0_bvalid(uart_bvalid),
+    .s0_bready(uart_bready),
+    .s0_araddr(uart_araddr),
+    .s0_arvalid(uart_arvalid),
+    .s0_arready(uart_arready),
+    .s0_rdata(uart_rdata),
+    .s0_rresp(uart_rresp),
+    .s0_rvalid(uart_rvalid),
+    .s0_rready(uart_rready),
+    .s1_awaddr(sram_awaddr),
+    .s1_awvalid(sram_awvalid),
+    .s1_awready(sram_awready),
+    .s1_wdata(sram_wdata),
+    .s1_wvalid(sram_wvalid),
+    .s1_wready(sram_wready),
+    .s1_wstrb(sram_wstrb),
+    .s1_bresp(sram_bresp),
+    .s1_bvalid(sram_bvalid),
+    .s1_bready(sram_bready),
+    .s1_araddr(sram_araddr),
+    .s1_arvalid(sram_arvalid),
+    .s1_arready(sram_arready),
+    .s1_rdata(sram_rdata),
+    .s1_rresp(sram_rresp),
+    .s1_rvalid(sram_rvalid),
+    .s1_rready(sram_rready),
+    .arb_awaddr(arb_to_xbar_awaddr),
+    .arb_awvalid(arb_to_xbar_awvalid),
+    .arb_awready(arb_to_xbar_awready),
+    .arb_wdata(arb_to_xbar_wdata),
+    .arb_wvalid(arb_to_xbar_wvalid),
+    .arb_wready(arb_to_xbar_wready),
+    .arb_wstrb(arb_to_xbar_wstrb),
+    .arb_bresp(arb_to_xbar_bresp),
+    .arb_bvalid(arb_to_xbar_bvalid),
+    .arb_bready(arb_to_xbar_bready),
+    .arb_araddr(arb_to_xbar_araddr),
+    .arb_arvalid(arb_to_xbar_arvalid),
+    .arb_arready(arb_to_xbar_arready),
+    .arb_rdata(arb_to_xbar_rdata),
+    .arb_rresp(arb_to_xbar_rresp),
+    .arb_rvalid(arb_to_xbar_rvalid),
+    .arb_rready(arb_to_xbar_rready)
 );
 
 endmodule

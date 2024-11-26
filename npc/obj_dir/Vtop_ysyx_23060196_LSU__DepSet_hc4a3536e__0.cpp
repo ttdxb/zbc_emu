@@ -15,12 +15,12 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0(Vtop_y
     // Body
     if (vlSymsp->TOP.rst) {
         vlSelf->__PVT__wstrb = 0U;
-        vlSelf->__PVT__awaddr = 0U;
-        vlSelf->__PVT__araddr = 0U;
         vlSelf->__PVT__wdata = 0U;
         vlSelf->__PVT__wvalid = 0U;
         vlSelf->__PVT__lsu_to_wb_vaild = 0U;
         vlSelf->__PVT__lsu_to_exu_ready = 0U;
+        vlSelf->__PVT__araddr = 0U;
+        vlSelf->__PVT__awaddr = 0U;
     } else {
         if ((4U & (IData)(vlSelf->__PVT__current_state))) {
             if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
@@ -80,15 +80,15 @@ VL_INLINE_OPT void Vtop_ysyx_23060196_LSU___nba_sequent__TOP__top__lsu__0(Vtop_y
         }
         if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
                       >> 2U)))) {
-            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
-                if ((1U & (IData)(vlSelf->__PVT__current_state))) {
-                    vlSelf->__PVT__awaddr = vlSymsp->TOP__top__exu__alu.__PVT__result;
-                }
-            }
             if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
                           >> 1U)))) {
                 if ((1U & (IData)(vlSelf->__PVT__current_state))) {
                     vlSelf->__PVT__araddr = vlSymsp->TOP__top__exu__alu.__PVT__result;
+                }
+            }
+            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
+                if ((1U & (IData)(vlSelf->__PVT__current_state))) {
+                    vlSelf->__PVT__awaddr = vlSymsp->TOP__top__exu__alu.__PVT__result;
                 }
             }
         }
