@@ -146,7 +146,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
 
 bool isa_difftest_checkmem(uint8_t* ref_mem, int len)
 {
-  uint8_t* dut_addr = guest_to_host(0x80000000);
+  uint8_t* dut_addr = guest_to_host(0x20000000);
   for (int i = 0; i < len; i++)
   {
     if (dut_addr[i] != ref_mem[i])
@@ -204,8 +204,8 @@ void __attribute__((optimize("O0"))) difftest_step(vaddr_t pc, vaddr_t npc) {
 
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
-  //ref_difftest_memcpy(0x80000000, ref_mem, 0x80000, DIFFTEST_TO_DUT);
-  //checkmem(ref_mem, 0x80000, pc);
+  // ref_difftest_memcpy(0x80000000, ref_mem, 0x80000, DIFFTEST_TO_DUT);
+  // checkmem(ref_mem, 0x80000, pc);
   checkregs(&ref_r, pc);
 }
 #else

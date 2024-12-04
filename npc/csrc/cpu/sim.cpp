@@ -1,7 +1,8 @@
-#include "Vtop.h"
+#include "VysyxSoCFull.h"
+#include "sim.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
-#include "Vtop__Dpi.h"
+#include "VysyxSoCFull__Dpi.h"
 #include "stdint.h"
 #include "string.h"
 #include "stdio.h"
@@ -11,10 +12,14 @@
 #include "utils.h"
 #include <cstdint>
 #include <device_addr.h>
+#include "def.h"
+
+extern "C" void flash_read(int32_t addr, int32_t *data) { *data = memread(addr);}
+extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = memread(addr); }
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
-Vtop* top = new Vtop{contextp};
+VysyxSoCFull* top = new VysyxSoCFull{contextp};
 
 void vaddr_write(vaddr_t addr, int len, word_t data);
 word_t vaddr_read(vaddr_t addr, int len);
@@ -80,16 +85,61 @@ int __attribute__((optimize("O0"))) memread2(int addr)
 extern "C" {
 	int get_inst(int pc)
 	{
-		if (top->pc == 0)
-			return 0;
-		else
-			return (int)pmem_read(top->pc, 4);
+		// if (top->pc == 0)
+		// 	return 0;
+		// else
+		// 	return (int)pmem_read(top->pc, 4);
 	}
+}
+
+extern "C"{
+void mtrace_read(int addr, int len)
+{
+    if (CONFIG_MTRACE == 1)
+    {
+        printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+    }
+}
+}
+
+extern "C"{
+void mtrace_write(int addr, int len, int data)
+{
+    if (CONFIG_MTRACE == 1)
+    {
+        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
+    }
+}
+}
+
+void difftest_skip_ref();
+extern "C"{
+void device_skip_difftest(int addr)
+{
+	if ((addr >= 0x10000000 && addr <= 0x10000fff) ||
+		(addr >= 0xa0000048 && addr <= 0xa000004c))
+	{
+		// printf("difftest skip\n");
+		difftest_skip_ref();
+	}
+}
+}
+
+extern "C"{
+void breakend2(int result, int addr)
+{
+	if (!result)
+		printf("read err, addr is:%x\n", addr);
+	else
+		printf("write err, addr is:%x\n", addr);
+	tfp->close();
+	nemu_state.state = NEMU_END;
+}
 }
 
 void breakend(void)
 {
-	printf("111\n");
+	// printf("111\n");
 	tfp->close();
 	nemu_state.state = NEMU_END;
 }
@@ -103,9 +153,9 @@ void evaldump()
 	count++;
 }
 
-void clkupdate(Vtop* top)
+void clkupdate(VysyxSoCFull* top)
 {
-	top->clk = !(top->clk);
+	top->clock = !(top->clock);
 }
 
 void init_sim(char** argv)
@@ -114,15 +164,18 @@ void init_sim(char** argv)
 	contextp->traceEverOn(true);
 	top->trace(tfp, 99);
 	tfp->open("simx.vcd");
-	top->clk = 0;
+	top->clock = 0;
 
-	top->rst = 1;
+	top->reset = 1;
 	evaldump();
 	//evaldump(top, tfp);
-	clkupdate(top);
-	evaldump();
+	for (int i = 0; i < 100; i++)
+	{
+		clkupdate(top);
+		evaldump();
+	}
 	//top->inst = pmem_read(top->pc, 4);
-	top->rst = 0;
+	top->reset = 0;
 	//evaldump(top, tfp);
 	// clkupdate(top);
 	// evaldump(top, tfp);
@@ -156,26 +209,42 @@ void init_sim(char** argv)
 extern CPU_state cpu;
 	void update_npcreg_data()
 	{
-		cpu.pc = top->pc;
-		for (int i = 0; i < 32; i++)
-		{
-			cpu.gpr[i] = top->rf[i];
-		}
-		// 更新csr寄存器，必须一个一个更新
-		cpu.csr[0] = top->mstatus;
-		cpu.csr[1] = top->mcause;
-		cpu.csr[2] = top->mepc;
-		cpu.csr[3] = top->mtvec;
+		// cpu.pc = top->pc;
+		// for (int i = 0; i < 32; i++)
+		// {
+		// 	cpu.gpr[i] = top->rf[i];
+		// }
+		// // 更新csr寄存器，必须一个一个更新
+		// cpu.csr[0] = top->mstatus;
+		// cpu.csr[1] = top->mcause;
+		// cpu.csr[2] = top->mepc;
+		// cpu.csr[3] = top->mtvec;
+		cpu.pc = get_npcpc_data();
 	}
-
+	uint32_t dut_pc = 0;
+	void update_dutpc(int data)
+	{
+		dut_pc = data;
+	}
 	int get_npcpc_data()
 	{
-		return top->pc;
+		return dut_pc;
 	}
 
 	int get_is_pcupdate_time_data()
 	{
-		return top->is_pcupdate_time;
+		// return top->is_pcupdate_time;
+		return 0;
+	}
+
+	void update_reg(int index, int data)
+	{
+		cpu.gpr[index] = data;
+	}
+
+	void update_csr(int index, int data)
+	{
+		cpu.csr[index] = data;
 	}
 
 	// int get_pc_to_exu_ready_data()
@@ -191,7 +260,7 @@ extern CPU_state cpu;
 
 // int main(int argc, char** argv) {
 	
-// 	rst(top, tfp);
+// 	reset(top, tfp);
 	
 // 	printf("top->pc:%x\n", top->pc);
 // 	for (int i = 0; i < 32; i++)

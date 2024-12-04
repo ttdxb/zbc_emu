@@ -20,15 +20,30 @@
 
 #define PMEM_LEFT  ((paddr_t)CONFIG_MBASE)
 #define PMEM_RIGHT ((paddr_t)CONFIG_MBASE + CONFIG_MSIZE - 1)
-#define RESET_VECTOR (PMEM_LEFT + CONFIG_PC_RESET_OFFSET)
+// #define RESET_VECTOR (PMEM_LEFT + CONFIG_PC_RESET_OFFSET)
+#define RESET_VECTOR (CONFIG_MROMBASE + CONFIG_PC_RESET_OFFSET)
 
 /* convert the guest physical address in the guest program to host virtual address in NEMU */
 uint8_t* guest_to_host(paddr_t paddr);
 /* convert the host virtual address in NEMU to guest physical address in the guest program */
 paddr_t host_to_guest(uint8_t *haddr);
 
+uint8_t* mrom_guest_to_host(paddr_t paddr);
+paddr_t mrom_host_to_guest(uint8_t *haddr);
+
+uint8_t* sram_guest_to_host(paddr_t paddr);
+paddr_t sram_host_to_guest(uint8_t *haddr);
+
 static inline bool in_pmem(paddr_t addr) {
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
+}
+
+static inline bool in_mrom(paddr_t addr) {
+  return addr - CONFIG_MROMBASE < CONFIG_MROMSIZE;
+}
+
+static inline bool in_sram(paddr_t addr) {
+  return addr - CONFIG_SRAMBASE < CONFIG_SRAMSIZE;
 }
 
 word_t paddr_read(paddr_t addr, int len);

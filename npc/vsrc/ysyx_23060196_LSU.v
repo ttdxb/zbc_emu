@@ -1,224 +1,391 @@
-// import "DPI-C" function void memwrite(input int addr, input int data, input int mask);
-// import "DPI-C" function int memread(input int addr);
+import "DPI-C" function void mtrace_read(input int addr, input int len);
+import "DPI-C" function void mtrace_write(input int addr, input int len, input int data);
+import "DPI-C" function void breakend2(input int result, input int addr);
+import "DPI-C" function void device_skip_difftest(input int addr);
 
-module ysyx_23060196_LSU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
-	input clk,
-	input rst,
-    // 引入一个pc来标识什么时候要读写sram
-    // input [DATA_WIDTH-1:0] pc,
-	input [1:0] MemRW,
+module ysyx_23060196_LSU #(parameter REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
+    input clk,
+    input rst,
+    // 数据路径
+    input [1:0] MemRW,
     input [DATA_WIDTH-1:0] mask,
     input [1:0] Memload_Extend,
     input [ADDR_WIDTH-1:0] addr,
     input [DATA_WIDTH-1:0] data,
     input [1:0] load_signextern,
-    // input current_state,            // 这里需要传入exu的状态，因为只有当exu收到信息时，下面的sram才会写入或者读取
     output reg [DATA_WIDTH-1:0] out_rdata,
 
-    input reg exu_to_lsu_vaild,
+    input reg exu_to_lsu_valid,
     output reg lsu_to_exu_ready,
     input reg wb_to_lsu_ready,
-    output reg lsu_to_wb_vaild,
+    output reg lsu_to_wb_valid,
 
-    // AXI-Lite interface
-    // Read address channel
-    output reg [ADDR_WIDTH-1:0] araddr,
-    output reg                  arvalid,
-    input wire                  arready,
+    // AXI4 Master接口
+    output reg [ADDR_WIDTH-1:0] io_master_awaddr,
+    output reg                  io_master_awvalid,
+    input wire                  io_master_awready,
+    output reg [3:0]            io_master_awid,
+    output reg [7:0]            io_master_awlen,
+    output reg [2:0]            io_master_awsize,
+    output reg [1:0]            io_master_awburst,
+    
+    output reg                  io_master_wvalid,
+    input wire                  io_master_wready,
+    output reg [DATA_WIDTH-1:0] io_master_wdata,
+    output reg [DATA_WIDTH/8-1:0] io_master_wstrb,
+    output reg                  io_master_wlast,
 
-    // Read data channel
-    input wire [DATA_WIDTH-1:0] rdata,
-    input wire [1:0]            rresp,
-    input wire                  rvalid,
-    output reg                  rready,
+    output reg                  io_master_bready,
+    input wire                  io_master_bvalid,
+    input wire [1:0]            io_master_bresp,
+    input wire [3:0]            io_master_bid,
 
-    // Write address channel
-    output reg [ADDR_WIDTH-1:0] awaddr,
-    output reg                  awvalid,
-    input wire                  awready,
+    output reg [ADDR_WIDTH-1:0] io_master_araddr,
+    output reg                  io_master_arvalid,
+    input wire                  io_master_arready,
+    output reg [3:0]            io_master_arid,
+    output reg [7:0]            io_master_arlen,
+    output reg [2:0]            io_master_arsize,
+    output reg [1:0]            io_master_arburst,
 
-    // Write data channel
-    output reg [DATA_WIDTH-1:0] wdata,
-    output reg [DATA_WIDTH/8-1:0] wstrb,
-    output reg                  wvalid,
-    input wire                  wready,
-
-    // Write response channel
-    input wire [1:0]            bresp,
-    input wire                  bvalid,
-    output reg                  bready
-
+    output reg                  io_master_rready,
+    input wire                  io_master_rvalid,
+    input wire [1:0]            io_master_rresp,
+    input wire [DATA_WIDTH-1:0] io_master_rdata,
+    input wire                  io_master_rlast,
+    input wire [3:0]            io_master_rid
 );
 
-// localparam IDLE         =   3'b0;
-// localparam WRITE_REQ    =   3'b01;        // 发起写请求
-// localparam WRITE_RESP   =   3'b10;        // 等待写响应
-// localparam READ_REQ     =   3'b11;        // 发起读请求
-// localparam READ_RESP    =   3'b100;       // 等待读响应
+reg [3:0] awid;
+reg [3:0] arid;
 
-typedef enum logic [2:0] {
-    IDLE,          // 空闲状态
-    READ_ADDR,     // 发送读地址
-    READ_RESP,     // 等待读响应
-    WRITE_ADDR,    // 发送写地址
-    WRITE_DATA,    // 发送写数据
-    WRITE_RESP,    // 等待写响应
-    WAITING        // 等待状态，当前指令不是访存指令
-} state_t;
+// 读地址通道
+typedef enum logic [1:0] {
+    ar_idle,
+    ar_active
+} ar_state_t;
+ar_state_t ar_state;
 
-reg [2:0] current_state, next_state;
-
-// 更新状态寄存器
 always @(posedge clk) begin
     if (rst) begin
-        current_state <= IDLE;
+        ar_state <= ar_idle;
     end else begin
-        current_state <= next_state;
-    end
-end
-
-// 计算下一个状态
-always @(*) begin
-    case (current_state)
-        IDLE: begin 
-            if (exu_to_lsu_vaild) begin
-                next_state = (sram_ren) ? READ_ADDR : (sram_wen) ? WRITE_ADDR : WAITING; 
-            end else
-                next_state = IDLE;
-        end
-        READ_ADDR: begin
-            if (arready) begin
-                next_state = READ_RESP;
-            end else
-                next_state = READ_ADDR;
-        end
-        READ_RESP: begin
-            if (rvalid & wb_to_lsu_ready) begin
-                next_state = IDLE;
-            end else
-                next_state = READ_RESP;
-        end
-        WRITE_ADDR: begin
-            if (awready) begin
-                next_state = WRITE_DATA;
-            end else
-                next_state = WRITE_ADDR;
-        end
-        WRITE_DATA: begin
-            if (wready) begin
-                next_state = WRITE_RESP;
-            end else
-                next_state = WRITE_DATA;
-        end
-        WRITE_RESP: begin
-            if (bvalid & wb_to_lsu_ready) begin
-                next_state = IDLE;
-            end else
-                next_state = WRITE_RESP;
-        end
-        WAITING: begin
-            if (wb_to_lsu_ready) begin
-                next_state = IDLE;
-            end else
-                next_state = WAITING;
-        end
-        default: begin
-            next_state = IDLE;
-        end
-    endcase
-end
-
-// 输出
-always @(posedge clk) begin
-    if (rst) begin
-        awaddr <= 0;
-        awvalid <= 0;
-        wdata <= 0;
-        wstrb <= 0;
-        wvalid <= 0;
-        bready <= 0;
-        araddr <= 0;
-        arvalid <= 0;
-        rready <= 0;
-        lsu_to_exu_ready <= 0;
-    	lsu_to_wb_vaild <= 1'b0;
-        // need_rw <= 1'b1;
-    end else begin
-        case (current_state)
-            IDLE: begin
-				lsu_to_wb_vaild <= 1'b0;
-                lsu_to_exu_ready <= 1'b1;
-                rready <= 0;
-                // if (test1[0] & ~ test1[1])
-                //     need_rw <= 1'b1;
-                // else`
-                // need_rw <= 0;
-            end
-            READ_ADDR: begin
-                arvalid <= 1;
-                araddr <= addr;
-            end
-            READ_RESP: begin
-                arvalid <= 0;
-                rready <= 1;
-                if (rvalid) begin
-                    // out_rdata要在这里输出，以前sram是在lsu内部的，所以lsu只要一个rdata就可以了
-                    // 现在sram是一个独立的模块，所以需要一个out_rdata来存储sram的输出
-                    out_rdata <= (load_signextern == 2'b0) ? {{24{rdata[7]}}, {read_loaded[7:0]}} :
-                                    (load_signextern == 2'b01) ? {{16{rdata[15]}}, {read_loaded[15:0]}} :
-                                    (load_signextern == 2'b10) ? read_loaded : 0;
-                    // 下面应该还有一个检测是否成功读取的信号，但是暂时没做
-                    // 也就是默认一定会成功
-                    // out_rresp <= (rresp == 2'b00);
-                    lsu_to_wb_vaild <= 1'b1;
-                    lsu_to_exu_ready <= 1'b0;
-                end
-            end 
-            WRITE_ADDR: begin
-                awvalid <= 1;
-                awaddr <= addr;
-            end
-            WRITE_DATA: begin
-                awvalid <= 0;
-                wvalid <= 1;
-                wdata <= data;
-                wstrb <= out_wstrb;       
-            end
-            WRITE_RESP: begin
-                bready <= 1;
-                if (bvalid) begin
-                    wvalid <= 0;
-                    // 下面应该还有一个检测是否成功写入的信号，但是暂时没做
-                    // 也就是默认一定会成功
-                    // out_rresp <= (bresp == 2'b00);
-                    lsu_to_wb_vaild <= 1'b1;
-                    lsu_to_exu_ready <= 1'b0;
-                end
-            end
-            WAITING: begin
-                lsu_to_wb_vaild <= 1'b1;
-                lsu_to_exu_ready <= 1'b0;
-            end
-            default: begin
-				lsu_to_wb_vaild <= 1'b1;
-            end
+        case (ar_state)
+            ar_idle: if (exu_to_lsu_valid && sram_ren) ar_state <= ar_active;
+            ar_active: if (io_master_arready) ar_state <= ar_idle;
+            default: ar_state <= ar_idle;
         endcase
     end
 end
 
-wire [DATA_WIDTH / 8 - 1:0] out_wstrb = { (mask[31:24] != 8'b0), 
-                     (mask[23:16] != 8'b0),
-                     (mask[15:8]  != 8'b0),
-                     (mask[7:0]   != 8'b0) };
+always @(posedge clk) begin
+    if (rst) begin
+        io_master_arvalid <= 0;
+        io_master_araddr <= 0;
+        io_master_arlen <= 8'd0; // 假设支持1次burst
+        io_master_arsize <= arsize; // 32位数据
+        io_master_arburst <= 2'b01; // Increment burst
+        io_master_arid <= 0;
+    end else begin
+        case (ar_state)
+            ar_idle: begin
+                if (exu_to_lsu_valid && sram_ren) begin
+                    io_master_arvalid <= 1;
+                    io_master_araddr <= addr;
+                    io_master_arlen <= 8'd0; // 假设支持1次burst
+                    io_master_arsize <= arsize; // 32位数据
+                    io_master_arburst <= 2'b01; // Increment burst
+                    io_master_arid <= 0;
+                end
+            end
+            ar_active: begin
+                if (io_master_arready) begin
+                    io_master_arvalid <= 1;
+                    io_master_araddr <= 0;
+                    io_master_arlen <= 8'd0; // 假设支持1次burst
+                    io_master_arsize <= arsize; // 32位数据
+                    io_master_arburst <= 2'b01; // Increment burst
+                    io_master_arid <= 0;
+                end
+            end
+            default: io_master_arid <= 0;
+        endcase
+    end
+end
 
+// 读数据通道
+typedef enum logic [2:0] {
+    r_idle,
+    r_active
+} r_state_t;
+r_state_t r_state;
+
+always @(posedge clk) begin
+    if (rst) begin
+        r_state <= r_idle;
+    end else begin
+        case (r_state)
+            r_idle: if (io_master_rvalid) r_state <= r_active;
+            r_active: if (wb_to_lsu_ready) r_state <= r_idle;
+            default: r_state <= r_idle;
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        io_master_rready <= 0;
+        out_rdata <= 0;
+    end else begin
+        case (r_state)
+            r_idle: begin
+                if (io_master_rvalid) begin
+                    io_master_arvalid <= 0;
+                    io_master_rready <= 1;
+                    if (io_master_rvalid) begin
+                        out_rdata <= (load_signextern == 2'b0) ? {{24{io_master_rdata[7]}}, {read_loaded[7:0]}} :
+                                        (load_signextern == 2'b01) ? {{16{io_master_rdata[15]}}, {read_loaded[15:0]}} :
+                                        (load_signextern == 2'b10) ? read_loaded : 0;
+                        lsu_to_wb_valid <= 1;
+                        lsu_to_exu_ready <= 0;
+                        arid <= arid + 1;
+                        mtrace_read(addr, 4);
+                        device_skip_difftest(addr);
+                    end
+                end
+            end
+            r_active: begin
+                if (wb_to_lsu_ready) begin
+                    io_master_rready <= 0;
+                    // out_rdata <= 0;;
+                end
+            end
+            default: out_rdata <= 0;
+        endcase
+    end
+end
+
+// 写地址通道
+typedef enum logic [2:0] {
+    aw_idle,
+    aw_active
+} aw_state_t;
+aw_state_t aw_state;
+
+always @(posedge clk) begin
+    if (rst) begin
+        aw_state <= aw_idle;
+    end else begin
+        case (aw_state)
+            aw_idle: if (exu_to_lsu_valid && sram_wen) aw_state <= aw_active;
+            aw_active: if (io_master_awready) aw_state <= aw_idle;
+            default: aw_state <= aw_idle;
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        io_master_awvalid <= 0;
+        io_master_awaddr <= 0;
+        io_master_awlen <= 8'd0; // 假设支持1次burst
+        io_master_awsize <= awsize;
+        io_master_awburst <= 2'b01;
+        io_master_awid <= 0;
+    end else begin
+        case (aw_state)
+            aw_idle: begin
+                if (exu_to_lsu_valid && sram_wen) begin
+                    io_master_awvalid <= 1;
+                    io_master_awaddr <= addr;
+                    io_master_awlen <= 8'd0; // 假设支持1次burst
+                    io_master_awsize <= awsize;
+                    io_master_awburst <= 2'b01;
+                    io_master_awid <= 0;
+                end
+            end
+            aw_active: begin
+                if (io_master_awready) begin
+                    io_master_awvalid <= 0;
+                    io_master_awaddr <= 0;
+                    io_master_awlen <= 8'd0; // 假设支持1次burst
+                    io_master_awsize <= awsize;
+                    io_master_awburst <= 2'b01;
+                    io_master_awid <= 0;
+                end
+            end
+            default: io_master_awid <= 0;
+        endcase
+    end
+end
+
+// 写数据通道
+typedef enum logic [2:0] {
+    w_idle,
+    w_active
+} w_state_t;
+w_state_t w_state;
+
+always @(posedge clk) begin
+    if (rst) begin
+        w_state <= w_idle;
+    end else begin
+        case (w_state)
+            w_idle: if (io_master_wready) w_state <= w_active;
+            w_active: w_state <= w_idle;
+            default: w_state <= w_idle;        
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        io_master_awvalid <= 0;
+        io_master_wvalid <= 0;
+        io_master_wdata <= 0;
+        io_master_wstrb <= 0;
+        io_master_wlast <= 0;
+    end else begin
+        case (w_state)
+            w_idle: begin
+                if (io_master_wready) begin
+                    io_master_awvalid <= 0;
+                    io_master_wvalid <= 1;
+                    io_master_wdata <= write_data_out;
+                    io_master_wstrb <= out_wstrb;
+                    io_master_wlast <= 1;
+                    io_master_bready <= 1;
+                end else begin
+
+                end 
+            end
+            w_active: begin
+                io_master_awvalid <= 0;
+                io_master_wvalid <= 0;
+                io_master_wdata <= 0;
+                io_master_wstrb <= 0;
+                io_master_wlast <= 0;
+            end
+            default: io_master_wdata <= 0;
+        endcase
+    end
+end
+
+// 响应通道
+typedef enum logic [2:0] {
+    b_idle,
+    b_active
+} b_state_t;
+b_state_t b_state;
+
+always @(posedge clk) begin
+    if (rst) begin
+        b_state <= b_idle;
+    end else begin
+        case (b_state)
+            b_idle: if (io_master_bvalid) b_state <= b_active;
+            b_active: b_state <= b_idle;
+            default: b_state <= b_idle;
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        io_master_bready <= 0;
+    end else begin
+        if (io_master_bvalid) begin
+            lsu_to_wb_valid <= 1;
+            lsu_to_exu_ready <= 0;
+            io_master_bready <= 0;
+            awid <= awid + 1;
+            mtrace_write(addr, 4, data);
+        end //else begin
+        //     lsu_to_wb_valid <= 0;
+        //     lsu_to_exu_ready <= 1;
+        // end 
+    end
+end
+
+typedef enum logic [2:0] {
+    idle,
+    waiting
+} skip_state_t;
+skip_state_t skip_state;
+
+always @(posedge clk) begin
+    if (rst) begin
+        skip_state <= idle;
+    end else begin
+        case (skip_state)
+            idle: if (exu_to_lsu_valid & ~sram_ren & ~sram_wen) skip_state <= waiting;
+            waiting: if (wb_to_lsu_ready) skip_state <= idle;
+            default: skip_state <= idle;
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        lsu_to_wb_valid <= 0;
+        lsu_to_exu_ready <= 1;
+    end else begin
+        case (skip_state)
+            idle: begin
+                lsu_to_wb_valid <= 1'b0;
+                lsu_to_exu_ready <= 1'b1;
+            end 
+            waiting: begin
+                lsu_to_wb_valid <= 1'b1;
+                lsu_to_exu_ready <= 1'b0;
+            end
+            default: begin
+                lsu_to_wb_valid <= 1'b0;
+                lsu_to_exu_ready <= 1'b1;
+            end
+        endcase 
+    end 
+end
+
+// 根据memload_extend生成最原始的读掩码
 wire [DATA_WIDTH-1:0] load_mask = (Memload_Extend == 2'b1) ? {24'b0, 8'b11111111} : 
     (Memload_Extend == 2'b10) ? {16'b0, 16'b1111111111111111} : 
     32'b11111111111111111111111111111111;
+wire addr_1_0_00 = addr[1:0] == 2'b00;
+wire addr_1_0_01 = addr[1:0] == 2'b01;
+wire addr_1_0_10 = addr[1:0] == 2'b10;
+// 真实使用的读掩码，因为sram只支持4字节对齐的读写，所以根据访问的地址对齐程度不同，要对掩码进行调整
+// 例如，访问0x1，因为实际读出来的是0x0处的地址，所以就需要把掩码整体往左移动8位
+wire [DATA_WIDTH-1:0] load_mask_true = (addr_1_0_00) ? load_mask :
+    (addr_1_0_01) ? {load_mask[23:16], load_mask[15:8], load_mask[7:0], 8'b0} :
+    (addr_1_0_10) ? {load_mask[15:8], load_mask[7:0], 16'b0} : {load_mask[7:0], 24'b0};
+// 生成移位信号，无论是读还是写都依赖这个信号
+wire [5-1:0] data_shift = addr_1_0_00 ? 0 : addr_1_0_01 ? 8 : addr_1_0_10 ? 16 : 24;
+// 如果是读，因为实际读的地址可能从更低位读，就会导致读出来的数据可能会变大，所以要往左移动
+wire [DATA_WIDTH-1:0] read_loaded = (io_master_rdata & load_mask);// >> data_shift;
 
-wire [DATA_WIDTH-1:0] read_loaded = rdata & load_mask;
+// 生成实际写的数据，因为实际写的地址可能从更低位写，就会导致写入的数据可能会变小，所以要往右移动
+wire [DATA_WIDTH-1:0] write_data_out = data << data_shift;
+// 重新生成写掩码，原理和上面读掩码一样
+wire [DATA_WIDTH-1:0] mask_true = (addr_1_0_00) ? mask :
+    (addr_1_0_01) ? {mask[23:16], mask[15:8], mask[7:0], 8'b0} :
+    (addr_1_0_10) ? {mask[15:8], mask[7:0], 16'b0} : {mask[7:0], 24'b0};
+// 根据新的写掩码，生成wstrb信号
+wire [DATA_WIDTH / 8 - 1:0] out_wstrb = { (mask_true[31:24] != 8'b0), 
+                     (mask_true[23:16] != 8'b0),
+                     (mask_true[15:8]  != 8'b0),
+                     (mask_true[7:0]   != 8'b0) };
 
-wire sram_wen = (MemRW == 2'b01)/* & need_rw*/;
-wire sram_ren = (MemRW == 2'b00)/* & need_rw*/;
+// 根据memload_extend生成arsize
+wire [2:0] arsize = (Memload_Extend == 2'b1) ? 3'b000 : 
+    (Memload_Extend == 2'b10) ? 3'b001 : 3'b010;
 
+
+// 根据mask生成awsize
+wire [2:0] awsize = (mask[31:24] != 0) ? 3'b010 :
+    (mask[23:16] != 0) ? 3'b001 : 3'b000;
+
+wire sram_wen = (MemRW == 2'b01);
+wire sram_ren = (MemRW == 2'b00);
 
 endmodule

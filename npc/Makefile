@@ -1,5 +1,5 @@
 # 编译选项
-VFLAGS = -O3 -fno-inline --cc --exe --trace --build --top-module top
+VFLAGS = -O3 -fno-inline --autoflush --cc --exe --trace --build --top-module ysyxSoCFull  -I$(YSYXSOC_DIR)/perip/uart16550/rtl -I$(YSYXSOC_DIR)/perip/spi/rtl --timescale "1ns/1ns" --no-timing
 CFLAGS = -Wall -g $(shell llvm-config --cxxflags) -fPIE
 CXXFLAGS = -Wall -g
 LDFLAGS = -lreadline $(shell llvm-config --libs)
@@ -17,6 +17,10 @@ SRCS_CC = $(shell find csrc -name "*.cc")
 SRCS_CPP = $(shell find csrc -name "*.cpp")
 VSRC = $(shell find vsrc -name "*.v")
 
+YSYXSOC_DIR = /home/zbc/new/ysyx-workbench/ysyxSoC
+VSRC += $(shell find $(YSYXSOC_DIR)/perip -name "*.v")
+VSRC += $(shell find $(YSYXSOC_DIR)/build -name "*.v")
+
 # 包含目录
 INCLUDES = $(addprefix -I, $(INCLUDE_DIRS))
 
@@ -31,7 +35,7 @@ IMG =
 ARGS =
 
 run: veri
-	./obj_dir/Vtop $(ARGS) $(IMG)
+	./obj_dir/VysyxSoCFull $(ARGS) $(IMG)
 
 gdb: veri
 	udb ./obj_dir/Vtop	

@@ -37,7 +37,7 @@ bool __attribute__((optimize("O0"))) device_step(uint32_t addr, int direction, u
             break;
         }
     }else if (direction == device_read_host)
-    {
+    {   
         void difftest_skip_ref();
         switch (addr)
         {

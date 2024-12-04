@@ -50,18 +50,17 @@ void device_update();
 // 由于目前npc为多周期，所以difftest并不是每周期都会执行一次，而是在每个指令执行完毕后执行一次
 // 最合适的时机就是在pc要更新前，但是还没更新的时候
 uint8_t is_diff = 1;
+uint32_t last_pc = 0x20000000;
 void is_difftest_time(Decode *_this, vaddr_t dnpc)
 {
-  // uint32_t pc_to_exu_ready = get_pc_to_exu_ready_data();
-  // uint32_t pc_current_state = get_pc_current_state_data();
-  int pcupdate_time = get_is_pcupdate_time_data();
-  if (pcupdate_time == 1)
+  if (last_pc != cpu.pc)
   {
+    last_pc = cpu.pc;
     // printf("difftest!,pcupdate_time = %x", pcupdate_time);
     if (is_diff == 1)
     {
       // printf("difftest!\n");
-      sim_once();
+      // sim_once();
       // sim_once();
       // 先更新一下寄存器，因为寄存器只有在isa_exec_once这个函数中才会被更新
       // 为了对齐difftest，我们在is_difftest_time这个函数中检测到合适的时机后又让它的时钟反转了两次
@@ -83,8 +82,7 @@ void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
   if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
-  //IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
-  IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
+  // IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
   IFDEF(CONFIG_TRACE_WATCHPOINT, check_watchpoint(_this));
   IFDEF(CONFIG_TRACE_BREAKPOINT, check_breakpoint(_this));
 }

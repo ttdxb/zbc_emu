@@ -188,6 +188,7 @@ void display_allbreakpoint()
 void check_breakpoint(Decode *_this)
 {
 	BP* curr = head;
+	// printf("check breakpoint!, pc = %x\n", cpu.pc);
 	// 遍历断点链表 
 	while (curr != NULL)
 	{

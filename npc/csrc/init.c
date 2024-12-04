@@ -44,7 +44,7 @@ static void restart() {
 
 void init_isa() {
   // 先清空mem
-  memset(guest_to_host(RESET_VECTOR), 0, 0x8000000);
+  memset(guest_to_host(RESET_VECTOR), 0, CONFIG_MSIZE);
 
   /* Load built-in image. */
   memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));

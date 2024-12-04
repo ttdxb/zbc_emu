@@ -1,3 +1,5 @@
+import "DPI-C" function void update_csr(input int index, input int data);
+
 module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
     input clk,
     input rst,
@@ -22,16 +24,16 @@ module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
     // output [DATA_WIDTH-1:0] mcause_rdata,
     // output [DATA_WIDTH-1:0] mepc_rdata,
     // output [DATA_WIDTH-1:0] mtvec_rdata,
-    output reg [DATA_WIDTH-1:0] mstatus,
-    output reg [DATA_WIDTH-1:0] mcause,
-    output reg [DATA_WIDTH-1:0] mepc,
-    output reg [DATA_WIDTH-1:0] mtvec,
-
     input reg exu_to_csr_ready,
     output reg csr_to_exu_vaild,
     input reg idu_to_csr_vaild,
     output reg csr_to_idu_ready
 );
+
+reg [DATA_WIDTH-1:0] mstatus;
+reg [DATA_WIDTH-1:0] mcause;
+reg [DATA_WIDTH-1:0] mepc;
+reg [DATA_WIDTH-1:0] mtvec;
 
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;
@@ -144,4 +146,11 @@ assign mcause_rdata = mcause;
 assign mepc_rdata = mepc;
 assign mtvec_rdata = mtvec;
 
+// dpi-c
+always @(posedge clk) begin
+    update_csr(0, mstatus);
+    update_csr(1, mcause);
+    update_csr(2, mepc);
+    update_csr(3, mtvec);
+end
 endmodule

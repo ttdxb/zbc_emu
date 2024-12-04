@@ -52,7 +52,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	input reg csr_to_exu_vaild,
 	output reg exu_to_csr_ready,
 	input reg lsu_to_exu_ready,
-	output reg exu_to_lsu_vaild
+	output reg exu_to_lsu_valid
 );
 
 // reg exu_to_lsu_valid;
@@ -95,7 +95,7 @@ end
 always @(posedge clk) begin
     if (rst) begin
 		// exu_to_pc_valid <= 0;
-		exu_to_lsu_vaild <= 0;
+		exu_to_lsu_valid <= 0;
 		exu_to_csr_ready <= 0;
 		
     end else begin
@@ -103,12 +103,12 @@ always @(posedge clk) begin
             IDLE: begin
 				exu_to_csr_ready <= 1'b1;
 				// exu_to_pc_valid <= 1'b0;
-				exu_to_lsu_vaild <= 1'b0;
+				exu_to_lsu_valid <= 1'b0;
             end
             WAITING: begin
 				exu_to_csr_ready <= 1'b0;
 				// exu_to_pc_valid <= 1'b1;
-				exu_to_lsu_vaild <= 1'b1;
+				exu_to_lsu_valid <= 1'b1;
             end
             default: begin
 				exu_to_csr_ready <= 1'b0;

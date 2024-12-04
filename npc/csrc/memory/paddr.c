@@ -20,15 +20,20 @@
 #include <isa.h>
 #include <sim.h>
 #include <def.h>
+#include <sys/types.h>
 
 #if   defined(CONFIG_PMEM_MALLOC)
 static uint8_t *pmem = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+static uint8_t flash[CONFIG_FLASHMSIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+
+uint8_t* flash_guest_to_host(paddr_t paddr) { return flash + paddr - CONFIG_FLASHMBASE; }
+paddr_t flash_host_to_guest(uint8_t *haddr) { return haddr - flash + CONFIG_FLASHMBASE; }
 
 word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -37,6 +42,15 @@ word_t pmem_read(paddr_t addr, int len) {
 
 void pmem_write(paddr_t addr, int len, word_t data) {
   host_write(guest_to_host(addr), len, data);
+}
+
+word_t flash_read(paddr_t addr, int len) {
+  word_t ret = host_read(flash_guest_to_host(addr), len);
+  return ret;
+}
+
+void flash_write(paddr_t addr, int len, word_t data) {
+  host_write(flash_guest_to_host(addr), len, data);
 }
 
 static void out_of_bound(paddr_t addr) {
@@ -65,52 +79,12 @@ static bool is_watch_addr(paddr_t addr, int len)
         return false;
 }
 
-void mtrace_read(paddr_t addr, int len)
-{
-    
-    if (cpu.pc != addr && cpu.pc != addr - 4)
-    {
-        if (log_fp != NULL)
-            log_write("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
-        printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
-        // 注意，这里又读了一下相同的地址，方便trace
-        // uint32_t data;
-        // if (likely(in_pmem(addr))) 
-        //   data = pmem_read(addr, len);
-        // printf("read data: %x\n", data);
-        // When mtrace traces an address equal to mwa, it prints a log
-        if (is_watch_addr(addr, len))
-        {
-            log_write("----------------is watch addr------------------\n");
-            printf("----------------is watch addr------------------\n");
-        }
-    }
-
-    
-}
-
-void mtrace_write(paddr_t addr, int len, word_t data)
-{
-    if (1)
-    {
-        if (log_fp != NULL)
-            log_write("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
-        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
-
-        // When mtrace traces an address equal to mwa, it prints a log
-        if (is_watch_addr(addr, len))
-        {
-            log_write("----------------is watch addr------------------\n");
-            printf("----------------is watch addr------------------\n");
-        }
-    }
-}
-
 word_t paddr_read(paddr_t addr, int len) {
   // mtrace_read(addr, len);
-  IFDEF(CONFIG_MTRACE, mtrace_read(addr, len));
+  // IFDEF(CONFIG_MTRACE, mtrace_read(addr, len));
 
   if (likely(in_pmem(addr))) return pmem_read(addr, len);
+  if (likely(in_flash(addr))) return flash_read(addr, len);
   //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   
   sim_close();
@@ -121,9 +95,10 @@ word_t paddr_read(paddr_t addr, int len) {
 
 void __attribute__((optimize("O0"))) paddr_write(paddr_t addr, int len, word_t data) {
   // mtrace_write(addr, len, data);
-  IFDEF(CONFIG_MTRACE, mtrace_write(addr, len, data));
+  // IFDEF(CONFIG_MTRACE, mtrace_write(addr, len, data));
 
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
+  if (likely(in_flash(addr))) { flash_write(addr, len, data); return; }
   //IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
   sim_close();
   //printf("mem wirte error!!!\n");

@@ -21,13 +21,13 @@
 
 __EXPORT void difftest_memcpy(paddr_t addr, void *buf, size_t n, bool direction) {
   // assert(0);
-  uint8_t *ref_addr = guest_to_host(addr);
+  uint8_t *ref_addr = mrom_guest_to_host(addr);
   uint8_t *dut_addr = (uint8_t *)buf;
   if(direction) {
-    for (uint64_t i = 0; i < n; i++)
+    for (uint32_t i = 0; i < n; i++)
       ref_addr[i] = dut_addr[i];
   } else {
-    for (uint64_t i = 0; i < n; i++)
+    for (uint32_t i = 0; i < n; i++)
       dut_addr[i] = ref_addr[i];
   }  
 

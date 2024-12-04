@@ -1,18 +1,86 @@
-import "DPI-C" function int get_inst(input int pc);
-module top #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3, ADDR_WIDTH = 32) (
-	input clk,
-	input rst,
-	//input [DATA_WIDTH-1:0] inst,
-	output [DATA_WIDTH-1:0] pc,
-	output [DATA_WIDTH-1:0] rf [2**REG_ADDR_WIDTH-1:0],
-	output [DATA_WIDTH-1:0] mstatus,
-	output [DATA_WIDTH-1:0] mcause,
-	output [DATA_WIDTH-1:0] mepc,
-	output [DATA_WIDTH-1:0] mtvec,
-	output is_pcupdate_time
-	// output pc_to_exu_ready,
-	// output pc_current_state
+import "DPI-C" function void update_dutpc(input int pc);
+module ysyx_23060196_cpu #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3, ADDR_WIDTH = 32) (
+	input clock,
+	input reset,
+	input io_interrupt,
+// master
+	output [ADDR_WIDTH-1:0] io_master_awaddr,
+    output                  io_master_awvalid,
+    input                   io_master_awready,
+    output [3:0]            io_master_awid,
+    output [7:0]            io_master_awlen,
+    output [2:0]            io_master_awsize,
+    output [1:0]            io_master_awburst,
+    
+    output                  io_master_wvalid,
+    input                   io_master_wready,
+    output [DATA_WIDTH-1:0] io_master_wdata,
+    output [DATA_WIDTH/8-1:0] io_master_wstrb,
+    output                  io_master_wlast,
+
+    output                  io_master_bready,
+    input                   io_master_bvalid,
+    input  [1:0]            io_master_bresp,
+    input  [3:0]            io_master_bid,
+
+    output [ADDR_WIDTH-1:0] io_master_araddr,
+    output                  io_master_arvalid,
+    input                   io_master_arready,
+    output [3:0]            io_master_arid,
+    output [7:0]            io_master_arlen,
+    output [2:0]            io_master_arsize,
+    output [1:0]            io_master_arburst,
+
+    output                  io_master_rready,
+    input                   io_master_rvalid,
+    input  [1:0]            io_master_rresp,
+    input  [DATA_WIDTH-1:0] io_master_rdata,
+    input                   io_master_rlast,
+    input  [3:0]            io_master_rid,
+
+// slave
+	input [ADDR_WIDTH-1:0]  io_slave_awaddr,
+    input                   io_slave_awvalid,
+    output                  io_slave_awready,
+    input [3:0]             io_slave_awid,
+    input [7:0]             io_slave_awlen,
+    input [2:0]             io_slave_awsize,
+    input [1:0]             io_slave_awburst,
+    
+    input                   io_slave_wvalid,
+    output                  io_slave_wready,
+    input [DATA_WIDTH-1:0]  io_slave_wdata,
+    input [DATA_WIDTH/8-1:0]io_slave_wstrb,
+    input                   io_slave_wlast,
+
+    input                   io_slave_bready,
+    output                  io_slave_bvalid,
+    output  [1:0]           io_slave_bresp,
+    output  [3:0]           io_slave_bid,
+
+    input [ADDR_WIDTH-1:0]  io_slave_araddr,
+    input                   io_slave_arvalid,
+    output                  io_slave_arready,
+    input [3:0]             io_slave_arid,
+    input [7:0]             io_slave_arlen,
+    input [2:0]             io_slave_arsize,
+    input [1:0]             io_slave_arburst,
+
+    input                   io_slave_rready,
+    output                  io_slave_rvalid,
+    output  [1:0]           io_slave_rresp,
+    output  [DATA_WIDTH-1:0]io_slave_rdata,
+    output                  io_slave_rlast,
+    output  [3:0]           io_slave_rid
+
 );
+
+// dpi-c
+always @(posedge clock) begin
+  update_dutpc(pc);
+end
+
+wire [DATA_WIDTH-1:0] pc;
 
 wire [REG_ADDR_WIDTH-1:0] rd;
 wire [REG_ADDR_WIDTH-1:0] rd_output;
@@ -88,7 +156,7 @@ wire csr_to_idu_ready;
 wire wb_to_lsu_ready;
 wire lsu_to_wb_vaild;
 wire lsu_to_exu_ready;
-wire exu_to_lsu_vaild;
+wire exu_to_lsu_valid;
 // wire pc_to_exu_ready; 这个信号被top输出到c的激励文件中了，用以维持difftest正常运行
 
 // wire lsu_araddr;
@@ -109,127 +177,121 @@ wire exu_to_lsu_vaild;
 // wire lsu_bvalid;
 // wire lsu_bready;
 
-wire [ADDR_WIDTH-1:0] lsu_araddr;
-wire lsu_arvalid;
-wire lsu_arready;
-wire [DATA_WIDTH-1:0] lsu_rdata;
-wire [1:0] lsu_rresp;
-wire lsu_rvalid;
-wire lsu_rready;
-wire [ADDR_WIDTH-1:0] lsu_awaddr;
-wire lsu_awvalid;
-wire lsu_awready;
-wire [DATA_WIDTH-1:0] lsu_wdata;
+wire [ADDR_WIDTH-1:0]   lsu_awaddr;
+wire                    lsu_awvalid;
+wire                    lsu_awready;
+wire [3:0]              lsu_awid;
+wire [7:0]              lsu_awlen;
+wire [2:0]              lsu_awsize;
+wire [1:0]              lsu_awburst;
+wire                    lsu_wvalid;
+wire                    lsu_wready;
+wire [DATA_WIDTH-1:0]   lsu_wdata;
 wire [DATA_WIDTH/8-1:0] lsu_wstrb;
-wire lsu_wvalid;
-wire lsu_wready;
-wire [1:0] lsu_bresp;
-wire lsu_bvalid;
-wire lsu_bready;
+wire                    lsu_wlast;
+wire                    lsu_bready;
+wire                    lsu_bvalid;
+wire [1:0]              lsu_bresp;
+wire [3:0]              lsu_bid;
+wire [ADDR_WIDTH-1:0]   lsu_araddr;
+wire                    lsu_arvalid;
+wire                    lsu_arready;
+wire [3:0]              lsu_arid;
+wire [7:0]              lsu_arlen;
+wire [2:0]              lsu_arsize;
+wire [1:0]              lsu_arburst;
+wire                    lsu_rready;
+wire                    lsu_rvalid;
+wire [1:0]              lsu_rresp;
+wire [DATA_WIDTH-1:0]   lsu_rdata;
+wire                    lsu_rlast;
+wire [3:0]              lsu_rid;
 
-wire [ADDR_WIDTH-1:0] ifu_araddr;
-wire ifu_arvalid;
-wire ifu_arready;
-wire [DATA_WIDTH-1:0] ifu_rdata;
-wire [1:0] ifu_rresp;
-wire ifu_rvalid;
-wire ifu_rready;
-wire [ADDR_WIDTH-1:0] ifu_awaddr;
-wire ifu_awvalid;
-wire ifu_awready;
-wire [DATA_WIDTH-1:0] ifu_wdata;
+wire [ADDR_WIDTH-1:0]   ifu_awaddr;
+wire                    ifu_awvalid;
+wire                    ifu_awready;
+wire [3:0]              ifu_awid;
+wire [7:0]              ifu_awlen;
+wire [2:0]              ifu_awsize;
+wire [1:0]              ifu_awburst;
+wire                    ifu_wvalid;
+wire                    ifu_wready;
+wire [DATA_WIDTH-1:0]   ifu_wdata;
 wire [DATA_WIDTH/8-1:0] ifu_wstrb;
-wire ifu_wvalid;
-wire ifu_wready;
-wire [1:0] ifu_bresp;
-wire ifu_bvalid;
-wire ifu_bready;
-
-wire [ADDR_WIDTH-1:0] sram_araddr;
-wire sram_arvalid;
-wire sram_arready;
-wire [DATA_WIDTH-1:0] sram_rdata;
-wire [1:0] sram_rresp;
-wire sram_rvalid;
-wire sram_rready;
-wire [ADDR_WIDTH-1:0] sram_awaddr;
-wire sram_awvalid;
-wire sram_awready;
-wire [DATA_WIDTH-1:0] sram_wdata;
-wire [DATA_WIDTH/8-1:0] sram_wstrb;
-wire sram_wvalid;
-wire sram_wready;
-wire [1:0] sram_bresp;
-wire sram_bvalid;
-wire sram_bready;
-
-wire [ADDR_WIDTH-1:0] uart_araddr;
-wire uart_arvalid;
-wire uart_arready;
-wire [DATA_WIDTH-1:0] uart_rdata;
-wire [1:0] uart_rresp;
-wire uart_rvalid;
-wire uart_rready;
-wire [ADDR_WIDTH-1:0] uart_awaddr;
-wire uart_awvalid;
-wire uart_awready;
-wire [DATA_WIDTH-1:0] uart_wdata;
-wire [DATA_WIDTH/8-1:0] uart_wstrb;
-wire uart_wvalid;
-wire uart_wready;
-wire [1:0] uart_bresp;
-wire uart_bvalid;
-wire uart_bready;
-
-wire [ADDR_WIDTH-1:0] arb_to_xbar_araddr;
-wire arb_to_xbar_arvalid;
-wire arb_to_xbar_arready;
-wire [DATA_WIDTH-1:0] arb_to_xbar_rdata;
-wire [1:0] arb_to_xbar_rresp;
-wire arb_to_xbar_rvalid;
-wire arb_to_xbar_rready;
-wire [ADDR_WIDTH-1:0] arb_to_xbar_awaddr;
-wire arb_to_xbar_awvalid;
-wire arb_to_xbar_awready;
-wire [DATA_WIDTH-1:0] arb_to_xbar_wdata;
-wire [DATA_WIDTH/8-1:0] arb_to_xbar_wstrb;
-wire arb_to_xbar_wvalid;
-wire arb_to_xbar_wready;
-wire [1:0] arb_to_xbar_bresp;
-wire arb_to_xbar_bvalid;
-wire arb_to_xbar_bready;
+wire                    ifu_wlast;
+wire                    ifu_bready;
+wire                    ifu_bvalid;
+wire [1:0]              ifu_bresp;
+wire [3:0]              ifu_bid;
+wire [ADDR_WIDTH-1:0]   ifu_araddr;
+wire                    ifu_arvalid;
+wire                    ifu_arready;
+wire [3:0]              ifu_arid;
+wire [7:0]              ifu_arlen;
+wire [2:0]              ifu_arsize;
+wire [1:0]              ifu_arburst;
+wire                    ifu_rready;
+wire                    ifu_rvalid;
+wire [1:0]              ifu_rresp;
+wire [DATA_WIDTH-1:0]   ifu_rdata;
+wire                    ifu_rlast;
+wire [3:0]              ifu_rid;
 
 wire [DATA_WIDTH-1:0] out_rdata;
 
+assign io_slave_awready = 0;
+assign io_slave_wready = 0;
+assign io_slave_bvalid = 0;
+assign io_slave_bresp = 0;
+assign io_slave_bid = 0;
+assign io_slave_arready = 0;
+assign io_slave_rvalid = 0;
+assign io_slave_rresp = 0;
+assign io_slave_rdata = 0;
+assign io_slave_rlast = 0;
+assign io_slave_rid = 0;
+
 ysyx_23060196_IFU ifu(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.addr(pc),
 	.out_rdata(inst_reg),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
-	.araddr(ifu_araddr),
-	.arvalid(ifu_arvalid),
-	.arready(ifu_arready),
-	.rdata(ifu_rdata),
-	.rresp(ifu_rresp),
-	.rvalid(ifu_rvalid),
-	.rready(ifu_rready),
-	.awaddr(ifu_awaddr),
-	.awvalid(ifu_awvalid),
-	.awready(ifu_awready),
-	.wdata(ifu_wdata),
-	.wstrb(ifu_wstrb),
-	.wvalid(ifu_wvalid),
-	.wready(ifu_wready),
-	.bresp(ifu_bresp),
-	.bvalid(ifu_bvalid),
-	.bready(ifu_bready)
+	.io_master_awaddr(ifu_awaddr),
+    .io_master_awvalid(ifu_awvalid),
+    .io_master_awready(ifu_awready),
+    .io_master_awid(ifu_awid),
+    .io_master_awlen(ifu_awlen),
+    .io_master_awsize(ifu_awsize),
+    .io_master_awburst(ifu_awburst),
+    .io_master_wvalid(ifu_wvalid),
+    .io_master_wready(ifu_wready),
+    .io_master_wdata(ifu_wdata),
+    .io_master_wstrb(ifu_wstrb),
+    .io_master_wlast(ifu_wlast),
+    .io_master_bready(ifu_bready),
+    .io_master_bvalid(ifu_bvalid),
+    .io_master_bresp(ifu_bresp),
+    .io_master_bid(ifu_bid),
+    .io_master_araddr(ifu_araddr),
+    .io_master_arvalid(ifu_arvalid),
+    .io_master_arready(ifu_arready),
+    .io_master_arid(ifu_arid),
+    .io_master_arlen(ifu_arlen),
+    .io_master_arsize(ifu_arsize),
+    .io_master_arburst(ifu_arburst),
+    .io_master_rready(ifu_rready),
+    .io_master_rvalid(ifu_rvalid),
+    .io_master_rresp(ifu_rresp),
+    .io_master_rdata(ifu_rdata),
+    .io_master_rlast(ifu_rlast),
+    .io_master_rid(ifu_rid)
 );
 
 ysyx_23060196_IDU idu(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.inst(inst),
 	.rd(rd),
 	.rs1(rs1),
@@ -267,8 +329,8 @@ ysyx_23060196_IDU idu(
 );
 
 ysyx_23060196_EXU exu(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.pc(pc),
 	.rdata1(rdata1),
 	.rdata2(rdata2),
@@ -303,36 +365,35 @@ ysyx_23060196_EXU exu(
 	.csr_to_exu_vaild(csr_to_exu_vaild),
 	.exu_to_csr_ready(exu_to_csr_ready),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
-	.exu_to_lsu_vaild(exu_to_lsu_vaild)
+	.exu_to_lsu_valid(exu_to_lsu_valid)
 );
 
 ysyx_23060196_RegisterFile register(
-	.clk(clk),
+	.clk(clock),
 	.wdata(wb),
 	.waddr(rd_output),
 	.raddr1(rs1),
 	.raddr2(rs2),
 	.wen(regwen),
 	.rdata1(rdata1),
-	.rdata2(rdata2),
-	.rf(rf)
+	.rdata2(rdata2)
 );
 
 ysyx_23060196_PC mpc(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.pc_jmp(pc_jmp),
 	.new_pc(pc),
 	.alu_result(alu_result),
 	.mepc(mepc_rdata),
 	.mtvec(mtvec_rdata),
-	.pc_need_update(pc_need_update),
-	.is_pcupdate_time(is_pcupdate_time)
+	.pc_need_update(pc_need_update)
+	// .is_pcupdate_time(is_pcupdate_time)
 );
 
 ysyx_23060196_CSR modcsr(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.csr_need_data(csr_need_data),
 	// .regdata1(rdata1),
 	// .pc(pc),
@@ -349,37 +410,19 @@ ysyx_23060196_CSR modcsr(
     // .mcause_rdata(mcause_rdata),
     // .mepc_rdata(mepc_rdata),
     // .mtvec_rdata(mtvec_rdata),
-    .mstatus(mstatus),
-    .mcause(mcause),
-    .mepc(mepc),
-    .mtvec(mtvec),
+    // .mstatus(mstatus),
+    // .mcause(mcause),
+    // .mepc(mepc),
+    // .mtvec(mtvec),
 	.csr_to_exu_vaild(csr_to_exu_vaild),
 	.exu_to_csr_ready(exu_to_csr_ready),
 	.idu_to_csr_vaild(idu_to_csr_vaild),
 	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
-// ysyx_23060196_LSU lsu(
-// 	.clk(clk),
-// 	.rst(rst),
-// 	.MemRW(MemRW),
-// 	// .pc(pc),
-// 	.Memload_Extend(Memload_Extend),
-// 	.load_signextern(load_signextern),
-// 	.mask(mem_mask),
-// 	.addr(alu_result),
-// 	.data(rdata2),
-// 	.rdata(out_rdata),
-// 	.wb_to_lsu_ready(wb_to_lsu_ready),
-//     .lsu_to_wb_vaild(lsu_to_wb_vaild),
-// 	.lsu_to_exu_ready(lsu_to_exu_ready),
-// 	.exu_to_lsu_vaild(exu_to_lsu_valid)
-// 	// .current_state(exu_current_state)
-// );
-
 ysyx_23060196_LSU lsu(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.MemRW(MemRW),
 	// .pc(pc),
 	.Memload_Extend(Memload_Extend),
@@ -389,76 +432,43 @@ ysyx_23060196_LSU lsu(
 	.data(rdata2),
 	.out_rdata(out_rdata),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
-    .lsu_to_wb_vaild(lsu_to_wb_vaild),
+    .lsu_to_wb_valid(lsu_to_wb_vaild),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
-	.exu_to_lsu_vaild(exu_to_lsu_vaild),
-	.araddr(lsu_araddr),
-	.arvalid(lsu_arvalid),
-	.arready(lsu_arready),
-	.rdata(lsu_rdata),
-	.rresp(lsu_rresp),
-	.rvalid(lsu_rvalid),
-	.rready(lsu_rready),
-	.awaddr(lsu_awaddr),
-	.awvalid(lsu_awvalid),
-	.awready(lsu_awready),
-	.wdata(lsu_wdata),
-	.wstrb(lsu_wstrb),
-	.wvalid(lsu_wvalid),
-	.wready(lsu_wready),
-	.bresp(lsu_bresp),
-	.bvalid(lsu_bvalid),
-	.bready(lsu_bready)
-	// .current_state(exu_current_state)
-);
-
-ysyx_23060196_SRAM_AXI_LITE sram(
-	.clk(clk),
-	.rst(rst),
-	.araddr(sram_araddr),
-	.arvalid(sram_arvalid),
-	.arready(sram_arready),
-	.rdata(sram_rdata),
-	.rresp(sram_rresp),
-	.rvalid(sram_rvalid),
-	.rready(sram_rready),
-	.awaddr(sram_awaddr),
-	.awvalid(sram_awvalid),
-	.awready(sram_awready),
-	.wdata(sram_wdata),
-	.wstrb(sram_wstrb),
-	.wvalid(sram_wvalid),
-	.wready(sram_wready),
-	.bresp(sram_bresp),
-	.bvalid(sram_bvalid),
-	.bready(sram_bready)
-);
-
-ysyx_23060196_UART uart(
-	.clk(clk),
-	.rst(rst),
-	.araddr(uart_araddr),
-	.arvalid(uart_arvalid),
-	.arready(uart_arready),
-	.rdata(uart_rdata),
-	.rresp(uart_rresp),
-	.rvalid(uart_rvalid),
-	.rready(uart_rready),
-	.awaddr(uart_awaddr),
-	.awvalid(uart_awvalid),
-	.awready(uart_awready),
-	.wdata(uart_wdata),
-	.wstrb(uart_wstrb),
-	.wvalid(uart_wvalid),
-	.wready(uart_wready),
-	.bresp(uart_bresp),
-	.bvalid(uart_bvalid),
-	.bready(uart_bready)
+	.exu_to_lsu_valid(exu_to_lsu_valid),
+    .io_master_awaddr(lsu_awaddr),
+    .io_master_awvalid(lsu_awvalid),
+    .io_master_awready(lsu_awready),
+    .io_master_awid(lsu_awid),
+    .io_master_awlen(lsu_awlen),
+    .io_master_awsize(lsu_awsize),
+    .io_master_awburst(lsu_awburst),
+    .io_master_wvalid(lsu_wvalid),
+    .io_master_wready(lsu_wready),
+    .io_master_wdata(lsu_wdata),
+    .io_master_wstrb(lsu_wstrb),
+    .io_master_wlast(lsu_wlast),
+    .io_master_bready(lsu_bready),
+    .io_master_bvalid(lsu_bvalid),
+    .io_master_bresp(lsu_bresp),
+    .io_master_bid(lsu_bid),
+    .io_master_araddr(lsu_araddr),
+    .io_master_arvalid(lsu_arvalid),
+    .io_master_arready(lsu_arready),
+    .io_master_arid(lsu_arid),
+    .io_master_arlen(lsu_arlen),
+    .io_master_arsize(lsu_arsize),
+    .io_master_arburst(lsu_arburst),
+    .io_master_rready(lsu_rready),
+    .io_master_rvalid(lsu_rvalid),
+    .io_master_rresp(lsu_rresp),
+    .io_master_rdata(lsu_rdata),
+    .io_master_rlast(lsu_rlast),
+    .io_master_rid(lsu_rid)
 );
 
 ysyx_23060196_WB wb_module(
-	.clk(clk),
-	.rst(rst),
+	.clk(clock),
+	.rst(reset),
 	.WBSel(WBSel),
 	.alu_result(alu_result),
 	.pc(pc),
@@ -472,115 +482,95 @@ ysyx_23060196_WB wb_module(
 );
 
 ysyx_23060196_ARB arb(
-    .clk(clk),
-    .rst(rst),
+	.clk(clock),
+    .rst(reset),
     .m0_awaddr(ifu_awaddr),
     .m0_awvalid(ifu_awvalid),
     .m0_awready(ifu_awready),
-    .m0_wdata(ifu_wdata),
+    .m0_awid(ifu_awid),
+    .m0_awlen(ifu_awlen),
+    .m0_awsize(ifu_awsize),
+    .m0_awburst(ifu_awburst),
     .m0_wvalid(ifu_wvalid),
     .m0_wready(ifu_wready),
+    .m0_wdata(ifu_wdata),
     .m0_wstrb(ifu_wstrb),
-    .m0_bresp(ifu_bresp),
+    .m0_wlast(ifu_wlast),
     .m0_bvalid(ifu_bvalid),
     .m0_bready(ifu_bready),
+    .m0_bresp(ifu_bresp),
+    .m0_bid(ifu_bid),
     .m0_araddr(ifu_araddr),
     .m0_arvalid(ifu_arvalid),
     .m0_arready(ifu_arready),
-    .m0_rdata(ifu_rdata),
-    .m0_rresp(ifu_rresp),
+    .m0_arid(ifu_arid),
+    .m0_arlen(ifu_arlen),
+    .m0_arsize(ifu_arsize),
+    .m0_arburst(ifu_arburst),
     .m0_rvalid(ifu_rvalid),
     .m0_rready(ifu_rready),
+    .m0_rdata(ifu_rdata),
+    .m0_rresp(ifu_rresp),
+    .m0_rid(ifu_rid),
+    .m0_rlast(ifu_rlast),
     .m1_awaddr(lsu_awaddr),
     .m1_awvalid(lsu_awvalid),
     .m1_awready(lsu_awready),
-    .m1_wdata(lsu_wdata),
+    .m1_awid(lsu_awid),
+    .m1_awlen(lsu_awlen),
+    .m1_awsize(lsu_awsize),
+    .m1_awburst(lsu_awburst),
     .m1_wvalid(lsu_wvalid),
     .m1_wready(lsu_wready),
+    .m1_wdata(lsu_wdata),
     .m1_wstrb(lsu_wstrb),
-    .m1_bresp(lsu_bresp),
+    .m1_wlast(lsu_wlast),
     .m1_bvalid(lsu_bvalid),
     .m1_bready(lsu_bready),
+    .m1_bresp(lsu_bresp),
+    .m1_bid(lsu_bid),
     .m1_araddr(lsu_araddr),
     .m1_arvalid(lsu_arvalid),
     .m1_arready(lsu_arready),
-    .m1_rdata(lsu_rdata),
-    .m1_rresp(lsu_rresp),
+    .m1_arid(lsu_arid),
+    .m1_arlen(lsu_arlen),
+    .m1_arsize(lsu_arsize),
+    .m1_arburst(lsu_arburst),
     .m1_rvalid(lsu_rvalid),
     .m1_rready(lsu_rready),
-    .s_awaddr(arb_to_xbar_awaddr),
-    .s_awvalid(arb_to_xbar_awvalid),
-    .s_awready(arb_to_xbar_awready),
-    .s_wdata(arb_to_xbar_wdata),
-    .s_wvalid(arb_to_xbar_wvalid),
-    .s_wready(arb_to_xbar_wready),
-	.s_wstrb(arb_to_xbar_wstrb),
-    .s_bresp(arb_to_xbar_bresp),
-    .s_bvalid(arb_to_xbar_bvalid),
-    .s_bready(arb_to_xbar_bready),
-    .s_araddr(arb_to_xbar_araddr),
-    .s_arvalid(arb_to_xbar_arvalid),
-    .s_arready(arb_to_xbar_arready),
-    .s_rdata(arb_to_xbar_rdata),
-    .s_rresp(arb_to_xbar_rresp),
-    .s_rvalid(arb_to_xbar_rvalid),
-    .s_rready(arb_to_xbar_rready)
-);
-
-ysyx_23060196_XBAR xbar(
-	.clk(clk),
-    .rst(rst),
-    .s0_awaddr(uart_awaddr),
-    .s0_awvalid(uart_awvalid),
-    .s0_awready(uart_awready),
-    .s0_wdata(uart_wdata),
-    .s0_wvalid(uart_wvalid),
-    .s0_wready(uart_wready),
-    .s0_wstrb(uart_wstrb),
-    .s0_bresp(uart_bresp),
-    .s0_bvalid(uart_bvalid),
-    .s0_bready(uart_bready),
-    .s0_araddr(uart_araddr),
-    .s0_arvalid(uart_arvalid),
-    .s0_arready(uart_arready),
-    .s0_rdata(uart_rdata),
-    .s0_rresp(uart_rresp),
-    .s0_rvalid(uart_rvalid),
-    .s0_rready(uart_rready),
-    .s1_awaddr(sram_awaddr),
-    .s1_awvalid(sram_awvalid),
-    .s1_awready(sram_awready),
-    .s1_wdata(sram_wdata),
-    .s1_wvalid(sram_wvalid),
-    .s1_wready(sram_wready),
-    .s1_wstrb(sram_wstrb),
-    .s1_bresp(sram_bresp),
-    .s1_bvalid(sram_bvalid),
-    .s1_bready(sram_bready),
-    .s1_araddr(sram_araddr),
-    .s1_arvalid(sram_arvalid),
-    .s1_arready(sram_arready),
-    .s1_rdata(sram_rdata),
-    .s1_rresp(sram_rresp),
-    .s1_rvalid(sram_rvalid),
-    .s1_rready(sram_rready),
-    .arb_awaddr(arb_to_xbar_awaddr),
-    .arb_awvalid(arb_to_xbar_awvalid),
-    .arb_awready(arb_to_xbar_awready),
-    .arb_wdata(arb_to_xbar_wdata),
-    .arb_wvalid(arb_to_xbar_wvalid),
-    .arb_wready(arb_to_xbar_wready),
-    .arb_wstrb(arb_to_xbar_wstrb),
-    .arb_bresp(arb_to_xbar_bresp),
-    .arb_bvalid(arb_to_xbar_bvalid),
-    .arb_bready(arb_to_xbar_bready),
-    .arb_araddr(arb_to_xbar_araddr),
-    .arb_arvalid(arb_to_xbar_arvalid),
-    .arb_arready(arb_to_xbar_arready),
-    .arb_rdata(arb_to_xbar_rdata),
-    .arb_rresp(arb_to_xbar_rresp),
-    .arb_rvalid(arb_to_xbar_rvalid),
-    .arb_rready(arb_to_xbar_rready)
+    .m1_rdata(lsu_rdata),
+    .m1_rresp(lsu_rresp),
+    .m1_rid(lsu_rid),
+    .m1_rlast(lsu_rlast),
+    .s_awaddr(io_master_awaddr),
+    .s_awvalid(io_master_awvalid),
+    .s_awready(io_master_awready),
+    .s_awid(io_master_awid),
+    .s_awlen(io_master_awlen),
+    .s_awsize(io_master_awsize),
+    .s_awburst(io_master_awburst),
+    .s_wvalid(io_master_wvalid),
+    .s_wready(io_master_wready),
+    .s_wdata(io_master_wdata),
+    .s_wstrb(io_master_wstrb),
+    .s_wlast(io_master_wlast),
+    .s_bvalid(io_master_bvalid),
+    .s_bready(io_master_bready),
+    .s_bresp(io_master_bresp),
+    .s_bid(io_master_bid),
+    .s_araddr(io_master_araddr),
+    .s_arvalid(io_master_arvalid),
+    .s_arready(io_master_arready),
+    .s_arid(io_master_arid),
+    .s_arlen(io_master_arlen),
+    .s_arsize(io_master_arsize),
+    .s_arburst(io_master_arburst),
+    .s_rvalid(io_master_rvalid),
+    .s_rready(io_master_rready),
+    .s_rdata(io_master_rdata),
+    .s_rresp(io_master_rresp),
+    .s_rid(io_master_rid),
+    .s_rlast(io_master_rlast)
 );
 
 endmodule

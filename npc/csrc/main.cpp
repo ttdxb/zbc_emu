@@ -13,6 +13,11 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
+#include "VysyxSoCFull.h"
+#include "verilated.h"
+#include "verilated_vcd_c.h"
+#include "VysyxSoCFull__Dpi.h"
+
 #include <common.h>
 #include <sim.h>
 #include <device_addr.h>
@@ -27,6 +32,7 @@ void engine_start() {
 }
 
 int main(int argc, char *argv[]) {
+  Verilated::commandArgs(argc, argv);
   /* Initialize the monitor. */
   init_monitor(argc, argv);
 

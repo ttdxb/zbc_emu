@@ -22,10 +22,18 @@
 static uint8_t *pmem = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+static uint8_t mrom[CONFIG_MROMSIZE] PG_ALIGN = {};
+static uint8_t sram[CONFIG_SRAMSIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+
+uint8_t* mrom_guest_to_host(paddr_t paddr) { return mrom + paddr - CONFIG_MROMBASE; }
+paddr_t mrom_host_to_guest(uint8_t *haddr) { return haddr - mrom + CONFIG_MROMBASE; }
+
+uint8_t* sram_guest_to_host(paddr_t paddr) { return sram + paddr - CONFIG_SRAMBASE; }
+paddr_t sram_host_to_guest(uint8_t *haddr) { return haddr - sram + CONFIG_SRAMBASE; }
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -34,6 +42,25 @@ static word_t pmem_read(paddr_t addr, int len) {
 
 static void pmem_write(paddr_t addr, int len, word_t data) {
   host_write(guest_to_host(addr), len, data);
+}
+
+static word_t mrom_read(paddr_t addr, int len) {
+  word_t ret = host_read(mrom_guest_to_host(addr), len);
+  return ret;
+}
+
+static void mrom_write(paddr_t addr, int len, word_t data) {
+  panic("address = " FMT_PADDR " is try write of mrom [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
+      addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
+}
+
+static word_t sram_read(paddr_t addr, int len) {
+  word_t ret = host_read(sram_guest_to_host(addr), len);
+  return ret;
+}
+
+static void sram_write(paddr_t addr, int len, word_t data) {
+  host_write(sram_guest_to_host(addr), len, data);
 }
 
 static void out_of_bound(paddr_t addr) {
@@ -48,6 +75,8 @@ void init_mem() {
   assert(pmem);
 #endif
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
+  IFDEF(CONFIG_MEM_RANDOM, memset(mrom, rand(), CONFIG_MROMSIZE));
+  IFDEF(CONFIG_MEM_RANDOM, memset(sram, rand(), CONFIG_SRAMSIZE));
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
 }
 
@@ -114,6 +143,10 @@ word_t paddr_read(paddr_t addr, int len)
     
     if (likely(in_pmem(addr)))
         return pmem_read(addr, len);
+    if (likely(in_mrom(addr)))
+        return mrom_read(addr, len);
+    if (likely(in_sram(addr)))
+        return sram_read(addr, len);
     IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
     out_of_bound(addr);
     return 0;
@@ -126,6 +159,16 @@ void paddr_write(paddr_t addr, int len, word_t data)
     if (likely(in_pmem(addr)))
     {
         pmem_write(addr, len, data);
+        return;
+    }
+    if (likely(in_mrom(addr)))
+    {
+        mrom_write(addr, len, data);
+        return;
+    }
+    if (likely(in_sram(addr)))
+    {
+        sram_write(addr, len, data);
         return;
     }
     IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);

@@ -37,10 +37,16 @@ static void restart() {
 
 void init_isa() {
   // 先清空mem
-  memset(guest_to_host(RESET_VECTOR), 0, 0x8000000);
+  memset(guest_to_host(CONFIG_MBASE), 0, 0x8000000);
+
+  // 再清空mrom
+  memset(mrom_guest_to_host(CONFIG_MROMBASE), 0, 0xfff);
+
+  // 再清空sram
+  memset(sram_guest_to_host(CONFIG_SRAMBASE), 0, 0x2000);
 
   /* Load built-in image. */
-  memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));
+  memcpy(mrom_guest_to_host(RESET_VECTOR), img, sizeof(img));
 
   /* Initialize this virtual computer system. */
   restart();
