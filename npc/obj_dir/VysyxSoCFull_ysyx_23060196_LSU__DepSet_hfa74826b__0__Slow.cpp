@@ -59,6 +59,7 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_LSU___ctor_var_reset(VysyxSoCFull_y
     vlSelf->__PVT__ar_state = VL_RAND_RESET_I(2);
     vlSelf->__PVT__r_state = VL_RAND_RESET_I(3);
     vlSelf->__PVT__aw_state = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__need_write_data = VL_RAND_RESET_I(1);
     vlSelf->__PVT__w_state = VL_RAND_RESET_I(3);
     vlSelf->__PVT__b_state = VL_RAND_RESET_I(3);
     vlSelf->__PVT__skip_state = VL_RAND_RESET_I(3);
@@ -69,6 +70,5 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_LSU___ctor_var_reset(VysyxSoCFull_y
     vlSelf->__PVT__awsize = VL_RAND_RESET_I(3);
     vlSelf->__Vdly__ar_state = VL_RAND_RESET_I(2);
     vlSelf->__Vdly__r_state = VL_RAND_RESET_I(3);
-    vlSelf->__Vdly__aw_state = VL_RAND_RESET_I(3);
     vlSelf->__Vdly__w_state = VL_RAND_RESET_I(3);
 }

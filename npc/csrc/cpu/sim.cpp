@@ -54,8 +54,8 @@ void __attribute__((optimize("O0"))) memwrite(int addr, int data, int mask)
 	}
 }
 }
-extern "C" {
 
+extern "C" {
 int __attribute__((optimize("O0"))) memread(int addr)
 {
 	// if (!(likely(in_pmem(addr))))
@@ -92,22 +92,26 @@ extern "C" {
 	}
 }
 
+uint64_t memread_index = 0;
 extern "C"{
 void mtrace_read(int addr, int len)
 {
     if (CONFIG_MTRACE == 1)
     {
-        printf("read memory, pc:%x, read addr:%x, len:%d\n", cpu.pc, addr, len);
+        printf("read memory, pc:%x, read addr:%x, len:%d, index:%ld\n", cpu.pc, addr, len, memread_index);
+		memread_index++;
     }
 }
 }
 
+uint64_t memwrite_index = 0;
 extern "C"{
 void mtrace_write(int addr, int len, int data)
 {
     if (CONFIG_MTRACE == 1)
     {
-        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d\n", cpu.pc, addr, data, len);
+        printf("write memory, pc:%x, write addr:%x, data:%x, len:%d, index:%ld\n", cpu.pc, addr, data, len, memwrite_index);
+		memwrite_index++;
     }
 }
 }

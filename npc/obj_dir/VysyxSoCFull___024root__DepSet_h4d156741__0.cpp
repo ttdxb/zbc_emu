@@ -218,8 +218,8 @@ void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__
 void VysyxSoCFull_ysyx_23060196_Alu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu__0(VysyxSoCFull_ysyx_23060196_Alu* vlSelf);
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__4(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_ARB___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__arb__0(VysyxSoCFull_ysyx_23060196_ARB* vlSelf);
-void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0(VysyxSoCFull_Queue1_AXI4BundleW* vlSelf);
 void VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q__0(VysyxSoCFull_Queue1_AXI4BundleAR* vlSelf);
+void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0(VysyxSoCFull_Queue1_AXI4BundleW* vlSelf);
 void VysyxSoCFull_Queue1_AXI4BundleAW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q_1__0(VysyxSoCFull_Queue1_AXI4BundleAW* vlSelf);
 void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__0(VysyxSoCFull_AXI4Fragmenter* vlSelf);
 void VysyxSoCFull_AXI4UserYanker___nba_comb__TOP__ysyxSoCFull__asic__axi4yank__0(VysyxSoCFull_AXI4UserYanker* vlSelf);
@@ -450,8 +450,8 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
     if ((vlSelf->__VnbaTriggered.at(4U) | vlSelf->__VnbaTriggered.at(6U))) {
         VysyxSoCFull_ysyx_23060196_ARB___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__arb__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb));
         vlSelf->__Vm_traceActivity[6U] = 1U;
-        VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q));
         VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q));
+        VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q));
         VysyxSoCFull_Queue1_AXI4BundleAW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q_1__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q_1));
         VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag));
         VysyxSoCFull_AXI4UserYanker___nba_comb__TOP__ysyxSoCFull__asic__axi4yank__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank));

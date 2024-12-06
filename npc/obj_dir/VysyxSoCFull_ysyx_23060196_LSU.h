@@ -52,6 +52,7 @@ class VysyxSoCFull_ysyx_23060196_LSU final : public VerilatedModule {
     CData/*1:0*/ __PVT__ar_state;
     CData/*2:0*/ __PVT__r_state;
     CData/*2:0*/ __PVT__aw_state;
+    CData/*0:0*/ __PVT__need_write_data;
     CData/*2:0*/ __PVT__w_state;
     CData/*2:0*/ __PVT__b_state;
     CData/*2:0*/ __PVT__skip_state;
@@ -59,7 +60,6 @@ class VysyxSoCFull_ysyx_23060196_LSU final : public VerilatedModule {
     CData/*2:0*/ __PVT__awsize;
     CData/*1:0*/ __Vdly__ar_state;
     CData/*2:0*/ __Vdly__r_state;
-    CData/*2:0*/ __Vdly__aw_state;
     CData/*2:0*/ __Vdly__w_state;
     VL_IN(__PVT__mask,31,0);
     VL_IN(__PVT__addr,31,0);

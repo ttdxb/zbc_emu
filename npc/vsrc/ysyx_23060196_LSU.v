@@ -172,9 +172,12 @@ typedef enum logic [2:0] {
 } aw_state_t;
 aw_state_t aw_state;
 
+reg need_write_data;
+
 always @(posedge clk) begin
     if (rst) begin
         aw_state <= aw_idle;
+        need_write_data <= 0;
     end else begin
         case (aw_state)
             aw_idle: if (exu_to_lsu_valid && sram_wen) aw_state <= aw_active;
@@ -212,6 +215,7 @@ always @(posedge clk) begin
                     io_master_awsize <= awsize;
                     io_master_awburst <= 2'b01;
                     io_master_awid <= 0;
+                    need_write_data <= 1;
                 end
             end
             default: io_master_awid <= 0;
@@ -231,8 +235,8 @@ always @(posedge clk) begin
         w_state <= w_idle;
     end else begin
         case (w_state)
-            w_idle: if (io_master_wready) w_state <= w_active;
-            w_active: w_state <= w_idle;
+            w_idle: if (need_write_data) w_state <= w_active;
+            w_active: if (io_master_wready) w_state <= w_idle;
             default: w_state <= w_idle;        
         endcase
     end
@@ -248,23 +252,24 @@ always @(posedge clk) begin
     end else begin
         case (w_state)
             w_idle: begin
-                if (io_master_wready) begin
+                if (need_write_data) begin
                     io_master_awvalid <= 0;
                     io_master_wvalid <= 1;
                     io_master_wdata <= write_data_out;
                     io_master_wstrb <= out_wstrb;
                     io_master_wlast <= 1;
-                    io_master_bready <= 1;
-                end else begin
-
-                end 
+                    io_master_bready <= 0;
+                end
             end
             w_active: begin
-                io_master_awvalid <= 0;
-                io_master_wvalid <= 0;
-                io_master_wdata <= 0;
-                io_master_wstrb <= 0;
-                io_master_wlast <= 0;
+                if (io_master_wready) begin
+                    io_master_awvalid <= 0;
+                    io_master_wvalid <= 0;
+                    io_master_wdata <= 0;
+                    io_master_wstrb <= 0;
+                    io_master_wlast <= 0;
+                    need_write_data <= 0;
+                end
             end
             default: io_master_wdata <= 0;
         endcase
@@ -297,13 +302,12 @@ always @(posedge clk) begin
         if (io_master_bvalid) begin
             lsu_to_wb_valid <= 1;
             lsu_to_exu_ready <= 0;
-            io_master_bready <= 0;
+            io_master_bready <= 1;
             awid <= awid + 1;
             mtrace_write(addr, 4, data);
-        end //else begin
-        //     lsu_to_wb_valid <= 0;
-        //     lsu_to_exu_ready <= 1;
-        // end 
+        end else begin
+            io_master_bready <= 0;
+        end 
     end
 end
 
