@@ -49,6 +49,10 @@ void init_isa() {
   /* Load built-in image. */
   memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));
 
+  // 插入一些flash的测试数据
+  flash_write(0, 4, 0x12345678);
+  flash_write(4, 4, 0x87654321);
+
   /* Initialize this virtual computer system. */
   restart();
 }

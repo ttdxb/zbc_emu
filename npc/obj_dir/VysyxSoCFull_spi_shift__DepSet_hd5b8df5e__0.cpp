@@ -16,36 +16,13 @@ VL_INLINE_OPT void VysyxSoCFull_spi_shift___nba_sequent__TOP__ysyxSoCFull__asic_
     VlWide<4>/*127:0*/ __Vdly__data;
     VL_ZERO_W(128, __Vdly__data);
     // Body
-    vlSelf->__Vdly__s_out = vlSelf->__PVT__s_out;
     __Vdly__data[0U] = vlSelf->__PVT__data[0U];
     __Vdly__data[1U] = vlSelf->__PVT__data[1U];
     __Vdly__data[2U] = vlSelf->__PVT__data[2U];
     __Vdly__data[3U] = vlSelf->__PVT__data[3U];
+    vlSelf->__Vdly__s_out = vlSelf->__PVT__s_out;
     vlSelf->__Vdly__cnt = vlSelf->__PVT__cnt;
     vlSelf->__Vdly__tip = vlSelf->__PVT__tip;
-    vlSelf->__Vdly__s_out = (1U & ((~ (IData)(vlSymsp->TOP.reset)) 
-                                   & ((1U & ((IData)(vlSelf->__PVT__tx_clk) 
-                                             | (~ (IData)(vlSelf->__PVT__tip))))
-                                       ? (vlSelf->__PVT__data[
-                                          (3U & (((0x800U 
-                                                   & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__ctrl))
-                                                   ? 
-                                                  ((IData)(vlSelf->__VdfgTmp_h72d11e0c__0) 
-                                                   - (IData)(vlSelf->__PVT__cnt))
-                                                   : 
-                                                  ((IData)(vlSelf->__PVT__cnt) 
-                                                   - (IData)(1U))) 
-                                                 >> 5U))] 
-                                          >> (0x1fU 
-                                              & ((0x800U 
-                                                  & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__ctrl))
-                                                  ? 
-                                                 ((IData)(vlSelf->__VdfgTmp_h72d11e0c__0) 
-                                                  - (IData)(vlSelf->__PVT__cnt))
-                                                  : 
-                                                 ((IData)(vlSelf->__PVT__cnt) 
-                                                  - (IData)(1U)))))
-                                       : (IData)(vlSelf->__PVT__s_out))));
     if (vlSymsp->TOP.reset) {
         __Vdly__data[0U] = 0U;
         __Vdly__data[1U] = 0U;
@@ -55,137 +32,137 @@ VL_INLINE_OPT void VysyxSoCFull_spi_shift___nba_sequent__TOP__ysyxSoCFull__asic_
         vlSelf->__Vdly__tip = 0U;
     } else {
         if (((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
-               & (0U == (0x1cU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
-              & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwrite)) 
+               & (0U == (0x1cU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
+              & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwrite)) 
              & (~ (IData)(vlSelf->__PVT__tip)))) {
-            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[0U] = ((0xffffffU & __Vdly__data[0U]) 
                                     | (0xff000000U 
-                                       & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                       & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[0U] = ((0xff00ffffU & 
                                      __Vdly__data[0U]) 
-                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[0U] = ((0xffff00ffU & 
                                      __Vdly__data[0U]) 
-                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[0U] = ((0xffffff00U & 
                                      __Vdly__data[0U]) 
-                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
         } else if ((1U & ((((0x7ffffffcU & (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                              & (0xcU 
                                                 == 
                                                 (0x1cU 
-                                                 & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
+                                                 & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
                                             << 2U)) 
                             | ((0x7ffffffeU & (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                                 & (8U 
                                                    == 
                                                    (0x1cU 
-                                                    & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
+                                                    & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
                                                << 1U)) 
                                | ((0x7fffffffU & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                                   & (4U 
                                                      == 
                                                      (0x1cU 
-                                                      & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr)))) 
+                                                      & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr)))) 
                                   | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                       & (0U == (0x1cU 
-                                                & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
-                                     >> 1U)))) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwrite))) 
+                                                & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
+                                     >> 1U)))) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwrite))) 
                                                   >> 1U)) 
                           & (~ (IData)(vlSelf->__PVT__tip))))) {
-            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[1U] = ((0xffffffU & __Vdly__data[1U]) 
                                     | (0xff000000U 
-                                       & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                       & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[1U] = ((0xff00ffffU & 
                                      __Vdly__data[1U]) 
-                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[1U] = ((0xffff00ffU & 
                                      __Vdly__data[1U]) 
-                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[1U] = ((0xffffff00U & 
                                      __Vdly__data[1U]) 
-                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
         } else if ((1U & ((((0x3ffffffeU & (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                              & (0xcU 
                                                 == 
                                                 (0x1cU 
-                                                 & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
+                                                 & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
                                             << 1U)) 
                             | ((0x3fffffffU & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                                & (8U 
                                                   == 
                                                   (0x1cU 
-                                                   & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr)))) 
+                                                   & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr)))) 
                                | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                    & (0U == (0x1cU 
-                                             & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
-                                  >> 2U))) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwrite))) 
+                                             & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
+                                  >> 2U))) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwrite))) 
                                               >> 2U)) 
                           & (~ (IData)(vlSelf->__PVT__tip))))) {
-            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[2U] = ((0xffffffU & __Vdly__data[2U]) 
                                     | (0xff000000U 
-                                       & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                       & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[2U] = ((0xff00ffffU & 
                                      __Vdly__data[2U]) 
-                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[2U] = ((0xffff00ffU & 
                                      __Vdly__data[2U]) 
-                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[2U] = ((0xffffff00U & 
                                      __Vdly__data[2U]) 
-                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
         } else if ((1U & ((((0x1fffffffU & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
                                             & (0xcU 
                                                == (0x1cU 
-                                                   & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr)))) 
+                                                   & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr)))) 
                             | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__VdfgTmp_h6152756d__0) 
-                                & (0U == (0x1cU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr))) 
-                               >> 3U)) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwrite))) 
+                                & (0U == (0x1cU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_paddr))) 
+                               >> 3U)) & ((- (IData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwrite))) 
                                           >> 3U)) & 
                           (~ (IData)(vlSelf->__PVT__tip))))) {
-            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((8U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[3U] = ((0xffffffU & __Vdly__data[3U]) 
                                     | (0xff000000U 
-                                       & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                       & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((4U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[3U] = ((0xff00ffffU & 
                                      __Vdly__data[3U]) 
-                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff0000U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((2U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[3U] = ((0xffff00ffU & 
                                      __Vdly__data[3U]) 
-                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xff00U & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
-            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pstrb))) {
+            if ((1U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pstrb))) {
                 __Vdly__data[3U] = ((0xffffff00U & 
                                      __Vdly__data[3U]) 
-                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata));
+                                    | (0xffU & vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__spi_pwdata));
             }
         } else {
             __Vdly__data[(3U & ((IData)(vlSelf->__PVT__rx_bit_pos) 
@@ -231,6 +208,29 @@ VL_INLINE_OPT void VysyxSoCFull_spi_shift___nba_sequent__TOP__ysyxSoCFull__asic_
             vlSelf->__Vdly__tip = 0U;
         }
     }
+    vlSelf->__Vdly__s_out = (1U & ((~ (IData)(vlSymsp->TOP.reset)) 
+                                   & ((1U & ((IData)(vlSelf->__PVT__tx_clk) 
+                                             | (~ (IData)(vlSelf->__PVT__tip))))
+                                       ? (vlSelf->__PVT__data[
+                                          (3U & (((0x800U 
+                                                   & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__ctrl))
+                                                   ? 
+                                                  ((IData)(vlSelf->__VdfgTmp_h72d11e0c__0) 
+                                                   - (IData)(vlSelf->__PVT__cnt))
+                                                   : 
+                                                  ((IData)(vlSelf->__PVT__cnt) 
+                                                   - (IData)(1U))) 
+                                                 >> 5U))] 
+                                          >> (0x1fU 
+                                              & ((0x800U 
+                                                  & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__ctrl))
+                                                  ? 
+                                                 ((IData)(vlSelf->__VdfgTmp_h72d11e0c__0) 
+                                                  - (IData)(vlSelf->__PVT__cnt))
+                                                  : 
+                                                 ((IData)(vlSelf->__PVT__cnt) 
+                                                  - (IData)(1U)))))
+                                       : (IData)(vlSelf->__PVT__s_out))));
     vlSelf->__PVT__data[0U] = __Vdly__data[0U];
     vlSelf->__PVT__data[1U] = __Vdly__data[1U];
     vlSelf->__PVT__data[2U] = __Vdly__data[2U];

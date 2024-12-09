@@ -13,27 +13,6 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__apbxbar__0\n"); );
     // Body
-    vlSelf->__PVT__sel_0 = ((0U == ((0x20U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                              >> 0x1aU)) 
-                                    | ((0x10U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                                 >> 0x19U)) 
-                                       | ((8U & (8U 
-                                                 ^ 
-                                                 (0x78U 
-                                                  & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                                     >> 0x19U)))) 
-                                          | ((4U & 
-                                              (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                               >> 0xeU)) 
-                                             | (3U 
-                                                & (1U 
-                                                   ^ 
-                                                   (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                                    >> 0xcU)))))))) 
-                            | (0U == ((4U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                             >> 0x1dU)) 
-                                      | (3U & (~ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                                  >> 0x1cU))))));
     vlSelf->__PVT__sel_3 = (0U == ((0x20U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                              >> 0x1aU)) 
                                    | ((0x10U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
@@ -69,6 +48,27 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
                                           >> 0x1dU)) 
                                    | (3U & (2U ^ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                   >> 0x1cU)))));
+    vlSelf->__PVT__sel_0 = ((0U == ((0x20U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                              >> 0x1aU)) 
+                                    | ((0x10U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                                 >> 0x19U)) 
+                                       | ((8U & (8U 
+                                                 ^ 
+                                                 (0x78U 
+                                                  & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                                     >> 0x19U)))) 
+                                          | ((4U & 
+                                              (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                               >> 0xeU)) 
+                                             | (3U 
+                                                & (1U 
+                                                   ^ 
+                                                   (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                                    >> 0xcU)))))))) 
+                            | (0U == ((4U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                             >> 0x1dU)) 
+                                      | (3U & (~ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                                  >> 0x1cU))))));
     vlSelf->__PVT__sel_6 = (0U == ((4U & (4U ^ (4U 
                                                 & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                    >> 0x1dU)))) 
@@ -97,12 +97,6 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
     vlSelf->__PVT__auto_anon_out_0_penable = ((IData)(vlSelf->__PVT__sel_0) 
                                               & (1U 
                                                  == (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__state)));
-    vlSelf->__PVT__auto_anon_in_pslverr = (((IData)(vlSelf->__PVT__sel_3) 
-                                            & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lgpio__mgpio.__PVT__in_pslverr)) 
-                                           | (((IData)(vlSelf->__PVT__sel_4) 
-                                               & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lkeyboard__mps2.__PVT__in_pslverr)) 
-                                              | ((IData)(vlSelf->__PVT__sel_5) 
-                                                 & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lvga__mvga.__PVT__in_pslverr))));
     vlSelf->__PVT__auto_anon_out_2_psel = ((IData)(vlSelf->__PVT__sel_2) 
                                            & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_psel));
     vlSelf->__PVT__auto_anon_out_1_penable = ((IData)(vlSelf->__PVT__sel_1) 
@@ -117,8 +111,26 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__apbxbar__1\n"); );
     // Body
+    vlSelf->__PVT__auto_anon_in_pslverr = (((IData)(vlSelf->__PVT__sel_0) 
+                                            & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__VdfgTmp_hfe7a4dcd__0) 
+                                               & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__flash_pslverr))) 
+                                           | (((IData)(vlSelf->__PVT__sel_3) 
+                                               & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lgpio__mgpio.__PVT__in_pslverr)) 
+                                              | (((IData)(vlSelf->__PVT__sel_4) 
+                                                  & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lkeyboard__mps2.__PVT__in_pslverr)) 
+                                                 | ((IData)(vlSelf->__PVT__sel_5) 
+                                                    & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lvga__mvga.__PVT__in_pslverr)))));
+}
+
+VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__apbxbar__2(VysyxSoCFull_APBFanout* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+          VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__apbxbar__2\n"); );
+    // Body
     vlSelf->__PVT__auto_anon_in_prdata = (((IData)(vlSelf->__PVT__sel_0)
-                                            ? vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__wb_dat_o
+                                            ? ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__VdfgTmp_hfe7a4dcd__0)
+                                                ? vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__flash_prdata
+                                                : vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__wb_dat_o)
                                             : 0U) | 
                                           (((IData)(vlSelf->__PVT__sel_1)
                                              ? ((IData)(vlSelf->__PVT__auto_anon_out_1_psel)
@@ -162,7 +174,10 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
                                                            | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl.__PVT__data_buffer_q))
                                                            : 0U)))))));
     vlSelf->__PVT__auto_anon_in_pready = (1U & (~ (
-                                                   ((~ (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__wb_ack_o)) 
+                                                   ((~ 
+                                                     ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__VdfgTmp_hfe7a4dcd__0)
+                                                       ? (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi.__PVT__flash_pready)
+                                                       : (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top.__PVT__wb_ack_o))) 
                                                     & (IData)(vlSelf->__PVT__sel_0)) 
                                                    | (((~ 
                                                         ((IData)(vlSelf->__PVT__auto_anon_out_1_penable) 

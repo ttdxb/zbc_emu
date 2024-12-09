@@ -31,9 +31,30 @@ class VysyxSoCFull_spi_top_apb final : public VerilatedModule {
     VL_OUT8(__PVT__spi_mosi,0,0);
     VL_IN8(__PVT__spi_miso,0,0);
     VL_OUT8(__PVT__spi_irq_out,0,0);
+    CData/*0:0*/ __PVT__flash_psel;
+    CData/*0:0*/ __PVT__flash_penable;
+    CData/*2:0*/ __PVT__flash_pprot;
+    CData/*0:0*/ __PVT__flash_pwrite;
+    CData/*3:0*/ __PVT__flash_pstrb;
+    CData/*0:0*/ __PVT__flash_pready;
+    CData/*0:0*/ __PVT__flash_pslverr;
+    CData/*0:0*/ __PVT__spi_psel;
+    CData/*0:0*/ __PVT__spi_penable;
+    CData/*2:0*/ __PVT__spi_pprot;
+    CData/*0:0*/ __PVT__spi_pwrite;
+    CData/*3:0*/ __PVT__spi_pstrb;
+    CData/*2:0*/ __PVT__current_state;
+    CData/*2:0*/ __PVT__next_state;
+    CData/*1:0*/ __PVT__transfer_state;
+    CData/*0:0*/ __VdfgTmp_hfe7a4dcd__0;
     VL_IN(__PVT__in_paddr,31,0);
     VL_IN(__PVT__in_pwdata,31,0);
     VL_OUT(__PVT__in_prdata,31,0);
+    IData/*31:0*/ __PVT__flash_paddr;
+    IData/*31:0*/ __PVT__flash_pwdata;
+    IData/*31:0*/ __PVT__flash_prdata;
+    IData/*31:0*/ __PVT__spi_paddr;
+    IData/*31:0*/ __PVT__spi_pwdata;
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;

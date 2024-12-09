@@ -37,5 +37,9 @@ static inline bool in_flash(paddr_t addr) {
 
 word_t paddr_read(paddr_t addr, int len);
 void paddr_write(paddr_t addr, int len, word_t data);
+uint8_t* flash_guest_to_host_test(paddr_t paddr);
+uint8_t* flash_guest_to_host(paddr_t paddr);
+word_t flash_read(paddr_t addr, int len);
+void flash_write(paddr_t addr, int len, word_t data);
 
 #endif

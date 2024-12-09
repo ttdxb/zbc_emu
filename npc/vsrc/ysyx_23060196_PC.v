@@ -23,7 +23,7 @@ assign is_pcupdate_time = update_reg[1] & ~update_reg[0];
 
 always @(posedge clk) begin
     if (rst) 
-        curr_pc <= 32'h20000000;  // 在复位时初始化为 0x80000000
+        curr_pc <= 32'h30000000;  // 在复位时初始化为 0x80000000
     else if (is_pcupdate_time) begin
         curr_pc <= (pc_jmp == 2'b0) ? curr_pc + 4 :
             (pc_jmp == 2'b1) ? alu_result :

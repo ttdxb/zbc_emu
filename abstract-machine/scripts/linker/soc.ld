@@ -5,7 +5,7 @@ ENTRY(_start)
 /* 定义内存区域 */
 MEMORY
 {
-    MROM (rx)  : ORIGIN = 0x20000000, LENGTH = 4K  /* 只读区域 (可执行) */
+    MROM (rx)  : ORIGIN = 0x30000000, LENGTH = 262143K  /* 只读区域 (可执行) */
     SRAM (rwx) : ORIGIN = 0xf000000, LENGTH = 8K  /* 读写区域 */
 }
 

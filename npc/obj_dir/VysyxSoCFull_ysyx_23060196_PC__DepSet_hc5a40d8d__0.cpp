@@ -21,7 +21,7 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_PC___nba_sequent__TOP__ysyxSoCFull
     __Vdly__update_reg = ((2U & ((IData)(vlSelf->__PVT__update_reg) 
                                  << 1U)) | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__wb_module.__PVT__pc_need_update));
     vlSelf->__Vdly__curr_pc = ((IData)(vlSymsp->TOP__ysyxSoCFull__asic.__Vcellinp__cpu__reset)
-                                ? 0x20000000U : ((IData)(
+                                ? 0x30000000U : ((IData)(
                                                          (2U 
                                                           == (IData)(vlSelf->__PVT__update_reg)))
                                                   ? 

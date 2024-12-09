@@ -50,7 +50,7 @@ void device_update();
 // 由于目前npc为多周期，所以difftest并不是每周期都会执行一次，而是在每个指令执行完毕后执行一次
 // 最合适的时机就是在pc要更新前，但是还没更新的时候
 uint8_t is_diff = 1;
-uint32_t last_pc = 0x20000000;
+uint32_t last_pc = 0x30000000;
 void is_difftest_time(Decode *_this, vaddr_t dnpc)
 {
   if (last_pc != cpu.pc)

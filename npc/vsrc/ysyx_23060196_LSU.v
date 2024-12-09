@@ -351,6 +351,7 @@ always @(posedge clk) begin
     end 
 end
 
+
 // 根据memload_extend生成最原始的读掩码
 wire [DATA_WIDTH-1:0] load_mask = (Memload_Extend == 2'b1) ? {24'b0, 8'b11111111} : 
     (Memload_Extend == 2'b10) ? {16'b0, 16'b1111111111111111} : 

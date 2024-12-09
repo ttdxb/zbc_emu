@@ -29,4 +29,25 @@ VL_ATTR_COLD void VysyxSoCFull_spi_top_apb___ctor_var_reset(VysyxSoCFull_spi_top
     vlSelf->__PVT__spi_mosi = VL_RAND_RESET_I(1);
     vlSelf->__PVT__spi_miso = VL_RAND_RESET_I(1);
     vlSelf->__PVT__spi_irq_out = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__flash_paddr = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__flash_psel = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__flash_penable = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__flash_pprot = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__flash_pwrite = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__flash_pwdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__flash_pstrb = VL_RAND_RESET_I(4);
+    vlSelf->__PVT__flash_pready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__flash_prdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__flash_pslverr = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__spi_paddr = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__spi_psel = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__spi_penable = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__spi_pprot = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__spi_pwrite = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__spi_pwdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__spi_pstrb = VL_RAND_RESET_I(4);
+    vlSelf->__PVT__current_state = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__next_state = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__transfer_state = VL_RAND_RESET_I(2);
+    vlSelf->__VdfgTmp_hfe7a4dcd__0 = 0;
 }

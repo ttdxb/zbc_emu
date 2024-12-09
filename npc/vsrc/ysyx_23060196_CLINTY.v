@@ -72,7 +72,7 @@ always @(posedge clk) begin
         end else if (wvalid && !wready_reg) begin
             wready_reg <= 1'b1;
             // 写入数据到SRAM
-            $write("%c", wdata[7:0]); 
+            // $write("%c", wdata[7:0]); 
             write_active <= 1'b1;
             bresp_reg <= 2'b00; // 成功状态
         end else if (write_active && !bvalid_reg) begin
@@ -96,10 +96,9 @@ always @(posedge clk) begin
         if (arvalid && !arready_reg) begin
             arready_reg <= 1'b1;
             rvalid_reg <= 1'b0;
-
         end else if (rready) begin
             // 读取数据
-            rdata_reg <= mtime;
+            rdata_reg <= araddr[2] ? mtime[63:32] : mtime[31:0];
             rvalid_reg <= 1'b1;
             //rvalid_reg <= 1'b0;
             arready_reg <= 1'b0;

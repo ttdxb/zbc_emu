@@ -14,7 +14,8 @@
 #include <device_addr.h>
 #include "def.h"
 
-extern "C" void flash_read(int32_t addr, int32_t *data) { *data = memread(addr);}
+word_t flash_read(paddr_t addr, int len);
+extern "C" void flash_read(int32_t addr, int32_t *data) { *data = flash_read(addr,4);}
 extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = memread(addr); }
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
@@ -153,8 +154,8 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	tfp->dump(count);
-	count++;
+	// tfp->dump(count);
+	// count++;
 }
 
 void clkupdate(VysyxSoCFull* top)
