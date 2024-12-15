@@ -50,9 +50,27 @@ void init_isa() {
   memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));
 
   // 插入一些flash的测试数据
-  flash_write(0, 4, 0x12345678);
-  flash_write(4, 4, 0x87654321);
+  // flash_write(0, 4, 0x12345678);
+  flash_write(0x1000000, 4, 0x87654321);
+  // uint32_t i;
+  // for (i = 0x1000000; i < 0xfffffff/4; i += 4)
+  // {
+  //   flash_write(i, 4, i);
+  // }
+  word_t flash_read(paddr_t addr, int len);
+  // printf("flash:%x\n",flash_read(0x1000000, 4));
 
+  // 插入一下psram的测试数据
+  void psram_write(paddr_t addr, int len, word_t data);
+  // psram_write(0x0, 4, 0x12345678);
+  // psram_write(0x0, 1, 0x12);
+  // psram_write(0x1, 1, 0x34);
+  // psram_write(0x4, 4, 0x87654321);
+  uint32_t i;
+  for (i = 0; i < 0x1fffffff; i += 1)
+  {
+    psram_write(i, 1, i % 0xff);
+  }
   /* Initialize this virtual computer system. */
   restart();
 }

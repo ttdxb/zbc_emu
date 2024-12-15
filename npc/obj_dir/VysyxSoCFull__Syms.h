@@ -22,6 +22,7 @@
 #include "VysyxSoCFull_flash.h"
 #include "VysyxSoCFull_bitrev.h"
 #include "VysyxSoCFull_ysyxSoCASIC.h"
+#include "VysyxSoCFull_psram_cmd.h"
 #include "VysyxSoCFull_apb_delayer.h"
 #include "VysyxSoCFull_flash_cmd.h"
 #include "VysyxSoCFull_AXI4Xbar.h"
@@ -57,12 +58,14 @@
 #include "VysyxSoCFull_Queue1_AXI4BundleW.h"
 #include "VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10.h"
 #include "VysyxSoCFull_MROMHelper.h"
+#include "VysyxSoCFull_ysyx_23060196_XBAR.h"
 #include "VysyxSoCFull_ysyx_23060196_IFU.h"
 #include "VysyxSoCFull_ysyx_23060196_LSU.h"
 #include "VysyxSoCFull_ysyx_23060196_EXU.h"
 #include "VysyxSoCFull_ysyx_23060196_CSR.h"
 #include "VysyxSoCFull_ysyx_23060196_PC.h"
 #include "VysyxSoCFull_ysyx_23060196_WB.h"
+#include "VysyxSoCFull_ysyx_23060196_CLINT.h"
 #include "VysyxSoCFull_ysyx_23060196_ARB.h"
 #include "VysyxSoCFull_ysyx_23060196_IDU.h"
 #include "VysyxSoCFull_ysyx_23060196_RegisterFile.h"
@@ -77,6 +80,7 @@
 #include "VysyxSoCFull_uart_transmitter.h"
 #include "VysyxSoCFull_PSRAM_READER.h"
 #include "VysyxSoCFull_PSRAM_WRITER.h"
+#include "VysyxSoCFull_PSRAM_QPI.h"
 #include "VysyxSoCFull_spi_clgen.h"
 #include "VysyxSoCFull_spi_shift.h"
 #include "VysyxSoCFull_uart_sync_flops__Iz1.h"
@@ -150,6 +154,7 @@ class VysyxSoCFull__Syms final : public VerilatedSyms {
     VysyxSoCFull_CPU               TOP__ysyxSoCFull__asic__cpu;
     VysyxSoCFull_ysyx_23060196_cpu TOP__ysyxSoCFull__asic__cpu__cpu;
     VysyxSoCFull_ysyx_23060196_ARB TOP__ysyxSoCFull__asic__cpu__cpu__arb;
+    VysyxSoCFull_ysyx_23060196_CLINT TOP__ysyxSoCFull__asic__cpu__cpu__clint;
     VysyxSoCFull_ysyx_23060196_EXU TOP__ysyxSoCFull__asic__cpu__cpu__exu;
     VysyxSoCFull_ysyx_23060196_Alu TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu;
     VysyxSoCFull_ysyx_23060196_CMP TOP__ysyxSoCFull__asic__cpu__cpu__exu__cmp;
@@ -160,6 +165,7 @@ class VysyxSoCFull__Syms final : public VerilatedSyms {
     VysyxSoCFull_ysyx_23060196_PC  TOP__ysyxSoCFull__asic__cpu__cpu__mpc;
     VysyxSoCFull_ysyx_23060196_RegisterFile TOP__ysyxSoCFull__asic__cpu__cpu__register;
     VysyxSoCFull_ysyx_23060196_WB  TOP__ysyxSoCFull__asic__cpu__cpu__wb_module;
+    VysyxSoCFull_ysyx_23060196_XBAR TOP__ysyxSoCFull__asic__cpu__cpu__xbar;
     VysyxSoCFull_SynchronizerShiftReg_w1_d10 TOP__ysyxSoCFull__asic__cpu_reset_chain;
     VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10 TOP__ysyxSoCFull__asic__cpu_reset_chain__output_chain;
     VysyxSoCFull_APBGPIO           TOP__ysyxSoCFull__asic__lgpio;
@@ -173,6 +179,7 @@ class VysyxSoCFull__Syms final : public VerilatedSyms {
     VysyxSoCFull_EF_PSRAM_CTRL_wb  TOP__ysyxSoCFull__asic__lpsram__mpsram__u0;
     VysyxSoCFull_PSRAM_READER      TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR;
     VysyxSoCFull_PSRAM_WRITER      TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW;
+    VysyxSoCFull_PSRAM_QPI         TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__QPI;
     VysyxSoCFull_APBSDRAM          TOP__ysyxSoCFull__asic__lsdram_apb;
     VysyxSoCFull_sdram_top_apb     TOP__ysyxSoCFull__asic__lsdram_apb__msdram;
     VysyxSoCFull_sdram_axi_core__S64 TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl;
@@ -197,6 +204,7 @@ class VysyxSoCFull__Syms final : public VerilatedSyms {
     VysyxSoCFull_flash             TOP__ysyxSoCFull__flash;
     VysyxSoCFull_flash_cmd         TOP__ysyxSoCFull__flash__flash_cmd_i;
     VysyxSoCFull_psram             TOP__ysyxSoCFull__psram;
+    VysyxSoCFull_psram_cmd         TOP__ysyxSoCFull__psram__psram_cmd_i;
     VysyxSoCFull_sdram             TOP__ysyxSoCFull__sdram;
 
     // SCOPE NAMES
@@ -208,6 +216,7 @@ class VysyxSoCFull__Syms final : public VerilatedSyms {
     VerilatedScope __Vscope_ysyxSoCFull__asic__lmrom;
     VerilatedScope __Vscope_ysyxSoCFull__flash;
     VerilatedScope __Vscope_ysyxSoCFull__flash__flash_cmd_i;
+    VerilatedScope __Vscope_ysyxSoCFull__psram;
 
     // CONSTRUCTORS
     VysyxSoCFull__Syms(VerilatedContext* contextp, const char* namep, VysyxSoCFull* modelp);

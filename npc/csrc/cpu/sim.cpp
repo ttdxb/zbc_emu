@@ -17,6 +17,24 @@
 word_t flash_read(paddr_t addr, int len);
 extern "C" void flash_read(int32_t addr, int32_t *data) { *data = flash_read(addr,4);}
 extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = memread(addr); }
+word_t psram_read(paddr_t addr, int len);
+void psram_write(paddr_t addr, int len, word_t data);
+extern "C" void dpic_psram_read(int32_t addr, int32_t *data) { *data = psram_read(addr,4);}
+extern "C" void dpic_psram_write(int addr, int data, int wstrb) 
+{
+	switch (wstrb)
+	{
+	case 0b1000:
+		psram_write(addr, 1, data >> 24);
+		break;
+	case 0b1100:
+		psram_write(addr, 2, data >> 16);
+		break;
+	case 0b1111:
+		psram_write(addr, 4, data);
+		break;
+	}
+}
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
@@ -154,8 +172,8 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	// tfp->dump(count);
-	// count++;
+	tfp->dump(count);
+	count++;
 }
 
 void clkupdate(VysyxSoCFull* top)
@@ -168,7 +186,8 @@ void init_sim(char** argv)
 	contextp->commandArgs(1, argv);
 	contextp->traceEverOn(true);
 	top->trace(tfp, 99);
-	tfp->open("simx.vcd");
+	// tfp->open("simx.vcd");
+	tfp->open("flash_test.vcd");
 	top->clock = 0;
 
 	top->reset = 1;

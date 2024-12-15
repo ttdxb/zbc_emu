@@ -82,7 +82,7 @@ VL_ATTR_COLD void VysyxSoCFull_APBFanout___stl_sequent__TOP__ysyxSoCFull__asic__
                                                            (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__wb_we)
                                                               ? (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW.__PVT__done)
                                                               : 
-                                                             (0x1cU 
+                                                             (0x16U 
                                                               == (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR.__PVT__counter))) 
                                                             & (IData)(vlSelf->__PVT__auto_anon_out_2_psel))) 
                                                           & (IData)(vlSelf->__PVT__sel_2)) 

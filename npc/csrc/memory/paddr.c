@@ -26,7 +26,8 @@
 static uint8_t *pmem = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
-static uint8_t flash[CONFIG_FLASHMSIZE] PG_ALIGN = {};
+uint8_t flash[CONFIG_FLASHMSIZE] PG_ALIGN = {};
+static uint8_t psram[CONFIG_PSRAMMSIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
@@ -35,6 +36,9 @@ paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
 uint8_t* flash_guest_to_host_test(paddr_t paddr) { return flash + paddr - CONFIG_FLASHMBASE; }
 uint8_t* flash_guest_to_host(paddr_t paddr) { return flash + paddr; }
 paddr_t flash_host_to_guest(uint8_t *haddr) { return haddr - flash + CONFIG_FLASHMBASE; }
+
+uint8_t* psram_guest_to_host_test(paddr_t paddr) { return psram + paddr - CONFIG_PSRAMMBASE; }
+uint8_t* psram_guest_to_host(paddr_t paddr) { return psram + paddr; }
 
 word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -52,6 +56,15 @@ word_t flash_read(paddr_t addr, int len) {
 
 void flash_write(paddr_t addr, int len, word_t data) {
   host_write(flash_guest_to_host(addr), len, data);
+}
+
+word_t psram_read(paddr_t addr, int len) {
+  word_t ret = host_read(psram_guest_to_host(addr), len);
+  return ret;
+}
+
+void psram_write(paddr_t addr, int len, word_t data) {
+  host_write(psram_guest_to_host(addr), len, data);
 }
 
 static void out_of_bound(paddr_t addr) {

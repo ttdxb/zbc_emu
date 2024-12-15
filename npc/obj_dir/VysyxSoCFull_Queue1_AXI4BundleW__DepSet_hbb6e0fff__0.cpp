@@ -48,8 +48,6 @@ VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull_
         vlSelf->__PVT__io_deq_bits_data = vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wdata;
         vlSelf->__PVT__io_deq_bits_strb = (0xfU & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wstrb));
     }
-    vlSelf->__PVT__io_deq_valid = ((IData)(vlSelf->__PVT__full) 
-                                   | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wvalid));
 }
 
 VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__1(VysyxSoCFull_Queue1_AXI4BundleW* vlSelf) {
@@ -57,8 +55,17 @@ VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull_
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+            VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__1\n"); );
     // Body
+    vlSelf->__PVT__io_deq_valid = ((IData)(vlSelf->__PVT__full) 
+                                   | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_wvalid));
+}
+
+VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__2(VysyxSoCFull_Queue1_AXI4BundleW* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+            VysyxSoCFull_Queue1_AXI4BundleW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__2\n"); );
+    // Body
     vlSelf->__PVT__do_enq = ((~ ((~ (IData)(vlSelf->__PVT__full)) 
                                  & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag.__Vcellinp__in_wdeq_q__io_deq_ready))) 
                              & ((~ (IData)(vlSelf->__PVT__full)) 
-                                & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wvalid)));
+                                & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_wvalid)));
 }

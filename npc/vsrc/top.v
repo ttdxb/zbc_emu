@@ -237,6 +237,66 @@ wire [DATA_WIDTH-1:0]   ifu_rdata;
 wire                    ifu_rlast;
 wire [3:0]              ifu_rid;
 
+wire [ADDR_WIDTH-1:0]   clint_awaddr;
+wire                    clint_awvalid;
+wire                    clint_awready;
+wire [3:0]              clint_awid;
+wire [7:0]              clint_awlen;
+wire [2:0]              clint_awsize;
+wire [1:0]              clint_awburst;
+wire                    clint_wvalid;
+wire                    clint_wready;
+wire [DATA_WIDTH-1:0]   clint_wdata;
+wire [DATA_WIDTH/8-1:0] clint_wstrb;
+wire                    clint_wlast;
+wire                    clint_bready;
+wire                    clint_bvalid;
+wire [1:0]              clint_bresp;
+wire [3:0]              clint_bid;
+wire [ADDR_WIDTH-1:0]   clint_araddr;
+wire                    clint_arvalid;
+wire                    clint_arready;
+wire [3:0]              clint_arid;
+wire [7:0]              clint_arlen;
+wire [2:0]              clint_arsize;
+wire [1:0]              clint_arburst;
+wire                    clint_rready;
+wire                    clint_rvalid;
+wire [1:0]              clint_rresp;
+wire [DATA_WIDTH-1:0]   clint_rdata;
+wire                    clint_rlast;
+wire [3:0]              clint_rid;
+
+wire [ADDR_WIDTH-1:0]   arb_out_awaddr;
+wire                    arb_out_awvalid;
+wire                    arb_out_awready;
+wire [3:0]              arb_out_awid;
+wire [7:0]              arb_out_awlen;
+wire [2:0]              arb_out_awsize;
+wire [1:0]              arb_out_awburst;
+wire                    arb_out_wvalid;
+wire                    arb_out_wready;
+wire [DATA_WIDTH-1:0]   arb_out_wdata;
+wire [DATA_WIDTH/8-1:0] arb_out_wstrb;
+wire                    arb_out_wlast;
+wire                    arb_out_bready;
+wire                    arb_out_bvalid;
+wire [1:0]              arb_out_bresp;
+wire [3:0]              arb_out_bid;
+wire [ADDR_WIDTH-1:0]   arb_out_araddr;
+wire                    arb_out_arvalid;
+wire                    arb_out_arready;
+wire [3:0]              arb_out_arid;
+wire [7:0]              arb_out_arlen;
+wire [2:0]              arb_out_arsize;
+wire [1:0]              arb_out_arburst;
+wire                    arb_out_rready;
+wire                    arb_out_rvalid;
+wire [1:0]              arb_out_rresp;
+wire [DATA_WIDTH-1:0]   arb_out_rdata;
+wire                    arb_out_rlast;
+wire [3:0]              arb_out_rid;
+
 wire [DATA_WIDTH-1:0] out_rdata;
 
 assign io_slave_awready = 0;
@@ -481,6 +541,40 @@ ysyx_23060196_WB wb_module(
     .lsu_to_wb_vaild(lsu_to_wb_vaild)
 );
 
+ysyx_23060196_CLINT clint(
+    .clk(clock),
+    .rst(reset),
+    .awaddr(clint_awaddr),
+    .awvalid(clint_awvalid),
+    .awready(clint_awready),
+    .awid(clint_awid),
+    .awlen(clint_awlen),
+    .awsize(clint_awsize),
+    .awburst(clint_awburst),
+    .wvalid(clint_wvalid),
+    .wready(clint_wready),
+    .wdata(clint_wdata),
+    .wstrb(clint_wstrb),
+    .wlast(clint_wlast),
+    .bready(clint_bready),
+    .bvalid(clint_bvalid),
+    .bresp(clint_bresp),
+    .bid(clint_bid),
+    .araddr(clint_araddr),
+    .arvalid(clint_arvalid),
+    .arready(clint_arready),
+    .arid(clint_arid),
+    .arlen(clint_arlen),
+    .arsize(clint_arsize),
+    .arburst(clint_arburst),
+    .rready(clint_rready),
+    .rvalid(clint_rvalid),
+    .rresp(clint_rresp),
+    .rdata(clint_rdata),
+    .rlast(clint_rlast),
+    .rid(clint_rid)
+);
+
 ysyx_23060196_ARB arb(
 	.clk(clock),
     .rst(reset),
@@ -542,35 +636,127 @@ ysyx_23060196_ARB arb(
     .m1_rresp(lsu_rresp),
     .m1_rid(lsu_rid),
     .m1_rlast(lsu_rlast),
-    .s_awaddr(io_master_awaddr),
-    .s_awvalid(io_master_awvalid),
-    .s_awready(io_master_awready),
-    .s_awid(io_master_awid),
-    .s_awlen(io_master_awlen),
-    .s_awsize(io_master_awsize),
-    .s_awburst(io_master_awburst),
-    .s_wvalid(io_master_wvalid),
-    .s_wready(io_master_wready),
-    .s_wdata(io_master_wdata),
-    .s_wstrb(io_master_wstrb),
-    .s_wlast(io_master_wlast),
-    .s_bvalid(io_master_bvalid),
-    .s_bready(io_master_bready),
-    .s_bresp(io_master_bresp),
-    .s_bid(io_master_bid),
-    .s_araddr(io_master_araddr),
-    .s_arvalid(io_master_arvalid),
-    .s_arready(io_master_arready),
-    .s_arid(io_master_arid),
-    .s_arlen(io_master_arlen),
-    .s_arsize(io_master_arsize),
-    .s_arburst(io_master_arburst),
-    .s_rvalid(io_master_rvalid),
-    .s_rready(io_master_rready),
-    .s_rdata(io_master_rdata),
-    .s_rresp(io_master_rresp),
-    .s_rid(io_master_rid),
-    .s_rlast(io_master_rlast)
+    .s_awaddr(arb_out_awaddr),
+    .s_awvalid(arb_out_awvalid),
+    .s_awready(arb_out_awready),
+    .s_awid(arb_out_awid),
+    .s_awlen(arb_out_awlen),
+    .s_awsize(arb_out_awsize),
+    .s_awburst(arb_out_awburst),
+    .s_wvalid(arb_out_wvalid),
+    .s_wready(arb_out_wready),
+    .s_wdata(arb_out_wdata),
+    .s_wstrb(arb_out_wstrb),
+    .s_wlast(arb_out_wlast),
+    .s_bvalid(arb_out_bvalid),
+    .s_bready(arb_out_bready),
+    .s_bresp(arb_out_bresp),
+    .s_bid(arb_out_bid),
+    .s_araddr(arb_out_araddr),
+    .s_arvalid(arb_out_arvalid),
+    .s_arready(arb_out_arready),
+    .s_arid(arb_out_arid),
+    .s_arlen(arb_out_arlen),
+    .s_arsize(arb_out_arsize),
+    .s_arburst(arb_out_arburst),
+    .s_rvalid(arb_out_rvalid),
+    .s_rready(arb_out_rready),
+    .s_rdata(arb_out_rdata),
+    .s_rresp(arb_out_rresp),
+    .s_rid(arb_out_rid),
+    .s_rlast(arb_out_rlast)
+);
+
+ysyx_23060196_XBAR xbar(
+    .clk(clock),
+    .rst(reset),
+    .awaddr(arb_out_awaddr),
+    .awvalid(arb_out_awvalid),
+    .awready(arb_out_awready),
+    .awid(arb_out_awid),
+    .awlen(arb_out_awlen),
+    .awsize(arb_out_awsize),
+    .awburst(arb_out_awburst),
+    .wvalid(arb_out_wvalid),
+    .wready(arb_out_wready),
+    .wdata(arb_out_wdata),
+    .wstrb(arb_out_wstrb),
+    .wlast(arb_out_wlast),
+    .bready(arb_out_bready),
+    .bvalid(arb_out_bvalid),
+    .bresp(arb_out_bresp),
+    .bid(arb_out_bid),
+    .araddr(arb_out_araddr),
+    .arvalid(arb_out_arvalid),
+    .arready(arb_out_arready),
+    .arid(arb_out_arid),
+    .arlen(arb_out_arlen),
+    .arsize(arb_out_arsize),
+    .arburst(arb_out_arburst),
+    .rready(arb_out_rready),
+    .rvalid(arb_out_rvalid),
+    .rresp(arb_out_rresp),
+    .rdata(arb_out_rdata),
+    .rlast(arb_out_rlast),
+    .rid(arb_out_rid),
+    .slave0_awaddr(io_master_awaddr),
+    .slave0_awvalid(io_master_awvalid),
+    .slave0_awready(io_master_awready),
+    .slave0_awid(io_master_awid),
+    .slave0_awlen(io_master_awlen),
+    .slave0_awsize(io_master_awsize),
+    .slave0_awburst(io_master_awburst),
+    .slave0_wvalid(io_master_wvalid),
+    .slave0_wready(io_master_wready),
+    .slave0_wdata(io_master_wdata),
+    .slave0_wstrb(io_master_wstrb),
+    .slave0_wlast(io_master_wlast),
+    .slave0_bvalid(io_master_bvalid),
+    .slave0_bready(io_master_bready),
+    .slave0_bresp(io_master_bresp),
+    .slave0_bid(io_master_bid),
+    .slave0_araddr(io_master_araddr),
+    .slave0_arvalid(io_master_arvalid),
+    .slave0_arready(io_master_arready),
+    .slave0_arid(io_master_arid),
+    .slave0_arlen(io_master_arlen),
+    .slave0_arsize(io_master_arsize),
+    .slave0_arburst(io_master_arburst),
+    .slave0_rvalid(io_master_rvalid),
+    .slave0_rready(io_master_rready),
+    .slave0_rresp(io_master_rresp),
+    .slave0_rdata(io_master_rdata),
+    .slave0_rlast(io_master_rlast),
+    .slave0_rid(io_master_rid),
+    .slave1_awaddr(clint_awaddr),
+    .slave1_awvalid(clint_awvalid),
+    .slave1_awready(clint_awready),
+    .slave1_awid(clint_awid),
+    .slave1_awlen(clint_awlen),
+    .slave1_awsize(clint_awsize),
+    .slave1_awburst(clint_awburst),
+    .slave1_wvalid(clint_wvalid),
+    .slave1_wready(clint_wready),
+    .slave1_wdata(clint_wdata),
+    .slave1_wstrb(clint_wstrb),
+    .slave1_wlast(clint_wlast),
+    .slave1_bvalid(clint_bvalid),
+    .slave1_bready(clint_bready),
+    .slave1_bresp(clint_bresp),
+    .slave1_bid(clint_bid),
+    .slave1_araddr(clint_araddr),
+    .slave1_arvalid(clint_arvalid),
+    .slave1_arready(clint_arready),
+    .slave1_arid(clint_arid),
+    .slave1_arlen(clint_arlen),
+    .slave1_arsize(clint_arsize),
+    .slave1_arburst(clint_arburst),
+    .slave1_rvalid(clint_rvalid),
+    .slave1_rready(clint_rready),
+    .slave1_rresp(clint_rresp),
+    .slave1_rdata(clint_rdata),
+    .slave1_rlast(clint_rlast),
+    .slave1_rid(clint_rid)
 );
 
 endmodule

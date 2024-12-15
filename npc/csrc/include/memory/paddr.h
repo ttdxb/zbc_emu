@@ -41,5 +41,6 @@ uint8_t* flash_guest_to_host_test(paddr_t paddr);
 uint8_t* flash_guest_to_host(paddr_t paddr);
 word_t flash_read(paddr_t addr, int len);
 void flash_write(paddr_t addr, int len, word_t data);
-
+word_t psram_read(paddr_t addr, int len);
+void psram_write(paddr_t addr, int len, word_t data);
 #endif

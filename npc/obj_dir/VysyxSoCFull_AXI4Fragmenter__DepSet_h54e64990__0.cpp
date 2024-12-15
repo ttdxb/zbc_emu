@@ -335,13 +335,6 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asi
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__0\n"); );
     // Body
-    if (vlSelf->__PVT__busy) {
-        vlSelf->__PVT__len = vlSelf->__PVT__r_len;
-        vlSelf->__PVT__addr = vlSelf->__PVT__r_addr;
-    } else {
-        vlSelf->__PVT__len = vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_len;
-        vlSelf->__PVT__addr = vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_addr;
-    }
     if (vlSelf->__PVT__busy_1) {
         vlSelf->__PVT__len_1 = vlSelf->__PVT__r_len_1;
         vlSelf->__PVT__addr_1 = vlSelf->__PVT__r_addr_1;
@@ -353,13 +346,13 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asi
                                    & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q_1.__PVT__io_deq_valid));
     vlSelf->__PVT__auto_out_awvalid = ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q_1.__PVT__io_deq_valid) 
                                        & (IData)(vlSelf->__PVT___in_awready_T));
-    vlSelf->__PVT__auto_out_araddr = (~ (((~ (vlSelf->__PVT__addr 
-                                              >> 2U)) 
-                                          << 2U) | 
-                                         (3U & ((~ 
-                                                 ((IData)(3U) 
-                                                  << (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_size))) 
-                                                | (~ vlSelf->__PVT__addr)))));
+    if (vlSelf->__PVT__busy) {
+        vlSelf->__PVT__len = vlSelf->__PVT__r_len;
+        vlSelf->__PVT__addr = vlSelf->__PVT__r_addr;
+    } else {
+        vlSelf->__PVT__len = vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_len;
+        vlSelf->__PVT__addr = vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_addr;
+    }
     vlSelf->__PVT__w_todo = ((0U == (IData)(vlSelf->__PVT__w_counter))
                               ? (IData)(vlSelf->__PVT__wbeats_valid)
                               : (IData)(vlSelf->__PVT__w_counter));
@@ -372,6 +365,13 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asi
                                                  ((IData)(3U) 
                                                   << (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q_1.__PVT__io_deq_bits_size))) 
                                                 | (~ vlSelf->__PVT__addr_1)))));
+    vlSelf->__PVT__auto_out_araddr = (~ (((~ (vlSelf->__PVT__addr 
+                                              >> 2U)) 
+                                          << 2U) | 
+                                         (3U & ((~ 
+                                                 ((IData)(3U) 
+                                                  << (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q.__PVT__io_deq_bits_size))) 
+                                                | (~ vlSelf->__PVT__addr)))));
     vlSelf->__PVT__auto_out_wvalid = ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q.__PVT__io_deq_valid) 
                                       & (IData)(vlSelf->__VdfgTmp_ha2215a43__0));
 }
@@ -381,78 +381,9 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asi
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+          VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__1\n"); );
     // Body
-    vlSelf->__PVT__auto_in_rlast = (((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_15.__PVT__ram_real_last) 
-                                       << 0xfU) | (
-                                                   ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_14.__PVT__ram_real_last) 
-                                                    << 0xeU) 
-                                                   | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_13.__PVT__ram_real_last) 
-                                                       << 0xdU) 
-                                                      | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_12.__PVT__ram_real_last) 
-                                                          << 0xcU) 
-                                                         | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_11.__PVT__ram_real_last) 
-                                                             << 0xbU) 
-                                                            | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_10.__PVT__ram_real_last) 
-                                                                << 0xaU) 
-                                                               | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_9.__PVT__ram_real_last) 
-                                                                   << 9U) 
-                                                                  | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_8.__PVT__ram_real_last) 
-                                                                      << 8U) 
-                                                                     | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_7.__PVT__ram_real_last) 
-                                                                         << 7U) 
-                                                                        | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_6.__PVT__ram_real_last) 
-                                                                            << 6U) 
-                                                                           | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_5.__PVT__ram_real_last) 
-                                                                               << 5U) 
-                                                                              | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_4.__PVT__ram_real_last) 
-                                                                                << 4U) 
-                                                                                | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_3.__PVT__ram_real_last) 
-                                                                                << 3U) 
-                                                                                | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_2.__PVT__ram_real_last) 
-                                                                                << 2U) 
-                                                                                | (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_1.__PVT__ram_real_last) 
-                                                                                << 1U) 
-                                                                                | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap.__PVT__ram_real_last)))))))))))))))) 
-                                     >> (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__auto_anon_in_rid)) 
-                                    & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__auto_anon_in_rlast));
-    vlSelf->__PVT__auto_in_bresp = (3U & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__auto_anon_in_bresp) 
-                                          | ((((IData)(vlSelf->__PVT__error_15) 
-                                               << 0x1eU) 
-                                              | (((IData)(vlSelf->__PVT__error_14) 
-                                                  << 0x1cU) 
-                                                 | (((IData)(vlSelf->__PVT__error_13) 
-                                                     << 0x1aU) 
-                                                    | (((IData)(vlSelf->__PVT__error_12) 
-                                                        << 0x18U) 
-                                                       | (((IData)(vlSelf->__PVT__error_11) 
-                                                           << 0x16U) 
-                                                          | (((IData)(vlSelf->__PVT__error_10) 
-                                                              << 0x14U) 
-                                                             | (((IData)(vlSelf->__PVT__error_9) 
-                                                                 << 0x12U) 
-                                                                | (((IData)(vlSelf->__PVT__error_8) 
-                                                                    << 0x10U) 
-                                                                   | (((IData)(vlSelf->__PVT__error_7) 
-                                                                       << 0xeU) 
-                                                                      | (((IData)(vlSelf->__PVT__error_6) 
-                                                                          << 0xcU) 
-                                                                         | (((IData)(vlSelf->__PVT__error_5) 
-                                                                             << 0xaU) 
-                                                                            | (((IData)(vlSelf->__PVT__error_4) 
-                                                                                << 8U) 
-                                                                               | (((IData)(vlSelf->__PVT__error_3) 
-                                                                                << 6U) 
-                                                                                | (((IData)(vlSelf->__PVT__error_2) 
-                                                                                << 4U) 
-                                                                                | (((IData)(vlSelf->__PVT__error_1) 
-                                                                                << 2U) 
-                                                                                | (IData)(vlSelf->__PVT__error_0)))))))))))))))) 
-                                             >> (0x1fU 
-                                                 & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__auto_anon_in_bid) 
-                                                    << 1U)))));
-    vlSelf->__PVT__auto_in_bvalid = ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank.__PVT__auto_in_becho_real_last) 
-                                     & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__auto_anon_in_bvalid));
     vlSelf->__PVT__auto_out_bready = (1U & ((~ (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4yank.__PVT__auto_in_becho_real_last)) 
-                                            | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_bready)));
+                                            | ((~ (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__select_slave1)) 
+                                               & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_bready))));
 }
 
 VL_INLINE_OPT void VysyxSoCFull_AXI4Fragmenter___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__2(VysyxSoCFull_AXI4Fragmenter* vlSelf) {

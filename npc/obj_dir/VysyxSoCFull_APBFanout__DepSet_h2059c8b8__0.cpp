@@ -74,11 +74,6 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
                                                    >> 0x1dU)))) 
                                    | (3U & (2U ^ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                   >> 0x1cU)))));
-    vlSelf->__PVT__sel_2 = (0U == ((4U & ((~ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                              >> 0x1fU)) 
-                                          << 2U)) | 
-                                   (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                          >> 0x1cU))));
     vlSelf->__PVT__sel_1 = (0U == ((0x20U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                              >> 0x1aU)) 
                                    | ((0x10U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
@@ -92,17 +87,22 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
                                             | (3U & 
                                                (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                 >> 0xcU)))))));
+    vlSelf->__PVT__sel_2 = (0U == ((4U & ((~ (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                              >> 0x1fU)) 
+                                          << 2U)) | 
+                                   (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                          >> 0x1cU))));
     vlSelf->__PVT__auto_anon_out_0_psel = ((IData)(vlSelf->__PVT__sel_0) 
                                            & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_psel));
     vlSelf->__PVT__auto_anon_out_0_penable = ((IData)(vlSelf->__PVT__sel_0) 
                                               & (1U 
                                                  == (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__state)));
-    vlSelf->__PVT__auto_anon_out_2_psel = ((IData)(vlSelf->__PVT__sel_2) 
-                                           & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_psel));
     vlSelf->__PVT__auto_anon_out_1_penable = ((IData)(vlSelf->__PVT__sel_1) 
                                               & (1U 
                                                  == (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__state)));
     vlSelf->__PVT__auto_anon_out_1_psel = ((IData)(vlSelf->__PVT__sel_1) 
+                                           & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_psel));
+    vlSelf->__PVT__auto_anon_out_2_psel = ((IData)(vlSelf->__PVT__sel_2) 
                                            & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_psel));
 }
 
@@ -187,7 +187,7 @@ VL_INLINE_OPT void VysyxSoCFull_APBFanout___nba_comb__TOP__ysyxSoCFull__asic__ap
                                                            (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__wb_we)
                                                               ? (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW.__PVT__done)
                                                               : 
-                                                             (0x1cU 
+                                                             (0x16U 
                                                               == (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR.__PVT__counter))) 
                                                             & (IData)(vlSelf->__PVT__auto_anon_out_2_psel))) 
                                                           & (IData)(vlSelf->__PVT__sel_2)) 

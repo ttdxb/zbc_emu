@@ -49,7 +49,7 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4MROM___nba_sequent__TOP__ysyxSoCFull__asic__
     }
     vlSelf->__PVT__state = (1U & ((~ (IData)(vlSymsp->TOP.reset)) 
                                   & ((IData)(vlSelf->__PVT__state)
-                                      ? (~ (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_rready) 
+                                      ? (~ (((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_rready) 
                                              & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__idle_3)
                                                  ? 
                                                 ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__readys_readys) 

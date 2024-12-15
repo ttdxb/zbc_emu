@@ -55,39 +55,71 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+                VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW__0\n"); );
     // Body
-    vlSelf->__PVT__dout = (0xfU & ((8U > (IData)(vlSelf->__PVT__counter))
-                                    ? (1U & (0x38U 
-                                             >> (7U 
-                                                 & ((IData)(7U) 
-                                                    - (IData)(vlSelf->__PVT__counter)))))
-                                    : ((8U == (IData)(vlSelf->__PVT__counter))
+    vlSelf->__PVT__dout = (0xfU & ((2U > (IData)(vlSelf->__PVT__counter))
+                                    ? ((8U & ((0x38U 
+                                               >> (7U 
+                                                   & (((((IData)(7U) 
+                                                         - (IData)(vlSelf->__PVT__counter)) 
+                                                        - (IData)(vlSelf->__PVT__counter)) 
+                                                       - (IData)(vlSelf->__PVT__counter)) 
+                                                      - (IData)(vlSelf->__PVT__counter)))) 
+                                              << 3U)) 
+                                       | ((4U & ((0x38U 
+                                                  >> 
+                                                  (7U 
+                                                   & (((((IData)(6U) 
+                                                         - (IData)(vlSelf->__PVT__counter)) 
+                                                        - (IData)(vlSelf->__PVT__counter)) 
+                                                       - (IData)(vlSelf->__PVT__counter)) 
+                                                      - (IData)(vlSelf->__PVT__counter)))) 
+                                                 << 2U)) 
+                                          | ((2U & 
+                                              ((0x38U 
+                                                >> 
+                                                (7U 
+                                                 & (((((IData)(5U) 
+                                                       - (IData)(vlSelf->__PVT__counter)) 
+                                                      - (IData)(vlSelf->__PVT__counter)) 
+                                                     - (IData)(vlSelf->__PVT__counter)) 
+                                                    - (IData)(vlSelf->__PVT__counter)))) 
+                                               << 1U)) 
+                                             | (1U 
+                                                & (0x38U 
+                                                   >> 
+                                                   (7U 
+                                                    & (((((IData)(4U) 
+                                                          - (IData)(vlSelf->__PVT__counter)) 
+                                                         - (IData)(vlSelf->__PVT__counter)) 
+                                                        - (IData)(vlSelf->__PVT__counter)) 
+                                                       - (IData)(vlSelf->__PVT__counter))))))))
+                                    : ((2U == (IData)(vlSelf->__PVT__counter))
                                         ? (vlSelf->__PVT__saddr 
                                            >> 0x14U)
-                                        : ((9U == (IData)(vlSelf->__PVT__counter))
+                                        : ((3U == (IData)(vlSelf->__PVT__counter))
                                             ? (vlSelf->__PVT__saddr 
                                                >> 0x10U)
-                                            : ((0xaU 
+                                            : ((4U 
                                                 == (IData)(vlSelf->__PVT__counter))
                                                 ? (vlSelf->__PVT__saddr 
                                                    >> 0xcU)
                                                 : (
-                                                   (0xbU 
+                                                   (5U 
                                                     == (IData)(vlSelf->__PVT__counter))
                                                     ? 
                                                    (vlSelf->__PVT__saddr 
                                                     >> 8U)
                                                     : 
-                                                   ((0xcU 
+                                                   ((6U 
                                                      == (IData)(vlSelf->__PVT__counter))
                                                      ? 
                                                     (vlSelf->__PVT__saddr 
                                                      >> 4U)
                                                      : 
-                                                    ((0xdU 
+                                                    ((7U 
                                                       == (IData)(vlSelf->__PVT__counter))
                                                       ? vlSelf->__PVT__saddr
                                                       : 
-                                                     ((0xeU 
+                                                     ((8U 
                                                        == (IData)(vlSelf->__PVT__counter))
                                                        ? 
                                                       (0xfU 
@@ -129,7 +161,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
                                                                 : vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata))))) 
                                                           >> 4U))
                                                        : 
-                                                      ((0xfU 
+                                                      ((9U 
                                                         == (IData)(vlSelf->__PVT__counter))
                                                         ? 
                                                        (0xffU 
@@ -170,7 +202,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
                                                                 >> 0x10U)
                                                                 : vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata))))))
                                                         : 
-                                                       ((0x10U 
+                                                       ((0xaU 
                                                          == (IData)(vlSelf->__PVT__counter))
                                                          ? 
                                                         (0xfU 
@@ -184,7 +216,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
                                                               >> 0x18U)) 
                                                             >> 4U))
                                                          : 
-                                                        ((0x11U 
+                                                        ((0xbU 
                                                           == (IData)(vlSelf->__PVT__counter))
                                                           ? 
                                                          (0xffU 
@@ -197,19 +229,19 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
                                                              (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata 
                                                               >> 0x18U)))
                                                           : 
-                                                         ((0x12U 
+                                                         ((0xcU 
                                                            == (IData)(vlSelf->__PVT__counter))
                                                            ? 
                                                           (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata 
                                                            >> 0x14U)
                                                            : 
-                                                          ((0x13U 
+                                                          ((0xdU 
                                                             == (IData)(vlSelf->__PVT__counter))
                                                             ? 
                                                            (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata 
                                                             >> 0x10U)
                                                             : 
-                                                           ((0x14U 
+                                                           ((0xeU 
                                                              == (IData)(vlSelf->__PVT__counter))
                                                              ? 
                                                             (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_pwdata 
@@ -219,7 +251,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_WRITER___nba_comb__TOP__ysyxSoCFull__asic_
                                                              >> 0x18U))))))))))))))));
     vlSelf->__PVT__done = ((IData)(vlSelf->__PVT__counter) 
                            == ((IData)(1U) + (0xffU 
-                                              & ((IData)(0xdU) 
+                                              & ((IData)(7U) 
                                                  + 
                                                  ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__size) 
                                                   << 1U)))));

@@ -11,6 +11,7 @@
 #include "VysyxSoCFull_flash.h"
 #include "VysyxSoCFull_bitrev.h"
 #include "VysyxSoCFull_ysyxSoCASIC.h"
+#include "VysyxSoCFull_psram_cmd.h"
 #include "VysyxSoCFull_apb_delayer.h"
 #include "VysyxSoCFull_flash_cmd.h"
 #include "VysyxSoCFull_AXI4Xbar.h"
@@ -46,12 +47,14 @@
 #include "VysyxSoCFull_Queue1_AXI4BundleW.h"
 #include "VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10.h"
 #include "VysyxSoCFull_MROMHelper.h"
+#include "VysyxSoCFull_ysyx_23060196_XBAR.h"
 #include "VysyxSoCFull_ysyx_23060196_IFU.h"
 #include "VysyxSoCFull_ysyx_23060196_LSU.h"
 #include "VysyxSoCFull_ysyx_23060196_EXU.h"
 #include "VysyxSoCFull_ysyx_23060196_CSR.h"
 #include "VysyxSoCFull_ysyx_23060196_PC.h"
 #include "VysyxSoCFull_ysyx_23060196_WB.h"
+#include "VysyxSoCFull_ysyx_23060196_CLINT.h"
 #include "VysyxSoCFull_ysyx_23060196_ARB.h"
 #include "VysyxSoCFull_ysyx_23060196_IDU.h"
 #include "VysyxSoCFull_ysyx_23060196_RegisterFile.h"
@@ -66,6 +69,7 @@
 #include "VysyxSoCFull_uart_transmitter.h"
 #include "VysyxSoCFull_PSRAM_READER.h"
 #include "VysyxSoCFull_PSRAM_WRITER.h"
+#include "VysyxSoCFull_PSRAM_QPI.h"
 #include "VysyxSoCFull_spi_clgen.h"
 #include "VysyxSoCFull_spi_shift.h"
 #include "VysyxSoCFull_uart_sync_flops__Iz1.h"
@@ -136,6 +140,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     , TOP__ysyxSoCFull__asic__cpu{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu")}
     , TOP__ysyxSoCFull__asic__cpu__cpu{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__arb{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.arb")}
+    , TOP__ysyxSoCFull__asic__cpu__cpu__clint{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.clint")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__exu{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.exu")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.exu.alu")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__exu__cmp{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.exu.cmp")}
@@ -146,6 +151,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     , TOP__ysyxSoCFull__asic__cpu__cpu__mpc{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.mpc")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__register{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.register")}
     , TOP__ysyxSoCFull__asic__cpu__cpu__wb_module{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.wb_module")}
+    , TOP__ysyxSoCFull__asic__cpu__cpu__xbar{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu.cpu.xbar")}
     , TOP__ysyxSoCFull__asic__cpu_reset_chain{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu_reset_chain")}
     , TOP__ysyxSoCFull__asic__cpu_reset_chain__output_chain{this, Verilated::catName(namep, "ysyxSoCFull.asic.cpu_reset_chain.output_chain")}
     , TOP__ysyxSoCFull__asic__lgpio{this, Verilated::catName(namep, "ysyxSoCFull.asic.lgpio")}
@@ -159,6 +165,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     , TOP__ysyxSoCFull__asic__lpsram__mpsram__u0{this, Verilated::catName(namep, "ysyxSoCFull.asic.lpsram.mpsram.u0")}
     , TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR{this, Verilated::catName(namep, "ysyxSoCFull.asic.lpsram.mpsram.u0.MR")}
     , TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW{this, Verilated::catName(namep, "ysyxSoCFull.asic.lpsram.mpsram.u0.MW")}
+    , TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__QPI{this, Verilated::catName(namep, "ysyxSoCFull.asic.lpsram.mpsram.u0.QPI")}
     , TOP__ysyxSoCFull__asic__lsdram_apb{this, Verilated::catName(namep, "ysyxSoCFull.asic.lsdram_apb")}
     , TOP__ysyxSoCFull__asic__lsdram_apb__msdram{this, Verilated::catName(namep, "ysyxSoCFull.asic.lsdram_apb.msdram")}
     , TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl{this, Verilated::catName(namep, "ysyxSoCFull.asic.lsdram_apb.msdram.u_sdram_ctrl")}
@@ -183,6 +190,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     , TOP__ysyxSoCFull__flash{this, Verilated::catName(namep, "ysyxSoCFull.flash")}
     , TOP__ysyxSoCFull__flash__flash_cmd_i{this, Verilated::catName(namep, "ysyxSoCFull.flash.flash_cmd_i")}
     , TOP__ysyxSoCFull__psram{this, Verilated::catName(namep, "ysyxSoCFull.psram")}
+    , TOP__ysyxSoCFull__psram__psram_cmd_i{this, Verilated::catName(namep, "ysyxSoCFull.psram.psram_cmd_i")}
     , TOP__ysyxSoCFull__sdram{this, Verilated::catName(namep, "ysyxSoCFull.sdram")}
 {
     // Configure time unit / time precision
@@ -241,6 +249,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic.__PVT__cpu = &TOP__ysyxSoCFull__asic__cpu;
     TOP__ysyxSoCFull__asic__cpu.__PVT__cpu = &TOP__ysyxSoCFull__asic__cpu__cpu;
     TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__arb = &TOP__ysyxSoCFull__asic__cpu__cpu__arb;
+    TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__clint = &TOP__ysyxSoCFull__asic__cpu__cpu__clint;
     TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__exu = &TOP__ysyxSoCFull__asic__cpu__cpu__exu;
     TOP__ysyxSoCFull__asic__cpu__cpu__exu.__PVT__alu = &TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu;
     TOP__ysyxSoCFull__asic__cpu__cpu__exu.__PVT__cmp = &TOP__ysyxSoCFull__asic__cpu__cpu__exu__cmp;
@@ -251,6 +260,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__mpc = &TOP__ysyxSoCFull__asic__cpu__cpu__mpc;
     TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__register = &TOP__ysyxSoCFull__asic__cpu__cpu__register;
     TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__wb_module = &TOP__ysyxSoCFull__asic__cpu__cpu__wb_module;
+    TOP__ysyxSoCFull__asic__cpu__cpu.__PVT__xbar = &TOP__ysyxSoCFull__asic__cpu__cpu__xbar;
     TOP__ysyxSoCFull__asic.__PVT__cpu_reset_chain = &TOP__ysyxSoCFull__asic__cpu_reset_chain;
     TOP__ysyxSoCFull__asic__cpu_reset_chain.__PVT__output_chain = &TOP__ysyxSoCFull__asic__cpu_reset_chain__output_chain;
     TOP__ysyxSoCFull__asic.__PVT__lgpio = &TOP__ysyxSoCFull__asic__lgpio;
@@ -264,6 +274,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic__lpsram__mpsram.__PVT__u0 = &TOP__ysyxSoCFull__asic__lpsram__mpsram__u0;
     TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__MR = &TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR;
     TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__MW = &TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW;
+    TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__QPI = &TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__QPI;
     TOP__ysyxSoCFull__asic.__PVT__lsdram_apb = &TOP__ysyxSoCFull__asic__lsdram_apb;
     TOP__ysyxSoCFull__asic__lsdram_apb.__PVT__msdram = &TOP__ysyxSoCFull__asic__lsdram_apb__msdram;
     TOP__ysyxSoCFull__asic__lsdram_apb__msdram.__PVT__u_sdram_ctrl = &TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl;
@@ -288,6 +299,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull.__PVT__flash = &TOP__ysyxSoCFull__flash;
     TOP__ysyxSoCFull__flash.__PVT__flash_cmd_i = &TOP__ysyxSoCFull__flash__flash_cmd_i;
     TOP__ysyxSoCFull.__PVT__psram = &TOP__ysyxSoCFull__psram;
+    TOP__ysyxSoCFull__psram.__PVT__psram_cmd_i = &TOP__ysyxSoCFull__psram__psram_cmd_i;
     TOP__ysyxSoCFull.__PVT__sdram = &TOP__ysyxSoCFull__sdram;
     // Setup each module's pointer back to symbol table (for public functions)
     TOP.__Vconfigure(true);
@@ -343,6 +355,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic__cpu.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__arb.__Vconfigure(true);
+    TOP__ysyxSoCFull__asic__cpu__cpu__clint.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__exu.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__exu__cmp.__Vconfigure(true);
@@ -353,6 +366,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic__cpu__cpu__mpc.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__register.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu__cpu__wb_module.__Vconfigure(true);
+    TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu_reset_chain.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__cpu_reset_chain__output_chain.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lgpio.__Vconfigure(true);
@@ -366,6 +380,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MW.__Vconfigure(true);
+    TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__QPI.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lsdram_apb.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lsdram_apb__msdram.__Vconfigure(true);
     TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl.__Vconfigure(true);
@@ -390,6 +405,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     TOP__ysyxSoCFull__flash.__Vconfigure(true);
     TOP__ysyxSoCFull__flash__flash_cmd_i.__Vconfigure(true);
     TOP__ysyxSoCFull__psram.__Vconfigure(true);
+    TOP__ysyxSoCFull__psram__psram_cmd_i.__Vconfigure(true);
     TOP__ysyxSoCFull__sdram.__Vconfigure(true);
     // Setup scopes
     __Vscope_ysyxSoCFull__asic__axi42apb.configure(this, name(), "ysyxSoCFull.asic.axi42apb", "axi42apb", -9, VerilatedScope::SCOPE_OTHER);
@@ -400,6 +416,7 @@ VysyxSoCFull__Syms::VysyxSoCFull__Syms(VerilatedContext* contextp, const char* n
     __Vscope_ysyxSoCFull__asic__lmrom.configure(this, name(), "ysyxSoCFull.asic.lmrom", "lmrom", -9, VerilatedScope::SCOPE_OTHER);
     __Vscope_ysyxSoCFull__flash.configure(this, name(), "ysyxSoCFull.flash", "flash", -9, VerilatedScope::SCOPE_OTHER);
     __Vscope_ysyxSoCFull__flash__flash_cmd_i.configure(this, name(), "ysyxSoCFull.flash.flash_cmd_i", "flash_cmd_i", -9, VerilatedScope::SCOPE_OTHER);
+    __Vscope_ysyxSoCFull__psram.configure(this, name(), "ysyxSoCFull.psram", "psram", -9, VerilatedScope::SCOPE_OTHER);
     // Setup export functions
     for (int __Vfinal = 0; __Vfinal < 2; ++__Vfinal) {
     }

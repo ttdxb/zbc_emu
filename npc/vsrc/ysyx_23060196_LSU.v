@@ -100,8 +100,8 @@ always @(posedge clk) begin
             end
             ar_active: begin
                 if (io_master_arready) begin
-                    io_master_arvalid <= 1;
-                    io_master_araddr <= 0;
+                    io_master_arvalid <= 0;
+                    io_master_araddr <= addr;
                     io_master_arlen <= 8'd0; // 假设支持1次burst
                     io_master_arsize <= arsize; // 32位数据
                     io_master_arburst <= 2'b01; // Increment burst
@@ -139,9 +139,11 @@ always @(posedge clk) begin
     end else begin
         case (r_state)
             r_idle: begin
+                io_master_rready <= 1;
                 if (io_master_rvalid) begin
+                    io_master_araddr <= 0;
                     io_master_arvalid <= 0;
-                    io_master_rready <= 1;
+                    
                     if (io_master_rvalid) begin
                         out_rdata <= (load_signextern == 2'b0) ? {{24{io_master_rdata[7]}}, {read_loaded[7:0]}} :
                                         (load_signextern == 2'b01) ? {{16{io_master_rdata[15]}}, {read_loaded[15:0]}} :

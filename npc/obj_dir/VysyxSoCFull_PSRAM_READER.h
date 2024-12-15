@@ -26,6 +26,7 @@ class VysyxSoCFull_PSRAM_READER final : public VerilatedModule {
     CData/*0:0*/ __PVT__state;
     CData/*0:0*/ __PVT__nstate;
     CData/*7:0*/ __PVT__counter;
+    CData/*1:0*/ __PVT__byte_index;
     VL_IN(__PVT__addr,23,0);
     VL_OUT(__PVT__line,31,0);
     IData/*23:0*/ __PVT__saddr;

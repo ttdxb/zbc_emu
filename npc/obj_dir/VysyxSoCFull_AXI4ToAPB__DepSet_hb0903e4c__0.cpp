@@ -48,7 +48,7 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4ToAPB___nba_sequent__TOP__ysyxSoCFull__asic_
                                                   << 6U) 
                                                  | ((0x20U 
                                                      & ((~ 
-                                                         ((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_rready) 
+                                                         ((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_rready) 
                                                             & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__idle_3)
                                                                 ? (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__readys_readys)
                                                                 : (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__state_3_0))) 
@@ -63,7 +63,7 @@ VL_INLINE_OPT void VysyxSoCFull_AXI4ToAPB___nba_sequent__TOP__ysyxSoCFull__asic_
                                                           ? 
                                                          (2U 
                                                           & ((~ 
-                                                              ((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_rready) 
+                                                              ((((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_rready) 
                                                                  & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__idle_3)
                                                                      ? (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__readys_readys)
                                                                      : (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1.__PVT__state_3_0))) 

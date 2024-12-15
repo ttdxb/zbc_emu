@@ -27,6 +27,7 @@ VL_ATTR_COLD void VysyxSoCFull_EF_PSRAM_CTRL_wb___ctor_var_reset(VysyxSoCFull_EF
     vlSelf->__PVT__din = VL_RAND_RESET_I(4);
     vlSelf->__PVT__dout = VL_RAND_RESET_I(4);
     vlSelf->__PVT__douten = VL_RAND_RESET_I(4);
+    vlSelf->__PVT__mc_din = VL_RAND_RESET_I(4);
     vlSelf->__PVT__mr_rd = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mw_wr = VL_RAND_RESET_I(1);
     vlSelf->__PVT__wb_we = VL_RAND_RESET_I(1);
@@ -34,4 +35,5 @@ VL_ATTR_COLD void VysyxSoCFull_EF_PSRAM_CTRL_wb___ctor_var_reset(VysyxSoCFull_EF
     vlSelf->__PVT__state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__nstate = VL_RAND_RESET_I(1);
     vlSelf->__PVT__size = VL_RAND_RESET_I(3);
+    vlSelf->__PVT__is_send = VL_RAND_RESET_I(1);
 }

@@ -31,7 +31,7 @@ VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleAR___nba_sequent__TOP__ysyxSoCF
                                              << 0x2cU) 
                                             | (((QData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arlen)) 
                                                 << 0x24U) 
-                                               | (((QData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr)) 
+                                               | (((QData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_araddr)) 
                                                    << 4U) 
                                                   | (QData)((IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arid))))));
     }
@@ -57,10 +57,10 @@ VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull
         vlSelf->__PVT__io_deq_bits_len = (0xffU & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arlen));
         vlSelf->__PVT__io_deq_bits_id = (0xfU & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arid));
         vlSelf->__PVT__io_deq_bits_size = (7U & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arsize));
-        vlSelf->__PVT__io_deq_bits_addr = vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr;
+        vlSelf->__PVT__io_deq_bits_addr = vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_araddr;
     }
     vlSelf->__PVT__io_deq_valid = ((IData)(vlSelf->__PVT__full) 
-                                   | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arvalid));
+                                   | (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_arvalid));
 }
 
 VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q__1(VysyxSoCFull_Queue1_AXI4BundleAR* vlSelf) {
@@ -71,5 +71,5 @@ VL_INLINE_OPT void VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull
     vlSelf->__PVT__do_enq = ((~ ((~ (IData)(vlSelf->__PVT__full)) 
                                  & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__axi4frag.__Vcellinp__deq_q__io_deq_ready))) 
                              & ((~ (IData)(vlSelf->__PVT__full)) 
-                                & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arvalid)));
+                                & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar.__PVT__slave0_arvalid)));
 }

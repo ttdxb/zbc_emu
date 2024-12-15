@@ -157,31 +157,31 @@ module ysyx_23060196_ARB #(
         // 写通道控制逻辑
     always @(*) begin
         // 默认值
-        s_awvalid = 0;
-        s_awaddr = 0;
-        s_awid = 0;
-        s_awlen = 0;
-        s_awsize = 0;
-        s_awburst = 0;
+            s_awvalid = 0;
+            s_awaddr = 0;
+            s_awid = 0;
+            s_awlen = 0;
+            s_awsize = 0;
+            s_awburst = 0;
 
-        s_wvalid = 0;
-        s_wdata = 0;
-        s_wstrb = 0;
-        s_wlast = 0;
+            s_wvalid = 0;
+            s_wdata = 0;
+            s_wstrb = 0;
+            s_wlast = 0;
 
-        s_bready = 0;
+            s_bready = 0;
 
-        m0_awready = 0;
-        m0_wready = 0;
-        m0_bvalid = 0;
-        m0_bresp = 0;
-        m0_bid = 0;
+            m0_awready = 0;
+            m0_wready = 0;
+            m0_bvalid = 0;
+            m0_bresp = 0;
+            m0_bid = 0;
 
-        m1_awready = 0;
-        m1_wready = 0;
-        m1_bvalid = 0;
-        m1_bresp = 0;
-        m1_bid = 0;
+            m1_awready = 0;
+            m1_wready = 0;
+            m1_bvalid = 0;
+            m1_bresp = 0;
+            m1_bid = 0;
 
         case (aw_state)
             IDLE: begin
@@ -314,7 +314,7 @@ module ysyx_23060196_ARB #(
                 m0_rresp = s_rresp;
                 m0_rid = s_rid;
                 m0_rlast = s_rlast;
-
+                m0_arready = s_arready;
                 // s_arvalid = m0_arvalid;
                 // m0_arready = s_arready;
                 // s_arid = m0_arid;
@@ -331,7 +331,7 @@ module ysyx_23060196_ARB #(
                 m1_rresp = s_rresp;
                 m1_rid = s_rid;
                 m1_rlast = s_rlast;
-
+                m1_arready = s_arready;
                 // s_arvalid = m1_arvalid;
                 // m1_arready = s_arready;
                 // s_arid = m1_arid;

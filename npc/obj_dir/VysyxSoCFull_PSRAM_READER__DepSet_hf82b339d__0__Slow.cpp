@@ -12,7 +12,19 @@ VL_ATTR_COLD void VysyxSoCFull_PSRAM_READER___stl_sequent__TOP__ysyxSoCFull__asi
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+                VysyxSoCFull_PSRAM_READER___stl_sequent__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0__MR__0\n"); );
     // Body
-    vlSelf->__PVT__done = (0x1cU == (IData)(vlSelf->__PVT__counter));
+    vlSelf->__PVT__done = (0x16U == (IData)(vlSelf->__PVT__counter));
+    vlSelf->__PVT__byte_index = (((0xeU == (IData)(vlSelf->__PVT__counter)) 
+                                  | (0xfU == (IData)(vlSelf->__PVT__counter)))
+                                  ? 0U : (((0x10U == (IData)(vlSelf->__PVT__counter)) 
+                                           | (0x11U 
+                                              == (IData)(vlSelf->__PVT__counter)))
+                                           ? 1U : (
+                                                   ((0x12U 
+                                                     == (IData)(vlSelf->__PVT__counter)) 
+                                                    | (0x13U 
+                                                       == (IData)(vlSelf->__PVT__counter)))
+                                                    ? 2U
+                                                    : 3U)));
 }
 
 VL_ATTR_COLD void VysyxSoCFull_PSRAM_READER___ctor_var_reset(VysyxSoCFull_PSRAM_READER* vlSelf) {
@@ -39,4 +51,5 @@ VL_ATTR_COLD void VysyxSoCFull_PSRAM_READER___ctor_var_reset(VysyxSoCFull_PSRAM_
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->__PVT__data[__Vi0] = VL_RAND_RESET_I(8);
     }
+    vlSelf->__PVT__byte_index = VL_RAND_RESET_I(2);
 }

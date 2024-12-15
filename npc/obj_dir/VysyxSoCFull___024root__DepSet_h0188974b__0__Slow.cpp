@@ -86,28 +86,37 @@ VL_ATTR_COLD void VysyxSoCFull___024root___dump_triggers__act(VysyxSoCFull___024
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VactTriggered.at(0U)) {
-        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__flash__ss)\n");
+        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(negedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VactTriggered.at(1U)) {
-        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(negedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
+        VL_DBG_MSGF("         'act' region trigger index 1 is active: @(posedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VactTriggered.at(2U)) {
-        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
+        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(posedge ysyxSoCFull.asic.lpsram.mpsram.u0.ce_n or posedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VactTriggered.at(3U)) {
-        VL_DBG_MSGF("         'act' region trigger index 3 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out)\n");
+        VL_DBG_MSGF("         'act' region trigger index 3 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__flash__ss)\n");
     }
     if (vlSelf->__VactTriggered.at(4U)) {
-        VL_DBG_MSGF("         'act' region trigger index 4 is active: @(posedge clock)\n");
+        VL_DBG_MSGF("         'act' region trigger index 4 is active: @(negedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
     }
     if (vlSelf->__VactTriggered.at(5U)) {
-        VL_DBG_MSGF("         'act' region trigger index 5 is active: @(posedge ysyxSoCFull.asic.cpu.cpu.exu.ebreak)\n");
+        VL_DBG_MSGF("         'act' region trigger index 5 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
     }
     if (vlSelf->__VactTriggered.at(6U)) {
-        VL_DBG_MSGF("         'act' region trigger index 6 is active: @(negedge ysyxSoCFull.asic.__Vcellinp__cpu__reset or posedge clock)\n");
+        VL_DBG_MSGF("         'act' region trigger index 6 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out)\n");
     }
     if (vlSelf->__VactTriggered.at(7U)) {
-        VL_DBG_MSGF("         'act' region trigger index 7 is active: @(posedge clock or posedge reset)\n");
+        VL_DBG_MSGF("         'act' region trigger index 7 is active: @(posedge clock)\n");
+    }
+    if (vlSelf->__VactTriggered.at(8U)) {
+        VL_DBG_MSGF("         'act' region trigger index 8 is active: @(posedge ysyxSoCFull.asic.cpu.cpu.exu.ebreak)\n");
+    }
+    if (vlSelf->__VactTriggered.at(9U)) {
+        VL_DBG_MSGF("         'act' region trigger index 9 is active: @(negedge ysyxSoCFull.asic.__Vcellinp__cpu__reset or posedge clock)\n");
+    }
+    if (vlSelf->__VactTriggered.at(0xaU)) {
+        VL_DBG_MSGF("         'act' region trigger index 10 is active: @(posedge clock or posedge reset)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -122,28 +131,37 @@ VL_ATTR_COLD void VysyxSoCFull___024root___dump_triggers__nba(VysyxSoCFull___024
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__flash__ss)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(negedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VnbaTriggered.at(1U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(negedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @(posedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VnbaTriggered.at(2U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(posedge ysyxSoCFull.asic.lpsram.mpsram.u0.ce_n or posedge ysyxSoCFull.asic.lpsram.mpsram.u0.sck)\n");
     }
     if (vlSelf->__VnbaTriggered.at(3U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 3 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__flash__ss)\n");
     }
     if (vlSelf->__VnbaTriggered.at(4U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 4 is active: @(posedge clock)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 4 is active: @(negedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
     }
     if (vlSelf->__VnbaTriggered.at(5U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 5 is active: @(posedge ysyxSoCFull.asic.cpu.cpu.exu.ebreak)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 5 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out or posedge ysyxSoCFull.__Vcellinp__bitrev__ss)\n");
     }
     if (vlSelf->__VnbaTriggered.at(6U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 6 is active: @(negedge ysyxSoCFull.asic.__Vcellinp__cpu__reset or posedge clock)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 6 is active: @(posedge ysyxSoCFull.asic.lspi.mspi.u0_spi_top.clgen.clk_out)\n");
     }
     if (vlSelf->__VnbaTriggered.at(7U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 7 is active: @(posedge clock or posedge reset)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 7 is active: @(posedge clock)\n");
+    }
+    if (vlSelf->__VnbaTriggered.at(8U)) {
+        VL_DBG_MSGF("         'nba' region trigger index 8 is active: @(posedge ysyxSoCFull.asic.cpu.cpu.exu.ebreak)\n");
+    }
+    if (vlSelf->__VnbaTriggered.at(9U)) {
+        VL_DBG_MSGF("         'nba' region trigger index 9 is active: @(negedge ysyxSoCFull.asic.__Vcellinp__cpu__reset or posedge clock)\n");
+    }
+    if (vlSelf->__VnbaTriggered.at(0xaU)) {
+        VL_DBG_MSGF("         'nba' region trigger index 10 is active: @(posedge clock or posedge reset)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -175,6 +193,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     vlSelf->externalPins_vga_valid = VL_RAND_RESET_I(1);
     vlSelf->externalPins_uart_rx = VL_RAND_RESET_I(1);
     vlSelf->externalPins_uart_tx = VL_RAND_RESET_I(1);
+    vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0____PVT__sck = VL_RAND_RESET_I(1);
+    vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0____PVT__ce_n = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__clgen____PVT__clk_out = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__flash__ss = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__bitrev__ss = VL_RAND_RESET_I(1);
@@ -182,7 +202,7 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__cpu__cpu__exu____PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic____Vcellinp__cpu__reset = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigrprev__TOP__reset = VL_RAND_RESET_I(1);
-    for (int __Vi0 = 0; __Vi0 < 10; ++__Vi0) {
+    for (int __Vi0 = 0; __Vi0 < 12; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }
 }

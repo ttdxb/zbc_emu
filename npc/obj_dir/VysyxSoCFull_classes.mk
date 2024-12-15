@@ -28,11 +28,14 @@ VM_CLASSES_FAST += \
 	VysyxSoCFull___024root__DepSet_h0188974b__0 \
 	VysyxSoCFull_ysyxSoCFull__DepSet_h782ade5e__0 \
 	VysyxSoCFull___024unit__DepSet_h308b0958__0 \
+	VysyxSoCFull_psram__DepSet_hd97af188__0 \
+	VysyxSoCFull_psram__DepSet_h6dd92482__0 \
 	VysyxSoCFull_flash__DepSet_h793c9f45__0 \
 	VysyxSoCFull_flash__DepSet_h0d9ecf4f__0 \
 	VysyxSoCFull_bitrev__DepSet_h44a867fb__0 \
 	VysyxSoCFull_bitrev__DepSet_hfa2b9695__0 \
 	VysyxSoCFull_ysyxSoCASIC__DepSet_hc5e3436e__0 \
+	VysyxSoCFull_psram_cmd__DepSet_hdfe86d1c__0 \
 	VysyxSoCFull_flash_cmd__DepSet_hd82daa1b__0 \
 	VysyxSoCFull_AXI4Xbar_1__DepSet_h804b616b__0 \
 	VysyxSoCFull_APBFanout__DepSet_h2059c8b8__0 \
@@ -57,6 +60,7 @@ VM_CLASSES_FAST += \
 	VysyxSoCFull_Queue1_AXI4BundleW__DepSet_hbb6e0fff__0 \
 	VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10__DepSet_he3d8f1b5__0 \
 	VysyxSoCFull_MROMHelper__DepSet_h5f6a3e2a__0 \
+	VysyxSoCFull_ysyx_23060196_XBAR__DepSet_h41d6cb01__0 \
 	VysyxSoCFull_ysyx_23060196_IFU__DepSet_h3291c310__0 \
 	VysyxSoCFull_ysyx_23060196_LSU__DepSet_h44e153a1__0 \
 	VysyxSoCFull_ysyx_23060196_EXU__DepSet_h16816fa1__0 \
@@ -64,6 +68,7 @@ VM_CLASSES_FAST += \
 	VysyxSoCFull_ysyx_23060196_PC__DepSet_hc5a40d8d__0 \
 	VysyxSoCFull_ysyx_23060196_PC__DepSet_h79374087__0 \
 	VysyxSoCFull_ysyx_23060196_WB__DepSet_h36d0b9fc__0 \
+	VysyxSoCFull_ysyx_23060196_CLINT__DepSet_hda451704__0 \
 	VysyxSoCFull_ysyx_23060196_ARB__DepSet_hf3cee10f__0 \
 	VysyxSoCFull_ysyx_23060196_IDU__DepSet_h6e5dcfa2__0 \
 	VysyxSoCFull_ysyx_23060196_RegisterFile__DepSet_h7208afb9__0 \
@@ -78,6 +83,7 @@ VM_CLASSES_FAST += \
 	VysyxSoCFull_uart_transmitter__DepSet_h97685709__0 \
 	VysyxSoCFull_PSRAM_READER__DepSet_he2590542__0 \
 	VysyxSoCFull_PSRAM_WRITER__DepSet_h906d1eba__0 \
+	VysyxSoCFull_PSRAM_QPI__DepSet_hf42bc1cb__0 \
 	VysyxSoCFull_spi_clgen__DepSet_h76697925__0 \
 	VysyxSoCFull_spi_shift__DepSet_hd5b8df5e__0 \
 	VysyxSoCFull_spi_shift__DepSet_h691b0f38__0 \
@@ -100,6 +106,7 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull___024unit__Slow \
 	VysyxSoCFull___024unit__DepSet_h460a3d32__0__Slow \
 	VysyxSoCFull_psram__Slow \
+	VysyxSoCFull_psram__DepSet_hd97af188__0__Slow \
 	VysyxSoCFull_psram__DepSet_h6dd92482__0__Slow \
 	VysyxSoCFull_sdram__Slow \
 	VysyxSoCFull_sdram__DepSet_h2a808a58__0__Slow \
@@ -109,6 +116,8 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull_bitrev__DepSet_hfa2b9695__0__Slow \
 	VysyxSoCFull_ysyxSoCASIC__Slow \
 	VysyxSoCFull_ysyxSoCASIC__DepSet_h79727328__0__Slow \
+	VysyxSoCFull_psram_cmd__Slow \
+	VysyxSoCFull_psram_cmd__DepSet_h736ba0f6__0__Slow \
 	VysyxSoCFull_apb_delayer__Slow \
 	VysyxSoCFull_apb_delayer__DepSet_h967adbad__0__Slow \
 	VysyxSoCFull_flash_cmd__Slow \
@@ -146,10 +155,8 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull_AXI4ToAPB__DepSet_hb0903e4c__0__Slow \
 	VysyxSoCFull_AXI4UserYanker__Slow \
 	VysyxSoCFull_AXI4UserYanker__DepSet_h8cf2da10__0__Slow \
-	VysyxSoCFull_AXI4UserYanker__DepSet_hbd7f672c__0__Slow \
 	VysyxSoCFull_AXI4Fragmenter__Slow \
 	VysyxSoCFull_AXI4Fragmenter__DepSet_h546734b5__0__Slow \
-	VysyxSoCFull_AXI4Fragmenter__DepSet_h54e64990__0__Slow \
 	VysyxSoCFull_SynchronizerShiftReg_w1_d10__Slow \
 	VysyxSoCFull_SynchronizerShiftReg_w1_d10__DepSet_h68aacbbb__0__Slow \
 	VysyxSoCFull_ysyx_23060196_cpu__Slow \
@@ -181,10 +188,14 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull_Queue1_AXI4BundleAW__DepSet_h5aac9e43__0__Slow \
 	VysyxSoCFull_Queue1_AXI4BundleW__Slow \
 	VysyxSoCFull_Queue1_AXI4BundleW__DepSet_h0399db6c__0__Slow \
+	VysyxSoCFull_Queue1_AXI4BundleW__DepSet_hbb6e0fff__0__Slow \
 	VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10__Slow \
 	VysyxSoCFull_NonSyncResetSynchronizerPrimitiveShiftReg_d10__DepSet_hb55e5231__0__Slow \
 	VysyxSoCFull_MROMHelper__Slow \
 	VysyxSoCFull_MROMHelper__DepSet_hb3b92928__0__Slow \
+	VysyxSoCFull_ysyx_23060196_XBAR__Slow \
+	VysyxSoCFull_ysyx_23060196_XBAR__DepSet_h41d6cb01__0__Slow \
+	VysyxSoCFull_ysyx_23060196_XBAR__DepSet_hf544fb0b__0__Slow \
 	VysyxSoCFull_ysyx_23060196_IFU__Slow \
 	VysyxSoCFull_ysyx_23060196_IFU__DepSet_h4803f2fa__0__Slow \
 	VysyxSoCFull_ysyx_23060196_LSU__Slow \
@@ -200,6 +211,8 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull_ysyx_23060196_WB__Slow \
 	VysyxSoCFull_ysyx_23060196_WB__DepSet_h36d0b9fc__0__Slow \
 	VysyxSoCFull_ysyx_23060196_WB__DepSet_h4c42ec96__0__Slow \
+	VysyxSoCFull_ysyx_23060196_CLINT__Slow \
+	VysyxSoCFull_ysyx_23060196_CLINT__DepSet_h70d8470e__0__Slow \
 	VysyxSoCFull_ysyx_23060196_ARB__Slow \
 	VysyxSoCFull_ysyx_23060196_ARB__DepSet_hf3cee10f__0__Slow \
 	VysyxSoCFull_ysyx_23060196_ARB__DepSet_h874d1509__0__Slow \
@@ -235,6 +248,9 @@ VM_CLASSES_SLOW += \
 	VysyxSoCFull_PSRAM_READER__DepSet_hf82b339d__0__Slow \
 	VysyxSoCFull_PSRAM_WRITER__Slow \
 	VysyxSoCFull_PSRAM_WRITER__DepSet_h601b53d7__0__Slow \
+	VysyxSoCFull_PSRAM_QPI__Slow \
+	VysyxSoCFull_PSRAM_QPI__DepSet_hb5091843__0__Slow \
+	VysyxSoCFull_PSRAM_QPI__DepSet_hf42bc1cb__0__Slow \
 	VysyxSoCFull_spi_clgen__Slow \
 	VysyxSoCFull_spi_clgen__DepSet_h0cecacef__0__Slow \
 	VysyxSoCFull_spi_shift__Slow \

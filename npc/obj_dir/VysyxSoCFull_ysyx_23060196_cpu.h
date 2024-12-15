@@ -16,7 +16,9 @@ class VysyxSoCFull_ysyx_23060196_PC;
 class VysyxSoCFull_ysyx_23060196_CSR;
 class VysyxSoCFull_ysyx_23060196_LSU;
 class VysyxSoCFull_ysyx_23060196_WB;
+class VysyxSoCFull_ysyx_23060196_CLINT;
 class VysyxSoCFull_ysyx_23060196_ARB;
+class VysyxSoCFull_ysyx_23060196_XBAR;
 
 
 class VysyxSoCFull_ysyx_23060196_cpu final : public VerilatedModule {
@@ -30,7 +32,9 @@ class VysyxSoCFull_ysyx_23060196_cpu final : public VerilatedModule {
     VysyxSoCFull_ysyx_23060196_CSR* __PVT__modcsr;
     VysyxSoCFull_ysyx_23060196_LSU* __PVT__lsu;
     VysyxSoCFull_ysyx_23060196_WB* __PVT__wb_module;
+    VysyxSoCFull_ysyx_23060196_CLINT* __PVT__clint;
     VysyxSoCFull_ysyx_23060196_ARB* __PVT__arb;
+    VysyxSoCFull_ysyx_23060196_XBAR* __PVT__xbar;
 
     // DESIGN SPECIFIC STATE
     // Anonymous structures to workaround compiler member-count bugs

@@ -39,6 +39,8 @@ class VysyxSoCFull___024root final : public VerilatedModule {
     VL_OUT8(externalPins_vga_valid,0,0);
     VL_IN8(externalPins_uart_rx,0,0);
     VL_OUT8(externalPins_uart_tx,0,0);
+    CData/*0:0*/ __Vtrigrprev__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0____PVT__sck;
+    CData/*0:0*/ __Vtrigrprev__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0____PVT__ce_n;
     CData/*0:0*/ __Vtrigrprev__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__clgen____PVT__clk_out;
     CData/*0:0*/ __Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__flash__ss;
     CData/*0:0*/ __Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__bitrev__ss;
@@ -52,11 +54,11 @@ class VysyxSoCFull___024root final : public VerilatedModule {
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VicoIterCount;
     IData/*31:0*/ __VactIterCount;
-    VlUnpacked<CData/*0:0*/, 10> __Vm_traceActivity;
+    VlUnpacked<CData/*0:0*/, 12> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<1> __VicoTriggered;
-    VlTriggerVec<8> __VactTriggered;
-    VlTriggerVec<8> __VnbaTriggered;
+    VlTriggerVec<11> __VactTriggered;
+    VlTriggerVec<11> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;

@@ -21,27 +21,15 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_READER___nba_sequent__TOP__ysyxSoCFull__as
     __Vdlyvset__data__v0 = 0;
     // Body
     __Vdlyvset__data__v0 = 0U;
-    if (((0x14U <= (IData)(vlSelf->__PVT__counter)) 
-         & (0x1bU >= (IData)(vlSelf->__PVT__counter)))) {
+    if (((0xeU <= (IData)(vlSelf->__PVT__counter)) 
+         & (0x15U >= (IData)(vlSelf->__PVT__counter)))) {
         if (vlSelf->__PVT__sck) {
             __Vdlyvval__data__v0 = ((0xf0U & (vlSelf->__PVT__data
-                                              [(3U 
-                                                & (((IData)(vlSelf->__PVT__counter) 
-                                                    >> 1U) 
-                                                   - (IData)(2U)))] 
+                                              [vlSelf->__PVT__byte_index] 
                                               << 4U)) 
-                                    | (((((3U & ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram.qspi_dio__out__strong__out0) 
-                                                 & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__douten))) 
-                                          | (0xcU & 
-                                             ((IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram.qspi_dio__out__strong__out1) 
-                                              & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__douten)))) 
-                                         & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram.qspi_dio__en)) 
-                                        & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram.qspi_dio__en)) 
-                                       & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram.qspi_dio__en)));
+                                    | (IData)(vlSymsp->TOP__ysyxSoCFull.__PVT___dio_wire));
             __Vdlyvset__data__v0 = 1U;
-            __Vdlyvdim0__data__v0 = (3U & (((IData)(vlSelf->__PVT__counter) 
-                                            >> 1U) 
-                                           - (IData)(2U)));
+            __Vdlyvdim0__data__v0 = vlSelf->__PVT__byte_index;
         }
     }
     if (__Vdlyvset__data__v0) {
@@ -81,14 +69,26 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_READER___nba_sequent__TOP__ysyxSoCFull__as
             __Vdly__counter = 0U;
         }
         if (((~ (IData)(vlSelf->__PVT__state)) & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__mr_rd))) {
-            vlSelf->__PVT__saddr = (0xfffffcU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr);
+            vlSelf->__PVT__saddr = (0xffffffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr);
         }
     }
     vlSelf->__PVT__sck = __Vdly__sck;
     vlSelf->__PVT__counter = __Vdly__counter;
     vlSelf->__PVT__ce_n = (1U & ((IData)(vlSymsp->TOP.reset) 
                                  | (~ (IData)(vlSelf->__PVT__state))));
-    vlSelf->__PVT__done = (0x1cU == (IData)(vlSelf->__PVT__counter));
+    vlSelf->__PVT__done = (0x16U == (IData)(vlSelf->__PVT__counter));
+    vlSelf->__PVT__byte_index = (((0xeU == (IData)(vlSelf->__PVT__counter)) 
+                                  | (0xfU == (IData)(vlSelf->__PVT__counter)))
+                                  ? 0U : (((0x10U == (IData)(vlSelf->__PVT__counter)) 
+                                           | (0x11U 
+                                              == (IData)(vlSelf->__PVT__counter)))
+                                           ? 1U : (
+                                                   ((0x12U 
+                                                     == (IData)(vlSelf->__PVT__counter)) 
+                                                    | (0x13U 
+                                                       == (IData)(vlSelf->__PVT__counter)))
+                                                    ? 2U
+                                                    : 3U)));
     vlSelf->__PVT__state = ((~ (IData)(vlSymsp->TOP.reset)) 
                             & (IData)(vlSelf->__PVT__nstate));
 }
@@ -100,7 +100,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_READER___nba_comb__TOP__ysyxSoCFull__asic_
     // Body
     if (vlSelf->__PVT__state) {
         if (vlSelf->__PVT__state) {
-            vlSelf->__PVT__nstate = (0x1cU != (IData)(vlSelf->__PVT__counter));
+            vlSelf->__PVT__nstate = (0x16U != (IData)(vlSelf->__PVT__counter));
         }
     } else {
         vlSelf->__PVT__nstate = vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__mr_rd;
