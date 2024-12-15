@@ -30,16 +30,15 @@ class VysyxSoCFull_ysyx_23060196_EXU final : public VerilatedModule {
     CData/*0:0*/ __PVT__current_state;
     CData/*0:0*/ __PVT__next_state;
     CData/*1:0*/ __PVT__load_signextern;
-    VL_IN(__PVT__rdata1,31,0);
     VL_IN(__PVT__rdata2,31,0);
     VL_IN(__PVT__pc,31,0);
     VL_INW(__PVT__csr_rdata,127,0,4);
+    VL_INW(__PVT__ctrl,80,0,3);
     VL_OUT(__PVT__alu_result,31,0);
     VL_OUT(__PVT__mepc_rdata,31,0);
     VL_OUT(__PVT__mtvec_rdata,31,0);
     IData/*31:0*/ __PVT__alu_input1;
     IData/*31:0*/ __PVT__alu_input2;
-    VL_IN64(__PVT__ctrl,48,0);
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;

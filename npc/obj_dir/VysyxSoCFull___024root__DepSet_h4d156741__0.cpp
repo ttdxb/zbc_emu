@@ -119,8 +119,8 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
 }
 
 void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__0(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
-void VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0(VysyxSoCFull_ysyx_23060196_CSR* vlSelf);
 void VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0(VysyxSoCFull_ysyx_23060196_RegisterFile* vlSelf);
+void VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0(VysyxSoCFull_ysyx_23060196_CSR* vlSelf);
 void VysyxSoCFull_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__0(VysyxSoCFull_ysyx_23060196_cpu* vlSelf);
 void VysyxSoCFull_ysyx_23060196_CLINT___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__clint__0(VysyxSoCFull_ysyx_23060196_CLINT* vlSelf);
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
@@ -185,9 +185,11 @@ void VysyxSoCFull_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCFull__asic__cpu__c
 void VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__1(VysyxSoCFull_ysyx_23060196_CSR* vlSelf);
 void VysyxSoCFull_AXI4Xbar_1___nba_sequent__TOP__ysyxSoCFull__asic__axi4xbar_1__1(VysyxSoCFull_AXI4Xbar_1* vlSelf);
 void VysyxSoCFull_ysyx_23060196_XBAR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__xbar__1(VysyxSoCFull_ysyx_23060196_XBAR* vlSelf);
+void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__2(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
 void VysyxSoCFull_Queue1_BundleMap___nba_sequent__TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap__1(VysyxSoCFull_Queue1_BundleMap* vlSelf);
 void VysyxSoCFull_ysyx_23060196_PC___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__mpc__1(VysyxSoCFull_ysyx_23060196_PC* vlSelf);
 void VysyxSoCFull_AXI4RAM___nba_sequent__TOP__ysyxSoCFull__asic__axi4ram__1(VysyxSoCFull_AXI4RAM* vlSelf);
+void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__3(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
 void VysyxSoCFull_bitrev___nba_sequent__TOP__ysyxSoCFull__bitrev__0(VysyxSoCFull_bitrev* vlSelf);
 void VysyxSoCFull_flash___nba_sequent__TOP__ysyxSoCFull__flash__0(VysyxSoCFull_flash* vlSelf);
 void VysyxSoCFull_psram___nba_sequent__TOP__ysyxSoCFull__psram__0(VysyxSoCFull_psram* vlSelf);
@@ -235,11 +237,11 @@ void VysyxSoCFull_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__2(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__wb_module__1(VysyxSoCFull_ysyx_23060196_WB* vlSelf);
 void VysyxSoCFull_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__ifu__2(VysyxSoCFull_ysyx_23060196_IFU* vlSelf);
-void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__2(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
+void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__4(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_IDU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__idu__1(VysyxSoCFull_ysyx_23060196_IDU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__1(VysyxSoCFull_ysyx_23060196_RegisterFile* vlSelf);
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__3(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
-void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__3(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
+void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__5(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_Alu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu__0(VysyxSoCFull_ysyx_23060196_Alu* vlSelf);
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__4(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
 void VysyxSoCFull_ysyx_23060196_ARB___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__arb__0(VysyxSoCFull_ysyx_23060196_ARB* vlSelf);
@@ -319,9 +321,9 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
         VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
     }
     if (vlSelf->__VnbaTriggered.at(7U)) {
-        VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__modcsr));
-        vlSelf->__Vm_traceActivity[2U] = 1U;
         VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__register));
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__modcsr));
         VysyxSoCFull_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu));
         VysyxSoCFull_ysyx_23060196_CLINT___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__clint__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__clint));
         VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__lsu));
@@ -386,6 +388,7 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
         VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__modcsr));
         VysyxSoCFull_AXI4Xbar_1___nba_sequent__TOP__ysyxSoCFull__asic__axi4xbar_1__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1));
         VysyxSoCFull_ysyx_23060196_XBAR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__xbar__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar));
+        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__2((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
         VysyxSoCFull_Queue1_BundleMap___nba_sequent__TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_15));
         VysyxSoCFull_Queue1_BundleMap___nba_sequent__TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_14));
         VysyxSoCFull_Queue1_BundleMap___nba_sequent__TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_13));
@@ -420,6 +423,7 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
         VysyxSoCFull_Queue1_BundleMap___nba_sequent__TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank__Queue1_BundleMap_16));
         VysyxSoCFull_ysyx_23060196_PC___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__mpc__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__mpc));
         VysyxSoCFull_AXI4RAM___nba_sequent__TOP__ysyxSoCFull__asic__axi4ram__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4ram));
+        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__3((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
     }
     if (vlSelf->__VnbaTriggered.at(4U)) {
         VysyxSoCFull_bitrev___nba_sequent__TOP__ysyxSoCFull__bitrev__0((&vlSymsp->TOP__ysyxSoCFull__bitrev));
@@ -496,12 +500,12 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
         VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__2((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__lsu));
         VysyxSoCFull_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__wb_module__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__wb_module));
         VysyxSoCFull_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__ifu__2((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__ifu));
-        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__2((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
+        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__4((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
         VysyxSoCFull_ysyx_23060196_IDU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__idu__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu));
         VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__register));
         VysyxSoCFull_ysyxSoCASIC___ico_sequent__TOP__ysyxSoCFull__asic__0((&vlSymsp->TOP__ysyxSoCFull__asic));
         VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__3((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__lsu));
-        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__3((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
+        VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__5((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
         VysyxSoCFull_ysyx_23060196_Alu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu));
         VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__4((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__lsu));
     }

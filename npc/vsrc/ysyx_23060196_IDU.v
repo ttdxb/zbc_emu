@@ -16,7 +16,7 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output [REG_ADDR_WIDTH-1:0] rs2,
 
 	// 下面的数据会被打包成一个总线信号传递给EXU
-	output reg [48:0] exu_ctrl,
+	output reg [80:0] exu_ctrl,
 	// output [DATA_WIDTH-1:0] imm,
 	// output [1:0] Asel,
 	// output [2:0] Bsel,
@@ -85,7 +85,7 @@ wire inst_b;
 always @(posedge clk) begin
     if (rst) begin
         current_state <= IDLE;
-		//exu_ctrl <= 0;
+		exu_ctrl <= 0;
 		//csr_ctrl <= 0;
     end else begin
         current_state <= next_state;
@@ -130,6 +130,7 @@ always @(posedge clk) begin
 				idu_to_ifu_ready <= 1'b0;
                 //inst_reg <= inst;
 				//csr_ctrl <= {mstatus_wen, mcause_wen, mepc_wen, mtvec_wen, mstatus_data_sel, mcause_data_sel, mepc_data_sel, mtvec_data_sel};
+				exu_ctrl <= {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b, rdata1};
 				csr_need_data <= {pc, rdata1};
             end
             default: begin
@@ -138,7 +139,7 @@ always @(posedge clk) begin
         endcase
     end
 end
-assign exu_ctrl = {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
+// assign exu_ctrl = {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
 assign inst_reg = inst;
 
 wire [6:0] opcode = inst_reg[6:0];

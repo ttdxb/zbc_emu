@@ -14,11 +14,10 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_EXU___ctor_var_reset(VysyxSoCFull_y
     // Body
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__rdata1 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__rdata2 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__pc = VL_RAND_RESET_I(32);
     VL_RAND_RESET_W(128, vlSelf->__PVT__csr_rdata);
-    vlSelf->__PVT__ctrl = VL_RAND_RESET_Q(49);
+    VL_RAND_RESET_W(81, vlSelf->__PVT__ctrl);
     vlSelf->__PVT__pc_jmp = VL_RAND_RESET_I(2);
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mepc_rdata = VL_RAND_RESET_I(32);

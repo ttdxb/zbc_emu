@@ -21,7 +21,7 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_IDU___ctor_var_reset(VysyxSoCFull_y
     vlSelf->__PVT__rd = VL_RAND_RESET_I(5);
     vlSelf->__PVT__rs1 = VL_RAND_RESET_I(5);
     vlSelf->__PVT__rs2 = VL_RAND_RESET_I(5);
-    vlSelf->__PVT__exu_ctrl = VL_RAND_RESET_Q(49);
+    VL_RAND_RESET_W(81, vlSelf->__PVT__exu_ctrl);
     vlSelf->__PVT__MemRW = VL_RAND_RESET_I(2);
     vlSelf->__PVT__WBSel = VL_RAND_RESET_I(2);
     vlSelf->__PVT__Memload_Extend = VL_RAND_RESET_I(2);

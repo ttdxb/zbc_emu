@@ -14,18 +14,25 @@ MEMORY
 SECTIONS
 {
     /* 定义文本段 */
-    .text :
+    .boot :
     {
         /* 提供入口点 */
-        PROVIDE(_text_start = .);                     /* 入口点地址 */
-        *(entry)
-        *(.text)                       /* 汇编中定义的 .text 段 */
-        *(.text.*)                     /* 编译器生成的子段 */
-        *(.rodata)                     /* 只读数据 */
-        *(.rodata.*)
-        *(.srodata.*)
-        PROVIDE(_text_end = .);                    /* 文本段结束地址 */
-    } > FLASH                         /* 指定加载到 MROM */
+        PROVIDE(_boot_start = .);                     /* 入口点地址 */
+        *start.o(entry)
+        *start.o(.text)                       /* 汇编中定义的 .text 段 */
+        *start.o(.text.*)                     /* 编译器生成的子段 */
+        *start.o(.rodata)                     /* 只读数据 */
+        *start.o(.rodata.*)
+        *start.o(.srodata.*)
+        *bootloader.o(entry)
+        *bootloader.o(.text)                       /* 汇编中定义的 .text 段 */
+        *bootloader.o(.text.*)                     /* 编译器生成的子段 */
+        *bootloader.o(.rodata)                     /* 只读数据 */
+        *bootloader.o(.rodata.*)
+        *bootloader.o(.srodata.*)
+        *(.trm_init)
+        PROVIDE(_boot_end = .);                    /* 文本段结束地址 */
+    } > FLASH    
 
     /* 定义数据段 */
     .data :
@@ -51,10 +58,16 @@ SECTIONS
     .main :
     {
         PROVIDE(_main_start = .);   
-        *(.mymain)
+        *(entry)
+        *(.text)                       /* 汇编中定义的 .text 段 */
+        *(.text.*)                     /* 编译器生成的子段 */
+        *(.rodata)                     /* 只读数据 */
+        *(.rodata.*)
+        *(.srodata.*)
+        *(.data.extra)
         PROVIDE(_main_end = .); 
     } > PSRAM AT> FLASH
-    _ma_main_ = LOADADDR(.bss);
+    _ma_main_start = LOADADDR(.bss);
 
     /* 堆和栈的定义 */
     .heap (NOLOAD) : ALIGN(32)
@@ -67,7 +80,7 @@ SECTIONS
     .stack (NOLOAD) : ALIGN(32)
     {
         PROVIDE(_stack_top = .);                   /* 栈起始地址 */
-        . += 2K; ; /* 预留2K作为栈空间 */
+        . += 4K; ; /* 预留2K作为栈空间 */
         PROVIDE(_stack_pointer = .); 
     } > SRAM
 }

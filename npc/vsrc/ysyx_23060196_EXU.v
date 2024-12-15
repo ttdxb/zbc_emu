@@ -7,7 +7,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	// input [REG_ADDR_WIDTH-1:0] rd,
 	// input [REG_ADDR_WIDTH-1:0] rs1,
 	// input [REG_ADDR_WIDTH-1:0] rs2,
-	input [DATA_WIDTH-1:0] rdata1,
+	// input [DATA_WIDTH-1:0] rdata1,
 	input [DATA_WIDTH-1:0] rdata2,
 	input [DATA_WIDTH-1:0] pc,
 
@@ -20,7 +20,7 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 
 	// 下面的信号都是控制信号，已经打包成一个总的信号了
 	// 需要在exu里解包，解包顺序参照idu里的打包顺序
-	input reg [48:0] ctrl,
+	input reg [80:0] ctrl,
 	// input [DATA_WIDTH-1:0] imm,
 	// input [2:0] CMPSel,
 	// input [1:0] Asel,
@@ -131,8 +131,9 @@ wire [1:0] PCSel;
 wire ebreak;
 wire inst_b;
 wire [1:0] load_signextern;
+wire [31:0] rdata1;
 // wire [REG_ADDR_WIDTH-1:0] rd;
-assign {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b} = ctrl;
+assign {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b, rdata1} = ctrl;
 
 // 接着解包csr寄存器的数据
 wire [DATA_WIDTH-1:0] mstatus_rdata;

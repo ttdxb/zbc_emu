@@ -97,7 +97,7 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [48:0] idu_to_exu_ctrl;
+wire [80:0] idu_to_exu_ctrl;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
@@ -392,7 +392,7 @@ ysyx_23060196_EXU exu(
 	.clk(clock),
 	.rst(reset),
 	.pc(pc),
-	.rdata1(rdata1),
+	// .rdata1(rdata1),
 	.rdata2(rdata2),
 	// .imm(imm),
 	// .CMPSel(CMPSel),

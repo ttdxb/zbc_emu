@@ -58,10 +58,10 @@ class VysyxSoCFull_ysyx_23060196_IDU final : public VerilatedModule {
     VL_IN(__PVT__inst,31,0);
     VL_IN(__PVT__pc,31,0);
     VL_IN(__PVT__rdata1,31,0);
+    VL_OUTW(__PVT__exu_ctrl,80,0,3);
     VL_OUT(__PVT__MemMask,31,0);
     IData/*31:0*/ __PVT__imm;
     VL_OUT64(__PVT__csr_need_data,63,0);
-    VL_OUT64(__PVT__exu_ctrl,48,0);
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;
