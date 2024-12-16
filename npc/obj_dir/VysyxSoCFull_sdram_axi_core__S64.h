@@ -62,6 +62,7 @@ class VysyxSoCFull_sdram_axi_core__S64 final : public VerilatedModule {
     IData/*16:0*/ __PVT__refresh_timer_q;
     IData/*31:0*/ __PVT__idx;
     VlWide<3>/*79:0*/ __PVT__dbg_state;
+    IData/*16:0*/ __Vdly__refresh_timer_q;
     VlUnpacked<SData/*12:0*/, 4> __PVT__active_row_q;
 
     // INTERNAL VARIABLES

@@ -21,10 +21,18 @@ class VysyxSoCFull_sdram final : public VerilatedModule {
     VL_IN8(__PVT__we,0,0);
     VL_IN8(__PVT__ba,1,0);
     VL_IN8(__PVT__dqm,1,0);
+    CData/*2:0*/ __PVT__burst;
+    CData/*2:0*/ __PVT__modecas;
+    CData/*2:0*/ __PVT__state;
+    CData/*2:0*/ __PVT__counter;
+    CData/*0:0*/ __VdfgTmp_h6e62c3e7__0;
     VL_IN16(__PVT__a,12,0);
     VL_IN16(__PVT__dq,15,0);
+    SData/*12:0*/ __PVT__row_addr;
+    SData/*12:0*/ __PVT__line;
     VL_OUT16(dq__out,15,0);
     VL_OUT16(dq__en,15,0);
+    IData/*31:0*/ __PVT__rdata;
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;

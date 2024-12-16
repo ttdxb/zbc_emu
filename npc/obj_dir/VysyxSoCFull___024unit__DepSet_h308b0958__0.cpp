@@ -162,6 +162,40 @@ VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_dpic_psram_write_TOP____
     dpic_psram_write(addr__Vcvt, data__Vcvt, wstrb__Vcvt);
 }
 
+extern "C" void dpic_sdram_read(int ba, int row, int line, int* data);
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_dpic_sdram_read_TOP____024unit(IData/*31:0*/ ba, IData/*31:0*/ row, IData/*31:0*/ line, IData/*31:0*/ &data) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_dpic_sdram_read_TOP____024unit\n"); );
+    // Body
+    int ba__Vcvt;
+    for (size_t ba__Vidx = 0; ba__Vidx < 1; ++ba__Vidx) ba__Vcvt = ba;
+    int row__Vcvt;
+    for (size_t row__Vidx = 0; row__Vidx < 1; ++row__Vidx) row__Vcvt = row;
+    int line__Vcvt;
+    for (size_t line__Vidx = 0; line__Vidx < 1; ++line__Vidx) line__Vcvt = line;
+    int data__Vcvt;
+    dpic_sdram_read(ba__Vcvt, row__Vcvt, line__Vcvt, &data__Vcvt);
+    data = data__Vcvt;
+}
+
+extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb);
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_dpic_sdram_write_TOP____024unit(IData/*31:0*/ ba, IData/*31:0*/ row, IData/*31:0*/ line, IData/*31:0*/ data, IData/*31:0*/ wstrb) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_dpic_sdram_write_TOP____024unit\n"); );
+    // Body
+    int ba__Vcvt;
+    for (size_t ba__Vidx = 0; ba__Vidx < 1; ++ba__Vidx) ba__Vcvt = ba;
+    int row__Vcvt;
+    for (size_t row__Vidx = 0; row__Vidx < 1; ++row__Vidx) row__Vcvt = row;
+    int line__Vcvt;
+    for (size_t line__Vidx = 0; line__Vidx < 1; ++line__Vidx) line__Vcvt = line;
+    int data__Vcvt;
+    for (size_t data__Vidx = 0; data__Vidx < 1; ++data__Vidx) data__Vcvt = data;
+    int wstrb__Vcvt;
+    for (size_t wstrb__Vidx = 0; wstrb__Vidx < 1; ++wstrb__Vidx) wstrb__Vcvt = wstrb;
+    dpic_sdram_write(ba__Vcvt, row__Vcvt, line__Vcvt, data__Vcvt, wstrb__Vcvt);
+}
+
 extern "C" void flash_read(int addr, int* data);
 
 VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_flash_read_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ &data) {

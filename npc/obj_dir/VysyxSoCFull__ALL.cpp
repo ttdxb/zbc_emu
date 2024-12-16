@@ -7,6 +7,7 @@
 #include "VysyxSoCFull___024unit__DepSet_h308b0958__0.cpp"
 #include "VysyxSoCFull_psram__DepSet_hd97af188__0.cpp"
 #include "VysyxSoCFull_psram__DepSet_h6dd92482__0.cpp"
+#include "VysyxSoCFull_sdram__DepSet_h141d5bbe__0.cpp"
 #include "VysyxSoCFull_flash__DepSet_h793c9f45__0.cpp"
 #include "VysyxSoCFull_flash__DepSet_h0d9ecf4f__0.cpp"
 #include "VysyxSoCFull_bitrev__DepSet_h44a867fb__0.cpp"

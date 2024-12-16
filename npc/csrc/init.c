@@ -60,7 +60,7 @@ void init_isa() {
   word_t flash_read(paddr_t addr, int len);
   // printf("flash:%x\n",flash_read(0x1000000, 4));
 
-  // 插入一下psram的测试数据
+  // 插入一些psram的测试数据
   void psram_write(paddr_t addr, int len, word_t data);
   // psram_write(0x0, 4, 0x12345678);
   // psram_write(0x0, 1, 0x12);
@@ -71,6 +71,9 @@ void init_isa() {
   {
     psram_write(i, 1, i % 0xff);
   }
+
+  // 插入一些sdram的测试数据
+  sdram_write(0x0, 2, 0x1234);
   /* Initialize this virtual computer system. */
   restart();
 }

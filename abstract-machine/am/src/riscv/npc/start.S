@@ -2,10 +2,10 @@
 .globl _start
 
 .type _start, @function
-.globl boot_loader
+.globl first_bootloader
 
 _start:
   mv s0, zero
   la sp, _stack_pointer
-  jal boot_loader
+  jal first_bootloader
   jal _trm_init

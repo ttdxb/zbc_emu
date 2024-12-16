@@ -36,6 +36,21 @@ extern "C" void dpic_psram_write(int addr, int data, int wstrb)
 	}
 }
 
+uint32_t sdram_get_addr(int ba, int row, int line)
+{
+	return (ba << 22) | (row << 9) | (line);
+}
+
+extern "C" void dpic_sdram_read(int ba, int row, int line, int *data)
+{
+	*data = sdram_read(sdram_get_addr(ba, row, line), 2);
+}
+
+extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb)
+{
+	sdram_write(sdram_get_addr(ba, row, line), 2, data);
+}
+
 VerilatedVcdC* tfp = new VerilatedVcdC;
 VerilatedContext* contextp = new VerilatedContext;
 VysyxSoCFull* top = new VysyxSoCFull{contextp};

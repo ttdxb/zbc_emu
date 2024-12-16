@@ -17,6 +17,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_static(VysyxSoCFull___024root* v
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___eval_static\n"); );
     // Body
     VysyxSoCFull_uart_tfifo___eval_static__TOP__ysyxSoCFull__asic__luart__muart__Uregs__transmitter__fifo_tx((&vlSymsp->TOP__ysyxSoCFull__asic__luart__muart__Uregs__transmitter__fifo_tx));
+    vlSelf->__Vm_traceActivity[0xdU] = 1U;
+    vlSelf->__Vm_traceActivity[0xcU] = 1U;
     vlSelf->__Vm_traceActivity[0xbU] = 1U;
     vlSelf->__Vm_traceActivity[0xaU] = 1U;
     vlSelf->__Vm_traceActivity[9U] = 1U;
@@ -40,6 +42,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_initial(VysyxSoCFull___024root* 
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___eval_initial\n"); );
     // Body
     VysyxSoCFull_bitrev___eval_initial__TOP__ysyxSoCFull__bitrev((&vlSymsp->TOP__ysyxSoCFull__bitrev));
+    vlSelf->__Vm_traceActivity[0xdU] = 1U;
+    vlSelf->__Vm_traceActivity[0xcU] = 1U;
     vlSelf->__Vm_traceActivity[0xbU] = 1U;
     vlSelf->__Vm_traceActivity[0xaU] = 1U;
     vlSelf->__Vm_traceActivity[9U] = 1U;
@@ -56,13 +60,13 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_initial(VysyxSoCFull___024root* 
         = vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__sck;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__lpsram__mpsram__u0____PVT__ce_n 
         = vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__ce_n;
+    vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__clgen____PVT__clk_out 
         = vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__clgen.__PVT__clk_out;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__flash__ss 
         = vlSymsp->TOP__ysyxSoCFull.__Vcellinp__flash__ss;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull____Vcellinp__bitrev__ss 
         = vlSymsp->TOP__ysyxSoCFull.__Vcellinp__bitrev__ss;
-    vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic__cpu__cpu__exu____PVT__ebreak 
         = vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu.__PVT__ebreak;
     vlSelf->__Vtrigrprev__TOP__ysyxSoCFull__asic____Vcellinp__cpu__reset 
@@ -126,6 +130,7 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_CSR___stl_sequent__TOP__ysyxSoCFull
 VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_ARB___stl_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__arb__0(VysyxSoCFull_ysyx_23060196_ARB* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_sdram_axi_core__S64___stl_sequent__TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl__0(VysyxSoCFull_sdram_axi_core__S64* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_spi_shift___stl_sequent__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__shift__0(VysyxSoCFull_spi_shift* vlSelf);
+VL_ATTR_COLD void VysyxSoCFull_sdram___stl_sequent__TOP__ysyxSoCFull__sdram__0(VysyxSoCFull_sdram* vlSelf);
 void VysyxSoCFull_flash___nba_sequent__TOP__ysyxSoCFull__flash__1(VysyxSoCFull_flash* vlSelf);
 void VysyxSoCFull_uart_transmitter___nba_sequent__TOP__ysyxSoCFull__asic__luart__muart__Uregs__transmitter__2(VysyxSoCFull_uart_transmitter* vlSelf);
 void VysyxSoCFull_spi_top___nba_sequent__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__2(VysyxSoCFull_spi_top* vlSelf);
@@ -140,8 +145,8 @@ void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__
 void VysyxSoCFull_Queue1_AXI4BundleAW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q_1__0(VysyxSoCFull_Queue1_AXI4BundleAW* vlSelf);
 void VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q__0(VysyxSoCFull_Queue1_AXI4BundleAR* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_Queue1_AXI4BundleW___stl_sequent__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0(VysyxSoCFull_Queue1_AXI4BundleW* vlSelf);
-void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___024root* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_ysyxSoCFull___stl_sequent__TOP__ysyxSoCFull__0(VysyxSoCFull_ysyxSoCFull* vlSelf);
+void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___024root* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_ARB___stl_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__arb__1(VysyxSoCFull_ysyx_23060196_ARB* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_AXI4Xbar_1___stl_sequent__TOP__ysyxSoCFull__asic__axi4xbar_1__0(VysyxSoCFull_AXI4Xbar_1* vlSelf);
 void VysyxSoCFull_ysyx_23060196_Alu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu__0(VysyxSoCFull_ysyx_23060196_Alu* vlSelf);
@@ -174,7 +179,7 @@ void VysyxSoCFull_psram_top_apb___nba_comb__TOP__ysyxSoCFull__asic__lpsram__mpsr
 void VysyxSoCFull_psram_cmd___nba_comb__TOP__ysyxSoCFull__psram__psram_cmd_i__0(VysyxSoCFull_psram_cmd* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_psram___stl_sequent__TOP__ysyxSoCFull__psram__1(VysyxSoCFull_psram* vlSelf);
 VL_ATTR_COLD void VysyxSoCFull_AXI4ToAPB___stl_sequent__TOP__ysyxSoCFull__asic__axi42apb__2(VysyxSoCFull_AXI4ToAPB* vlSelf);
-void VysyxSoCFull_ysyxSoCFull___nba_comb__TOP__ysyxSoCFull__1(VysyxSoCFull_ysyxSoCFull* vlSelf);
+void VysyxSoCFull_ysyxSoCFull___nba_comb__TOP__ysyxSoCFull__2(VysyxSoCFull_ysyxSoCFull* vlSelf);
 void VysyxSoCFull_AXI4Xbar_1___nba_comb__TOP__ysyxSoCFull__asic__axi4xbar_1__2(VysyxSoCFull_AXI4Xbar_1* vlSelf);
 void VysyxSoCFull_AXI4UserYanker___nba_comb__TOP__ysyxSoCFull__asic__axi4yank__1(VysyxSoCFull_AXI4UserYanker* vlSelf);
 void VysyxSoCFull_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__xbar__1(VysyxSoCFull_ysyx_23060196_XBAR* vlSelf);
@@ -203,6 +208,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_stl(VysyxSoCFull___024root* vlSe
     // Body
     if (vlSelf->__VstlTriggered.at(0U)) {
         VysyxSoCFull___024root___stl_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[0xdU] = 1U;
+        vlSelf->__Vm_traceActivity[0xcU] = 1U;
         vlSelf->__Vm_traceActivity[0xbU] = 1U;
         vlSelf->__Vm_traceActivity[0xaU] = 1U;
         vlSelf->__Vm_traceActivity[9U] = 1U;
@@ -232,6 +239,7 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_stl(VysyxSoCFull___024root* vlSe
         VysyxSoCFull_ysyx_23060196_ARB___stl_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__arb__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb));
         VysyxSoCFull_sdram_axi_core__S64___stl_sequent__TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl__0((&vlSymsp->TOP__ysyxSoCFull__asic__lsdram_apb__msdram__u_sdram_ctrl));
         VysyxSoCFull_spi_shift___stl_sequent__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__shift__0((&vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__shift));
+        VysyxSoCFull_sdram___stl_sequent__TOP__ysyxSoCFull__sdram__0((&vlSymsp->TOP__ysyxSoCFull__sdram));
         VysyxSoCFull_flash___nba_sequent__TOP__ysyxSoCFull__flash__1((&vlSymsp->TOP__ysyxSoCFull__flash));
         VysyxSoCFull_uart_transmitter___nba_sequent__TOP__ysyxSoCFull__asic__luart__muart__Uregs__transmitter__2((&vlSymsp->TOP__ysyxSoCFull__asic__luart__muart__Uregs__transmitter));
         VysyxSoCFull_spi_top___nba_sequent__TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top__2((&vlSymsp->TOP__ysyxSoCFull__asic__lspi__mspi__u0_spi_top));
@@ -246,8 +254,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_stl(VysyxSoCFull___024root* vlSe
         VysyxSoCFull_Queue1_AXI4BundleAW___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q_1__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q_1));
         VysyxSoCFull_Queue1_AXI4BundleAR___nba_comb__TOP__ysyxSoCFull__asic__axi4frag__deq_q__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__deq_q));
         VysyxSoCFull_Queue1_AXI4BundleW___stl_sequent__TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4frag__in_wdeq_q));
-        VysyxSoCFull___024root___nba_sequent__TOP__0(vlSelf);
         VysyxSoCFull_ysyxSoCFull___stl_sequent__TOP__ysyxSoCFull__0((&vlSymsp->TOP__ysyxSoCFull));
+        VysyxSoCFull___024root___nba_sequent__TOP__0(vlSelf);
         VysyxSoCFull_ysyx_23060196_ARB___stl_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__arb__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb));
         VysyxSoCFull_AXI4Xbar_1___stl_sequent__TOP__ysyxSoCFull__asic__axi4xbar_1__0((&vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1));
         VysyxSoCFull_ysyx_23060196_Alu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu));
@@ -280,7 +288,7 @@ VL_ATTR_COLD void VysyxSoCFull___024root___eval_stl(VysyxSoCFull___024root* vlSe
         VysyxSoCFull_psram_cmd___nba_comb__TOP__ysyxSoCFull__psram__psram_cmd_i__0((&vlSymsp->TOP__ysyxSoCFull__psram__psram_cmd_i));
         VysyxSoCFull_psram___stl_sequent__TOP__ysyxSoCFull__psram__1((&vlSymsp->TOP__ysyxSoCFull__psram));
         VysyxSoCFull_AXI4ToAPB___stl_sequent__TOP__ysyxSoCFull__asic__axi42apb__2((&vlSymsp->TOP__ysyxSoCFull__asic__axi42apb));
-        VysyxSoCFull_ysyxSoCFull___nba_comb__TOP__ysyxSoCFull__1((&vlSymsp->TOP__ysyxSoCFull));
+        VysyxSoCFull_ysyxSoCFull___nba_comb__TOP__ysyxSoCFull__2((&vlSymsp->TOP__ysyxSoCFull));
         VysyxSoCFull_AXI4Xbar_1___nba_comb__TOP__ysyxSoCFull__asic__axi4xbar_1__2((&vlSymsp->TOP__ysyxSoCFull__asic__axi4xbar_1));
         VysyxSoCFull_AXI4UserYanker___nba_comb__TOP__ysyxSoCFull__asic__axi4yank__1((&vlSymsp->TOP__ysyxSoCFull__asic__axi4yank));
         VysyxSoCFull_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__xbar__1((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__xbar));

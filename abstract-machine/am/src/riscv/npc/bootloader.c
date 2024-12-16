@@ -3,7 +3,7 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
 __attribute__((optimize("O0"))) 
-// __attribute__((section(".bootloader"))) 
+__attribute__((section(".second_bootloader"))) 
 void boot_loader()
 {
   extern int _data_start;
@@ -30,4 +30,17 @@ void boot_loader()
   }
   // pc跳转到main函数去执行
     //asm volatile ("jalr %0" : : "r"((uint32_t)&_main_start) : "memory");
+}
+
+__attribute__((optimize("O0"))) 
+__attribute__((section(".first_bootloader"))) 
+void first_bootloader()
+{
+    extern int _ssbl_start;
+    extern int _ssbl_end;
+    extern int _ma_ssbl_start;
+    for (int i = 0; i < (uint32_t)&_ssbl_end - (uint32_t)&_ssbl_start; i++) {
+    *((char*)(&_ssbl_start) + i) = *((char*)(&_ma_ssbl_start) + i);
+    }
+    boot_loader();
 }

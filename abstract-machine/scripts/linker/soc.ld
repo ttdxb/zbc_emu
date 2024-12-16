@@ -24,15 +24,19 @@ SECTIONS
         *start.o(.rodata)                     /* 只读数据 */
         *start.o(.rodata.*)
         *start.o(.srodata.*)
-        *bootloader.o(entry)
-        *bootloader.o(.text)                       /* 汇编中定义的 .text 段 */
-        *bootloader.o(.text.*)                     /* 编译器生成的子段 */
-        *bootloader.o(.rodata)                     /* 只读数据 */
-        *bootloader.o(.rodata.*)
-        *bootloader.o(.srodata.*)
+        *(.first_bootloader)
         *(.trm_init)
         PROVIDE(_boot_end = .);                    /* 文本段结束地址 */
     } > FLASH    
+
+    /* second bootloader */
+    .ssbl :
+    {
+        PROVIDE(_ssbl_start = .);                     /* 入口点地址 */
+        *(.second_bootloader)
+        PROVIDE(_ssbl_end = .);                    /* 文本段结束地址 */
+    } > PSRAM AT> FLASH 
+    _ma_ssbl_start = LOADADDR(.ssbl);
 
     /* 定义数据段 */
     .data :
@@ -67,7 +71,7 @@ SECTIONS
         *(.data.extra)
         PROVIDE(_main_end = .); 
     } > PSRAM AT> FLASH
-    _ma_main_start = LOADADDR(.bss);
+    _ma_main_start = LOADADDR(.main);
 
     /* 堆和栈的定义 */
     .heap (NOLOAD) : ALIGN(32)

@@ -83,4 +83,5 @@ VL_ATTR_COLD void VysyxSoCFull_sdram_axi_core__S64___ctor_var_reset(VysyxSoCFull
     vlSelf->__PVT__rd_q = VL_RAND_RESET_I(4);
     vlSelf->__PVT__ack_q = VL_RAND_RESET_I(1);
     VL_RAND_RESET_W(80, vlSelf->__PVT__dbg_state);
+    vlSelf->__Vdly__refresh_timer_q = VL_RAND_RESET_I(17);
 }

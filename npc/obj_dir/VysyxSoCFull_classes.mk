@@ -30,6 +30,7 @@ VM_CLASSES_FAST += \
 	VysyxSoCFull___024unit__DepSet_h308b0958__0 \
 	VysyxSoCFull_psram__DepSet_hd97af188__0 \
 	VysyxSoCFull_psram__DepSet_h6dd92482__0 \
+	VysyxSoCFull_sdram__DepSet_h141d5bbe__0 \
 	VysyxSoCFull_flash__DepSet_h793c9f45__0 \
 	VysyxSoCFull_flash__DepSet_h0d9ecf4f__0 \
 	VysyxSoCFull_bitrev__DepSet_h44a867fb__0 \

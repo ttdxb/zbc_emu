@@ -51,6 +51,7 @@ class VysyxSoCFull_ysyxSoCFull final : public VerilatedModule {
     CData/*0:0*/ __Vcellinp__asic__spi_miso;
     VL_OUT16(externalPins_gpio_out,15,0);
     VL_IN16(externalPins_gpio_in,15,0);
+    SData/*15:0*/ __PVT___dq_wire;
 
     // INTERNAL VARIABLES
     VysyxSoCFull__Syms* const vlSymsp;

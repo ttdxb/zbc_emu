@@ -35,6 +35,7 @@ VL_ATTR_COLD void VysyxSoCFull_ysyxSoCFull___ctor_var_reset(VysyxSoCFull_ysyxSoC
     vlSelf->externalPins_uart_rx = VL_RAND_RESET_I(1);
     vlSelf->externalPins_uart_tx = VL_RAND_RESET_I(1);
     vlSelf->__PVT___dio_wire = VL_RAND_RESET_I(4);
+    vlSelf->__PVT___dq_wire = VL_RAND_RESET_I(16);
     vlSelf->__Vcellinp__asic__spi_miso = VL_RAND_RESET_I(1);
     vlSelf->__Vcellinp__flash__ss = VL_RAND_RESET_I(1);
     vlSelf->__Vcellinp__bitrev__ss = VL_RAND_RESET_I(1);

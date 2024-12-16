@@ -26,6 +26,10 @@ extern "C" {
     extern void dpic_psram_read(int addr, int* data);
     // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/psram/psram.v:152:30
     extern void dpic_psram_write(int addr, int data, int wstrb);
+    // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/sdram/sdram.v:1:30
+    extern void dpic_sdram_read(int ba, int row, int line, int* data);
+    // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/sdram/sdram.v:2:30
+    extern void dpic_sdram_write(int ba, int row, int line, int data, int wstrb);
     // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/flash/flash.v:84:30
     extern void flash_read(int addr, int* data);
     // DPI import at vsrc/ysyx_23060196_SRAM.v:2:29
