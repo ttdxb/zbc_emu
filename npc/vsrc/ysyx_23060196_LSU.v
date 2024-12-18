@@ -369,7 +369,7 @@ wire [DATA_WIDTH-1:0] load_mask_true = (addr_1_0_00) ? load_mask :
 // 生成移位信号，无论是读还是写都依赖这个信号
 wire [5-1:0] data_shift = addr_1_0_00 ? 0 : addr_1_0_01 ? 8 : addr_1_0_10 ? 16 : 24;
 // 如果是读，因为实际读的地址可能从更低位读，就会导致读出来的数据可能会变大，所以要往左移动
-wire [DATA_WIDTH-1:0] read_loaded = (io_master_rdata & load_mask);// >> data_shift;
+wire [DATA_WIDTH-1:0] read_loaded = (io_master_rdata & load_mask_true) >> data_shift;
 
 // 生成实际写的数据，因为实际写的地址可能从更低位写，就会导致写入的数据可能会变小，所以要往右移动
 wire [DATA_WIDTH-1:0] write_data_out = data << data_shift;

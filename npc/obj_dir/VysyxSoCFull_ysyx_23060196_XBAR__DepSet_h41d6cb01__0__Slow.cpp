@@ -26,9 +26,9 @@ VL_ATTR_COLD void VysyxSoCFull_ysyx_23060196_XBAR___stl_sequent__TOP__ysyxSoCFul
                                     & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_rready));
     vlSelf->__PVT__slave0_wvalid = ((~ (IData)(vlSelf->__PVT__select_slave1)) 
                                     & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wvalid));
-    vlSelf->__PVT__wire_select_slave1 = ((0xa0000048U 
+    vlSelf->__PVT__wire_select_slave1 = ((0x2000000U 
                                           == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr) 
-                                         | (0xa000004cU 
+                                         | (0x2000004U 
                                             == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr));
     vlSelf->__PVT__slave1_arvalid = ((IData)(vlSelf->__PVT__wire_select_slave1) 
                                      & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arvalid));

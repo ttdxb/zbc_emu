@@ -56,6 +56,7 @@ class VysyxSoCFull_ysyx_23060196_LSU final : public VerilatedModule {
     CData/*2:0*/ __PVT__w_state;
     CData/*2:0*/ __PVT__b_state;
     CData/*2:0*/ __PVT__skip_state;
+    CData/*4:0*/ __PVT__data_shift;
     CData/*2:0*/ __PVT__arsize;
     CData/*2:0*/ __PVT__awsize;
     CData/*1:0*/ __Vdly__ar_state;

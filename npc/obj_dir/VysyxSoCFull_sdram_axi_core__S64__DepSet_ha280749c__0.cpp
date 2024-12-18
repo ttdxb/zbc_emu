@@ -189,33 +189,33 @@ VL_INLINE_OPT void VysyxSoCFull_sdram_axi_core__S64___nba_sequent__TOP__ysyxSoCF
     if (vlSymsp->TOP.reset) {
         vlSelf->__PVT__command_q = 7U;
         vlSelf->__PVT__dqm_q = 0U;
-        vlSelf->__PVT__bank_q = 0U;
         vlSelf->__PVT__addr_q = 0U;
+        vlSelf->__PVT__bank_q = 0U;
         vlSelf->__PVT__dqm_buffer_q = 0U;
         vlSelf->__PVT__state_q = 0U;
     } else {
         if ((8U & (IData)(vlSelf->__PVT__state_q))) {
             if ((4U & (IData)(vlSelf->__PVT__state_q))) {
                 vlSelf->__PVT__command_q = 7U;
-                vlSelf->__PVT__bank_q = 0U;
                 vlSelf->__PVT__addr_q = 0U;
+                vlSelf->__PVT__bank_q = 0U;
             } else if ((2U & (IData)(vlSelf->__PVT__state_q))) {
                 vlSelf->__PVT__command_q = 7U;
-                vlSelf->__PVT__bank_q = 0U;
                 vlSelf->__PVT__addr_q = 0U;
+                vlSelf->__PVT__bank_q = 0U;
             } else if ((1U & (IData)(vlSelf->__PVT__state_q))) {
                 vlSelf->__PVT__command_q = 1U;
-                vlSelf->__PVT__bank_q = 0U;
                 vlSelf->__PVT__addr_q = 0U;
+                vlSelf->__PVT__bank_q = 0U;
             } else {
                 vlSelf->__PVT__command_q = 2U;
+                vlSelf->__PVT__addr_q = ((0x1bffU & (IData)(vlSelf->__PVT__addr_q)) 
+                                         | ((9U == (IData)(vlSelf->__PVT__target_state_r)) 
+                                            << 0xaU));
                 if ((9U != (IData)(vlSelf->__PVT__target_state_r))) {
                     vlSelf->__PVT__bank_q = (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                    >> 0xaU));
                 }
-                vlSelf->__PVT__addr_q = ((0x1bffU & (IData)(vlSelf->__PVT__addr_q)) 
-                                         | ((9U == (IData)(vlSelf->__PVT__target_state_r)) 
-                                            << 0xaU));
             }
         } else if ((4U & (IData)(vlSelf->__PVT__state_q))) {
             if ((2U & (IData)(vlSelf->__PVT__state_q))) {
@@ -237,33 +237,33 @@ VL_INLINE_OPT void VysyxSoCFull_sdram_axi_core__S64___nba_sequent__TOP__ysyxSoCF
                 }
             } else if ((1U & (IData)(vlSelf->__PVT__state_q))) {
                 vlSelf->__PVT__command_q = 7U;
-                vlSelf->__PVT__bank_q = 0U;
                 vlSelf->__PVT__addr_q = 0U;
+                vlSelf->__PVT__bank_q = 0U;
             } else {
                 vlSelf->__PVT__command_q = 5U;
-                vlSelf->__PVT__bank_q = (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                               >> 0xaU));
                 vlSelf->__PVT__addr_q = (0x1feU & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                                    >> 1U));
                 vlSelf->__PVT__addr_q = (0x1bffU & (IData)(vlSelf->__PVT__addr_q));
+                vlSelf->__PVT__bank_q = (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                               >> 0xaU));
             }
         } else if ((2U & (IData)(vlSelf->__PVT__state_q))) {
             if ((1U & (IData)(vlSelf->__PVT__state_q))) {
                 vlSelf->__PVT__command_q = 3U;
-                vlSelf->__PVT__bank_q = (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
-                                               >> 0xaU));
                 vlSelf->__PVT__addr_q = (0x1fffU & 
                                          (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
                                           >> 0xcU));
+                vlSelf->__PVT__bank_q = (3U & (vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr 
+                                               >> 0xaU));
             } else {
                 vlSelf->__PVT__command_q = 7U;
-                vlSelf->__PVT__bank_q = 0U;
                 vlSelf->__PVT__addr_q = 0U;
+                vlSelf->__PVT__bank_q = 0U;
             }
         } else if ((1U & (IData)(vlSelf->__PVT__state_q))) {
             vlSelf->__PVT__command_q = 7U;
-            vlSelf->__PVT__bank_q = 0U;
             vlSelf->__PVT__addr_q = 0U;
+            vlSelf->__PVT__bank_q = 0U;
         } else if ((0x32U != vlSelf->__PVT__refresh_timer_q)) {
             if ((0x28U == vlSelf->__PVT__refresh_timer_q)) {
                 vlSelf->__PVT__command_q = 2U;

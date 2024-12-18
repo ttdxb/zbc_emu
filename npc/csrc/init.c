@@ -73,7 +73,9 @@ void init_isa() {
   }
 
   // 插入一些sdram的测试数据
-  sdram_write(0x0, 2, 0x1234);
+  sdram_write(0x45, 1, 0x12);
+  // sdram_write(0x4, 2, 0x5678);
+  
   /* Initialize this virtual computer system. */
   restart();
 }

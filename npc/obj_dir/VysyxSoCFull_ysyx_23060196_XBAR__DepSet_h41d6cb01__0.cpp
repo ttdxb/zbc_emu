@@ -59,9 +59,9 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_XBAR___nba_sequent__TOP__ysyxSoCFu
             }
         } else if (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_awvalid) {
             __Vdly__aw_state = 1U;
-            vlSelf->__PVT__select_slave1 = ((0xa0000048U 
+            vlSelf->__PVT__select_slave1 = ((0x2000000U 
                                              == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_awaddr) 
-                                            | (0xa000004cU 
+                                            | (0x2000004U 
                                                == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_awaddr));
         }
         if ((0U == (IData)(vlSelf->__PVT__b_state))) {
@@ -89,9 +89,9 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_XBAR___nba_sequent__TOP__ysyxSoCFu
                                           ? 2U : 3U));
         } else if (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arvalid) {
             __Vdly__ar_state = 1U;
-            vlSelf->__PVT__select_slave1 = ((0xa0000048U 
+            vlSelf->__PVT__select_slave1 = ((0x2000000U 
                                              == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr) 
-                                            | (0xa000004cU 
+                                            | (0x2000004U 
                                                == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr));
         }
     }
@@ -142,9 +142,9 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCFull_
                                     & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_wvalid));
     vlSelf->__PVT__slave0_rready = ((~ (IData)(vlSelf->__PVT__select_slave1)) 
                                     & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_rready));
-    vlSelf->__PVT__wire_select_slave1 = ((0xa0000048U 
+    vlSelf->__PVT__wire_select_slave1 = ((0x2000000U 
                                           == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr) 
-                                         | (0xa000004cU 
+                                         | (0x2000004U 
                                             == vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_araddr));
     vlSelf->__PVT__slave1_arvalid = ((IData)(vlSelf->__PVT__wire_select_slave1) 
                                      & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__s_arvalid));

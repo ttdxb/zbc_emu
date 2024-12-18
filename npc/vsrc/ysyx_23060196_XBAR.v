@@ -133,7 +133,7 @@ module ysyx_23060196_XBAR (
                 IDLE: begin
                     if (awvalid) begin
                         aw_state <= REQUEST;
-                        select_slave1 <= (awaddr == 32'hA0000048) || (awaddr == 32'hA000004C);
+                        select_slave1 <= (awaddr == 32'h2000000) || (awaddr == 32'h2000004);
                     end
                 end
                 REQUEST: if (awready) aw_state <= RESPONSE;
@@ -167,7 +167,7 @@ module ysyx_23060196_XBAR (
                 IDLE: begin
                     if (arvalid) begin
                         ar_state <= REQUEST;
-                        select_slave1 <= (araddr == 32'hA0000048) || (araddr == 32'hA000004C);
+                        select_slave1 <= (araddr == 32'h2000000) || (araddr == 32'h2000004);
                     end
                 end
                 // REQUEST: if (arready) ar_state <= RESPONSE;
@@ -210,7 +210,7 @@ module ysyx_23060196_XBAR (
         rid = (select_slave1) ? slave1_rid : slave0_rid;
     end
 
-    wire wire_select_slave1 = (araddr == 32'hA0000048) || (araddr == 32'hA000004C);
+    wire wire_select_slave1 = (araddr == 32'h2000000) || (araddr == 32'h2000004);
 
     // 连接slave信号
     assign slave0_awaddr = (wire_select_slave1) ? 32'b0 : awaddr;

@@ -69,7 +69,7 @@ VL_INLINE_OPT void VysyxSoCFull_PSRAM_READER___nba_sequent__TOP__ysyxSoCFull__as
             __Vdly__counter = 0U;
         }
         if (((~ (IData)(vlSelf->__PVT__state)) & (IData)(vlSymsp->TOP__ysyxSoCFull__asic__lpsram__mpsram__u0.__PVT__mr_rd))) {
-            vlSelf->__PVT__saddr = (0xffffffU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr);
+            vlSelf->__PVT__saddr = (0xfffffcU & vlSymsp->TOP__ysyxSoCFull__asic__axi42apb.__PVT__auto_out_paddr);
         }
     }
     vlSelf->__PVT__sck = __Vdly__sck;

@@ -14,12 +14,19 @@
 #include <device_addr.h>
 #include "def.h"
 
+#define wave_on 0
+
 word_t flash_read(paddr_t addr, int len);
 extern "C" void flash_read(int32_t addr, int32_t *data) { *data = flash_read(addr,4);}
 extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = memread(addr); }
 word_t psram_read(paddr_t addr, int len);
 void psram_write(paddr_t addr, int len, word_t data);
-extern "C" void dpic_psram_read(int32_t addr, int32_t *data) { *data = psram_read(addr,4);}
+extern "C" void dpic_psram_read(int32_t addr, int32_t *data) 
+{ 
+	uint32_t retdata = psram_read(addr,4);
+	// printf("psram read addr: %x, data: %x\n", addr, retdata);
+	*data =retdata;
+}
 extern "C" void dpic_psram_write(int addr, int data, int wstrb) 
 {
 	switch (wstrb)
@@ -38,17 +45,25 @@ extern "C" void dpic_psram_write(int addr, int data, int wstrb)
 
 uint32_t sdram_get_addr(int ba, int row, int line)
 {
-	return (ba << 22) | (row << 9) | (line);
+	return (row << 11) | (ba << 9) | (line);
 }
 
 extern "C" void dpic_sdram_read(int ba, int row, int line, int *data)
 {
-	*data = sdram_read(sdram_get_addr(ba, row, line), 2);
+	// printf("ba: %x, row: %x, line: %x\n", ba, row, line);
+	uint32_t addr = sdram_get_addr(ba, row, line) * 2;
+	uint32_t retdata = sdram_read(addr, 2);
+	// printf("sdram read addr: %x, data: %x, PC: %x\n", addr, retdata, cpu.pc);
+	*data = retdata;
 }
 
 extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb)
 {
-	sdram_write(sdram_get_addr(ba, row, line), 2, data);
+	// printf("ba: %x, row: %x, line: %x, dqm: %x\n", ba, row, line, wstrb);
+	uint32_t addr = sdram_get_addr(ba, row, line) * 2;
+	// printf("sdram write addr: %x, data: %x, pc: %x\n", addr, data, cpu.pc);
+	if (wstrb) return;
+	sdram_write(addr, 2, data);
 }
 
 VerilatedVcdC* tfp = new VerilatedVcdC;
@@ -187,8 +202,11 @@ uint32_t count = 0;
 void evaldump()
 {
 	top->eval();
-	tfp->dump(count);
-	count++;
+	if (wave_on)
+	{
+		tfp->dump(count);
+		count++;
+	}
 }
 
 void clkupdate(VysyxSoCFull* top)

@@ -121,8 +121,8 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
 }
 
 void VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__0(VysyxSoCFull_ysyx_23060196_EXU* vlSelf);
-void VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0(VysyxSoCFull_ysyx_23060196_RegisterFile* vlSelf);
 void VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0(VysyxSoCFull_ysyx_23060196_CSR* vlSelf);
+void VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0(VysyxSoCFull_ysyx_23060196_RegisterFile* vlSelf);
 void VysyxSoCFull_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__0(VysyxSoCFull_ysyx_23060196_cpu* vlSelf);
 void VysyxSoCFull_ysyx_23060196_CLINT___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__clint__0(VysyxSoCFull_ysyx_23060196_CLINT* vlSelf);
 void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0(VysyxSoCFull_ysyx_23060196_LSU* vlSelf);
@@ -326,9 +326,9 @@ void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
         VysyxSoCFull_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__exu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu));
     }
     if (vlSelf->__VnbaTriggered.at(8U)) {
-        VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__register));
-        vlSelf->__Vm_traceActivity[2U] = 1U;
         VysyxSoCFull_ysyx_23060196_CSR___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__modcsr__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__modcsr));
+        vlSelf->__Vm_traceActivity[2U] = 1U;
+        VysyxSoCFull_ysyx_23060196_RegisterFile___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__register__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__register));
         VysyxSoCFull_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu));
         VysyxSoCFull_ysyx_23060196_CLINT___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__clint__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__clint));
         VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0((&vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__lsu));

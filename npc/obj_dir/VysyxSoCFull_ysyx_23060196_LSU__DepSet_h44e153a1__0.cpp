@@ -213,25 +213,7 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFul
                 vlSelf->__PVT__io_master_awvalid = 0U;
                 vlSelf->__PVT__io_master_wvalid = 1U;
                 vlSelf->__PVT__io_master_wdata = (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__register.__PVT__rdata2 
-                                                  << 
-                                                  ((0U 
-                                                    == 
-                                                    (3U 
-                                                     & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                                    ? 0U
-                                                    : 
-                                                   ((1U 
-                                                     == 
-                                                     (3U 
-                                                      & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                                     ? 8U
-                                                     : 
-                                                    ((2U 
-                                                      == 
-                                                      (3U 
-                                                       & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                                      ? 0x10U
-                                                      : 0x18U))));
+                                                  << (IData)(vlSelf->__PVT__data_shift));
                 vlSelf->__PVT__io_master_wstrb = ((
                                                    (0U 
                                                     != 
@@ -437,20 +419,22 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFul
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+              VysyxSoCFull_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__4\n"); );
     // Body
-    vlSelf->__PVT__mask_true = ((0U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                 ? vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask
-                                 : ((1U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                     ? (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
-                                        << 8U) : ((2U 
-                                                   == 
-                                                   (3U 
-                                                    & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
-                                                   ? 
-                                                  (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
-                                                   << 0x10U)
-                                                   : 
-                                                  (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
-                                                   << 0x18U))));
+    if ((0U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))) {
+        vlSelf->__PVT__mask_true = vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask;
+        vlSelf->__PVT__data_shift = 0U;
+    } else if ((1U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))) {
+        vlSelf->__PVT__mask_true = (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
+                                    << 8U);
+        vlSelf->__PVT__data_shift = 8U;
+    } else if ((2U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))) {
+        vlSelf->__PVT__mask_true = (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
+                                    << 0x10U);
+        vlSelf->__PVT__data_shift = 0x10U;
+    } else {
+        vlSelf->__PVT__mask_true = (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__idu.__PVT__MemMask 
+                                    << 0x18U);
+        vlSelf->__PVT__data_shift = 0x18U;
+    }
 }
 
 VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_LSU___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0(VysyxSoCFull_ysyx_23060196_LSU* vlSelf) {
@@ -458,6 +442,19 @@ VL_INLINE_OPT void VysyxSoCFull_ysyx_23060196_LSU___nba_comb__TOP__ysyxSoCFull__
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+              VysyxSoCFull_ysyx_23060196_LSU___nba_comb__TOP__ysyxSoCFull__asic__cpu__cpu__lsu__0\n"); );
     // Body
-    vlSelf->__PVT__read_loaded = (vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__m1_rdata 
-                                  & vlSelf->__PVT__load_mask);
+    vlSelf->__PVT__read_loaded = ((vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__arb.__PVT__m1_rdata 
+                                   & ((0U == (3U & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
+                                       ? vlSelf->__PVT__load_mask
+                                       : ((1U == (3U 
+                                                  & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
+                                           ? (vlSelf->__PVT__load_mask 
+                                              << 8U)
+                                           : ((2U == 
+                                               (3U 
+                                                & vlSymsp->TOP__ysyxSoCFull__asic__cpu__cpu__exu__alu.__PVT__result))
+                                               ? (vlSelf->__PVT__load_mask 
+                                                  << 0x10U)
+                                               : (vlSelf->__PVT__load_mask 
+                                                  << 0x18U))))) 
+                                  >> (IData)(vlSelf->__PVT__data_shift));
 }
