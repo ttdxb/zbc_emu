@@ -59,11 +59,16 @@ extern "C" void dpic_sdram_read(int ba, int row, int line, int *data)
 
 extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb)
 {
-	// printf("ba: %x, row: %x, line: %x, dqm: %x\n", ba, row, line, wstrb);
+	// printf("ba: %x, row: %x, line: %x, dqm: %d%d\n", ba, row, line, (wstrb & 0x1), (wstrb & 0x2) >> 1);
 	uint32_t addr = sdram_get_addr(ba, row, line) * 2;
 	// printf("sdram write addr: %x, data: %x, pc: %x\n", addr, data, cpu.pc);
-	if (wstrb) return;
-	sdram_write(addr, 2, data);
+	// data的有效位是16位，因为wstrb的控制，所以最好分两次写入，每次写8位
+	if (!(wstrb & 0x1))
+		sdram_write(addr, 1, data);
+	if (!(wstrb & 0x2))
+		sdram_write(addr + 1, 1, data >> 8);
+	// if (wstrb) return;
+	// sdram_write(addr, 2, data);
 }
 
 VerilatedVcdC* tfp = new VerilatedVcdC;

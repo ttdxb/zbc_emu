@@ -8,6 +8,7 @@ MEMORY
     FLASH (rx)  : ORIGIN = 0x30000000, LENGTH = 16384k  /* 只读区域 (可执行) */
     SRAM (rwx) : ORIGIN = 0xf000000, LENGTH = 8K  /* 读写区域 */
     PSRAM(rwx) : ORIGIN = 0x80000000, LENGTH = 16M  /* PSRAM区域 */
+    SDRAM (rwx) : ORIGIN = 0xa0000000, LENGTH = 32M  /* 读写区域 */
 }
 
 /* 定义段的分布 */
@@ -35,7 +36,7 @@ SECTIONS
         PROVIDE(_ssbl_start = .);                     /* 入口点地址 */
         *(.second_bootloader)
         PROVIDE(_ssbl_end = .);                    /* 文本段结束地址 */
-    } > PSRAM AT> FLASH 
+    } > SDRAM AT> FLASH 
     _ma_ssbl_start = LOADADDR(.ssbl);
 
     /* 定义数据段 */
@@ -45,7 +46,7 @@ SECTIONS
         *(.data)                       /* 数据段内容 */
         *(.data.*)
         PROVIDE(_data_end = .);                    /* 数据段结束地址 */
-    } > PSRAM AT> FLASH          /* 数据段加载到SRAM，初始值存储在MROM */
+    } > SDRAM AT> FLASH          /* 数据段加载到SRAM，初始值存储在MROM */
 
     /* 定义未初始化数据段 */
     .bss :
@@ -56,7 +57,7 @@ SECTIONS
         *(.sbss.*)
         *(COMMON)                      /* COMMON段（未初始化全局变量） */
         PROVIDE(_bss_end = .);                     /* BSS段结束地址 */
-    } > PSRAM AT> FLASH                  /* 数据段加载到SRAM，初始值存储在MROM */
+    } > SDRAM AT> FLASH                  /* 数据段加载到SRAM，初始值存储在MROM */
 
     /* 定义main函数所在的段 */
     .main :
@@ -70,7 +71,7 @@ SECTIONS
         *(.srodata.*)
         *(.data.extra)
         PROVIDE(_main_end = .); 
-    } > PSRAM AT> FLASH
+    } > SDRAM AT> FLASH
     _ma_main_start = LOADADDR(.main);
 
     /* 堆和栈的定义 */
@@ -79,7 +80,7 @@ SECTIONS
         PROVIDE(_heap_start = .);                    /* 堆起始地址 */
         . += 2K; ; /* 预留2K作为堆空间 */
         PROVIDE(_heap_end = .);
-    } > PSRAM
+    } > SDRAM
 
     .stack (NOLOAD) : ALIGN(32)
     {
