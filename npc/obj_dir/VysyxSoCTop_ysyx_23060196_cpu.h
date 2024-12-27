@@ -94,17 +94,20 @@ class VysyxSoCTop_ysyx_23060196_cpu final : public VerilatedModule {
         VL_OUT8(__PVT__io_slave_rid,3,0);
         CData/*4:0*/ __PVT__wdataddr;
         CData/*0:0*/ __PVT__exu_current_state;
-        CData/*0:0*/ __PVT__exu_to_idu_ready;
+        CData/*0:0*/ __PVT__ecall;
+        CData/*0:0*/ __PVT__mret;
         CData/*0:0*/ __PVT__idu_to_exu_valid;
+        CData/*0:0*/ __PVT__ifu_to_exu_vaild;
+        CData/*0:0*/ __PVT__exu_to_ifu_ready;
         VL_OUT(__PVT__io_master_awaddr,31,0);
         VL_OUT(__PVT__io_master_wdata,31,0);
         VL_OUT(__PVT__io_master_araddr,31,0);
         VL_IN(__PVT__io_master_rdata,31,0);
+    };
+    struct {
         VL_IN(__PVT__io_slave_awaddr,31,0);
         VL_IN(__PVT__io_slave_wdata,31,0);
         VL_IN(__PVT__io_slave_araddr,31,0);
-    };
-    struct {
         VL_OUT(__PVT__io_slave_rdata,31,0);
         IData/*31:0*/ __PVT__wdata;
         IData/*31:0*/ __PVT__memrdata;

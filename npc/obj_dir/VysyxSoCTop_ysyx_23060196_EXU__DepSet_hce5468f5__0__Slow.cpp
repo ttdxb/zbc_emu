@@ -14,16 +14,15 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_EXU___ctor_var_reset(VysyxSoCTop_ysy
     // Body
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__rdata1 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__rdata2 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__pc = VL_RAND_RESET_I(32);
-    VL_RAND_RESET_W(128, vlSelf->__PVT__csr_rdata);
-    VL_RAND_RESET_W(81, vlSelf->__PVT__ctrl);
+    vlSelf->__PVT__csr_rdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__ctrl = VL_RAND_RESET_Q(48);
     vlSelf->__PVT__pc_jmp = VL_RAND_RESET_I(2);
     vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mepc_rdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mtvec_rdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__csr_to_exu_vaild = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__exu_to_csr_ready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__idu_to_exu_vaild = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__exu_to_idu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__lsu_to_exu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_lsu_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);

@@ -15,8 +15,8 @@
 #include <device_addr.h>
 #include "def.h"
 
-#define wave_on 0
-#define nvboard_up 1
+#define wave_on 1
+#define nvboard_up 0
 
 word_t flash_read(paddr_t addr, int len);
 extern "C" void flash_read(int32_t addr, int32_t *data) { *data = flash_read(addr,4);}

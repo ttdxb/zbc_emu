@@ -97,7 +97,7 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [80:0] idu_to_exu_ctrl;
+wire [47:0] idu_to_exu_ctrl;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
@@ -119,23 +119,18 @@ wire [DATA_WIDTH-1:0] alu_result;
 wire [DATA_WIDTH-1:0] memrdata;
 wire exu_current_state;
 
-wire mstatus_wen;
-wire mcause_wen;
-wire mepc_wen;
-wire mtvec_wen;
-wire [1:0] mstatus_data_sel;
-wire [1:0] mcause_data_sel;
-wire [1:0] mepc_data_sel;
-wire [1:0] mtvec_data_sel;
-wire [DATA_WIDTH * 4 - 1:0] csr_rdata;
-// wire [DATA_WIDTH-1:0] mstatus_rdata;
-// wire [DATA_WIDTH-1:0] mcause_rdata;
+
+wire [DATA_WIDTH - 1:0] csr_rdata;
+wire csr_wen;
+wire [11:0] csr_addr;
+wire csr_wdata_sel;
+wire ecall;
+wire mret;
 wire [DATA_WIDTH-1:0] mepc_rdata;
 wire [DATA_WIDTH-1:0] mtvec_rdata;
-wire [DATA_WIDTH * 2 - 1:0] csr_need_data;
 
 wire pc_need_update;
-
+wire [DATA_WIDTH-1:0] update_pcdata;
 
 reg [DATA_WIDTH-1:0] inst_reg;
 reg [DATA_WIDTH-1:0] sram_get_inst_reg;
@@ -147,10 +142,10 @@ wire [DATA_WIDTH-1:0] ifu_out_pc;
 wire exu_to_idu_ready;
 wire idu_to_exu_valid;
 // wire exu_to_pc_valid;
-wire csr_to_exu_vaild;
-wire exu_to_csr_ready;
-wire idu_to_csr_vaild;
-wire csr_to_idu_ready;
+wire ifu_to_exu_vaild;
+wire exu_to_ifu_ready;
+wire idu_to_exu_vaild;
+wire exu_to_idu_ready;
 // wire wb_to_exu_ready;
 // wire exu_to_wb_valid;
 wire wb_to_lsu_ready;
@@ -358,72 +353,32 @@ ysyx_23060196_IDU idu(
 	.rs2(rs2),
 	.regwen(regwen),
 	.exu_ctrl(idu_to_exu_ctrl),
-	// .imm(imm),
-	// .Asel(Asel),
-	// .Bsel(Bsel),
 	.MemRW(MemRW),
 	.WBSel(WBSel),
-	// .PCSel(PCSel),
-	// .ALUSel(ALUSel),
 	.MemMask(mem_mask),
-	// .CMPSel(CMPSel),
 	.Memload_Extend(Memload_Extend),
-	// .ebreak(ebreak),
-	// .inst_b(inst_b),
 	.load_signextern(load_signextern),
-	.rdata1(rdata1),
-	.pc(pc),
-	.mstatus_wen(mstatus_wen),
-	.mcause_wen(mcause_wen),
-	.mepc_wen(mepc_wen),
-	.mtvec_wen(mtvec_wen),
-	.mstatus_data_sel(mstatus_data_sel),
-	.mcause_data_sel(mcause_data_sel),
-	.mepc_data_sel(mepc_data_sel),
-	.mtvec_data_sel(mtvec_data_sel),
-	.csr_need_data(csr_need_data),
+    .csr_wen(csr_wen),
+    .csr_addr(csr_addr),
+    .csr_wdata(csr_wdata_sel),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
-	.idu_to_csr_vaild(idu_to_csr_vaild),
-	.csr_to_idu_ready(csr_to_idu_ready)
+	.idu_to_exu_vaild(idu_to_exu_vaild),
+	.exu_to_idu_ready(exu_to_idu_ready)
 );
 
 ysyx_23060196_EXU exu(
 	.clk(clock),
 	.rst(reset),
 	.pc(pc),
-	// .rdata1(rdata1),
+    .rdata1(rdata1),
 	.rdata2(rdata2),
-	// .imm(imm),
-	// .CMPSel(CMPSel),
-	// .Asel(Asel),
-	// .Bsel(Bsel),
-	// .ALUSel(ALUSel),
-	// .MemRW(MemRW),
-	// .Memload_Extend(Memload_Extend),
-	// .MemMask(mem_mask),
-	// .WBSel(WBSel),
-	// .PCSel(PCSel),
-	// .ebreak(ebreak),
-	// .inst_b(inst_b),
-	//.load_signextern(load_signextern),
 	.ctrl(idu_to_exu_ctrl),
-	// .wb(wb),
 	.pc_jmp(pc_jmp),
 	.alu_result(alu_result),
 	.csr_rdata(csr_rdata),
-	// .current_state(exu_current_state),
-	// .mstatus_rdata(mstatus_rdata),
-    // .mcause_rdata(mcause_rdata),
-    // .mepc_rdata(mepc_rdata),
-    // .mtvec_rdata(mtvec_rdata),
-	// .rd_output(rd),
-	.mepc_rdata(mepc_rdata),
-	.mtvec_rdata(mtvec_rdata),
-	// .exu_to_pc_valid(exu_to_pc_valid),
-	// .pc_to_exu_ready(pc_to_exu_ready),
-	.csr_to_exu_vaild(csr_to_exu_vaild),
-	.exu_to_csr_ready(exu_to_csr_ready),
+	.idu_to_exu_vaild(idu_to_exu_vaild),
+	.exu_to_idu_ready(exu_to_idu_ready),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
 	.exu_to_lsu_valid(exu_to_lsu_valid)
 );
@@ -442,11 +397,12 @@ ysyx_23060196_RegisterFile register(
 ysyx_23060196_PC mpc(
 	.clk(clock),
 	.rst(reset),
-	.pc_jmp(pc_jmp),
+	// .pc_jmp(pc_jmp),
 	.new_pc(pc),
-	.alu_result(alu_result),
-	.mepc(mepc_rdata),
-	.mtvec(mtvec_rdata),
+    .update_pcdata(update_pcdata),
+	// .alu_result(alu_result),
+	// .mepc(mepc_rdata),
+	// .mtvec(mtvec_rdata),
 	.pc_need_update(pc_need_update)
 	// .is_pcupdate_time(is_pcupdate_time)
 );
@@ -454,18 +410,16 @@ ysyx_23060196_PC mpc(
 ysyx_23060196_CSR modcsr(
 	.clk(clock),
 	.rst(reset),
-	.csr_need_data(csr_need_data),
-	// .regdata1(rdata1),
-	// .pc(pc),
-	.mstatus_wen(mstatus_wen),
-    .mcause_wen(mcause_wen),
-    .mepc_wen(mepc_wen),
-    .mtvec_wen(mtvec_wen),
-	.mstatus_data_sel(mstatus_data_sel),
-	.mcause_data_sel(mcause_data_sel),
-	.mepc_data_sel(mepc_data_sel),
-	.mtvec_data_sel(mtvec_data_sel),
-	.csr_rdata(csr_rdata),
+	.regdata1(rdata1),
+	.pc(pc),
+	.rdata(csr_rdata),
+    .wen(csr_wen),
+    .csr_addr(csr_addr),
+    .wdata_sel(csr_wdata_sel),
+    .ecall(ecall),
+    .mret(mret),
+    .mepc_rdata(mepc_rdata),
+    .mtvec_rdata(mtvec_rdata)
     // .mstatus_rdata(mstatus_rdata),
     // .mcause_rdata(mcause_rdata),
     // .mepc_rdata(mepc_rdata),
@@ -474,10 +428,6 @@ ysyx_23060196_CSR modcsr(
     // .mcause(mcause),
     // .mepc(mepc),
     // .mtvec(mtvec),
-	.csr_to_exu_vaild(csr_to_exu_vaild),
-	.exu_to_csr_ready(exu_to_csr_ready),
-	.idu_to_csr_vaild(idu_to_csr_vaild),
-	.csr_to_idu_ready(csr_to_idu_ready)
 );
 
 ysyx_23060196_LSU lsu(
@@ -537,6 +487,10 @@ ysyx_23060196_WB wb_module(
 	.wb_data(wb),
 	.rd_input(rd),
 	.rd_output(rd_output),
+    .mepc(mepc_rdata),
+    .mtvec(mtvec_rdata),
+    .pc_jmp(pc_jmp),
+    .update_pcdata(update_pcdata),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_vaild(lsu_to_wb_vaild)
 );

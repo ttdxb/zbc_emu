@@ -14,10 +14,7 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_PC___ctor_var_reset(VysyxSoCTop_ysyx
     // Body
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__pc_jmp = VL_RAND_RESET_I(2);
-    vlSelf->__PVT__alu_result = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mepc = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__mtvec = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__update_pcdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__pc_need_update = VL_RAND_RESET_I(1);
     vlSelf->__PVT__new_pc = VL_RAND_RESET_I(32);
     vlSelf->__PVT__curr_pc = VL_RAND_RESET_I(32);

@@ -19,39 +19,39 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCTop__
                 vlSelf->__PVT__rd_output_reg = (((0x63U 
                                                   == 
                                                   (0x7fU 
-                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                  | (0x23U 
                                                     == 
                                                     (0x7fU 
-                                                     & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                     & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                  ? 0U
                                                  : 
                                                 (0x1fU 
-                                                 & (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata 
+                                                 & (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg 
                                                     >> 7U)));
                 vlSelf->__PVT__wb_data_reg = ((0U == 
                                                (((0x33U 
                                                   == 
                                                   (0x7fU 
-                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                  | ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_type_u) 
                                                     | (0x63U 
                                                        == 
                                                        (0x7fU 
-                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata))))
+                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg))))
                                                  ? 0U
                                                  : 
                                                 (((0x6fU 
                                                    == 
                                                    (0x7fU 
-                                                    & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                    & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                   | (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__jalr))
                                                   ? 1U
                                                   : 
                                                  (((0x23U 
                                                     == 
                                                     (0x7fU 
-                                                     & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                     & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                    | (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__load))
                                                    ? 2U
                                                    : 0U))))
@@ -61,25 +61,25 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCTop__
                                                    (((0x33U 
                                                       == 
                                                       (0x7fU 
-                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                      | ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_type_u) 
                                                         | (0x63U 
                                                            == 
                                                            (0x7fU 
-                                                            & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata))))
+                                                            & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg))))
                                                      ? 0U
                                                      : 
                                                     (((0x6fU 
                                                        == 
                                                        (0x7fU 
-                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                       | (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__jalr))
                                                       ? 1U
                                                       : 
                                                      (((0x23U 
                                                         == 
                                                         (0x7fU 
-                                                         & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)) 
+                                                         & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)) 
                                                        | (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__load))
                                                        ? 2U
                                                        : 0U))))
@@ -87,6 +87,272 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_WB___nba_sequent__TOP__ysyxSoCTop__
                                                   ((IData)(4U) 
                                                    + vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc.__PVT__curr_pc)
                                                    : vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu.__PVT__out_rdata));
+                vlSelf->__PVT__update_pcdata = ((0U 
+                                                 == 
+                                                 ((0U 
+                                                   == 
+                                                   (3U 
+                                                    & (IData)(
+                                                              (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                               >> 0xaU))))
+                                                   ? 
+                                                  (1U 
+                                                   & ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl) 
+                                                      & ((0U 
+                                                          == 
+                                                          (7U 
+                                                           & (IData)(
+                                                                     (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                      >> 2U))))
+                                                          ? 
+                                                         (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                          == vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                          : 
+                                                         ((1U 
+                                                           == 
+                                                           (7U 
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                       >> 2U))))
+                                                           ? 
+                                                          (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                           != vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                           : 
+                                                          ((2U 
+                                                            == 
+                                                            (7U 
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
+                                                            ? 
+                                                           VL_LTS_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                            : 
+                                                           ((3U 
+                                                             == 
+                                                             (7U 
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
+                                                             ? 
+                                                            VL_GTES_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                             : 
+                                                            ((4U 
+                                                              == 
+                                                              (7U 
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
+                                                              ? 
+                                                             (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                              < vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                              : 
+                                                             ((5U 
+                                                               == 
+                                                               (7U 
+                                                                & (IData)(
+                                                                          (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                           >> 2U))))
+                                                               ? 
+                                                              (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                               >= vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                               : 0U))))))))
+                                                   : 
+                                                  ((1U 
+                                                    == 
+                                                    (3U 
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                >> 0xaU))))
+                                                    ? 1U
+                                                    : 
+                                                   ((2U 
+                                                     == 
+                                                     (3U 
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                 >> 0xaU))))
+                                                     ? 2U
+                                                     : 3U))))
+                                                 ? 
+                                                ((IData)(4U) 
+                                                 + vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc.__PVT__curr_pc)
+                                                 : 
+                                                ((1U 
+                                                  == 
+                                                  ((0U 
+                                                    == 
+                                                    (3U 
+                                                     & (IData)(
+                                                               (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                >> 0xaU))))
+                                                    ? 
+                                                   (1U 
+                                                    & ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl) 
+                                                       & ((0U 
+                                                           == 
+                                                           (7U 
+                                                            & (IData)(
+                                                                      (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                       >> 2U))))
+                                                           ? 
+                                                          (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                           == vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                           : 
+                                                          ((1U 
+                                                            == 
+                                                            (7U 
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
+                                                            ? 
+                                                           (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                            != vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                            : 
+                                                           ((2U 
+                                                             == 
+                                                             (7U 
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
+                                                             ? 
+                                                            VL_LTS_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                             : 
+                                                            ((3U 
+                                                              == 
+                                                              (7U 
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
+                                                              ? 
+                                                             VL_GTES_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                              : 
+                                                             ((4U 
+                                                               == 
+                                                               (7U 
+                                                                & (IData)(
+                                                                          (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                           >> 2U))))
+                                                               ? 
+                                                              (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                               < vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                               : 
+                                                              ((5U 
+                                                                == 
+                                                                (7U 
+                                                                 & (IData)(
+                                                                           (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                            >> 2U))))
+                                                                ? 
+                                                               (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                                >= vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                                : 0U))))))))
+                                                    : 
+                                                   ((1U 
+                                                     == 
+                                                     (3U 
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                 >> 0xaU))))
+                                                     ? 1U
+                                                     : 
+                                                    ((2U 
+                                                      == 
+                                                      (3U 
+                                                       & (IData)(
+                                                                 (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                  >> 0xaU))))
+                                                      ? 2U
+                                                      : 3U))))
+                                                  ? vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__exu__alu.__PVT__result
+                                                  : 
+                                                 ((2U 
+                                                   == 
+                                                   ((0U 
+                                                     == 
+                                                     (3U 
+                                                      & (IData)(
+                                                                (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                 >> 0xaU))))
+                                                     ? 
+                                                    (1U 
+                                                     & ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl) 
+                                                        & ((0U 
+                                                            == 
+                                                            (7U 
+                                                             & (IData)(
+                                                                       (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                        >> 2U))))
+                                                            ? 
+                                                           (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                            == vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                            : 
+                                                           ((1U 
+                                                             == 
+                                                             (7U 
+                                                              & (IData)(
+                                                                        (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                         >> 2U))))
+                                                             ? 
+                                                            (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                             != vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                             : 
+                                                            ((2U 
+                                                              == 
+                                                              (7U 
+                                                               & (IData)(
+                                                                         (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                          >> 2U))))
+                                                              ? 
+                                                             VL_LTS_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                              : 
+                                                             ((3U 
+                                                               == 
+                                                               (7U 
+                                                                & (IData)(
+                                                                          (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                           >> 2U))))
+                                                               ? 
+                                                              VL_GTES_III(32, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1, vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                               : 
+                                                              ((4U 
+                                                                == 
+                                                                (7U 
+                                                                 & (IData)(
+                                                                           (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                            >> 2U))))
+                                                                ? 
+                                                               (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                                < vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                                : 
+                                                               ((5U 
+                                                                 == 
+                                                                 (7U 
+                                                                  & (IData)(
+                                                                            (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                             >> 2U))))
+                                                                 ? 
+                                                                (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata1 
+                                                                 >= vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__PVT__rdata2)
+                                                                 : 0U))))))))
+                                                     : 
+                                                    ((1U 
+                                                      == 
+                                                      (3U 
+                                                       & (IData)(
+                                                                 (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                  >> 0xaU))))
+                                                      ? 1U
+                                                      : 
+                                                     ((2U 
+                                                       == 
+                                                       (3U 
+                                                        & (IData)(
+                                                                  (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
+                                                                   >> 0xaU))))
+                                                       ? 2U
+                                                       : 3U))))
+                                                   ? vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr.__PVT__mepc_rdata
+                                                   : vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr.__PVT__mtvec_rdata)));
             }
         }
     }

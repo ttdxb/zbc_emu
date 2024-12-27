@@ -15,12 +15,9 @@ class VysyxSoCTop_ysyx_23060196_PC final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     VL_IN8(__PVT__rst,0,0);
-    VL_IN8(__PVT__pc_jmp,1,0);
     VL_IN8(__PVT__pc_need_update,0,0);
     CData/*1:0*/ __PVT__update_reg;
-    VL_IN(__PVT__alu_result,31,0);
-    VL_IN(__PVT__mepc,31,0);
-    VL_IN(__PVT__mtvec,31,0);
+    VL_IN(__PVT__update_pcdata,31,0);
     VL_OUT(__PVT__new_pc,31,0);
     IData/*31:0*/ __PVT__curr_pc;
     IData/*31:0*/ __Vdly__curr_pc;

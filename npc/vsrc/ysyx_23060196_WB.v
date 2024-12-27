@@ -5,13 +5,16 @@ module ysyx_23060196_WB #(DATA_WIDTH = 32, REG_ADDR_WIDTH = 5) (
     input [DATA_WIDTH - 1:0] alu_result,
     input [DATA_WIDTH - 1:0] pc,
     input [DATA_WIDTH - 1:0] memrdata,
+    input [DATA_WIDTH-1:0] mepc,
+	input [DATA_WIDTH-1:0] mtvec,
+    input [1:0] pc_jmp,
     input [REG_ADDR_WIDTH - 1:0] rd_input,
     
     output [REG_ADDR_WIDTH - 1:0] rd_output,
     output [DATA_WIDTH - 1:0] wb_data,
 
     output reg pc_need_update,
-
+    output [DATA_WIDTH-1:0] update_pcdata,
     input reg lsu_to_wb_vaild,
     output reg wb_to_lsu_ready
 );
@@ -68,6 +71,10 @@ always @(posedge clk) begin
                 rd_output_reg <= rd_input;
                 wb_to_lsu_ready <= 1'b0;
                 pc_need_update <= 1'b1;
+                // 在这里计算出pc的更新值
+                update_pcdata <= (pc_jmp == 2'b0) ? pc + 4 :
+                    (pc_jmp == 2'b1) ? alu_result :
+                    (pc_jmp == 2'b10) ? mepc : mtvec;
             end
             default: begin
 				wb_to_lsu_ready <= 1'b1;

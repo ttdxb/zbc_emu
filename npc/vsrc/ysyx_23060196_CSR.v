@@ -3,31 +3,17 @@ import "DPI-C" function void update_csr(input int index, input int data);
 module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
     input clk,
     input rst,
-    // 下面两个被csr_need_data取代了
-    input [DATA_WIDTH * 2 - 1:0] csr_need_data,
-    //input [DATA_WIDTH-1:0] regdata1,
-    //input [DATA_WIDTH-1:0] pc,
+    input [DATA_WIDTH-1:0] regdata1,
+    input [DATA_WIDTH-1:0] pc,
 
-    input mstatus_wen,
-    input mcause_wen,
-    input mepc_wen,
-    input mtvec_wen,
-
-	input [1:0] mstatus_data_sel,
-	input [1:0] mcause_data_sel,
-	input [1:0] mepc_data_sel,
-	input [1:0] mtvec_data_sel,
-
-    // 把下面的四个输出打包送给exu
-    output reg [DATA_WIDTH * 4 - 1:0] csr_rdata,
-    // output [DATA_WIDTH-1:0] mstatus_rdata,
-    // output [DATA_WIDTH-1:0] mcause_rdata,
-    // output [DATA_WIDTH-1:0] mepc_rdata,
-    // output [DATA_WIDTH-1:0] mtvec_rdata,
-    input reg exu_to_csr_ready,
-    output reg csr_to_exu_vaild,
-    input reg idu_to_csr_vaild,
-    output reg csr_to_idu_ready
+    input wen,
+    input [11:0] csr_addr,
+    input wdata_sel,
+    input ecall,
+    input mret,
+    output [DATA_WIDTH-1:0] rdata,
+    output [DATA_WIDTH-1:0] mepc_rdata,
+    output [DATA_WIDTH-1:0] mtvec_rdata
 );
 
 reg [DATA_WIDTH-1:0] mstatus;
@@ -35,116 +21,45 @@ reg [DATA_WIDTH-1:0] mcause;
 reg [DATA_WIDTH-1:0] mepc;
 reg [DATA_WIDTH-1:0] mtvec;
 
-localparam IDLE    = 1'b0;
-localparam WAITING = 1'b1;
-
-reg current_state, next_state;
-
-// 更新状态寄存器
+// 常规更新csr寄存器（只包括csrr和csrw）
 always @(posedge clk) begin
     if (rst) begin
-        current_state <= IDLE;
-    end else begin
-        current_state <= next_state;
-    end
-end
-
-// 计算下一个状态
-always @(*) begin
-    case (current_state)
-        IDLE: begin
-            if (idu_to_csr_vaild)
-                next_state = WAITING;
-        end
-        WAITING: begin
-            if (exu_to_csr_ready)
-                next_state = IDLE;
-        end
-        default: begin
-            next_state = IDLE;
-        end
-    endcase
-end
-
-// 输出
-always @(posedge clk) begin
-    if (rst) begin
-    	csr_to_exu_vaild <= 1'b0;
-        csr_to_idu_ready <= 1'b1;
         mstatus <= 32'h1800;
+        mcause <= 32'h0;
+        mepc <= 32'h0;
+        mtvec <= 32'h0;
     end else begin
-        case (current_state)
-            IDLE: begin
-				csr_to_exu_vaild <= 1'b0;
-                csr_to_idu_ready <= 1'b1;
-            end
-            WAITING: begin
-                csr_to_exu_vaild <= 1'b1;
-                csr_to_idu_ready <= 1'b0;
-                mstatus <= (mstatus_wen) ? (mstatus_data_sel == 2'b0) ? regdata1 | mstatus :
-                    (mstatus_data_sel == 2'b1) ? regdata1 :
-                    (mstatus_data_sel == 2'b10) ? 32'h11 : pc : mstatus;
-                mcause <= (mcause_wen) ? (mcause_data_sel == 2'b0) ? regdata1 | mcause :
-                    (mcause_data_sel == 2'b1) ? regdata1 :
-                    (mcause_data_sel == 2'b10) ? 32'h11 : pc : mcause;
-                mepc <= (mepc_wen) ? (mepc_data_sel == 2'b0) ? regdata1 | mepc :
-                    (mepc_data_sel == 2'b1) ? regdata1 :
-                    (mepc_data_sel == 2'b10) ? 32'h11 : pc : mepc;
-                mtvec <= (mtvec_wen) ? (mtvec_data_sel == 2'b0) ? regdata1 | mtvec :
-                    (mtvec_data_sel == 2'b1) ? regdata1 :
-                    (mtvec_data_sel == 2'b10) ? 32'h11 : pc : mtvec;
-                csr_rdata <= {mstatus_rdata, mcause_rdata, mepc_rdata, mtvec_rdata};
-            end
-            default: begin
-				csr_to_exu_vaild <= 1'b1;
-            end
-        endcase
+        if (wen) begin
+            case (csr_addr)
+                12'h300: mstatus <= (wdata_sel) ? regdata1 : regdata1 | mstatus;
+                12'h342: mcause <= (wdata_sel) ? regdata1 : regdata1 | mcause;
+                12'h341: mepc <= (wdata_sel) ? regdata1 : regdata1 | mepc;
+                12'h305: mtvec <= (wdata_sel) ? regdata1 : regdata1 | mtvec;
+                default: begin
+                    mstatus <= mstatus;
+                    mcause <= mcause;
+                    mepc <= mepc;
+                    mtvec <= mtvec;
+                end
+            endcase
+        end
     end
 end
 
-// 解包csr_need_data
-wire [DATA_WIDTH-1:0] regdata1;
-wire [DATA_WIDTH-1:0] pc;
-assign {pc, regdata1} = csr_need_data;
+// ecall
+always @(posedge clk) begin
+    if (ecall) begin
+        mcause <= 32'h11;
+        mepc <= pc;
+    end
+end
 
-// 需要实现ecall、mreat、csrrw、csrrs
-
-wire [DATA_WIDTH-1:0] mstatus_rdata;
-wire [DATA_WIDTH-1:0] mcause_rdata;
-wire [DATA_WIDTH-1:0] mepc_rdata;
-wire [DATA_WIDTH-1:0] mtvec_rdata;
-
-// // 下面是data生成的部分
-// wire [DATA_WIDTH-1:0] mstatus_wdata = (mstatus_data_sel == 2'b0) ? regdata1 | mstatus :
-//     (mstatus_data_sel == 2'b1) ? regdata1 :
-//     (mstatus_data_sel == 2'b10) ? 32'h11 : pc;
-
-// wire [DATA_WIDTH-1:0] mcause_wdata = (mcause_data_sel == 2'b0) ? regdata1 | mcause :
-//     (mcause_data_sel == 2'b1) ? regdata1 :
-//     (mcause_data_sel == 2'b10) ? 32'h11 : pc;
-
-// wire [DATA_WIDTH-1:0] mepc_wdata = (mepc_data_sel == 2'b0) ? regdata1 | mepc :
-//     (mepc_data_sel == 2'b1) ? regdata1 :
-//     (mepc_data_sel == 2'b10) ? 32'h11 : pc;
-
-// wire [DATA_WIDTH-1:0] mtvec_wdata = (mtvec_data_sel == 2'b0) ? regdata1 | mtvec :
-//     (mtvec_data_sel == 2'b1) ? regdata1 :
-//     (mtvec_data_sel == 2'b10) ? 32'h11 : pc;
-
-// 首先是写csr寄存器的部分，这一部分应该和普通寄存器差不多
-// always @(posedge clk) begin
-//     if (rst) mstatus <= 32'h1800;
-//     if (mstatus_wen) mstatus <= mstatus_wdata;
-//     if (mcause_wen) mcause <= mcause_wdata;
-//     if (mepc_wen) mepc <= mepc_wdata;
-//     if (mtvec_wen) mtvec <= mtvec_wdata;
-// end
-
-// 然后是读csr寄存器的部分，应该也和普通寄存器差不多
-assign mstatus_rdata = mstatus;
-assign mcause_rdata = mcause;
-assign mepc_rdata = mepc;
-assign mtvec_rdata = mtvec;
+// 读csr
+// 注意，csr是不存在读指令的，只能通过csrr指令读取，csrr本质上是写
+assign rdata = (csr_addr == 12'h300) ? mstatus :
+              (csr_addr == 12'h342) ? mcause :
+              (csr_addr == 12'h341) ? mepc :
+              (csr_addr == 12'h305) ? mtvec : 32'h0;
 
 // dpi-c
 always @(posedge clk) begin

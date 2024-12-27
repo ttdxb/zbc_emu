@@ -278,13 +278,13 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCTop_
                                                & (0U 
                                                   == 
                                                   (0x7000U 
-                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                   & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                ? 0U
                                                : (((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__load) 
                                                    & (0x1000U 
                                                       == 
                                                       (0x7000U 
-                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                    ? 1U
                                                    : 2U)))
                                              ? (((- (IData)(
@@ -300,14 +300,14 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCTop_
                                                    & (0U 
                                                       == 
                                                       (0x7000U 
-                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                       & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                    ? 0U
                                                    : 
                                                   (((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__load) 
                                                     & (0x1000U 
                                                        == 
                                                        (0x7000U 
-                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                     ? 1U
                                                     : 2U)))
                                                  ? 
@@ -325,14 +325,14 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_LSU___nba_sequent__TOP__ysyxSoCTop_
                                                     & (0U 
                                                        == 
                                                        (0x7000U 
-                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                        & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                     ? 0U
                                                     : 
                                                    (((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__load) 
                                                      & (0x1000U 
                                                         == 
                                                         (0x7000U 
-                                                         & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__out_rdata)))
+                                                         & vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__inst_reg)))
                                                      ? 1U
                                                      : 2U)))
                                                   ? vlSelf->__PVT__read_loaded

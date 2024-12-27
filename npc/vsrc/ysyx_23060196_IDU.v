@@ -3,11 +3,6 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	input rst,
 	input [32-1:0] inst,
 
-	// 这里引入了pc和rdata1，待会会将这两个打包传入csr
-	input [DATA_WIDTH-1:0] pc,
-	input [DATA_WIDTH-1:0] rdata1,
-	output reg [DATA_WIDTH * 2 - 1:0] csr_need_data,
-
 	// 要将rd也打包进下面的控制信号
 	// 因为rd也需要ready-vaild握手才能被传入
 	// 现在rd不需要了，rd不传给exu了，直接传给wb，写回只会发生在适当的时候
@@ -16,50 +11,31 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output [REG_ADDR_WIDTH-1:0] rs2,
 
 	// 下面的数据会被打包成一个总线信号传递给EXU
-	output reg [80:0] exu_ctrl,
-	// output [DATA_WIDTH-1:0] imm,
-	// output [1:0] Asel,
-	// output [2:0] Bsel,
+	output reg [47:0] exu_ctrl,
 	output [1:0] MemRW,
 	output [1:0] WBSel,
-	// output [1:0] PCSel,
-	// output [4:0] ALUSel,
 	output [1:0] Memload_Extend,
 	output [DATA_WIDTH-1:0] MemMask,
-	// output [2:0] CMPSel,
-	// output ebreak,
-	// output inst_b,
 	output [1:0] load_signextern,
-
-	// 下面的数据会被打包成一个总线信号传递给CSR
-	//output reg [11:0] csr_ctrl,
-	output mstatus_wen,
-	output mcause_wen,
-	output mepc_wen,
-	output mtvec_wen,
-	output [1:0] mstatus_data_sel,
-	output [1:0] mcause_data_sel,
-	output [1:0] mepc_data_sel,
-	output [1:0] mtvec_data_sel,
-
 	output regwen,
 
+	output csr_wen,
+	output [11:0] csr_addr,
+	output csr_wdata,
+	
 	input reg ifu_to_idu_valid,
 	output reg idu_to_ifu_ready,
-	input reg csr_to_idu_ready,
-	output reg idu_to_csr_vaild
-	//output wreg_zero
+	// input reg csr_to_idu_ready,
+	// output reg idu_to_csr_vaild
+	input reg exu_to_idu_ready,
+	output reg idu_to_exu_vaild
 );
 
-localparam IDLE    = 1'b0;
-localparam WAITING = 1'b1;
-
-reg current_state, next_state;
 reg [ADDR_WIDTH-1:0] inst_reg;
 
 wire [DATA_WIDTH-1:0] imm;
 wire [1:0] Asel;
-wire [2:0] Bsel;
+wire [1:0] Bsel;
 // wire [1:0] MemRW;
 // wire [1:0] WBSel;
 wire [1:0] PCSel;
@@ -81,66 +57,38 @@ wire inst_b;
 // wire [1:0] mepc_data_sel;
 // wire [1:0] mtvec_data_sel;
 
-// 更新状态寄存器
-always @(posedge clk) begin
-    if (rst) begin
-        current_state <= IDLE;
+// 握手
+localparam IDLE    = 1'b0;
+localparam WAITING = 1'b1;
+reg state;
+always @(posedge clk ) begin
+	if (rst) begin
+		state <= IDLE;
 		exu_ctrl <= 0;
-		//csr_ctrl <= 0;
-    end else begin
-        current_state <= next_state;
-    end
+		idu_to_ifu_ready <= 1'b1;
+		idu_to_exu_vaild <= 0;
+	end else begin
+		case (state)
+			IDLE: begin
+				if (ifu_to_idu_valid) begin
+					inst_reg <= inst;
+					idu_to_ifu_ready <= 0;
+					idu_to_exu_vaild <= 1;
+					state <= WAITING;
+				end
+			end
+			WAITING: begin
+				if (exu_to_idu_ready) begin
+					idu_to_exu_vaild <= 0;
+					idu_to_ifu_ready <= 1;
+					exu_ctrl <= {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
+					state <= IDLE;
+				end
+			end
+			default: state <= IDLE;
+		endcase
+	end
 end
-
-// 计算下一个状态
-always @(*) begin
-    case (current_state)
-        IDLE: begin
-            if (ifu_to_idu_valid)
-                next_state = WAITING;
-            else
-                next_state = IDLE;
-        end
-        WAITING: begin
-            if(csr_to_idu_ready)
-                next_state = IDLE;
-            else
-                next_state = WAITING;
-        end
-        default: begin
-            next_state = IDLE;
-        end
-    endcase
-end
-
-// 输出
-always @(posedge clk) begin
-    if (rst) begin
-        idu_to_ifu_ready <= 1'b1;
-		idu_to_csr_vaild <= 0;
-    end else begin
-        case (current_state)
-            IDLE: begin
-				idu_to_ifu_ready <= 1'b1;
-				idu_to_csr_vaild <= 1'b0;
-                //inst <= 0;
-            end
-            WAITING: begin
-				idu_to_csr_vaild <= 1'b1;
-				idu_to_ifu_ready <= 1'b0;
-                //inst_reg <= inst;
-				//csr_ctrl <= {mstatus_wen, mcause_wen, mepc_wen, mtvec_wen, mstatus_data_sel, mcause_data_sel, mepc_data_sel, mtvec_data_sel};
-				exu_ctrl <= {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b, rdata1};
-				csr_need_data <= {pc, rdata1};
-            end
-            default: begin
-                idu_to_csr_vaild <= 1'b1;
-            end
-        endcase
-    end
-end
-// assign exu_ctrl = {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
-assign inst_reg = inst;
 
 wire [6:0] opcode = inst_reg[6:0];
 wire [2:0] funct3 = inst_reg[14:12];
@@ -280,23 +228,17 @@ wire mcause = 	inst_reg[31:20] == 12'h342;
 wire mepc =		inst_reg[31:20] == 12'h341;
 wire mtvec = 	inst_reg[31:20] == 12'h305;
 
-// 各个csr寄存器写使能信号生成
-assign mstatus_wen =	csrw & mstatus;
-assign mcause_wen = 	(csrw & mcause) | ecall;
-assign mepc_wen = 		(csrw & mepc) | ecall;
-assign mtvec_wen = 		csrw & mtvec;
-
-// 每个csr寄存器的data_sel信号生成
-// 0:t和rs1相或
-// 1:单纯的rs1
-// 10:11h（暂时只有ecall会产生异常，所以异常号直接固定在11h即可）
-// 11:当前pc
-assign mstatus_data_sel = (csrw & func3_010) ? 2'b0 : 2'b1;
-assign mcause_data_sel = (csrw & func3_010) ? 2'b0 :
-	(csrw & func3_001) ? 2'b1 : 2'b10;
-assign mepc_data_sel = (csrw & func3_010) ? 2'b0 :
-	(csrw & func3_001) ? 2'b1 : 2'b11;
-assign mtvec_data_sel = (csrw & func3_010) ? 2'b0 : 2'b1;
+// csr写使能生成
+assign csr_wen = csrw;
+// csr地址生成
+assign csr_addr = inst_reg[31:20];
+// csr写数据生成,1表示csrw，0表示csrr
+assign csr_wdata = func3_001 ? 1 : 0;
+// always @* begin
+// 	if (csr) begin
+// 		csr_wdata = func3_001 ? 1 : 0;
+// 	end
+// end
 
 // regwen信号生成，只有s和b时0，其他全为1
 //assign regwen = inst_type_r | (inst_type_i & ~csrw) | inst_type_u | inst_type_j;
@@ -310,8 +252,8 @@ assign regwen = inst_type_r | (inst_type_i & ~(csr & ~csrw)) | inst_type_u | ins
 // mepc:100
 // mtvec:101
 //assign Bsel = inst_type_b | inst_type_i | inst_type_u | inst_type_j | inst_type_s;
-assign Bsel = (inst_type_b | (inst_type_i & ~csr) | inst_type_u | inst_type_j | inst_type_s) ? 3'b1 :
-	mstatus ? 3'b10 : mcause ? 3'b11 : mepc ? 3'b100: mtvec ? 3'b101 : 3'b0;
+assign Bsel = (inst_type_b | (inst_type_i & ~csr) | inst_type_u | inst_type_j | inst_type_s) ? 2'b1 :
+	mstatus ? 2'b10 : 2'b0;
 
 // Asel信号生成，ujb为1，其他为0，需要alu第一个数恒为0的时候，asel为10
 assign Asel = (inst_type_u | inst_type_b | inst_type_j) ? 2'b1 : csrw ? 2'b10 : 2'b0;

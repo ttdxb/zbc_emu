@@ -15,30 +15,20 @@ class VysyxSoCTop_ysyx_23060196_CSR final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     VL_IN8(__PVT__rst,0,0);
-    VL_IN8(__PVT__mstatus_wen,0,0);
-    VL_IN8(__PVT__mcause_wen,0,0);
-    VL_IN8(__PVT__mepc_wen,0,0);
-    VL_IN8(__PVT__mtvec_wen,0,0);
-    VL_IN8(__PVT__mstatus_data_sel,1,0);
-    VL_IN8(__PVT__mcause_data_sel,1,0);
-    VL_IN8(__PVT__mepc_data_sel,1,0);
-    VL_IN8(__PVT__mtvec_data_sel,1,0);
-    VL_IN8(__PVT__exu_to_csr_ready,0,0);
-    VL_OUT8(__PVT__csr_to_exu_vaild,0,0);
-    VL_IN8(__PVT__idu_to_csr_vaild,0,0);
-    VL_OUT8(__PVT__csr_to_idu_ready,0,0);
-    CData/*0:0*/ __PVT__current_state;
-    CData/*0:0*/ __PVT__next_state;
-    VL_OUTW(__PVT__csr_rdata,127,0,4);
+    VL_IN8(__PVT__wen,0,0);
+    VL_IN8(__PVT__wdata_sel,0,0);
+    VL_IN8(__PVT__ecall,0,0);
+    VL_IN8(__PVT__mret,0,0);
+    VL_IN16(__PVT__csr_addr,11,0);
+    VL_IN(__PVT__regdata1,31,0);
+    VL_IN(__PVT__pc,31,0);
+    VL_OUT(__PVT__rdata,31,0);
+    VL_OUT(__PVT__mepc_rdata,31,0);
+    VL_OUT(__PVT__mtvec_rdata,31,0);
     IData/*31:0*/ __PVT__mstatus;
     IData/*31:0*/ __PVT__mcause;
     IData/*31:0*/ __PVT__mepc;
     IData/*31:0*/ __PVT__mtvec;
-    IData/*31:0*/ __Vdly__mstatus;
-    IData/*31:0*/ __Vdly__mcause;
-    IData/*31:0*/ __Vdly__mepc;
-    IData/*31:0*/ __Vdly__mtvec;
-    VL_IN64(__PVT__csr_need_data,63,0);
 
     // INTERNAL VARIABLES
     VysyxSoCTop__Syms* const vlSymsp;
