@@ -160,6 +160,7 @@ always @(posedge clk) begin
                 if (io_master_rvalid) begin
                     out_rdata <= io_master_rdata;
                     if (io_master_rlast) begin
+                        io_master_araddr <= 0;
                         ifu_to_idu_valid <= 1;
                     end
                 end

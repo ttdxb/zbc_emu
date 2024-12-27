@@ -13,10 +13,10 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
-#include "VysyxSoCFull.h"
+#include "VysyxSoCTop.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
-#include "VysyxSoCFull__Dpi.h"
+#include "VysyxSoCTop__Dpi.h"
 
 #include <common.h>
 #include <sim.h>

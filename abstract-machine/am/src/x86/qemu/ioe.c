@@ -167,7 +167,8 @@ struct pixel {
 } __attribute__ ((packed));
 
 static struct pixel *fb;
-static uint8_t vmem[VMEM_SIZE], vbuf[VMEM_SIZE], *vbuf_head;
+static uint8_t vmem[VMEM_SIZE];
+static uint8_t vbuf[VMEM_SIZE], *vbuf_head ;
 
 static struct gpu_canvas display;
 static inline void *to_host(gpuptr_t ptr) { return ptr == AM_GPU_NULL ? NULL : vmem + ptr; }

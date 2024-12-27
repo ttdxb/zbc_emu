@@ -47,6 +47,7 @@ SECTIONS
         *(.data.*)
         PROVIDE(_data_end = .);                    /* 数据段结束地址 */
     } > SDRAM AT> FLASH          /* 数据段加载到SRAM，初始值存储在MROM */
+    _ma_data_start = LOADADDR(.data);
 
     /* 定义未初始化数据段 */
     .bss :

@@ -1,0 +1,45 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design internal header
+// See VysyxSoCTop.h for the primary calling header
+
+#ifndef VERILATED_VYSYXSOCTOP_PSRAM_QPI_H_
+#define VERILATED_VYSYXSOCTOP_PSRAM_QPI_H_  // guard
+
+#include "verilated.h"
+
+class VysyxSoCTop__Syms;
+
+class VysyxSoCTop_PSRAM_QPI final : public VerilatedModule {
+  public:
+
+    // DESIGN SPECIFIC STATE
+    VL_IN8(__PVT__clk,0,0);
+    VL_IN8(__PVT__rst_n,0,0);
+    VL_IN8(__PVT__size,2,0);
+    VL_IN8(__PVT__is_send,0,0);
+    VL_OUT8(__PVT__done,0,0);
+    VL_OUT8(__PVT__sck,0,0);
+    VL_OUT8(__PVT__ce_n,0,0);
+    VL_IN8(__PVT__din,3,0);
+    VL_OUT8(__PVT__dout,3,0);
+    VL_OUT8(__PVT__douten,0,0);
+    CData/*0:0*/ __PVT__state;
+    CData/*0:0*/ __PVT__nstate;
+    CData/*7:0*/ __PVT__counter;
+    VL_IN(__PVT__addr,23,0);
+    VL_IN(__PVT__line,31,0);
+
+    // INTERNAL VARIABLES
+    VysyxSoCTop__Syms* const vlSymsp;
+
+    // CONSTRUCTORS
+    VysyxSoCTop_PSRAM_QPI(VysyxSoCTop__Syms* symsp, const char* v__name);
+    ~VysyxSoCTop_PSRAM_QPI();
+    VL_UNCOPYABLE(VysyxSoCTop_PSRAM_QPI);
+
+    // INTERNAL METHODS
+    void __Vconfigure(bool first);
+} VL_ATTR_ALIGNED(VL_CACHE_LINE_BYTES);
+
+
+#endif  // guard

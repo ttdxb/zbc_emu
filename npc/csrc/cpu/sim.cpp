@@ -1,8 +1,9 @@
-#include "VysyxSoCFull.h"
+#include "VysyxSoCTop.h"
 #include "sim.h"
 #include "verilated.h"
-#include "verilated_vcd_c.h"
-#include "VysyxSoCFull__Dpi.h"
+#include "verilated_fst_c.h"
+#include "VysyxSoCTop__Dpi.h"
+#include <nvboard.h>
 #include "stdint.h"
 #include "string.h"
 #include "stdio.h"
@@ -15,12 +16,20 @@
 #include "def.h"
 
 #define wave_on 0
+#define nvboard_up 1
 
 word_t flash_read(paddr_t addr, int len);
 extern "C" void flash_read(int32_t addr, int32_t *data) { *data = flash_read(addr,4);}
 extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = memread(addr); }
+
+word_t vmem_read(paddr_t addr, int len);
+void vmem_write(paddr_t addr, int len, word_t data);
+extern "C" void dpic_vmem_read(int32_t addr, int32_t *data) { *data = vmem_read(addr,4);}
+extern "C" void dpic_vmem_write(int32_t addr, int32_t data) { vmem_write(addr, 4, data);}
+
 word_t psram_read(paddr_t addr, int len);
 void psram_write(paddr_t addr, int len, word_t data);
+
 extern "C" void dpic_psram_read(int32_t addr, int32_t *data) 
 { 
 	uint32_t retdata = psram_read(addr,4);
@@ -45,7 +54,7 @@ extern "C" void dpic_psram_write(int addr, int data, int wstrb)
 
 uint32_t sdram_get_addr(int ba, int row, int line)
 {
-	return (row << 11) | (ba << 9) | (line);
+	return (row << 11) | (ba << 9) | (line); 
 }
 
 extern "C" void dpic_sdram_read(int ba, int row, int line, int *data)
@@ -71,9 +80,9 @@ extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb)
 	// sdram_write(addr, 2, data);
 }
 
-VerilatedVcdC* tfp = new VerilatedVcdC;
+VerilatedFstC* tfp = new VerilatedFstC;
 VerilatedContext* contextp = new VerilatedContext;
-VysyxSoCFull* top = new VysyxSoCFull{contextp};
+VysyxSoCTop* top = new VysyxSoCTop{contextp};
 
 void vaddr_write(vaddr_t addr, int len, word_t data);
 word_t vaddr_read(vaddr_t addr, int len);
@@ -214,11 +223,11 @@ void evaldump()
 	}
 }
 
-void clkupdate(VysyxSoCFull* top)
+void clkupdate(VysyxSoCTop* top)
 {
 	top->clock = !(top->clock);
 }
-
+void nvboard_bind_all_pins(VysyxSoCTop* top);
 void init_sim(char** argv)
 {
 	contextp->commandArgs(1, argv);
@@ -243,6 +252,10 @@ void init_sim(char** argv)
 	// evaldump(top, tfp);
 	// clkupdate(top);
 	// evaldump(top, tfp);
+	// init nvboard
+	nvboard_bind_all_pins(top);
+	nvboard_init();
+	
 }
 // extern "C" {
 	void sim_once()
@@ -252,13 +265,21 @@ void init_sim(char** argv)
 		// top->inst = pmem_read(top->pc, 4);
 
 		// evaldump(top, tfp);
-
-		clkupdate(top);
-		evaldump();
-
-		clkupdate(top);
-		evaldump();
-
+		if (nvboard_up)
+		{
+			clkupdate(top);
+			evaldump();
+			// nvboard_update();
+			clkupdate(top);
+			evaldump();
+			nvboard_update();
+		}else
+		{
+			clkupdate(top);
+			evaldump();
+			clkupdate(top);
+			evaldump();
+		}
 	}
 
 	void sim_close()

@@ -17,6 +17,7 @@
 #define CONFIG_FLASHMSIZE 0xfffffff
 #define CONFIG_PSRAMMSIZE 0x1fffffff
 #define CONFIG_SDRAMMSIZE 0x3ffffff
+#define CONFIG_VMEMMSIZE 0x12c000
 #define CONFIG_CC_O2 1
 #define CONFIG_DEVICE 0
 #define CONFIG_HAS_KEYBOARD 1

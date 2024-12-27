@@ -8,10 +8,11 @@ void boot_loader()
 {
   extern int _data_start;
   extern int _bss_end;
-  extern int _boot_end;
+  // extern int _boot_end;
   extern int _main_start;
   extern int _main_end;
   extern int _ma_main_start;
+  extern int _ma_data_start;
   // asm volatile("mv a0, %0" : : "r"(&_data_start));
   // asm volatile("mv a1, %0" : : "r"(&_bss_end));
   // asm volatile("mv a2, %0" : : "r"((uint32_t)&_bss_end - (uint32_t)&_data_start));
@@ -21,7 +22,7 @@ void boot_loader()
   // 注意，bss和data段初始是没有对齐的，这样就可以保证data和bss一定就紧跟在boot后面
   // 最后长度自然就是_bss_end - _data_start
   for (int i = 0; i < (((uint32_t)&_bss_end - (uint32_t)&_data_start) / 4); i++) {
-    *((uint32_t*)(&_data_start) + i) = *((uint32_t*)(&_boot_end) + i);
+    *((uint32_t*)(&_data_start) + i) = *((uint32_t*)(&_ma_data_start) + i);
   }
   // 加载main函数
   // main段的加载迎来大更新，现在使用了LOADADDR函数来精确地获取到main函数的ma地址

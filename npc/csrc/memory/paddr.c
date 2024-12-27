@@ -29,6 +29,7 @@ static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 uint8_t flash[CONFIG_FLASHMSIZE] PG_ALIGN = {};
 static uint8_t psram[CONFIG_PSRAMMSIZE] PG_ALIGN = {};
 static uint8_t sdram1[CONFIG_SDRAMMSIZE] PG_ALIGN = {};
+static uint8_t vmem[CONFIG_VMEMMSIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
@@ -42,6 +43,8 @@ uint8_t* psram_guest_to_host_test(paddr_t paddr) { return psram + paddr - CONFIG
 uint8_t* psram_guest_to_host(paddr_t paddr) { return psram + paddr; }
 
 uint8_t* sdram_guest_to_host(paddr_t paddr) { return sdram1 + paddr; }
+
+uint8_t* vmem_guest_to_host(paddr_t paddr) { return vmem + paddr; }
 
 word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -79,6 +82,15 @@ void sdram_write(paddr_t addr, int len, word_t data) {
   host_write(sdram_guest_to_host(addr), len, data);
 }
 
+word_t vmem_read(paddr_t addr, int len) {
+  word_t ret = host_read(vmem_guest_to_host(addr), len);
+  return ret;
+}
+
+void vmem_write(paddr_t addr, int len, word_t data) {
+  host_write(vmem_guest_to_host(addr), len, data);
+}
+
 static void out_of_bound(paddr_t addr) {
   panic("address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
@@ -113,6 +125,7 @@ word_t paddr_read(paddr_t addr, int len) {
   if (likely(in_flash(addr))) return flash_read(addr, len);
   //IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   
+  sim_once();
   sim_close();
   out_of_bound(addr);
   //printf("mem read error!!!\n");
