@@ -46,7 +46,7 @@ void init_isa() {
   memset(sram_guest_to_host(CONFIG_SRAMBASE), 0, 0x2000);
 
   /* Load built-in image. */
-  memcpy(mrom_guest_to_host(RESET_VECTOR), img, sizeof(img));
+  memcpy(flash_guest_to_host(RESET_VECTOR), img, sizeof(img));
 
   /* Initialize this virtual computer system. */
   restart();

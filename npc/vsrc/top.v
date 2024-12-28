@@ -128,6 +128,7 @@ wire ecall;
 wire mret;
 wire [DATA_WIDTH-1:0] mepc_rdata;
 wire [DATA_WIDTH-1:0] mtvec_rdata;
+wire [DATA_WIDTH-1:0] wb_out_pc;
 
 wire pc_need_update;
 wire [DATA_WIDTH-1:0] update_pcdata;
@@ -361,6 +362,7 @@ ysyx_23060196_IDU idu(
     .csr_wen(csr_wen),
     .csr_addr(csr_addr),
     .csr_wdata(csr_wdata_sel),
+    .ecall(ecall),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
 	.idu_to_exu_vaild(idu_to_exu_vaild),
@@ -411,13 +413,12 @@ ysyx_23060196_CSR modcsr(
 	.clk(clock),
 	.rst(reset),
 	.regdata1(rdata1),
-	.pc(pc),
+	.pc(wb_out_pc),
 	.rdata(csr_rdata),
     .wen(csr_wen),
     .csr_addr(csr_addr),
     .wdata_sel(csr_wdata_sel),
     .ecall(ecall),
-    .mret(mret),
     .mepc_rdata(mepc_rdata),
     .mtvec_rdata(mtvec_rdata)
     // .mstatus_rdata(mstatus_rdata),
@@ -490,6 +491,7 @@ ysyx_23060196_WB wb_module(
     .mepc(mepc_rdata),
     .mtvec(mtvec_rdata),
     .pc_jmp(pc_jmp),
+    .pc_out(wb_out_pc),
     .update_pcdata(update_pcdata),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_vaild(lsu_to_wb_vaild)

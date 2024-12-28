@@ -30,6 +30,7 @@ class VysyxSoCTop_ysyx_23060196_WB final : public VerilatedModule {
     VL_IN(__PVT__memrdata,31,0);
     VL_IN(__PVT__mepc,31,0);
     VL_IN(__PVT__mtvec,31,0);
+    VL_OUT(__PVT__pc_out,31,0);
     VL_OUT(__PVT__wb_data,31,0);
     VL_OUT(__PVT__update_pcdata,31,0);
     IData/*31:0*/ __PVT__wb_data_reg;

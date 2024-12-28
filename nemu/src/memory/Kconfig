@@ -25,6 +25,22 @@ config SRAMSIZE
   hex "SRAM size"
   default 0x2000
 
+config SDRAMBASE
+  hex "SDRAM base address"
+  default 0xa0000000
+
+config SDRAMSIZE
+  hex "SDRAM size"
+  default 0x2000000
+
+config FLASHBASE
+  hex "FLASH base address"
+  default 0x30000000
+
+config FLASHSIZE
+  hex "FLASH size"
+  default 0x2ffffff
+
 config PC_RESET_OFFSET
   hex "Offset of reset vector from the base of memory"
   default 0x100000 if ISA_x86

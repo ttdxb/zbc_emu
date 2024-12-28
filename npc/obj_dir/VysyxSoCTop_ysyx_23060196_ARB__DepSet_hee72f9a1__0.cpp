@@ -66,12 +66,6 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_ARB___nba_comb__TOP__ysyxSoCTop__du
     vlSelf->__PVT__s_bready = 0U;
     vlSelf->__PVT__s_wstrb = 0U;
     vlSelf->__PVT__s_wvalid = 0U;
-    vlSelf->__PVT__s_awburst = 0U;
-    vlSelf->__PVT__s_awlen = 0U;
-    vlSelf->__PVT__s_awid = 0U;
-    vlSelf->__PVT__s_awvalid = 0U;
-    vlSelf->__PVT__s_awsize = 0U;
-    vlSelf->__PVT__s_awaddr = 0U;
     vlSelf->__PVT__s_rready = 0U;
     if ((0U != (IData)(vlSelf->__PVT__ar_state))) {
         if ((1U == (IData)(vlSelf->__PVT__ar_state))) {
@@ -154,6 +148,12 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_ARB___nba_comb__TOP__ysyxSoCTop__du
         }
     }
     vlSelf->__PVT__m1_awready = 0U;
+    vlSelf->__PVT__s_awburst = 0U;
+    vlSelf->__PVT__s_awlen = 0U;
+    vlSelf->__PVT__s_awid = 0U;
+    vlSelf->__PVT__s_awvalid = 0U;
+    vlSelf->__PVT__s_awsize = 0U;
+    vlSelf->__PVT__s_awaddr = 0U;
     if ((0U == (IData)(vlSelf->__PVT__aw_state))) {
         if (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__io_master_awvalid) {
             vlSelf->__PVT__m0_awready = vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar.__PVT__awready;

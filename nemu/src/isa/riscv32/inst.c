@@ -24,43 +24,43 @@
 
 int getnthbit(word_t num, word_t n)
 {
-    Assert(!(n < 0 || n > 31), "index cross");
-    word_t nthBitValue = (num >> n) & 1;
-    return nthBitValue;
+  Assert(!(n < 0 || n > 31), "index cross");
+  word_t nthBitValue = (num >> n) & 1;
+  return nthBitValue;
 }
 
 void clearbit(word_t *num, word_t n)
 {
-    *num = *num & ~(1U << n);
+  *num = *num & ~(1U << n);
 }
 
 void setbit(word_t *num, word_t n)
 {
-    *num = *num | (1U << n);
+  *num = *num | (1U << n);
 }
 
 int getnthbit64(int64_t num, int64_t n)
 {
-    word_t nthBitValue = (num >> n) & 1;
-    return nthBitValue;
+  word_t nthBitValue = (num >> n) & 1;
+  return nthBitValue;
 }
 
 void clearbit64(int64_t *num, int64_t n)
 {
-    *num = *num & ~(1ull << n);
+  *num = *num & ~(1ull << n);
 }
 
 void setbit64(int64_t *num, int64_t n)
 {
-    *num = *num | (1ull << n);
+  *num = *num | (1ull << n);
 }
 
 void changebit(word_t *num, word_t bit, word_t n)
 {
-    if (bit == 0)
-        clearbit(num, n);
-    else
-        setbit(num, n);
+  if (bit == 0)
+    clearbit(num, n);
+  else
+    setbit(num, n);
 }
 
 // 立即数符号拓展
@@ -74,65 +74,70 @@ void changebit(word_t *num, word_t bit, word_t n)
 
 static int64_t immsymbol64(int64_t imm, int64_t n)
 {
-    word_t maxbit = getnthbit64(imm, n);
-    for (int i = 1; i < 64 - n; i++)
-        (maxbit == 0) ? clearbit64(&imm, n + i) : setbit64(&imm, n + i);
-    return imm;
+  word_t maxbit = getnthbit64(imm, n);
+  for (int i = 1; i < 64 - n; i++)
+    (maxbit == 0) ? clearbit64(&imm, n + i) : setbit64(&imm, n + i);
+  return imm;
 }
 
 // 立即数零拓展
 static word_t immzeroex(word_t imm, word_t n)
 {
-    for (int i = 1; i < 32 - n; i++)
-        clearbit(&imm, n + i);
-    return imm;
+  for (int i = 1; i < 32 - n; i++)
+    clearbit(&imm, n + i);
+  return imm;
 }
 
-extern uint32_t findfunnamebyaddr(uint32_t addr, char* funname);
-typedef enum {CALL, RET} elf_type;
-void elf_insert(uint32_t addr, uint32_t aff_addr, char* name, elf_type type);
+extern uint32_t findfunnamebyaddr(uint32_t addr, char *funname);
+typedef enum
+{
+  CALL,
+  RET
+} elf_type;
+void elf_insert(uint32_t addr, uint32_t aff_addr, char *name, elf_type type);
 
 static void jal(int rd, Decode *s, word_t imm)
 {
-    #ifdef CONFIG_FTRACE
-    // 先判断是函数跳转还是goto
-    // 这里假定发生了跨函数域的，一定是函数跳转，反之则一定是goto
-    word_t target_addr = s->pc + imm;
-    char tmp[100];
-    uint32_t target_func = findfunnamebyaddr(target_addr, tmp);
-    if (findfunnamebyaddr(s->pc, tmp) != target_func)
-    {
-        // 跨函数了，说明是函数跳转
-        elf_insert(s->pc, target_func, tmp, CALL);
-    }
-    #endif
-    // jal指令本身要执行的语义
-    R(rd) = s->pc + 4;
-    s->dnpc = s->pc + imm;
+#ifdef CONFIG_FTRACE
+  // 先判断是函数跳转还是goto
+  // 这里假定发生了跨函数域的，一定是函数跳转，反之则一定是goto
+  word_t target_addr = s->pc + imm;
+  char tmp[100];
+  uint32_t target_func = findfunnamebyaddr(target_addr, tmp);
+  if (findfunnamebyaddr(s->pc, tmp) != target_func)
+  {
+    // 跨函数了，说明是函数跳转
+    elf_insert(s->pc, target_func, tmp, CALL);
+  }
+#endif
+  // jal指令本身要执行的语义
+  R(rd) = s->pc + 4;
+  s->dnpc = s->pc + imm;
 }
 
-static void jalr(int rd, Decode* s, word_t src1, word_t imm)
+static void jalr(int rd, Decode *s, word_t src1, word_t imm)
 {
-    #ifdef CONFIG_FTRACE
-    // 按理说goto不会调用jalr，只需要判断是CALL还是RET即可
-    // RET的特点是rd=x0 && src1=x1 && imm=0，符合这个条件的就是RET，反之就是CALL
-    word_t target_addr = src1 + imm;
-    char tmp[100];
-    word_t target_func = findfunnamebyaddr(target_addr, tmp);
-    uint32_t i = s->isa.inst.val;
-    int rs1 = BITS(i, 19, 15);
-    if (rd == 0 && rs1 == 1 && imm == 0)
-    {
-        //三个条件都满足，属于RET 
-       elf_insert(s->pc, target_func, tmp, RET); 
-    }else
-    {
-        elf_insert(s->pc, target_func, tmp, CALL);
-    }
-    #endif
-    //jalr指令本身要执行的语义
-    R(rd) = s->pc + 4;
-    s->dnpc = src1 + imm;
+#ifdef CONFIG_FTRACE
+  // 按理说goto不会调用jalr，只需要判断是CALL还是RET即可
+  // RET的特点是rd=x0 && src1=x1 && imm=0，符合这个条件的就是RET，反之就是CALL
+  word_t target_addr = src1 + imm;
+  char tmp[100];
+  word_t target_func = findfunnamebyaddr(target_addr, tmp);
+  uint32_t i = s->isa.inst.val;
+  int rs1 = BITS(i, 19, 15);
+  if (rd == 0 && rs1 == 1 && imm == 0)
+  {
+    // 三个条件都满足，属于RET
+    elf_insert(s->pc, target_func, tmp, RET);
+  }
+  else
+  {
+    elf_insert(s->pc, target_func, tmp, CALL);
+  }
+#endif
+  // jalr指令本身要执行的语义
+  R(rd) = s->pc + 4;
+  s->dnpc = src1 + imm;
 }
 
 static int get_csrrw_index_for_inst(uint32_t csr)
@@ -140,11 +145,20 @@ static int get_csrrw_index_for_inst(uint32_t csr)
   int i = 0;
   switch (csr)
   {
-    case 0x300: i = 0; break;   // mststus
-    case 0x342: i = 1; break;   // mcause
-    case 0x341: i = 2; break;   // mepc
-    case 0x305: i = 3; break;   // mtvec
-    default:  break;
+  case 0x300:
+    i = 0;
+    break; // mststus
+  case 0x342:
+    i = 1;
+    break; // mcause
+  case 0x341:
+    i = 2;
+    break; // mepc
+  case 0x305:
+    i = 3;
+    break; // mtvec
+  default:
+    break;
   }
   return i;
 }
@@ -208,7 +222,7 @@ static void ecall(Decode *s)
   else
     jmp_addr = (mtvec & 0xFFFFFFFC) + (mtvec & 3) * (mcause & 0x7FFFFFFF);
   s->dnpc = jmp_addr;
-  
+
   // 设置mcause
   // ecall属于环境调用异常，异常号为11h
   cpu.csr[mcause_index] = 0x11;
@@ -304,10 +318,10 @@ static int decode_exec(Decode *s)
   s->dnpc = s->snpc;
 
 #define INSTPAT_INST(s) ((s)->isa.inst.val)
-#define INSTPAT_MATCH(s, name, type, ... /* execute body */)         \
-  {                                                                  \
+#define INSTPAT_MATCH(s, name, type, ... /* execute body */)               \
+  {                                                                        \
     decode_operand(s, &rd, &src1, &src2, &imm, &csr, concat(TYPE_, type)); \
-    __VA_ARGS__;                                                     \
+    __VA_ARGS__;                                                           \
   }
 
   INSTPAT_START();
@@ -317,7 +331,6 @@ static int decode_exec(Decode *s)
   // INSTPAT("??????? ????? ????? 000 ????? 01000 11", sb     , S, Mw(src1 + imm, 1, src2));
 
   // INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
-  
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak, N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
   INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, R, IFDEF(CONFIG_ETRACE, etrace_mret());; s->dnpc = cpu.csr[get_csrrw_index_for_inst(0x341)]);
   INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add, R, R(rd) = src1 + src2);
@@ -329,7 +342,7 @@ static int decode_exec(Decode *s)
   INSTPAT("0000000 ????? ????? 111 ????? 01100 11", and, R, R(rd) = src1 & src2);
   INSTPAT("0000000 ????? ????? 110 ????? 01100 11", or, R, R(rd) = src1 | src2);
   INSTPAT("0100000 ????? ????? 101 ????? 01100 11", sra, R, R(rd) = (((int)src1) >> BITS(src2, 4, 0)));
-  INSTPAT("0000000 ????? ????? 101 ????? 01100 11", srl, R, R(rd) = src1 >> BITS(src2, 4, 0)); 
+  INSTPAT("0000000 ????? ????? 101 ????? 01100 11", srl, R, R(rd) = src1 >> BITS(src2, 4, 0));
   INSTPAT("0000001 ????? ????? 001 ????? 01100 11", mulh, R, R(rd) = (int32_t)((immsymbol64((int64_t)src1, 31) * immsymbol64((int64_t)src2, 31)) >> 32));
   INSTPAT("0000001 ????? ????? 011 ????? 01100 11", mulhu, R, R(rd) = (uint32_t)(((uint64_t)src1 * (uint64_t)src2) >> 32));
   INSTPAT("0000001 ????? ????? 111 ????? 01100 11", remu, R, R(rd) = src1 % src2);
@@ -343,9 +356,22 @@ static int decode_exec(Decode *s)
   INSTPAT("??????? ????? ????? 000 ????? 00000 11", lb, I, R(rd) = SEXT(Mr(src1 + imm, 1), 8));
   INSTPAT("??????? ????? ????? 100 ????? 00000 11", lbu, I, R(rd) = immzeroex(Mr(src1 + imm, 1), 7));
   INSTPAT("??????? ????? ????? 000 ????? 01000 11", sb, S, Mw(src1 + imm, 1, src2));
-  INSTPAT("??????? ????? ????? 000 ????? 00100 11", addi, I, R(rd) = src1 + imm);
-  // INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, R(rd) = s->pc + 4; s->dnpc = s->pc + immsymbol(imm, 20));
-  INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, jal(rd, s, imm));
+  // INSTPAT("??????? ????? ????? 000 ????? 00100 11", addi, I, R(rd) = src1 + imm);
+  
+    uint64_t key, mask, shift;
+    pattern_decode("??????? ????? ????? 000 ????? 00100 11", (sizeof("??????? ????? ????? 000 ????? 00100 11") - 1), &key, &mask, &shift);
+    if ((((uint64_t)((s)->isa.inst.val) >> shift) & mask) == key)
+    {
+      {
+        decode_operand(s, &rd, &src1, &src2, &imm, &csr, TYPE_I);
+        // printf("cpu.gpr[check_reg_idx(rd)]: %x\n",cpu.gpr[check_reg_idx(rd)]);
+        cpu.gpr[check_reg_idx(rd)] = src1 + imm;
+      };
+      goto *(__instpat_end);
+    }
+
+      // INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, R(rd) = s->pc + 4; s->dnpc = s->pc + immsymbol(imm, 20));
+      INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, jal(rd, s, imm));
   // INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I, R(rd) = s->pc + 4; s->dnpc = (immsymbol(imm, 11) + src1));
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I, jalr(rd, s, src1, imm));
   INSTPAT("??????? ????? ????? 010 ????? 01000 11", sw, S, Mw(src1 + imm, 4, src2));
@@ -371,7 +397,7 @@ static int decode_exec(Decode *s)
   INSTPAT("0000000 00000 ????? 000 ????? 11100 11", ecall, I, ecall(s));
   INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw, I, csrrw(csr, rd, src1));
   INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrw, I, csrrr(csr, rd, src1));
-  INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc));
+  INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N, INV(s->pc));
   INSTPAT_END();
   // __instpat_end_: ; }
 

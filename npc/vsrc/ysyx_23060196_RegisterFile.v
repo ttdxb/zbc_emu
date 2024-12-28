@@ -21,7 +21,7 @@ end
 
 // dpi-c
 always @(posedge clk) begin
-  for (int i = 0; i < 32; i++) begin
+  for (int i = 1; i < 32; i++) begin
     update_reg(i, rf[i]);
   end
 end

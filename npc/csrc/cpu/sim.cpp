@@ -184,7 +184,7 @@ extern "C"{
 void device_skip_difftest(int addr)
 {
 	if ((addr >= 0x10000000 && addr <= 0x10000fff) ||
-		(addr >= 0xa0000048 && addr <= 0xa000004c))
+		(addr >= 0x2000000 && addr <= 0x200ffff))
 	{
 		// printf("difftest skip\n");
 		difftest_skip_ref();

@@ -24,6 +24,8 @@ static uint8_t *pmem = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[CONFIG_MROMSIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAMSIZE] PG_ALIGN = {};
+static uint8_t flash[CONFIG_FLASHSIZE] PG_ALIGN = {};
+static uint8_t sdram[CONFIG_SDRAMSIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
@@ -34,6 +36,12 @@ paddr_t mrom_host_to_guest(uint8_t *haddr) { return haddr - mrom + CONFIG_MROMBA
 
 uint8_t* sram_guest_to_host(paddr_t paddr) { return sram + paddr - CONFIG_SRAMBASE; }
 paddr_t sram_host_to_guest(uint8_t *haddr) { return haddr - sram + CONFIG_SRAMBASE; }
+
+uint8_t* flash_guest_to_host(paddr_t paddr) { return flash + paddr - CONFIG_FLASHBASE; }
+paddr_t flash_host_to_guest(uint8_t *haddr) { return haddr - flash + CONFIG_FLASHBASE; }
+
+uint8_t* sdram_guest_to_host(paddr_t paddr) { return sdram + paddr - CONFIG_SDRAMBASE; }
+paddr_t sdram_host_to_guest(uint8_t *haddr) { return haddr - sdram + CONFIG_SDRAMBASE; }
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -61,6 +69,24 @@ static word_t sram_read(paddr_t addr, int len) {
 
 static void sram_write(paddr_t addr, int len, word_t data) {
   host_write(sram_guest_to_host(addr), len, data);
+}
+
+static word_t flash_read(paddr_t addr, int len) {
+  word_t ret = host_read(flash_guest_to_host(addr), len);
+  return ret;
+}
+
+static void flash_write(paddr_t addr, int len, word_t data) {
+  host_write(flash_guest_to_host(addr), len, data);
+}
+
+static word_t sdram_read(paddr_t addr, int len) {
+  word_t ret = host_read(sdram_guest_to_host(addr), len);
+  return ret;
+}
+
+static void sdram_write(paddr_t addr, int len, word_t data) {
+  host_write(sdram_guest_to_host(addr), len, data);
 }
 
 static void out_of_bound(paddr_t addr) {
@@ -147,6 +173,10 @@ word_t paddr_read(paddr_t addr, int len)
         return mrom_read(addr, len);
     if (likely(in_sram(addr)))
         return sram_read(addr, len);
+    if (likely(in_sdram(addr)))
+        return sdram_read(addr, len);
+    if (likely(in_flash(addr)))
+        return flash_read(addr, len);
     IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
     out_of_bound(addr);
     return 0;
@@ -169,6 +199,16 @@ void paddr_write(paddr_t addr, int len, word_t data)
     if (likely(in_sram(addr)))
     {
         sram_write(addr, len, data);
+        return;
+    }
+    if (likely(in_sdram(addr)))
+    {
+        sdram_write(addr, len, data);
+        return;
+    }
+    if (likely(in_flash(addr)))
+    {
+        flash_write(addr, len, data);
         return;
     }
     IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);

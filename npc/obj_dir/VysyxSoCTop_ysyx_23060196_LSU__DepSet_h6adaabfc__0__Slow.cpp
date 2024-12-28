@@ -71,5 +71,6 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_LSU___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__awsize = VL_RAND_RESET_I(3);
     vlSelf->__Vdly__ar_state = VL_RAND_RESET_I(2);
     vlSelf->__Vdly__r_state = VL_RAND_RESET_I(3);
+    vlSelf->__Vdly__aw_state = VL_RAND_RESET_I(3);
     vlSelf->__Vdly__w_state = VL_RAND_RESET_I(3);
 }

@@ -194,9 +194,10 @@ void check_breakpoint(Decode *_this)
 	{
 		long int curr_value = cpu.pc;
 		if (curr_value == curr->addr)
+		// if (curr_value == 0xa0000524)
 		{
 			nemu_state.state = NEMU_STOP;
-			printf("Breakpoint %d: %ld\n", curr->NO, (long int)curr->addr);
+			//printf("Breakpoint %d: %ld\n", curr->NO, (long int)curr->addr);
 			return;
 		}
 		curr = curr->next;

@@ -28,6 +28,7 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_IDU___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__csr_wen = VL_RAND_RESET_I(1);
     vlSelf->__PVT__csr_addr = VL_RAND_RESET_I(12);
     vlSelf->__PVT__csr_wdata = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__ecall = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ifu_to_idu_valid = VL_RAND_RESET_I(1);
     vlSelf->__PVT__idu_to_ifu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_idu_ready = VL_RAND_RESET_I(1);
@@ -74,7 +75,6 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_IDU___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__bge = VL_RAND_RESET_I(1);
     vlSelf->__PVT__bltu = VL_RAND_RESET_I(1);
     vlSelf->__PVT__bgeu = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__ecall = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mret = VL_RAND_RESET_I(1);
     vlSelf->__VdfgTmp_h86730210__0 = 0;
     vlSelf->__VdfgTmp_he6b094c6__0 = 0;

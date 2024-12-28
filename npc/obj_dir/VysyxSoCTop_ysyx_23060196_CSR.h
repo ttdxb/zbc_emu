@@ -18,7 +18,6 @@ class VysyxSoCTop_ysyx_23060196_CSR final : public VerilatedModule {
     VL_IN8(__PVT__wen,0,0);
     VL_IN8(__PVT__wdata_sel,0,0);
     VL_IN8(__PVT__ecall,0,0);
-    VL_IN8(__PVT__mret,0,0);
     VL_IN16(__PVT__csr_addr,11,0);
     VL_IN(__PVT__regdata1,31,0);
     VL_IN(__PVT__pc,31,0);
@@ -29,6 +28,8 @@ class VysyxSoCTop_ysyx_23060196_CSR final : public VerilatedModule {
     IData/*31:0*/ __PVT__mcause;
     IData/*31:0*/ __PVT__mepc;
     IData/*31:0*/ __PVT__mtvec;
+    IData/*31:0*/ __Vdly__mtvec;
+    IData/*31:0*/ __Vdly__mepc;
 
     // INTERNAL VARIABLES
     VysyxSoCTop__Syms* const vlSymsp;

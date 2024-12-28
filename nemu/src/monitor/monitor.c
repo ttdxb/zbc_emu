@@ -42,7 +42,7 @@ static void welcome() {
 #include <getopt.h>
 
 void sdb_set_batch_mode();
-
+uint8_t* flash_guest_to_host(paddr_t paddr);
 char *elf_file = NULL;
 static char *log_file = NULL;
 static char *diff_so_file = NULL;
@@ -64,7 +64,7 @@ static long load_img() {
   Log("The image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
-  int ret = fread(mrom_guest_to_host(RESET_VECTOR), size, 1, fp);
+  int ret = fread(flash_guest_to_host(RESET_VECTOR), size, 1, fp);
   assert(ret == 1);
 
   fclose(fp);

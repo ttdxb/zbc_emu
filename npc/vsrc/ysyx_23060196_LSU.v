@@ -207,6 +207,7 @@ always @(posedge clk) begin
                     io_master_awsize <= awsize;
                     io_master_awburst <= 2'b01;
                     io_master_awid <= 0;
+                    device_skip_difftest(addr);
                 end
             end
             aw_active: begin

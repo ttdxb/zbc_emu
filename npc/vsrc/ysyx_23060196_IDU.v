@@ -22,6 +22,7 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output csr_wen,
 	output [11:0] csr_addr,
 	output csr_wdata,
+	output ecall,
 	
 	input reg ifu_to_idu_valid,
 	output reg idu_to_ifu_ready,
@@ -209,7 +210,7 @@ wire bgeu	= inst_type_b & func3_111;
 
 wire csr 	= system;
 wire csrw	= csr & (func3_001 | func3_010 | func3_011);
-wire ecall	= csr & func3_000 & inst_reg[31:20] == 12'b0;
+assign ecall	= csr & func3_000 & inst_reg[31:20] == 12'b0;
 wire mret   = csr & func3_000 & inst_reg[31:20] == 12'b001100000010;
 
 // 立即数的符号拓展在此处完成
@@ -253,7 +254,7 @@ assign regwen = inst_type_r | (inst_type_i & ~(csr & ~csrw)) | inst_type_u | ins
 // mtvec:101
 //assign Bsel = inst_type_b | inst_type_i | inst_type_u | inst_type_j | inst_type_s;
 assign Bsel = (inst_type_b | (inst_type_i & ~csr) | inst_type_u | inst_type_j | inst_type_s) ? 2'b1 :
-	mstatus ? 2'b10 : 2'b0;
+	csrw ? 2'b10 : 2'b0;
 
 // Asel信号生成，ujb为1，其他为0，需要alu第一个数恒为0的时候，asel为10
 assign Asel = (inst_type_u | inst_type_b | inst_type_j) ? 2'b1 : csrw ? 2'b10 : 2'b0;

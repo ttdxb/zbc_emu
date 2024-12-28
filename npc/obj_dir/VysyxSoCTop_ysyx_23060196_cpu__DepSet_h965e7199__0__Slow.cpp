@@ -77,7 +77,6 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_cpu___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__wdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__memrdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__exu_current_state = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__ecall = VL_RAND_RESET_I(1);
     vlSelf->__PVT__mret = VL_RAND_RESET_I(1);
     vlSelf->__PVT__sram_get_inst_reg = VL_RAND_RESET_I(32);
     vlSelf->__PVT__ifu_out_pc = VL_RAND_RESET_I(32);

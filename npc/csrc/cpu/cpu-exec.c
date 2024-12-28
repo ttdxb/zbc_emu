@@ -60,7 +60,7 @@ void is_difftest_time(Decode *_this, vaddr_t dnpc)
     if (is_diff == 1)
     {
       // printf("difftest!\n");
-      // sim_once();
+      sim_once();
       // sim_once();
       // 先更新一下寄存器，因为寄存器只有在isa_exec_once这个函数中才会被更新
       // 为了对齐difftest，我们在is_difftest_time这个函数中检测到合适的时机后又让它的时钟反转了两次
@@ -82,9 +82,10 @@ void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
   if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
-  // IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
+  
   IFDEF(CONFIG_TRACE_WATCHPOINT, check_watchpoint(_this));
   IFDEF(CONFIG_TRACE_BREAKPOINT, check_breakpoint(_this));
+  IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
 }
 
 int isa_exec_once(Decode *s)

@@ -27,6 +27,7 @@ class VysyxSoCTop_ysyx_23060196_IDU final : public VerilatedModule {
         VL_OUT8(__PVT__regwen,0,0);
         VL_OUT8(__PVT__csr_wen,0,0);
         VL_OUT8(__PVT__csr_wdata,0,0);
+        VL_OUT8(__PVT__ecall,0,0);
         VL_IN8(__PVT__ifu_to_idu_valid,0,0);
         VL_OUT8(__PVT__idu_to_ifu_ready,0,0);
         VL_IN8(__PVT__exu_to_idu_ready,0,0);
@@ -71,7 +72,6 @@ class VysyxSoCTop_ysyx_23060196_IDU final : public VerilatedModule {
         CData/*0:0*/ __PVT__bge;
         CData/*0:0*/ __PVT__bltu;
         CData/*0:0*/ __PVT__bgeu;
-        CData/*0:0*/ __PVT__ecall;
         CData/*0:0*/ __PVT__mret;
         CData/*0:0*/ __VdfgTmp_h86730210__0;
         CData/*0:0*/ __VdfgTmp_he6b094c6__0;

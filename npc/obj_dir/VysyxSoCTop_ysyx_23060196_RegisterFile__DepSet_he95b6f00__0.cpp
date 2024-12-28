@@ -22,9 +22,6 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_RegisterFile___nba_sequent__TOP__ys
     CData/*0:0*/ __Vdlyvset__rf__v0;
     __Vdlyvset__rf__v0 = 0;
     // Body
-    VysyxSoCTop___024unit____Vdpiimwrap_update_reg_TOP____024unit(0U, 
-                                                                  vlSelf->__PVT__rf
-                                                                  [0U]);
     VysyxSoCTop___024unit____Vdpiimwrap_update_reg_TOP____024unit(1U, 
                                                                   vlSelf->__PVT__rf
                                                                   [1U]);

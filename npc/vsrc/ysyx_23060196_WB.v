@@ -10,6 +10,8 @@ module ysyx_23060196_WB #(DATA_WIDTH = 32, REG_ADDR_WIDTH = 5) (
     input [1:0] pc_jmp,
     input [REG_ADDR_WIDTH - 1:0] rd_input,
     
+    output reg [DATA_WIDTH-1:0] pc_out,
+    
     output [REG_ADDR_WIDTH - 1:0] rd_output,
     output [DATA_WIDTH - 1:0] wb_data,
 
@@ -75,6 +77,8 @@ always @(posedge clk) begin
                 update_pcdata <= (pc_jmp == 2'b0) ? pc + 4 :
                     (pc_jmp == 2'b1) ? alu_result :
                     (pc_jmp == 2'b10) ? mepc : mtvec;
+                // 给出csr模块需要的数据
+                pc_out <= pc;
             end
             default: begin
 				wb_to_lsu_ready <= 1'b1;

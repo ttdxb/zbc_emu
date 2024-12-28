@@ -10,7 +10,6 @@ module ysyx_23060196_CSR #(DATA_WIDTH = 32) (
     input [11:0] csr_addr,
     input wdata_sel,
     input ecall,
-    input mret,
     output [DATA_WIDTH-1:0] rdata,
     output [DATA_WIDTH-1:0] mepc_rdata,
     output [DATA_WIDTH-1:0] mtvec_rdata
@@ -60,6 +59,10 @@ assign rdata = (csr_addr == 12'h300) ? mstatus :
               (csr_addr == 12'h342) ? mcause :
               (csr_addr == 12'h341) ? mepc :
               (csr_addr == 12'h305) ? mtvec : 32'h0;
+
+// 这两个csr在pc的跳转上需要，所以固定的拉出
+assign mtvec_rdata = mtvec;
+assign mepc_rdata = mepc;
 
 // dpi-c
 always @(posedge clk) begin

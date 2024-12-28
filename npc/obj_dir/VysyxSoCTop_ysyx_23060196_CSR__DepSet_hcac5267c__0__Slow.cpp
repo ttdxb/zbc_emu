@@ -20,7 +20,6 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_CSR___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__csr_addr = VL_RAND_RESET_I(12);
     vlSelf->__PVT__wdata_sel = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ecall = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__mret = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mepc_rdata = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mtvec_rdata = VL_RAND_RESET_I(32);
@@ -28,4 +27,6 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_CSR___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__mcause = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mepc = VL_RAND_RESET_I(32);
     vlSelf->__PVT__mtvec = VL_RAND_RESET_I(32);
+    vlSelf->__Vdly__mtvec = VL_RAND_RESET_I(32);
+    vlSelf->__Vdly__mepc = VL_RAND_RESET_I(32);
 }
