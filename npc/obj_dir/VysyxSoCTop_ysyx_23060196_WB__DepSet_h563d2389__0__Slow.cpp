@@ -31,6 +31,7 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_WB___ctor_var_reset(VysyxSoCTop_ysyx
     vlSelf->__PVT__wb_to_lsu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__wb_data_reg = VL_RAND_RESET_I(32);
     vlSelf->__PVT__rd_output_reg = VL_RAND_RESET_I(5);
-    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__next_state = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__state = VL_RAND_RESET_I(1);
+    vlSelf->__Vdly__state = VL_RAND_RESET_I(1);
+    vlSelf->__Vdly__wb_to_lsu_ready = VL_RAND_RESET_I(1);
 }

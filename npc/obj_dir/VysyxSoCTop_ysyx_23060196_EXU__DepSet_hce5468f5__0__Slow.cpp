@@ -25,10 +25,10 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_EXU___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__exu_to_idu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__lsu_to_exu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__exu_to_lsu_valid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__current_state = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__next_state = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__state = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ebreak = VL_RAND_RESET_I(1);
     vlSelf->__PVT__load_signextern = VL_RAND_RESET_I(2);
     vlSelf->__PVT__alu_input1 = VL_RAND_RESET_I(32);
     vlSelf->__PVT__alu_input2 = VL_RAND_RESET_I(32);
+    vlSelf->__Vdly__exu_to_idu_ready = VL_RAND_RESET_I(1);
 }

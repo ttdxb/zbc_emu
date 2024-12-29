@@ -27,9 +27,9 @@ class VysyxSoCTop_ysyx_23060196_EXU final : public VerilatedModule {
     VL_OUT8(__PVT__exu_to_idu_ready,0,0);
     VL_IN8(__PVT__lsu_to_exu_ready,0,0);
     VL_OUT8(__PVT__exu_to_lsu_valid,0,0);
-    CData/*0:0*/ __PVT__current_state;
-    CData/*0:0*/ __PVT__next_state;
+    CData/*0:0*/ __PVT__state;
     CData/*1:0*/ __PVT__load_signextern;
+    CData/*0:0*/ __Vdly__exu_to_idu_ready;
     VL_IN(__PVT__rdata1,31,0);
     VL_IN(__PVT__rdata2,31,0);
     VL_IN(__PVT__pc,31,0);

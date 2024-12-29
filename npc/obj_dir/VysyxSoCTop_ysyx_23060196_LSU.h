@@ -63,6 +63,7 @@ class VysyxSoCTop_ysyx_23060196_LSU final : public VerilatedModule {
     CData/*2:0*/ __Vdly__r_state;
     CData/*2:0*/ __Vdly__aw_state;
     CData/*2:0*/ __Vdly__w_state;
+    CData/*2:0*/ __Vdly__skip_state;
     VL_IN(__PVT__mask,31,0);
     VL_IN(__PVT__addr,31,0);
     VL_IN(__PVT__data,31,0);

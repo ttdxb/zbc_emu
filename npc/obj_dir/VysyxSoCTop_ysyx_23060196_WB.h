@@ -23,8 +23,9 @@ class VysyxSoCTop_ysyx_23060196_WB final : public VerilatedModule {
     VL_IN8(__PVT__lsu_to_wb_vaild,0,0);
     VL_OUT8(__PVT__wb_to_lsu_ready,0,0);
     CData/*4:0*/ __PVT__rd_output_reg;
-    CData/*0:0*/ __PVT__current_state;
-    CData/*0:0*/ __PVT__next_state;
+    CData/*0:0*/ __PVT__state;
+    CData/*0:0*/ __Vdly__state;
+    CData/*0:0*/ __Vdly__wb_to_lsu_ready;
     VL_IN(__PVT__alu_result,31,0);
     VL_IN(__PVT__pc,31,0);
     VL_IN(__PVT__memrdata,31,0);

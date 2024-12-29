@@ -15,15 +15,4 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_EXU___stl_sequent__TOP__ysyxSoCTop__
     // Body
     vlSelf->__PVT__ebreak = (1U & (IData)((vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__exu_ctrl 
                                            >> 1U)));
-    if (vlSelf->__PVT__current_state) {
-        if (vlSelf->__PVT__current_state) {
-            if (vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu.__PVT__lsu_to_exu_ready) {
-                vlSelf->__PVT__next_state = 0U;
-            }
-        } else {
-            vlSelf->__PVT__next_state = 0U;
-        }
-    } else {
-        vlSelf->__PVT__next_state = vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__idu.__PVT__idu_to_exu_vaild;
-    }
 }

@@ -106,9 +106,19 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCTop_
     VL_DEBUG_IF(VL_DBG_MSGF("+                VysyxSoCTop_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu__1\n"); );
     // Body
     if (vlSymsp->TOP__ysyxSoCTop__dut__asic.__Vcellinp__cpu__reset) {
-        vlSelf->__PVT__io_master_awvalid = 0U;
         vlSelf->__PVT__io_master_arvalid = 0U;
+        vlSelf->__PVT__io_master_awvalid = 0U;
     } else {
+        if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
+                      >> 2U)))) {
+            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
+                if ((1U & (~ (IData)(vlSelf->__PVT__current_state)))) {
+                    vlSelf->__PVT__io_master_arvalid = 0U;
+                }
+            } else if ((1U & (IData)(vlSelf->__PVT__current_state))) {
+                vlSelf->__PVT__io_master_arvalid = 1U;
+            }
+        }
         if ((4U & (IData)(vlSelf->__PVT__current_state))) {
             if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
                           >> 1U)))) {
@@ -119,16 +129,6 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_IFU___nba_sequent__TOP__ysyxSoCTop_
         } else if ((2U & (IData)(vlSelf->__PVT__current_state))) {
             if ((1U & (IData)(vlSelf->__PVT__current_state))) {
                 vlSelf->__PVT__io_master_awvalid = 1U;
-            }
-        }
-        if ((1U & (~ ((IData)(vlSelf->__PVT__current_state) 
-                      >> 2U)))) {
-            if ((2U & (IData)(vlSelf->__PVT__current_state))) {
-                if ((1U & (~ (IData)(vlSelf->__PVT__current_state)))) {
-                    vlSelf->__PVT__io_master_arvalid = 0U;
-                }
-            } else if ((1U & (IData)(vlSelf->__PVT__current_state))) {
-                vlSelf->__PVT__io_master_arvalid = 1U;
             }
         }
     }

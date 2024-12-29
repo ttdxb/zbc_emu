@@ -36,66 +36,34 @@ module ysyx_23060196_EXU #(REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32)
 	output reg exu_to_lsu_valid
 );
 
-// reg exu_to_lsu_valid;
-// reg lsu_to_exu_ready;
-
+// 握手
 localparam IDLE    = 1'b0;
 localparam WAITING = 1'b1;
-
-reg current_state, next_state;
-
-// 更新状态寄存器
-always @(posedge clk) begin
-    if (rst) begin
-        current_state <= IDLE;
-    end else begin
-        current_state <= next_state;
-    end
-end
-
-// 计算下一个状态
-always @(*) begin
-    case (current_state)
-        IDLE: begin
-            if (idu_to_exu_vaild)
-                next_state = WAITING;
-            else
-                next_state = IDLE;
-        end
-        WAITING: begin
-			if (lsu_to_exu_ready)
-            	next_state = IDLE;
-        end
-        default: begin
-            next_state = IDLE;
-        end
-    endcase
-end
-
-// 输出
-always @(posedge clk) begin
-    if (rst) begin
-		// exu_to_pc_valid <= 0;
+reg state;
+always @(posedge clk ) begin
+	if (rst) begin
+		state <= IDLE;
+		exu_to_idu_ready <= 1'b1;
 		exu_to_lsu_valid <= 0;
-		exu_to_idu_ready <= 0;
-		
-    end else begin
-        case (current_state)
-            IDLE: begin
-				exu_to_idu_ready <= 1'b1;
-				// exu_to_pc_valid <= 1'b0;
-				exu_to_lsu_valid <= 1'b0;
-            end
-            WAITING: begin
-				exu_to_idu_ready <= 1'b0;
-				// exu_to_pc_valid <= 1'b1;
-				exu_to_lsu_valid <= 1'b1;
-            end
-            default: begin
-				exu_to_idu_ready <= 1'b0;
-            end
-        endcase
-    end
+	end else begin
+		case (state)
+			IDLE: begin
+				if (idu_to_exu_vaild) begin
+					exu_to_idu_ready <= 0;
+					exu_to_lsu_valid <= 1;
+					state <= WAITING;
+				end
+			end
+			WAITING: begin
+				if (lsu_to_exu_ready) begin
+					exu_to_lsu_valid <= 0;
+					exu_to_idu_ready <= 1;
+					state <= IDLE;
+				end
+			end
+			default: state <= IDLE;
+		endcase
+	end
 end
 
 // 把总的控制信号解包
