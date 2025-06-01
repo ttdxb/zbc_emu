@@ -12,7 +12,6 @@ class VysyxSoCTop_ysyx_23060196_IFU;
 class VysyxSoCTop_ysyx_23060196_IDU;
 class VysyxSoCTop_ysyx_23060196_EXU;
 class VysyxSoCTop_ysyx_23060196_RegisterFile;
-class VysyxSoCTop_ysyx_23060196_PC;
 class VysyxSoCTop_ysyx_23060196_CSR;
 class VysyxSoCTop_ysyx_23060196_LSU;
 class VysyxSoCTop_ysyx_23060196_WB;
@@ -28,7 +27,6 @@ class VysyxSoCTop_ysyx_23060196_cpu final : public VerilatedModule {
     VysyxSoCTop_ysyx_23060196_IDU* __PVT__idu;
     VysyxSoCTop_ysyx_23060196_EXU* __PVT__exu;
     VysyxSoCTop_ysyx_23060196_RegisterFile* __PVT__register;
-    VysyxSoCTop_ysyx_23060196_PC* __PVT__mpc;
     VysyxSoCTop_ysyx_23060196_CSR* __PVT__modcsr;
     VysyxSoCTop_ysyx_23060196_LSU* __PVT__lsu;
     VysyxSoCTop_ysyx_23060196_WB* __PVT__wb_module;
@@ -93,25 +91,46 @@ class VysyxSoCTop_ysyx_23060196_cpu final : public VerilatedModule {
         VL_OUT8(__PVT__io_slave_rlast,0,0);
         VL_OUT8(__PVT__io_slave_rid,3,0);
         CData/*4:0*/ __PVT__wdataddr;
+        CData/*0:0*/ __PVT__regwen;
+        CData/*1:0*/ __PVT__MemRW;
+        CData/*1:0*/ __PVT__WBSel;
+        CData/*1:0*/ __PVT__Memload_Extend;
+        CData/*1:0*/ __PVT__load_signextern;
+        CData/*1:0*/ __PVT__pc_jmp;
         CData/*0:0*/ __PVT__exu_current_state;
         CData/*0:0*/ __PVT__mret;
         CData/*0:0*/ __PVT__idu_to_exu_valid;
         CData/*0:0*/ __PVT__ifu_to_exu_vaild;
+    };
+    struct {
         CData/*0:0*/ __PVT__exu_to_ifu_ready;
+        CData/*0:0*/ __PVT__ifu_awvalid;
+        CData/*3:0*/ __PVT__ifu_awid;
+        CData/*7:0*/ __PVT__ifu_awlen;
+        CData/*2:0*/ __PVT__ifu_awsize;
+        CData/*1:0*/ __PVT__ifu_awburst;
+        CData/*0:0*/ __PVT__ifu_wvalid;
+        CData/*3:0*/ __PVT__ifu_wstrb;
+        CData/*0:0*/ __PVT__ifu_wlast;
+        CData/*0:0*/ __PVT__ifu_bready;
         VL_OUT(__PVT__io_master_awaddr,31,0);
         VL_OUT(__PVT__io_master_wdata,31,0);
         VL_OUT(__PVT__io_master_araddr,31,0);
         VL_IN(__PVT__io_master_rdata,31,0);
         VL_IN(__PVT__io_slave_awaddr,31,0);
-    };
-    struct {
         VL_IN(__PVT__io_slave_wdata,31,0);
         VL_IN(__PVT__io_slave_araddr,31,0);
         VL_OUT(__PVT__io_slave_rdata,31,0);
+        IData/*31:0*/ __PVT__pc;
         IData/*31:0*/ __PVT__wdata;
+        IData/*31:0*/ __PVT__mem_mask;
+        IData/*31:0*/ __PVT__alu_result;
         IData/*31:0*/ __PVT__memrdata;
         IData/*31:0*/ __PVT__sram_get_inst_reg;
         IData/*31:0*/ __PVT__ifu_out_pc;
+        IData/*31:0*/ __PVT__ifu_awaddr;
+        IData/*31:0*/ __PVT__ifu_wdata;
+        IData/*31:0*/ __PVT__out_rdata;
     };
 
     // INTERNAL VARIABLES

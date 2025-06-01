@@ -15,5 +15,5 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCTop_
     VysyxSoCTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+              VysyxSoCTop_ysyx_23060196_cpu___nba_sequent__TOP__ysyxSoCTop__dut__asic__cpu__cpu__0\n"); );
     // Body
-    VysyxSoCTop___024unit____Vdpiimwrap_update_dutpc_TOP____024unit(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc.__PVT__curr_pc);
+    VysyxSoCTop___024unit____Vdpiimwrap_update_dutpc_TOP____024unit(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__PVT__pc);
 }

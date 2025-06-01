@@ -22,6 +22,8 @@ extern "C" {
     extern void breakend2(int result, int addr);
     // DPI import at vsrc/ysyx_23060196_LSU.v:4:30
     extern void device_skip_difftest(int addr);
+    // DPI import at vsrc/ysyx_23060196_WB.v:1:30
+    extern void dpic_is_difftest_time();
     // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/psram/psram.v:151:30
     extern void dpic_psram_read(int addr, int* data);
     // DPI import at /home/zbc/new/ysyx-workbench/ysyxSoC/perip/psram/psram.v:152:30

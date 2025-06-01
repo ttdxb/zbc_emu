@@ -14,26 +14,14 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_IFU___ctor_var_reset(VysyxSoCTop_ysy
     // Body
     vlSelf->__PVT__clk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__rst = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__addr = VL_RAND_RESET_I(32);
     vlSelf->__PVT__out_rdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__ifu_to_idu_pc = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__update_pcdata = VL_RAND_RESET_I(32);
+    vlSelf->__PVT__wb_done = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__idu_jump_comtrol_risk = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__exu_jump_control_risk = VL_RAND_RESET_I(1);
     vlSelf->__PVT__idu_to_ifu_ready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__ifu_to_idu_valid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_awaddr = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__io_master_awid = VL_RAND_RESET_I(4);
-    vlSelf->__PVT__io_master_awlen = VL_RAND_RESET_I(8);
-    vlSelf->__PVT__io_master_awsize = VL_RAND_RESET_I(3);
-    vlSelf->__PVT__io_master_awburst = VL_RAND_RESET_I(2);
-    vlSelf->__PVT__io_master_awvalid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_awready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_wdata = VL_RAND_RESET_I(32);
-    vlSelf->__PVT__io_master_wstrb = VL_RAND_RESET_I(4);
-    vlSelf->__PVT__io_master_wlast = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_wvalid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_wready = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_bvalid = VL_RAND_RESET_I(1);
-    vlSelf->__PVT__io_master_bresp = VL_RAND_RESET_I(2);
-    vlSelf->__PVT__io_master_bid = VL_RAND_RESET_I(4);
-    vlSelf->__PVT__io_master_bready = VL_RAND_RESET_I(1);
     vlSelf->__PVT__io_master_araddr = VL_RAND_RESET_I(32);
     vlSelf->__PVT__io_master_arid = VL_RAND_RESET_I(4);
     vlSelf->__PVT__io_master_arlen = VL_RAND_RESET_I(8);
@@ -47,8 +35,10 @@ VL_ATTR_COLD void VysyxSoCTop_ysyx_23060196_IFU___ctor_var_reset(VysyxSoCTop_ysy
     vlSelf->__PVT__io_master_rlast = VL_RAND_RESET_I(1);
     vlSelf->__PVT__io_master_rid = VL_RAND_RESET_I(4);
     vlSelf->__PVT__io_master_rready = VL_RAND_RESET_I(1);
+    vlSelf->__PVT__pc = VL_RAND_RESET_I(32);
     vlSelf->__PVT__current_state = VL_RAND_RESET_I(3);
     vlSelf->__PVT__next_state = VL_RAND_RESET_I(3);
     vlSelf->__PVT__burst_counter = VL_RAND_RESET_I(8);
     vlSelf->__PVT__addr_reg = VL_RAND_RESET_I(32);
+    vlSelf->__Vdly__pc = VL_RAND_RESET_I(32);
 }

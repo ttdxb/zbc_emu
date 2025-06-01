@@ -168,8 +168,8 @@ VL_INLINE_OPT void VysyxSoCTop_AXI4ToAPB___nba_comb__TOP__ysyxSoCTop__dut__asic_
     __VdfgTmp_h78415cc4__0 = (((1U == (IData)(vlSelf->__PVT__state)) 
                                & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__apbxbar.__PVT__auto_anon_in_pready)) 
                               | (2U == (IData)(vlSelf->__PVT__state)));
-    vlSelf->__PVT__auto_in_rvalid = ((~ (IData)(vlSelf->__PVT__auto_out_pwrite)) 
-                                     & (IData)(__VdfgTmp_h78415cc4__0));
     vlSelf->__PVT__auto_in_bvalid = ((IData)(vlSelf->__PVT__auto_out_pwrite) 
+                                     & (IData)(__VdfgTmp_h78415cc4__0));
+    vlSelf->__PVT__auto_in_rvalid = ((~ (IData)(vlSelf->__PVT__auto_out_pwrite)) 
                                      & (IData)(__VdfgTmp_h78415cc4__0));
 }

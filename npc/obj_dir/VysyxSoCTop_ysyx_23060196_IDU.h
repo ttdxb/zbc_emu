@@ -17,17 +17,11 @@ class VysyxSoCTop_ysyx_23060196_IDU final : public VerilatedModule {
     struct {
         VL_IN8(__PVT__clk,0,0);
         VL_IN8(__PVT__rst,0,0);
-        VL_OUT8(__PVT__rd,4,0);
-        VL_OUT8(__PVT__rs1,4,0);
-        VL_OUT8(__PVT__rs2,4,0);
-        VL_OUT8(__PVT__MemRW,1,0);
-        VL_OUT8(__PVT__WBSel,1,0);
-        VL_OUT8(__PVT__Memload_Extend,1,0);
-        VL_OUT8(__PVT__load_signextern,1,0);
-        VL_OUT8(__PVT__regwen,0,0);
+        VL_IN8(__PVT__wb_done,0,0);
         VL_OUT8(__PVT__csr_wen,0,0);
         VL_OUT8(__PVT__csr_wdata,0,0);
         VL_OUT8(__PVT__ecall,0,0);
+        VL_OUT8(__PVT__idu_jump_comtrol_risk,0,0);
         VL_IN8(__PVT__ifu_to_idu_valid,0,0);
         VL_OUT8(__PVT__idu_to_ifu_ready,0,0);
         VL_IN8(__PVT__exu_to_idu_ready,0,0);
@@ -35,6 +29,15 @@ class VysyxSoCTop_ysyx_23060196_IDU final : public VerilatedModule {
         CData/*1:0*/ __PVT__Asel;
         CData/*1:0*/ __PVT__Bsel;
         CData/*0:0*/ __PVT__ebreak;
+        CData/*1:0*/ __PVT__MemRW;
+        CData/*1:0*/ __PVT__WBSel;
+        CData/*1:0*/ __PVT__load_signextern;
+        CData/*0:0*/ __PVT__regwen;
+        CData/*4:0*/ __PVT__rd;
+        CData/*4:0*/ __PVT__rs1;
+        CData/*4:0*/ __PVT__rs2;
+        CData/*4:0*/ __PVT__data_risk_reg;
+        CData/*0:0*/ __PVT__is_risk;
         CData/*0:0*/ __PVT__state;
         CData/*6:0*/ __PVT__opcode;
         CData/*0:0*/ __PVT__inst_type_i;
@@ -74,18 +77,20 @@ class VysyxSoCTop_ysyx_23060196_IDU final : public VerilatedModule {
         CData/*0:0*/ __PVT__bgeu;
         CData/*0:0*/ __PVT__mret;
         CData/*0:0*/ __VdfgTmp_h86730210__0;
+        CData/*0:0*/ __VdfgTmp_h28710cc8__0;
+        CData/*0:0*/ __VdfgTmp_h2e48ba69__0;
+    };
+    struct {
         CData/*0:0*/ __VdfgTmp_he6b094c6__0;
         CData/*0:0*/ __VdfgTmp_h013bfefa__0;
         CData/*0:0*/ __VdfgTmp_hda4ca522__0;
         CData/*0:0*/ __Vdly__state;
         VL_OUT16(__PVT__csr_addr,11,0);
-    };
-    struct {
         VL_IN(__PVT__inst,31,0);
-        VL_OUT(__PVT__MemMask,31,0);
+        VL_IN(__PVT__ifu_to_idu_pc,31,0);
+        VL_OUTW(__PVT__exu_ctrl,135,0,5);
         IData/*31:0*/ __PVT__inst_reg;
         IData/*31:0*/ __PVT__imm;
-        VL_OUT64(__PVT__exu_ctrl,47,0);
     };
 
     // INTERNAL VARIABLES

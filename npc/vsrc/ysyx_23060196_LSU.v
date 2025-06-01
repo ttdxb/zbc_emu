@@ -6,18 +6,16 @@ import "DPI-C" function void device_skip_difftest(input int addr);
 module ysyx_23060196_LSU #(parameter REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_WIDTH = 32) (
     input clk,
     input rst,
-    // 数据路径
-    input [1:0] MemRW,
-    input [DATA_WIDTH-1:0] mask,
-    input [1:0] Memload_Extend,
-    input [ADDR_WIDTH-1:0] addr,
-    input [DATA_WIDTH-1:0] data,
-    input [1:0] load_signextern,
-    output reg [DATA_WIDTH-1:0] out_rdata,
+    // 数据通路
+    input [143-1:0] exu_to_lsu_ctrl,
 
-    input reg exu_to_lsu_valid,
+    // output reg [DATA_WIDTH-1:0] out_rdata,
+
+    output reg [105-1:0] lsu_to_wb_ctrl,
+
+    input exu_to_lsu_valid,
     output reg lsu_to_exu_ready,
-    input reg wb_to_lsu_ready,
+    input wb_to_lsu_ready,
     output reg lsu_to_wb_valid,
 
     // AXI4 Master接口
@@ -55,6 +53,18 @@ module ysyx_23060196_LSU #(parameter REG_ADDR_WIDTH = 5, DATA_WIDTH = 32, ADDR_W
     input wire                  io_master_rlast,
     input wire [3:0]            io_master_rid
 );
+
+reg [143-1:0] ctrl_for_handshark;
+
+// 控制冒险有三种情况可能导致，分别是csr指令、jump类指令和访存失败而导致的异常
+// 不过csr指令和jump类指令在前面的模块中都可以被识别出来，所以这里这考虑由于上一次访存失败而造成的控制冒险
+// 但是下面假定了访存一定会成功，所以暂时用不到这个寄存器，只是实例化着备用
+reg lsu_failed_control_risk;
+always @(posedge clk) begin
+   if (rst) begin
+        lsu_failed_control_risk <= 0;
+   end
+end
 
 reg [3:0] awid;
 reg [3:0] arid;
@@ -96,6 +106,8 @@ always @(posedge clk) begin
                     io_master_arsize <= arsize; // 32位数据
                     io_master_arburst <= 2'b01; // Increment burst
                     io_master_arid <= 0;
+                    // ctrl赋值
+                    ctrl_for_handshark <= exu_to_lsu_ctrl;
                 end
             end
             ar_active: begin
@@ -135,7 +147,6 @@ end
 always @(posedge clk) begin
     if (rst) begin
         io_master_rready <= 0;
-        out_rdata <= 0;
     end else begin
         case (r_state)
             r_idle: begin
@@ -145,9 +156,7 @@ always @(posedge clk) begin
                     io_master_arvalid <= 0;
                     
                     if (io_master_rvalid) begin
-                        out_rdata <= (load_signextern == 2'b0) ? {{24{io_master_rdata[7]}}, {read_loaded[7:0]}} :
-                                        (load_signextern == 2'b01) ? {{16{io_master_rdata[15]}}, {read_loaded[15:0]}} :
-                                        (load_signextern == 2'b10) ? read_loaded : 0;
+                        lsu_to_wb_ctrl <= {WBSel, addr, pc, out_rdata, pc_jmp, rd};
                         lsu_to_wb_valid <= 1;
                         lsu_to_exu_ready <= 0;
                         arid <= arid + 1;
@@ -162,7 +171,7 @@ always @(posedge clk) begin
                     // out_rdata <= 0;;
                 end
             end
-            default: out_rdata <= 0;
+            default: begin end
         endcase
     end
 end
@@ -207,7 +216,10 @@ always @(posedge clk) begin
                     io_master_awsize <= awsize;
                     io_master_awburst <= 2'b01;
                     io_master_awid <= 0;
+                    // difftest的跳过
                     device_skip_difftest(addr);
+                    // ctrl赋值
+                    ctrl_for_handshark <= exu_to_lsu_ctrl;
                 end
             end
             aw_active: begin
@@ -308,6 +320,7 @@ always @(posedge clk) begin
             io_master_bready <= 1;
             awid <= awid + 1;
             mtrace_write(addr, 4, data);
+            lsu_to_wb_ctrl <= {WBSel, addr, pc, out_rdata, pc_jmp, rd};
         end else begin
             io_master_bready <= 0;
         end 
@@ -345,6 +358,9 @@ always @(posedge clk) begin
             waiting: begin
                 lsu_to_wb_valid <= 1'b1;
                 lsu_to_exu_ready <= 1'b0;
+                lsu_to_wb_ctrl <= {WBSel, addr, pc, out_rdata, pc_jmp, rd};
+                // ctrl赋值
+                ctrl_for_handshark <= exu_to_lsu_ctrl;
             end
             default: begin
                 lsu_to_wb_valid <= 1'b0;
@@ -354,6 +370,22 @@ always @(posedge clk) begin
     end 
 end
 
+
+wire [1:0] MemRW;
+wire [DATA_WIDTH-1:0] mask;
+wire [1:0] Memload_Extend;
+wire [1:0] load_signextern;
+wire [ADDR_WIDTH-1:0] addr;
+wire [DATA_WIDTH-1:0] data;
+wire [1:0] WBSel;
+wire [DATA_WIDTH-1:0] pc;
+wire [1:0] pc_jmp;
+wire [5-1:0] rd;
+
+assign {MemRW, mask, Memload_Extend, load_signextern, addr, data, WBSel, pc, pc_jmp, rd} = ctrl_for_handshark;
+wire [31:0] out_rdata = (load_signextern == 2'b0) ? {{24{io_master_rdata[7]}}, {read_loaded[7:0]}} :
+                                        (load_signextern == 2'b01) ? {{16{io_master_rdata[15]}}, {read_loaded[15:0]}} :
+                                        (load_signextern == 2'b10) ? read_loaded : 0;
 
 // 根据memload_extend生成最原始的读掩码
 wire [DATA_WIDTH-1:0] load_mask = (Memload_Extend == 2'b1) ? {24'b0, 8'b11111111} : 

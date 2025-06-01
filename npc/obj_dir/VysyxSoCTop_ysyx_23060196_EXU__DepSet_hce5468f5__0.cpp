@@ -13,4 +13,5 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCTop_
     VL_DEBUG_IF(VL_DBG_MSGF("+                VysyxSoCTop_ysyx_23060196_EXU___nba_sequent__TOP__ysyxSoCTop__dut__asic__cpu__cpu__exu__1\n"); );
     // Body
     vlSelf->__Vdly__exu_to_idu_ready = vlSelf->__PVT__exu_to_idu_ready;
+    vlSelf->__Vdly__state = vlSelf->__PVT__state;
 }

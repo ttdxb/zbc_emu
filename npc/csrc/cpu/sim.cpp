@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <device_addr.h>
 #include "def.h"
+#include "difftest.h"
 
 #define wave_on 1
 #define nvboard_up 0
@@ -78,6 +79,13 @@ extern "C" void dpic_sdram_write(int ba, int row, int line, int data, int wstrb)
 		sdram_write(addr + 1, 1, data >> 8);
 	// if (wstrb) return;
 	// sdram_write(addr, 2, data);
+}
+
+uint8_t difftest_time = 0;
+
+extern "C" void dpic_is_difftest_time()
+{
+	difftest_time = 1;
 }
 
 VerilatedFstC* tfp = new VerilatedFstC;
@@ -234,7 +242,7 @@ void init_sim(char** argv)
 	contextp->traceEverOn(true);
 	top->trace(tfp, 99);
 	// tfp->open("simx.vcd");
-	tfp->open("flash_test.vcd");
+	tfp->open("flash_test.fst");
 	top->clock = 0;
 
 	top->reset = 1;

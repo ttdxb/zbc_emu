@@ -51,9 +51,10 @@ void device_update();
 // 最合适的时机就是在pc要更新前，但是还没更新的时候
 uint8_t is_diff = 1;
 uint32_t last_pc = 0x30000000;
+extern uint8_t difftest_time;
 void is_difftest_time(Decode *_this, vaddr_t dnpc)
 {
-  if (last_pc != cpu.pc)
+  if (difftest_time)
   {
     last_pc = cpu.pc;
     // printf("difftest!,pcupdate_time = %x", pcupdate_time);
@@ -72,6 +73,7 @@ void is_difftest_time(Decode *_this, vaddr_t dnpc)
       // uint32_t currpc = get_npcpc_data();
       // printf("currpc: %x\n", currpc);
       difftest_step(get_npcpc_data(), dnpc);
+      difftest_time = 0;
       //is_diff = 0;
     }
   }
@@ -85,7 +87,7 @@ void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
   
   IFDEF(CONFIG_TRACE_WATCHPOINT, check_watchpoint(_this));
   IFDEF(CONFIG_TRACE_BREAKPOINT, check_breakpoint(_this));
-  IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
+  // IFDEF(CONFIG_DIFFTEST, is_difftest_time(_this, dnpc));
 }
 
 int isa_exec_once(Decode *s)

@@ -76,7 +76,7 @@ module ysyx_23060196_cpu #(DATA_WIDTH = 32, REG_ADDR_WIDTH=5, INSTTYPE_WIDTH = 3
 );
 
 // dpi-c
-always @(posedge clock) begin
+always @(*) begin
   update_dutpc(pc);
 end
 
@@ -97,7 +97,10 @@ wire [DATA_WIDTH-1:0] wdata;
 
 wire regwen;
 
-wire [47:0] idu_to_exu_ctrl;
+wire [135:0] idu_to_exu_ctrl;
+wire [143-1:0] exu_to_lsu_ctrl;
+wire [105-1:0] lsu_to_wb_ctrl;
+wire [32-1:0] ifu_to_idu_pc;
 //wire [DATA_WIDTH-1:0] imm;
 // wire [1:0] Asel;
 // wire [2:0] Bsel;
@@ -307,29 +310,19 @@ assign io_slave_rdata = 0;
 assign io_slave_rlast = 0;
 assign io_slave_rid = 0;
 
+wire idu_jump_comtrol_risk;
+wire exu_jump_control_risk;
+
 ysyx_23060196_IFU ifu(
 	.clk(clock),
 	.rst(reset),
-	.addr(pc),
+	// .addr(pc),
 	.out_rdata(inst_reg),
+    .idu_jump_comtrol_risk(idu_jump_comtrol_risk),
+    .exu_jump_control_risk(exu_jump_control_risk),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
-	.io_master_awaddr(ifu_awaddr),
-    .io_master_awvalid(ifu_awvalid),
-    .io_master_awready(ifu_awready),
-    .io_master_awid(ifu_awid),
-    .io_master_awlen(ifu_awlen),
-    .io_master_awsize(ifu_awsize),
-    .io_master_awburst(ifu_awburst),
-    .io_master_wvalid(ifu_wvalid),
-    .io_master_wready(ifu_wready),
-    .io_master_wdata(ifu_wdata),
-    .io_master_wstrb(ifu_wstrb),
-    .io_master_wlast(ifu_wlast),
-    .io_master_bready(ifu_bready),
-    .io_master_bvalid(ifu_bvalid),
-    .io_master_bresp(ifu_bresp),
-    .io_master_bid(ifu_bid),
+    .ifu_to_idu_pc(ifu_to_idu_pc),
     .io_master_araddr(ifu_araddr),
     .io_master_arvalid(ifu_arvalid),
     .io_master_arready(ifu_arready),
@@ -342,27 +335,24 @@ ysyx_23060196_IFU ifu(
     .io_master_rresp(ifu_rresp),
     .io_master_rdata(ifu_rdata),
     .io_master_rlast(ifu_rlast),
-    .io_master_rid(ifu_rid)
+    .io_master_rid(ifu_rid),
+    // .pc(pc),
+    .update_pcdata(update_pcdata),
+    .wb_done(wb_to_lsu_ready)
 );
 
 ysyx_23060196_IDU idu(
 	.clk(clock),
 	.rst(reset),
 	.inst(inst),
-	.rd(rd),
-	.rs1(rs1),
-	.rs2(rs2),
-	.regwen(regwen),
 	.exu_ctrl(idu_to_exu_ctrl),
-	.MemRW(MemRW),
-	.WBSel(WBSel),
-	.MemMask(mem_mask),
-	.Memload_Extend(Memload_Extend),
-	.load_signextern(load_signextern),
+    .ifu_to_idu_pc(ifu_to_idu_pc),
     .csr_wen(csr_wen),
     .csr_addr(csr_addr),
     .csr_wdata(csr_wdata_sel),
     .ecall(ecall),
+    .idu_jump_comtrol_risk(idu_jump_comtrol_risk),
+    .wb_done(wb_to_lsu_ready),
 	.ifu_to_idu_valid(ifu_to_idu_valid),
 	.idu_to_ifu_ready(idu_to_ifu_ready),
 	.idu_to_exu_vaild(idu_to_exu_vaild),
@@ -372,13 +362,15 @@ ysyx_23060196_IDU idu(
 ysyx_23060196_EXU exu(
 	.clk(clock),
 	.rst(reset),
-	.pc(pc),
     .rdata1(rdata1),
 	.rdata2(rdata2),
 	.ctrl(idu_to_exu_ctrl),
-	.pc_jmp(pc_jmp),
-	.alu_result(alu_result),
 	.csr_rdata(csr_rdata),
+    .rd(rd),
+    .out_rs1(rs1),
+    .out_rs2(rs2),
+    .exu_to_lsu_ctrl(exu_to_lsu_ctrl),
+    .exu_jump_control_risk(exu_jump_control_risk),
 	.idu_to_exu_vaild(idu_to_exu_vaild),
 	.exu_to_idu_ready(exu_to_idu_ready),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
@@ -396,18 +388,18 @@ ysyx_23060196_RegisterFile register(
 	.rdata2(rdata2)
 );
 
-ysyx_23060196_PC mpc(
-	.clk(clock),
-	.rst(reset),
-	// .pc_jmp(pc_jmp),
-	.new_pc(pc),
-    .update_pcdata(update_pcdata),
-	// .alu_result(alu_result),
-	// .mepc(mepc_rdata),
-	// .mtvec(mtvec_rdata),
-	.pc_need_update(pc_need_update)
-	// .is_pcupdate_time(is_pcupdate_time)
-);
+// ysyx_23060196_PC mpc(
+// 	.clk(clock),
+// 	.rst(reset),
+// 	// .pc_jmp(pc_jmp),
+// 	.new_pc(pc),
+//     .update_pcdata(update_pcdata),
+// 	// .alu_result(alu_result),
+// 	// .mepc(mepc_rdata),
+// 	// .mtvec(mtvec_rdata),
+// 	.pc_need_update(pc_need_update)
+// 	// .is_pcupdate_time(is_pcupdate_time)
+// );
 
 ysyx_23060196_CSR modcsr(
 	.clk(clock),
@@ -434,14 +426,8 @@ ysyx_23060196_CSR modcsr(
 ysyx_23060196_LSU lsu(
 	.clk(clock),
 	.rst(reset),
-	.MemRW(MemRW),
-	// .pc(pc),
-	.Memload_Extend(Memload_Extend),
-	.load_signextern(load_signextern),
-	.mask(mem_mask),
-	.addr(alu_result),
-	.data(rdata2),
-	.out_rdata(out_rdata),
+    .exu_to_lsu_ctrl(exu_to_lsu_ctrl),
+    .lsu_to_wb_ctrl(lsu_to_wb_ctrl),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_valid(lsu_to_wb_vaild),
 	.lsu_to_exu_ready(lsu_to_exu_ready),
@@ -480,18 +466,13 @@ ysyx_23060196_LSU lsu(
 ysyx_23060196_WB wb_module(
 	.clk(clock),
 	.rst(reset),
-	.WBSel(WBSel),
-	.alu_result(alu_result),
-	.pc(pc),
 	.pc_need_update(pc_need_update),
-	.memrdata(out_rdata),
-	.wb_data(wb),
-	.rd_input(rd),
-	.rd_output(rd_output),
-    .mepc(mepc_rdata),
-    .mtvec(mtvec_rdata),
-    .pc_jmp(pc_jmp),
+    .lsu_to_wb_ctrl(lsu_to_wb_ctrl),
+    .wb_data(wb),
+    .rd_output(rd_output),
     .pc_out(wb_out_pc),
+    .mepc(0),
+	.mtvec(0),
     .update_pcdata(update_pcdata),
 	.wb_to_lsu_ready(wb_to_lsu_ready),
     .lsu_to_wb_vaild(lsu_to_wb_vaild)

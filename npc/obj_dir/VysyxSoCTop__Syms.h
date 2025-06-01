@@ -64,7 +64,6 @@
 #include "VysyxSoCTop_ysyx_23060196_LSU.h"
 #include "VysyxSoCTop_ysyx_23060196_EXU.h"
 #include "VysyxSoCTop_ysyx_23060196_CSR.h"
-#include "VysyxSoCTop_ysyx_23060196_PC.h"
 #include "VysyxSoCTop_ysyx_23060196_WB.h"
 #include "VysyxSoCTop_ysyx_23060196_CLINT.h"
 #include "VysyxSoCTop_ysyx_23060196_ARB.h"
@@ -165,7 +164,6 @@ class VysyxSoCTop__Syms final : public VerilatedSyms {
     VysyxSoCTop_ysyx_23060196_IFU  TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu;
     VysyxSoCTop_ysyx_23060196_LSU  TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu;
     VysyxSoCTop_ysyx_23060196_CSR  TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr;
-    VysyxSoCTop_ysyx_23060196_PC   TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc;
     VysyxSoCTop_ysyx_23060196_RegisterFile TOP__ysyxSoCTop__dut__asic__cpu__cpu__register;
     VysyxSoCTop_ysyx_23060196_WB   TOP__ysyxSoCTop__dut__asic__cpu__cpu__wb_module;
     VysyxSoCTop_ysyx_23060196_XBAR TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar;

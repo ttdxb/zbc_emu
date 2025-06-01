@@ -53,7 +53,6 @@
 #include "VysyxSoCTop_ysyx_23060196_LSU.h"
 #include "VysyxSoCTop_ysyx_23060196_EXU.h"
 #include "VysyxSoCTop_ysyx_23060196_CSR.h"
-#include "VysyxSoCTop_ysyx_23060196_PC.h"
 #include "VysyxSoCTop_ysyx_23060196_WB.h"
 #include "VysyxSoCTop_ysyx_23060196_CLINT.h"
 #include "VysyxSoCTop_ysyx_23060196_ARB.h"
@@ -151,7 +150,6 @@ VysyxSoCTop__Syms::VysyxSoCTop__Syms(VerilatedContext* contextp, const char* nam
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.ifu")}
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.lsu")}
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.modcsr")}
-    , TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.mpc")}
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__register{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.register")}
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__wb_module{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.wb_module")}
     , TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar{this, Verilated::catName(namep, "ysyxSoCTop.dut.asic.cpu.cpu.xbar")}
@@ -269,7 +267,6 @@ VysyxSoCTop__Syms::VysyxSoCTop__Syms(VerilatedContext* contextp, const char* nam
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__ifu = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu;
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__lsu = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu;
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__modcsr = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr;
-    TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__mpc = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc;
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__register = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__register;
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__wb_module = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__wb_module;
     TOP__ysyxSoCTop__dut__asic__cpu__cpu.__PVT__xbar = &TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar;
@@ -384,7 +381,6 @@ VysyxSoCTop__Syms::VysyxSoCTop__Syms(VerilatedContext* contextp, const char* nam
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__ifu.__Vconfigure(true);
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__lsu.__Vconfigure(true);
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__modcsr.__Vconfigure(true);
-    TOP__ysyxSoCTop__dut__asic__cpu__cpu__mpc.__Vconfigure(true);
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__register.__Vconfigure(true);
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__wb_module.__Vconfigure(true);
     TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar.__Vconfigure(true);

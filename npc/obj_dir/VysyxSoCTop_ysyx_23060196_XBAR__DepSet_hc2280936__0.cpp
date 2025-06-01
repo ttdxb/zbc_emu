@@ -138,10 +138,10 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCTop__d
     VysyxSoCTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+                VysyxSoCTop_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCTop__dut__asic__cpu__cpu__xbar__0\n"); );
     // Body
-    vlSelf->__PVT__slave0_wvalid = ((~ (IData)(vlSelf->__PVT__select_slave1)) 
-                                    & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__arb.__PVT__s_wvalid));
     vlSelf->__PVT__slave0_rready = ((~ (IData)(vlSelf->__PVT__select_slave1)) 
                                     & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__arb.__PVT__s_rready));
+    vlSelf->__PVT__slave0_wvalid = ((~ (IData)(vlSelf->__PVT__select_slave1)) 
+                                    & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__arb.__PVT__s_wvalid));
     vlSelf->__PVT__wire_select_slave1 = ((0x2000000U 
                                           == vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__arb.__PVT__s_araddr) 
                                          | (0x2000004U 
@@ -170,9 +170,9 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCTop__d
         vlSelf->__PVT__rvalid = vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__clint.__PVT__rvalid_reg;
         vlSelf->__PVT__rresp = 0U;
         vlSelf->__PVT__rdata = vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__clint.__PVT__rdata_reg;
-        vlSelf->__PVT__rid = 0U;
         vlSelf->__PVT__bid = 0U;
         vlSelf->__PVT__bresp = (3U & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__clint.__PVT__bresp_reg));
+        vlSelf->__PVT__rid = 0U;
         vlSelf->__PVT__bvalid = vlSymsp->TOP__ysyxSoCTop__dut__asic__cpu__cpu__clint.__PVT__bvalid_reg;
     } else {
         vlSelf->__PVT__rvalid = vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_rvalid;
@@ -217,7 +217,6 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCTop__d
                                                                ? vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4ram__mem_ext.__PVT__R0_data
                                                                : (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4ram.__PVT__rdata_r0))))))
                                                : 0U)));
-        vlSelf->__PVT__rid = vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_rid;
         vlSelf->__PVT__bid = vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_bid;
         vlSelf->__PVT__bresp = (3U & ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_bresp) 
                                       | ((((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4frag.__PVT__error_15) 
@@ -254,6 +253,7 @@ VL_INLINE_OPT void VysyxSoCTop_ysyx_23060196_XBAR___nba_comb__TOP__ysyxSoCTop__d
                                          >> (0x1fU 
                                              & ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_bid) 
                                                 << 1U)))));
+        vlSelf->__PVT__rid = vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_rid;
         vlSelf->__PVT__bvalid = ((IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4yank.__PVT__auto_in_becho_real_last) 
                                  & (IData)(vlSymsp->TOP__ysyxSoCTop__dut__asic__axi4xbar_1.__PVT__auto_anon_in_bvalid));
     }

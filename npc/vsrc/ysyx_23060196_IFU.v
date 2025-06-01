@@ -5,35 +5,21 @@ module ysyx_23060196_IFU #(
 ) (
     input clk,
     input rst,
-    input [ADDR_WIDTH-1:0] addr,
+    // input [ADDR_WIDTH-1:0] addr,
     output reg [DATA_WIDTH-1:0] out_rdata,
+
+    // pc相关
+    output reg [ADDR_WIDTH-1:0] ifu_to_idu_pc,
+    input reg [ADDR_WIDTH-1:0] update_pcdata,
+    input reg wb_done,
+    input idu_jump_comtrol_risk,
+    input exu_jump_control_risk,
+    // 这个pc是作为数据通路往后传递的
 
     input reg idu_to_ifu_ready,
     output reg ifu_to_idu_valid,
 
     // AXI4 Master Interface
-    // Write address channel
-    output reg [ADDR_WIDTH-1:0] io_master_awaddr,
-    output reg [3:0] io_master_awid,
-    output reg [7:0] io_master_awlen,
-    output reg [2:0] io_master_awsize,
-    output reg [1:0] io_master_awburst,
-    output reg io_master_awvalid,
-    input wire io_master_awready,
-
-    // Write data channel
-    output reg [DATA_WIDTH-1:0] io_master_wdata,
-    output reg [DATA_WIDTH/8-1:0] io_master_wstrb,
-    output reg io_master_wlast,
-    output reg io_master_wvalid,
-    input wire io_master_wready,
-
-    // Write response channel
-    input wire io_master_bvalid,
-    input wire [1:0] io_master_bresp,
-    input wire [3:0] io_master_bid,
-    output reg io_master_bready,
-
     // Read address channel
     output reg [ADDR_WIDTH-1:0] io_master_araddr,
     output reg [3:0] io_master_arid,
@@ -52,15 +38,17 @@ module ysyx_23060196_IFU #(
     output reg io_master_rready
 );
 
+reg [DATA_WIDTH-1:0] pc;
+
+wire control_risk = exu_jump_control_risk | idu_jump_comtrol_risk;
+
 // 状态定义
 typedef enum logic [2:0] {
     IDLE,
     READ_ADDR,
     READ_RESP,
-    WRITE_ADDR,
-    WRITE_DATA,
-    WRITE_RESP,
-    WAITING
+    WAITING,
+    RISK
 } state_t;
 
 reg [2:0] current_state, next_state;
@@ -72,12 +60,10 @@ always @(posedge clk) begin
     if (rst) begin
         current_state <= IDLE;
         burst_counter <= 0;
-        addr_reg <= 0;
     end else begin
         current_state <= next_state;
-        if ((current_state == WRITE_DATA || current_state == READ_RESP) && burst_counter > 0) 
+        if ((current_state == READ_RESP) && burst_counter > 0) 
             burst_counter <= burst_counter - 1;
-        addr_reg <= addr;
     end
 end
 
@@ -85,25 +71,16 @@ end
 always @(*) begin
     case (current_state)
         IDLE: begin 
-            if (addr_reg != addr) begin
-                next_state = READ_ADDR; 
-            end else
-                next_state = IDLE;
+            next_state = (control_risk) ? RISK : (idu_to_ifu_ready) ? READ_ADDR : IDLE;
+        end
+        RISK: begin
+            next_state = (wb_done) ? READ_ADDR : RISK;
         end
         READ_ADDR: begin
             next_state = (io_master_arready) ? READ_RESP : READ_ADDR;
         end
         READ_RESP: begin
             next_state = (io_master_rvalid && idu_to_ifu_ready && io_master_rlast) ? IDLE : READ_RESP;
-        end
-        WRITE_ADDR: begin
-            next_state = (io_master_awready) ? WRITE_DATA : WRITE_ADDR;
-        end
-        WRITE_DATA: begin
-            next_state = (io_master_wready && io_master_wlast) ? WRITE_RESP : WRITE_DATA;
-        end
-        WRITE_RESP: begin
-            next_state = (io_master_bvalid && idu_to_ifu_ready) ? IDLE : WRITE_RESP;
         end
         WAITING: begin
             next_state = (idu_to_ifu_ready) ? IDLE : WAITING;
@@ -116,20 +93,8 @@ end
 always @(posedge clk) begin
     if (rst) begin
         // 初始化信号
-        io_master_awaddr <= 0;
-        io_master_awvalid <= 0;
-        io_master_awid <= 0;
-        io_master_awlen <= 0;
-        io_master_awsize <= 0;
-        io_master_awburst <= 0;
-
-        io_master_wvalid <= 0;
-        io_master_wdata <= 0;
-        io_master_wstrb <= 0;
-        io_master_wlast <= 0;
-
-        io_master_bready <= 0;
-
+        // 这里pc初始化的时候减了4，这主要是因为pc在IDLE状态里就会默认加4
+        pc <= 32'h30000000 - 4;
         io_master_araddr <= 0;
         io_master_arvalid <= 0;
         io_master_arid <= 0;
@@ -144,46 +109,33 @@ always @(posedge clk) begin
         case (current_state)
             IDLE: begin
                 ifu_to_idu_valid <= 0;
-                io_master_bready <= 0;
+                pc <= pc + 4;
             end
+            // 如果没有发生控制冒险，这里就会进入read_addr
             READ_ADDR: begin
                 io_master_arvalid <= 1;
-                io_master_araddr <= addr;
+                io_master_araddr <= pc;
                 io_master_arlen <= 8'd0; // 假设支持1次burst
                 io_master_arsize <= 3'b010; // 32位数据
                 io_master_arburst <= 2'b01; // Increment burst
                 io_master_arid <= 4'd0;
+            end
+            // 如果发生了控制冒险，那就是RISK的状态的处理了
+            RISK: begin
+                // RISK本质上首先是空转
+                ifu_to_idu_valid <= 0;
+                // 但是如果wb_done发生了，就得更新pc寄存器
+                pc <= (wb_done) ? update_pcdata : pc;
             end
             READ_RESP: begin
                 io_master_arvalid <= 0;
                 io_master_rready <= 1;
                 if (io_master_rvalid) begin
                     out_rdata <= io_master_rdata;
-                    if (io_master_rlast) begin
-                        io_master_araddr <= 0;
-                        ifu_to_idu_valid <= 1;
-                    end
-                end
-            end
-            WRITE_ADDR: begin
-                io_master_awvalid <= 1;
-                io_master_awaddr <= addr;
-                io_master_awlen <= 8'd0; // 假设支持1次burst
-                io_master_awsize <= 3'b010;
-                io_master_awburst <= 2'b01;
-                io_master_awid <= 4'd0;
-            end
-            WRITE_DATA: begin
-                io_master_awvalid <= 0;
-                io_master_wvalid <= 1;
-                io_master_wdata <= 0;
-                io_master_wstrb <= 0;
-                io_master_wlast <= (burst_counter == 0);
-            end
-            WRITE_RESP: begin
-                io_master_bready <= 1;
-                if (io_master_bvalid) begin
+                    io_master_araddr <= 0;
                     ifu_to_idu_valid <= 1;
+                    // 这里pc要作为数据通路的一部分传递过去
+                    ifu_to_idu_pc <= pc;
                 end
             end
             default: begin
@@ -192,5 +144,7 @@ always @(posedge clk) begin
         endcase
     end
 end
+
+// pc相关逻辑
 
 endmodule

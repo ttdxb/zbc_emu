@@ -15,26 +15,27 @@ class VysyxSoCTop_ysyx_23060196_WB final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(__PVT__clk,0,0);
     VL_IN8(__PVT__rst,0,0);
-    VL_IN8(__PVT__WBSel,1,0);
-    VL_IN8(__PVT__pc_jmp,1,0);
-    VL_IN8(__PVT__rd_input,4,0);
     VL_OUT8(__PVT__rd_output,4,0);
     VL_OUT8(__PVT__pc_need_update,0,0);
     VL_IN8(__PVT__lsu_to_wb_vaild,0,0);
     VL_OUT8(__PVT__wb_to_lsu_ready,0,0);
     CData/*4:0*/ __PVT__rd_output_reg;
     CData/*0:0*/ __PVT__state;
+    CData/*1:0*/ __PVT__WBSel;
+    CData/*1:0*/ __PVT__pc_jmp;
+    CData/*4:0*/ __PVT__rd_input;
     CData/*0:0*/ __Vdly__state;
-    CData/*0:0*/ __Vdly__wb_to_lsu_ready;
-    VL_IN(__PVT__alu_result,31,0);
-    VL_IN(__PVT__pc,31,0);
-    VL_IN(__PVT__memrdata,31,0);
     VL_IN(__PVT__mepc,31,0);
     VL_IN(__PVT__mtvec,31,0);
+    VL_INW(__PVT__lsu_to_wb_ctrl,104,0,4);
     VL_OUT(__PVT__pc_out,31,0);
     VL_OUT(__PVT__wb_data,31,0);
     VL_OUT(__PVT__update_pcdata,31,0);
     IData/*31:0*/ __PVT__wb_data_reg;
+    VlWide<4>/*104:0*/ __PVT__ctrl_for_handshark;
+    IData/*31:0*/ __PVT__alu_result;
+    IData/*31:0*/ __PVT__pc;
+    IData/*31:0*/ __PVT__memrdata;
 
     // INTERNAL VARIABLES
     VysyxSoCTop__Syms* const vlSymsp;

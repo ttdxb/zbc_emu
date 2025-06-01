@@ -86,6 +86,14 @@ VL_INLINE_OPT void VysyxSoCTop___024unit____Vdpiimwrap_update_csr_TOP____024unit
     update_csr(index__Vcvt, data__Vcvt);
 }
 
+extern "C" void dpic_is_difftest_time();
+
+VL_INLINE_OPT void VysyxSoCTop___024unit____Vdpiimwrap_dpic_is_difftest_time_TOP____024unit() {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCTop___024unit____Vdpiimwrap_dpic_is_difftest_time_TOP____024unit\n"); );
+    // Body
+    dpic_is_difftest_time();
+}
+
 extern "C" void memwrite(int addr, int data, int mask);
 
 VL_INLINE_OPT void VysyxSoCTop___024unit____Vdpiimwrap_memwrite_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ data, IData/*31:0*/ mask) {

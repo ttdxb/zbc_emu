@@ -46,7 +46,6 @@ VM_CLASSES_FAST += \
 	VysyxSoCTop_AXI4ToAPB__DepSet_h17f3af58__0 \
 	VysyxSoCTop_AXI4UserYanker__DepSet_hbff1049b__0 \
 	VysyxSoCTop_AXI4Fragmenter__DepSet_h80c0190b__0 \
-	VysyxSoCTop_ysyx_23060196_cpu__DepSet_h2f60c83f__0 \
 	VysyxSoCTop_uart_top_apb__DepSet_h50838f3f__0 \
 	VysyxSoCTop_uart_top_apb__DepSet_hb4ffb299__0 \
 	VysyxSoCTop_psram_top_apb__DepSet_h2742c988__0 \
@@ -67,12 +66,10 @@ VM_CLASSES_FAST += \
 	VysyxSoCTop_ysyx_23060196_XBAR__DepSet_hc2280936__0 \
 	VysyxSoCTop_ysyx_23060196_IFU__DepSet_hce637c74__0 \
 	VysyxSoCTop_ysyx_23060196_LSU__DepSet_h1aec8598__0 \
+	VysyxSoCTop_ysyx_23060196_LSU__DepSet_h6adaabfc__0 \
 	VysyxSoCTop_ysyx_23060196_EXU__DepSet_h7756c093__0 \
 	VysyxSoCTop_ysyx_23060196_EXU__DepSet_hce5468f5__0 \
 	VysyxSoCTop_ysyx_23060196_CSR__DepSet_h7ad90318__0 \
-	VysyxSoCTop_ysyx_23060196_CSR__DepSet_hcac5267c__0 \
-	VysyxSoCTop_ysyx_23060196_PC__DepSet_h74127246__0 \
-	VysyxSoCTop_ysyx_23060196_PC__DepSet_hd18fd7a2__0 \
 	VysyxSoCTop_ysyx_23060196_WB__DepSet_hef413e2f__0 \
 	VysyxSoCTop_ysyx_23060196_WB__DepSet_h563d2389__0 \
 	VysyxSoCTop_ysyx_23060196_CLINT__DepSet_h0703c536__0 \
@@ -165,11 +162,14 @@ VM_CLASSES_SLOW += \
 	VysyxSoCTop_AXI4ToAPB__DepSet_h17f3af58__0__Slow \
 	VysyxSoCTop_AXI4UserYanker__Slow \
 	VysyxSoCTop_AXI4UserYanker__DepSet_h376bda12__0__Slow \
+	VysyxSoCTop_AXI4UserYanker__DepSet_hbff1049b__0__Slow \
 	VysyxSoCTop_AXI4Fragmenter__Slow \
 	VysyxSoCTop_AXI4Fragmenter__DepSet_h91378152__0__Slow \
+	VysyxSoCTop_AXI4Fragmenter__DepSet_h80c0190b__0__Slow \
 	VysyxSoCTop_SynchronizerShiftReg_w1_d10__Slow \
 	VysyxSoCTop_SynchronizerShiftReg_w1_d10__DepSet_hc89df1e7__0__Slow \
 	VysyxSoCTop_ysyx_23060196_cpu__Slow \
+	VysyxSoCTop_ysyx_23060196_cpu__DepSet_h2f60c83f__0__Slow \
 	VysyxSoCTop_ysyx_23060196_cpu__DepSet_h965e7199__0__Slow \
 	VysyxSoCTop_uart_top_apb__Slow \
 	VysyxSoCTop_uart_top_apb__DepSet_hb4ffb299__0__Slow \
@@ -199,7 +199,6 @@ VM_CLASSES_SLOW += \
 	VysyxSoCTop_Queue1_AXI4BundleAW__DepSet_he4d2cc77__0__Slow \
 	VysyxSoCTop_Queue1_AXI4BundleW__Slow \
 	VysyxSoCTop_Queue1_AXI4BundleW__DepSet_h1ac7f2d3__0__Slow \
-	VysyxSoCTop_Queue1_AXI4BundleW__DepSet_h42bfe62a__0__Slow \
 	VysyxSoCTop_NonSyncResetSynchronizerPrimitiveShiftReg_d10__Slow \
 	VysyxSoCTop_NonSyncResetSynchronizerPrimitiveShiftReg_d10__DepSet_h720c2d1f__0__Slow \
 	VysyxSoCTop_MROMHelper__Slow \
@@ -216,8 +215,6 @@ VM_CLASSES_SLOW += \
 	VysyxSoCTop_ysyx_23060196_EXU__DepSet_hce5468f5__0__Slow \
 	VysyxSoCTop_ysyx_23060196_CSR__Slow \
 	VysyxSoCTop_ysyx_23060196_CSR__DepSet_hcac5267c__0__Slow \
-	VysyxSoCTop_ysyx_23060196_PC__Slow \
-	VysyxSoCTop_ysyx_23060196_PC__DepSet_hd18fd7a2__0__Slow \
 	VysyxSoCTop_ysyx_23060196_WB__Slow \
 	VysyxSoCTop_ysyx_23060196_WB__DepSet_h563d2389__0__Slow \
 	VysyxSoCTop_ysyx_23060196_CLINT__Slow \

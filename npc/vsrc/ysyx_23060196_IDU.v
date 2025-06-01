@@ -3,26 +3,22 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	input rst,
 	input [32-1:0] inst,
 
-	// 要将rd也打包进下面的控制信号
-	// 因为rd也需要ready-vaild握手才能被传入
-	// 现在rd不需要了，rd不传给exu了，直接传给wb，写回只会发生在适当的时候
-	output [REG_ADDR_WIDTH-1:0] rd,
-	output [REG_ADDR_WIDTH-1:0] rs1,
-	output [REG_ADDR_WIDTH-1:0] rs2,
+	input wb_done,
+
+	input [DATA_WIDTH-1:0] ifu_to_idu_pc,
 
 	// 下面的数据会被打包成一个总线信号传递给EXU
-	output reg [47:0] exu_ctrl,
-	output [1:0] MemRW,
-	output [1:0] WBSel,
-	output [1:0] Memload_Extend,
-	output [DATA_WIDTH-1:0] MemMask,
-	output [1:0] load_signextern,
-	output regwen,
+	output reg [135:0] exu_ctrl,
 
 	output csr_wen,
 	output [11:0] csr_addr,
 	output csr_wdata,
 	output ecall,
+	
+	// 首先是idu从exu读取到的b型指令产生的冒险情况
+	// input exu_jump_control_risk,
+	// 接着idu要向ifu输出一个无条件跳转指令产生的冒险情况
+	output idu_jump_comtrol_risk,
 	
 	input reg ifu_to_idu_valid,
 	output reg idu_to_ifu_ready,
@@ -32,31 +28,46 @@ module ysyx_23060196_IDU #(REG_ADDR_WIDTH = 5, INSTTYPE_WIDTH = 3, DATA_WIDTH = 
 	output reg idu_to_exu_vaild
 );
 
+
+
 reg [ADDR_WIDTH-1:0] inst_reg;
 
 wire [DATA_WIDTH-1:0] imm;
 wire [1:0] Asel;
 wire [1:0] Bsel;
-// wire [1:0] MemRW;
-// wire [1:0] WBSel;
 wire [1:0] PCSel;
 wire [4:0] ALUSel;
-// wire [1:0] Memload_Extend;
-// wire [DATA_WIDTH-1:0] MemMask;
 wire [2:0] CMPSel;
 wire ebreak;
 wire inst_b;
-// wire [1:0] load_signextern;
-// wire [REG_ADDR_WIDTH-1:0] rd;
+wire [1:0] MemRW;
+wire [DATA_WIDTH-1:0] MemMask;
+wire [1:0] WBSel;
+wire [1:0] Memload_Extend;
+wire [1:0] load_signextern;
+wire regwen;
+wire [REG_ADDR_WIDTH-1:0] rd;
+wire [REG_ADDR_WIDTH-1:0] rs1;
+wire [REG_ADDR_WIDTH-1:0] rs2;
 
-// wire mstatus_wen;
-// wire mcause_wen;
-// wire mepc_wen;
-// wire mtvec_wen;
-// wire [1:0] mstatus_data_sel;
-// wire [1:0] mcause_data_sel;
-// wire [1:0] mepc_data_sel;
-// wire [1:0] mtvec_data_sel;
+
+// 数据冒险寄存器
+// 用来存储上一次是否进行了寄存器/csr的写入操作
+reg [REG_ADDR_WIDTH-1:0] data_risk_reg;
+wire is_risk = rd == data_risk_reg;
+
+wire unconditional_jump = jal | jalr;
+always @(posedge clk) begin
+	if (rst) begin
+		idu_jump_comtrol_risk <= 0;		
+	end else begin
+		if (unconditional_jump) begin
+			idu_jump_comtrol_risk <= 1;
+		end else begin
+			idu_jump_comtrol_risk <= 0;
+		end
+	end
+end
 
 // 握手
 localparam IDLE    = 1'b0;
@@ -71,18 +82,31 @@ always @(posedge clk ) begin
 	end else begin
 		case (state)
 			IDLE: begin
+				// data_risk_reg更新，如果上一次和这一次不存在数据冒险的问题，那直接更新就好
+				// 如果存在数据冒险，那就等待写回操作完成再进行更新
+				data_risk_reg <= (is_risk) ? rd : 
+					(wb_done) ? rd : data_risk_reg;
 				if (ifu_to_idu_valid) begin
-					inst_reg <= inst;
-					idu_to_ifu_ready <= 0;
-					idu_to_exu_vaild <= 1;
-					state <= WAITING;
+					// 判断是否出现控制冒险
+					if (idu_jump_comtrol_risk) begin
+						idu_to_ifu_ready <= 1;
+						idu_to_exu_vaild <= 0;
+						state <= IDLE;
+					// 再判断是否会出现数据冒险
+					end else if ((~is_risk | wb_done)) begin
+						inst_reg <= inst;
+						idu_to_ifu_ready <= 0;
+						idu_to_exu_vaild <= 1;
+						exu_ctrl <= {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b, ifu_to_idu_pc, MemRW, MemMask, WBSel, Memload_Extend, load_signextern, regwen, rd, rs1, rs2};
+						state <= WAITING;
+					end
 				end
 			end
 			WAITING: begin
+				// 如果存在数据冒险，那就等待写回操作完成再进行更新
 				if (exu_to_idu_ready) begin
 					idu_to_exu_vaild <= 0;
 					idu_to_ifu_ready <= 1;
-					exu_ctrl <= {imm, Asel, Bsel, PCSel, ALUSel, CMPSel, ebreak, inst_b};
 					state <= IDLE;
 				end
 			end

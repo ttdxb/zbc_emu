@@ -28,8 +28,6 @@ class VysyxSoCTop_ysyx_23060196_CSR final : public VerilatedModule {
     IData/*31:0*/ __PVT__mcause;
     IData/*31:0*/ __PVT__mepc;
     IData/*31:0*/ __PVT__mtvec;
-    IData/*31:0*/ __Vdly__mtvec;
-    IData/*31:0*/ __Vdly__mepc;
 
     // INTERNAL VARIABLES
     VysyxSoCTop__Syms* const vlSymsp;
